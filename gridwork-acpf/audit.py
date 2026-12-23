@@ -3,6 +3,48 @@ import cmath
 import math
 
 
+def finite(value):
+    if type(value) not in (int, float) or not math.isfinite(value):
+        raise ValueError("Expected a finite numeric value")
+    return value
+
+
+def bus_id(value):
+    x = finite(value)
+    if x != int(x) or abs(x) >= 2**53:
+        raise ValueError("Invalid MATPOWER bus identity")
+    return int(x)
+
+
+def validate_dclines(case, source):
+    """Refuse unsupported converter injections; offline rows have no physical effect."""
+    # A source DC line changes nodal injections at both converters. The
+    # AC-only terminal contract has no observations for those converters.
+    dc_lines = case.get("dcline", [])
+    if hasattr(dc_lines, "tolist"):
+        dc_lines = dc_lines.tolist()
+    if not isinstance(dc_lines, (list, tuple)):
+        raise ValueError("MATPOWER dcline must be a matrix")
+    for i, line in enumerate(dc_lines, 1):
+        if hasattr(line, "tolist"):
+            line = line.tolist()
+        if not isinstance(line, (list, tuple)) or len(line) < 17:
+            raise ValueError(f"Incomplete MATPOWER dcline row {i}: expected at least 17 columns")
+        for col in (0, 1):
+            endpoint = line[col]
+            if hasattr(endpoint, "item"):
+                endpoint = endpoint.item()
+            if bus_id(endpoint) not in source:
+                raise ValueError(f"Unknown bus in MATPOWER dcline row {i}")
+        status = line[2]
+        if hasattr(status, "item"):
+            status = status.item()
+        if type(status) not in (int, float) or status not in (0, 1):
+            raise ValueError(f"Invalid MATPOWER dcline status at row {i}: expected 0 or 1")
+        if status == 1:
+            raise ValueError(f"Active MATPOWER dcline at row {i} needs DC converter terminal accounting")
+
+
 def evaluate(case, result, enforce_q_limits=False, tolerance=1e-6):
     """Reconstruct terminal currents, bus balances, and regulating-bus constraints.
 
@@ -11,6 +53,7 @@ def evaluate(case, result, enforce_q_limits=False, tolerance=1e-6):
     """
     base = float(case["baseMVA"])
     buses = {int(b[0]): b for b in case["bus"]}
+    validate_dclines(case, buses)
     ids = [int(i) for i in result["bus_ids"]]
     if ids != list(buses) or len(ids) != len(result["vm_pu"]) or len(ids) != len(result["va_deg"]):
         raise ValueError("Bus identity, order or result length differs from input")
