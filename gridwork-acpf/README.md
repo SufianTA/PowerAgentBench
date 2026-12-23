@@ -10,12 +10,21 @@ Use Python 3.12. From this directory:
 python -m pip install numpy==2.2.6 scipy==1.15.3
 python run.py two_bus.json > basic-result.json
 python run.py two_bus.json --profile qlim > qlim-result.json
-python -m unittest -v test_profiles
+python -m unittest discover -v
 ```
 
 Pass a JSON object with `baseMVA`, `bus`, `gen` and `branch` matrices in MATPOWER v2 column order. Bus IDs need not be contiguous. The example has an analytic receiving-end voltage of 0.98 pu at −0.06 radians. A run returns the ordered bus phasors, complex power entering both ends of each branch in MW/MVAr pairs, solver status, input and implementation digests, and an independent scalar check. The process returns 0 for a verified solution, 2 for failure to converge or verify, and 1 for an input or execution error.
 
 The CLI requests a maximum mismatch of 1e−8 pu and sets the solver iteration parameter to 50. The basic profile holds PV voltage. The qlim profile requests reactive-limit enforcement. See the solver and run evidence for initialization and iteration accounting. The audit reconstructs both terminal currents from the pi circuit, transformer magnitude and phase, line charging, and bus shunts. It checks specified injections, controlled voltages, slack angles and PV reactive-limit complementarity at 1e−6. Generator totals in the audit are reconstructed at each bus. Thermal ratings, operational voltage bounds and dispatch optimization are separate engineering questions.
+
+## Run as a container
+
+```sh
+docker build -t gridwork-acpf:review .
+docker run --rm -i --network none --read-only gridwork-acpf:review < two_bus.json
+```
+
+The container takes the case on standard input and writes one JSON receipt to standard output. To enable reactive limits, append `- --profile qlim` after the image name. CI provides a loadable Linux image, its example receipt and a standalone source ZIP.
 
 ## Use PowerIO networks
 
