@@ -65,6 +65,7 @@ jobs:
           mkdir "$STUDY_DIR"
           test "$(git -C pglib hash-object pglib_opf_case73_ieee_rts.m)" = 5cec51f6e89c36b2f2de7949c8fb6702ce4fc275
           git diff --exit-code 790845e9c7d74e480d98357c8d347c7e076ba348 -- gridwork-acpf/research/continued/parallel_reference/parallel_reference.py gridwork-acpf/research/continued/parallel_reference/measure.py
+          python -m unittest discover -s "$HERE" -v
           octave-cli --quiet "$HERE/opf.m"
           python "$HERE/prepare.py"
           octave-cli --quiet "$HERE/fixed_pf.m"
