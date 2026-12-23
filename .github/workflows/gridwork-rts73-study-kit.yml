@@ -1,0 +1,101 @@
+name: Package and replay the RTS-73 dispatch study
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['gridwork-acpf/research/continued/rts73_kit/**', '.github/workflows/gridwork-rts73-study-kit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  STUDY: gridwork-acpf/research/continued/rts73_kit
+  KIT: PowerGrid_RTS73_Study_Kit.zip
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: power-grid-lib/pglib-opf
+          ref: dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3
+          path: pglib
+          sparse-checkout: pglib_opf_case73_ieee_rts.m
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Assemble portable study from pinned data
+        run: python "$STUDY/build_kit.py" pglib/pglib_opf_case73_ieee_rts.m dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rts73-study-download
+          path: dist/
+  replay:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: actions/download-artifact@v4
+        with:
+          name: rts73-study-download
+      - name: Verify bytes, replay and test a changed source
+        shell: python
+        run: |
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          from zipfile import ZipFile
+          bundle = Path(os.environ["KIT"])
+          expected, name = Path("SHA256SUMS.txt").read_text().split()
+          assert name == bundle.name and hashlib.sha256(bundle.read_bytes()).hexdigest() == expected
+          folder = Path("external reviewer")
+          with ZipFile(bundle) as archive:
+              archive.extractall(folder)
+          cmd = [sys.executable, "replay_study.py"]
+          subprocess.run(cmd, cwd=folder, check=True)
+          result = json.loads(subprocess.check_output(cmd + ["--json"], cwd=folder))
+          assert result["warm_start_electrical_matches"] == 12
+          original = folder / "cases" / "pglib_opf_case73_ieee_rts.m"
+          original.write_bytes(original.read_bytes() + b"\n")
+          broken = subprocess.run(cmd, cwd=folder, capture_output=True, text=True)
+          assert broken.returncode != 0 and "differs from the kit manifest" in broken.stderr
+  publish:
+    if: github.repository == 'SufianTA/PowerAgentBench' && github.event_name == 'push' && github.event.head_commit.message == 'Release the RTS-73 fixed dispatch and redispatch study kit'
+    needs: replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: powergrid-rts73-dispatch-study-v1.0.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: rts73-study-download
+          path: dist
+      - name: Publish verified bytes, then download the public copy
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" dist/* --target "$GITHUB_SHA" --latest=false \
+              --title "RTS-73 dispatch study and offline reproduction kit" --notes-file "$STUDY/RELEASE.md"
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" = "$GITHUB_SHA"
+          gh release download "$TAG" --dir downloaded
+          diff -qr dist downloaded
+          (cd downloaded && sha256sum -c SHA256SUMS.txt)
