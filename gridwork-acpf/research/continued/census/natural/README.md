@@ -23,3 +23,5 @@ From the tagged project checkout, run `python gridwork-acpf/research/continued/c
 ## Follow-up on the two converged sources
 
 The separately registered [branch-service investigation](PROJECTION_PROTOCOL.md) tests why the source-row projection was rejected on those two files. This is diagnostic analysis selected after the seven-file results. The zero complete comparisons above remains the endpoint of the original trial.
+
+[Post hoc four-build follow-up on the two converged originals](PROJECTION.md)

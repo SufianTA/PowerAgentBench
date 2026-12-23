@@ -1,0 +1,609 @@
+{
+  "runner": "55cd88702d6ddae0b2df00da9f26d6224f017050",
+  "arms": [
+    {
+      "arm": "stock",
+      "synthetic": {
+        "line": {
+          "online": {
+            "load_vm_pu": 0.9897357410656008,
+            "kind": "line",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              13.574021665185127,
+              6.069341371295334,
+              -13.551912568300303,
+              -5.7377049180229855
+            ]
+          },
+          "offline": {
+            "load_vm_pu": 0.9754490198512746,
+            "kind": "line",
+            "native_online": false,
+            "terminal_mw_mvar": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "removed": {
+            "load_vm_pu": 0.9754490198512746
+          }
+        },
+        "trafo": {
+          "online": {
+            "load_vm_pu": 0.9762605444964504,
+            "kind": "trafo",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              12.77391821196634,
+              -1.1448287427862525,
+              -12.756637151709807,
+              1.4040446466341236
+            ]
+          },
+          "offline": {
+            "load_vm_pu": 0.9762605444964504,
+            "kind": "trafo",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              12.77391821196634,
+              -1.1448287427862525,
+              -12.756637151709807,
+              1.4040446466341236
+            ]
+          },
+          "removed": {
+            "load_vm_pu": 0.9754490198512746
+          }
+        },
+        "impedance": {
+          "online": {
+            "load_vm_pu": 0.9897357410656008,
+            "kind": "impedance",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              13.574021665185127,
+              6.069341371295334,
+              -13.551912568300303,
+              -5.7377049180229855
+            ]
+          },
+          "offline": {
+            "load_vm_pu": 0.9897357410656008,
+            "kind": "impedance",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              13.574021665185127,
+              6.069341371295334,
+              -13.551912568300303,
+              -5.7377049180229855
+            ]
+          },
+          "removed": {
+            "load_vm_pu": 0.9754490198512746
+          }
+        }
+      },
+      "public": {
+        "pglib_opf_case2736sp_k": {
+          "arm": "stock",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "status": "unavailable",
+          "stage": "project",
+          "mismatch_counts": {
+            "trafo": 4
+          },
+          "branch_service_mismatches": [
+            {
+              "row_1based": 209,
+              "kind": "trafo",
+              "source_online": false,
+              "native_online": true
+            },
+            {
+              "row_1based": 232,
+              "kind": "trafo",
+              "source_online": false,
+              "native_online": true
+            },
+            {
+              "row_1based": 234,
+              "kind": "trafo",
+              "source_online": false,
+              "native_online": true
+            },
+            {
+              "row_1based": 242,
+              "kind": "trafo",
+              "source_online": false,
+              "native_online": true
+            }
+          ],
+          "voltage_pu": {
+            "finite_components": 2736,
+            "total_components": 2736,
+            "max_finite_gap": 0.02645934396524252,
+            "max_index_zero_based": [
+              2062
+            ]
+          },
+          "reason": "ValueError: Branch in-service mismatch at row 208"
+        },
+        "pglib_opf_case7336_epigrids": {
+          "arm": "stock",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "status": "unavailable",
+          "stage": "project",
+          "mismatch_counts": {
+            "trafo": 2
+          },
+          "branch_service_mismatches": [
+            {
+              "row_1based": 804,
+              "kind": "trafo",
+              "source_online": false,
+              "native_online": true
+            },
+            {
+              "row_1based": 805,
+              "kind": "trafo",
+              "source_online": false,
+              "native_online": true
+            }
+          ],
+          "voltage_pu": {
+            "finite_components": 7336,
+            "total_components": 7336,
+            "max_finite_gap": 0.00013457320192822309,
+            "max_index_zero_based": [
+              6501
+            ]
+          },
+          "reason": "ValueError: Branch in-service mismatch at row 803"
+        }
+      }
+    },
+    {
+      "arm": "generator",
+      "synthetic": {
+        "line": {
+          "online": {
+            "load_vm_pu": 0.9897357410656008,
+            "kind": "line",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              13.574021665185127,
+              6.069341371295334,
+              -13.551912568300303,
+              -5.7377049180229855
+            ]
+          },
+          "offline": {
+            "load_vm_pu": 0.9754490198512746,
+            "kind": "line",
+            "native_online": false,
+            "terminal_mw_mvar": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "removed": {
+            "load_vm_pu": 0.9754490198512746
+          }
+        },
+        "trafo": {
+          "online": {
+            "load_vm_pu": 0.9762605444964504,
+            "kind": "trafo",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              12.77391821196634,
+              -1.1448287427862525,
+              -12.756637151709807,
+              1.4040446466341236
+            ]
+          },
+          "offline": {
+            "load_vm_pu": 0.9762605444964504,
+            "kind": "trafo",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              12.77391821196634,
+              -1.1448287427862525,
+              -12.756637151709807,
+              1.4040446466341236
+            ]
+          },
+          "removed": {
+            "load_vm_pu": 0.9754490198512746
+          }
+        },
+        "impedance": {
+          "online": {
+            "load_vm_pu": 0.9897357410656008,
+            "kind": "impedance",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              13.574021665185127,
+              6.069341371295334,
+              -13.551912568300303,
+              -5.7377049180229855
+            ]
+          },
+          "offline": {
+            "load_vm_pu": 0.9897357410656008,
+            "kind": "impedance",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              13.574021665185127,
+              6.069341371295334,
+              -13.551912568300303,
+              -5.7377049180229855
+            ]
+          },
+          "removed": {
+            "load_vm_pu": 0.9754490198512746
+          }
+        }
+      },
+      "public": {
+        "pglib_opf_case2736sp_k": {
+          "arm": "generator",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "status": "unavailable",
+          "stage": "project",
+          "mismatch_counts": {
+            "trafo": 4
+          },
+          "branch_service_mismatches": [
+            {
+              "row_1based": 209,
+              "kind": "trafo",
+              "source_online": false,
+              "native_online": true
+            },
+            {
+              "row_1based": 232,
+              "kind": "trafo",
+              "source_online": false,
+              "native_online": true
+            },
+            {
+              "row_1based": 234,
+              "kind": "trafo",
+              "source_online": false,
+              "native_online": true
+            },
+            {
+              "row_1based": 242,
+              "kind": "trafo",
+              "source_online": false,
+              "native_online": true
+            }
+          ],
+          "voltage_pu": {
+            "finite_components": 2736,
+            "total_components": 2736,
+            "max_finite_gap": 0.004884486826371326,
+            "max_index_zero_based": [
+              33
+            ]
+          },
+          "reason": "ValueError: Branch in-service mismatch at row 208"
+        },
+        "pglib_opf_case7336_epigrids": {
+          "arm": "generator",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "status": "unavailable",
+          "stage": "project",
+          "mismatch_counts": {
+            "trafo": 2
+          },
+          "branch_service_mismatches": [
+            {
+              "row_1based": 804,
+              "kind": "trafo",
+              "source_online": false,
+              "native_online": true
+            },
+            {
+              "row_1based": 805,
+              "kind": "trafo",
+              "source_online": false,
+              "native_online": true
+            }
+          ],
+          "voltage_pu": {
+            "finite_components": 7336,
+            "total_components": 7336,
+            "max_finite_gap": 0.00013457320192822309,
+            "max_index_zero_based": [
+              6501
+            ]
+          },
+          "reason": "ValueError: Branch in-service mismatch at row 803"
+        }
+      }
+    },
+    {
+      "arm": "branch",
+      "synthetic": {
+        "line": {
+          "online": {
+            "load_vm_pu": 0.9897357410656008,
+            "kind": "line",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              13.574021665185127,
+              6.069341371295334,
+              -13.551912568300303,
+              -5.7377049180229855
+            ]
+          },
+          "offline": {
+            "load_vm_pu": 0.9754490198512746,
+            "kind": "line",
+            "native_online": false,
+            "terminal_mw_mvar": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "removed": {
+            "load_vm_pu": 0.9754490198512746
+          }
+        },
+        "trafo": {
+          "online": {
+            "load_vm_pu": 0.9762605444964504,
+            "kind": "trafo",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              12.77391821196634,
+              -1.1448287427862525,
+              -12.756637151709807,
+              1.4040446466341236
+            ]
+          },
+          "offline": {
+            "load_vm_pu": 0.9754490198512746,
+            "kind": "trafo",
+            "native_online": false,
+            "terminal_mw_mvar": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "removed": {
+            "load_vm_pu": 0.9754490198512746
+          }
+        },
+        "impedance": {
+          "online": {
+            "load_vm_pu": 0.9897357410656008,
+            "kind": "impedance",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              13.574021665185127,
+              6.069341371295334,
+              -13.551912568300303,
+              -5.7377049180229855
+            ]
+          },
+          "offline": {
+            "load_vm_pu": 0.9754490198512746,
+            "kind": "impedance",
+            "native_online": false,
+            "terminal_mw_mvar": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "removed": {
+            "load_vm_pu": 0.9754490198512746
+          }
+        }
+      },
+      "public": {
+        "pglib_opf_case2736sp_k": {
+          "arm": "branch",
+          "converter_sha256": "5b6c42d98019fad37932ea8c87e2e2819b851d95740899b3b82e909e7382ac59",
+          "status": "assessed",
+          "stage": "complete",
+          "mismatch_counts": {},
+          "branch_service_mismatches": [],
+          "voltage_pu": {
+            "finite_components": 2736,
+            "total_components": 2736,
+            "max_finite_gap": 0.026330924181511284,
+            "max_index_zero_based": [
+              2062
+            ]
+          },
+          "terminal_pu": {
+            "finite_components": 14016,
+            "total_components": 14016,
+            "max_finite_gap": 2.9258485520422584,
+            "max_index_zero_based": [
+              2867,
+              1
+            ]
+          }
+        },
+        "pglib_opf_case7336_epigrids": {
+          "arm": "branch",
+          "converter_sha256": "5b6c42d98019fad37932ea8c87e2e2819b851d95740899b3b82e909e7382ac59",
+          "status": "assessed",
+          "stage": "complete",
+          "mismatch_counts": {},
+          "branch_service_mismatches": [],
+          "voltage_pu": {
+            "finite_components": 7336,
+            "total_components": 7336,
+            "max_finite_gap": 2.142730437526552e-14,
+            "max_index_zero_based": [
+              1991
+            ]
+          },
+          "terminal_pu": {
+            "finite_components": 46084,
+            "total_components": 46084,
+            "max_finite_gap": 7.694428427740263e-12,
+            "max_index_zero_based": [
+              389,
+              3
+            ]
+          }
+        }
+      }
+    },
+    {
+      "arm": "both",
+      "synthetic": {
+        "line": {
+          "online": {
+            "load_vm_pu": 0.9897357410656008,
+            "kind": "line",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              13.574021665185127,
+              6.069341371295334,
+              -13.551912568300303,
+              -5.7377049180229855
+            ]
+          },
+          "offline": {
+            "load_vm_pu": 0.9754490198512746,
+            "kind": "line",
+            "native_online": false,
+            "terminal_mw_mvar": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "removed": {
+            "load_vm_pu": 0.9754490198512746
+          }
+        },
+        "trafo": {
+          "online": {
+            "load_vm_pu": 0.9762605444964504,
+            "kind": "trafo",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              12.77391821196634,
+              -1.1448287427862525,
+              -12.756637151709807,
+              1.4040446466341236
+            ]
+          },
+          "offline": {
+            "load_vm_pu": 0.9754490198512746,
+            "kind": "trafo",
+            "native_online": false,
+            "terminal_mw_mvar": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "removed": {
+            "load_vm_pu": 0.9754490198512746
+          }
+        },
+        "impedance": {
+          "online": {
+            "load_vm_pu": 0.9897357410656008,
+            "kind": "impedance",
+            "native_online": true,
+            "terminal_mw_mvar": [
+              13.574021665185127,
+              6.069341371295334,
+              -13.551912568300303,
+              -5.7377049180229855
+            ]
+          },
+          "offline": {
+            "load_vm_pu": 0.9754490198512746,
+            "kind": "impedance",
+            "native_online": false,
+            "terminal_mw_mvar": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "removed": {
+            "load_vm_pu": 0.9754490198512746
+          }
+        }
+      },
+      "public": {
+        "pglib_opf_case2736sp_k": {
+          "arm": "both",
+          "converter_sha256": "80952f6a6624497db1c340873c06de725a1bf73d556c96718457cd3d2eb101c4",
+          "status": "assessed",
+          "stage": "complete",
+          "mismatch_counts": {},
+          "branch_service_mismatches": [],
+          "voltage_pu": {
+            "finite_components": 2736,
+            "total_components": 2736,
+            "max_finite_gap": 1.63202784619898e-13,
+            "max_index_zero_based": [
+              982
+            ]
+          },
+          "terminal_pu": {
+            "finite_components": 14016,
+            "total_components": 14016,
+            "max_finite_gap": 5.638156608256395e-12,
+            "max_index_zero_based": [
+              2868,
+              1
+            ]
+          }
+        },
+        "pglib_opf_case7336_epigrids": {
+          "arm": "both",
+          "converter_sha256": "80952f6a6624497db1c340873c06de725a1bf73d556c96718457cd3d2eb101c4",
+          "status": "assessed",
+          "stage": "complete",
+          "mismatch_counts": {},
+          "branch_service_mismatches": [],
+          "voltage_pu": {
+            "finite_components": 7336,
+            "total_components": 7336,
+            "max_finite_gap": 2.142730437526552e-14,
+            "max_index_zero_based": [
+              1991
+            ]
+          },
+          "terminal_pu": {
+            "finite_components": 46084,
+            "total_components": 46084,
+            "max_finite_gap": 7.694428427740263e-12,
+            "max_index_zero_based": [
+              389,
+              3
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
