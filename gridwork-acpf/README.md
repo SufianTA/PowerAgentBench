@@ -2,6 +2,8 @@
 
 This folder contains an independent balanced, steady-state AC power-flow solver and the tools to check a run. The numerical solver uses NumPy and SciPy. PYPOWER supplies the independent reference in the benchmark. Cases are public research networks.
 
+[Run the public two-bus browser trial](https://powergrid-source-review.steve-d-engineering.chatgpt.site/) · [Use the offline reviewer on your own export](https://github.com/SufianTA/PowerAgentBench/releases/download/powergrid-diagnostic-research-v1.0.0/PowerArena_Source_Review.zip)
+
 ## Reviewing two adapter revisions
 
 The [versioned standalone reviewer](https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-adapter-review-v1.0.0) compares two AC outputs against the source network and reports the failing component, terminal, quantity and units. The [official research program and seven-page note](research/lab_program/README.md) include the concealed 24-case score, six additional networks and the measured reference-bus switches on the 2,848-bus French case.
