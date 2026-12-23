@@ -1,0 +1,65 @@
+name: Regulator independent solve and missing-regulator sensitivity
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['.github/workflows/gridwork-regulator-secondary.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  secondary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      STUDY: gridwork-acpf/research/regulator_transfer
+      PYTHONPATH: gridwork-acpf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: e6191418d34535cd5001ad8ea8c6cdb76d157926
+          path: matpower-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install scientific dependencies
+        run: |
+          python -m pip install numpy==2.2.6 scipy==1.15.3 PYPOWER==5.1.19
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > octave-install.log
+          fi
+      - name: Evaluate the original MATPOWER functions
+        run: |
+          export CASE_NAMES='case24_ieee_rts,case57,case60nordic,case89pegase,case_ACTIVSg200,case1888rte'
+          export CASE_OUT="$PWD/evaluated" MATPOWER_ROOT="$PWD/matpower-source"
+          octave-cli --quiet "$STUDY/export_cases.m"
+      - name: Run the independent complementarity equations
+        run: python "$STUDY/independent.py" --case-dir evaluated --out complementarity.json
+      - name: Run the separate two-network input-semantics sensitivity
+        if: success() || failure()
+        run: python "$STUDY/normalization.py" --case-dir evaluated --matpower matpower-source --out normalization.json
+      - name: Emit machine-readable normalization data and checksums
+        if: success() || failure()
+        run: |
+          python - <<'PY'
+          import base64,gzip,hashlib,pathlib
+          for name in ('normalization','complementarity'):
+              file=pathlib.Path(name+'.json')
+              if file.exists():
+                  raw=file.read_bytes()
+                  print(name,"sha256",hashlib.sha256(raw).hexdigest(),len(raw))
+                  packed=base64.b64encode(gzip.compress(raw,mtime=0)).decode()
+                  marker="PAIRED_DATA" if name=="normalization" else "INDEPENDENT_DATA"
+                  for i in range(0,len(packed),3000):
+                      print(marker,i,packed[i:i+3000])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regulator-secondary
+          path: |
+            normalization.json
+            complementarity.json
