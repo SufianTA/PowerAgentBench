@@ -1,0 +1,50 @@
+name: Native-capability reactive-demand replication
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['.github/workflows/gridwork-native-replication.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      STUDY: gridwork-acpf/research/regulator_transfer
+      CASE_NAMES: case30,case_ACTIVSg500,case1354pegase,case1951rte,case2383wp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check unchanged study methods against the locked implementation
+        run: |
+          test "$(git hash-object gridwork-acpf/research/regulator_transfer/experiment.py)" = "f3136493f4a3227508afa65eafcac86e787367bb"
+          test "$(git hash-object gridwork-acpf/research/regulator_transfer/normalization.py)" = "d46d39de6f1e4bf5c459bc76c944300941c96cfe"
+          test "$(git hash-object gridwork-acpf/research/regulator_transfer/risk.py)" = "1fead60794eb4c45db847d20d8683f1f1d251b72"
+          test "$(git hash-object gridwork-acpf/research/regulator_transfer/export_cases.m)" = "efdddab3d4998c3b89533ba41e8b06624d8d500c"
+          test "$(git hash-object gridwork-acpf/solver.py)" = "0eb6a2d61ac99f7104bd6bc02d4ac1fc81269c13"
+          test "$(git hash-object gridwork-acpf/audit.py)" = "428319c45cbbd921ff83d28a32c015bfa12e4d70"
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: e6191418d34535cd5001ad8ea8c6cdb76d157926
+          path: matpower-source
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install pinned numerical libraries and source evaluator
+        run: |
+          python -m pip install numpy==2.2.6 scipy==1.15.3
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > octave-install.log
+          fi
+      - name: Evaluate all five original networks
+        run: |
+          export CASE_OUT="$PWD/evaluated" MATPOWER_ROOT="$PWD/matpower-source"
+          octave-cli --version | head -1
+          octave-cli --quiet "$STUDY/export_cases.m"
+      - name: Run the twenty locked trials and emit complete receipts
+        run: python "$STUDY/replication/native.py" --case-dir evaluated --matpower matpower-source --out replication-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: native-capability-replication, path: replication-results}
