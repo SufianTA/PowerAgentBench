@@ -1,0 +1,53 @@
+name: Single-stratum transfer replay
+on:
+  workflow_dispatch:
+    inputs:
+      network:
+        description: Original registered network
+        type: choice
+        options: [case2848rte, case89pegase]
+        default: case2848rte
+      load:
+        description: Registered demand percent
+        type: choice
+        options: ['98', '100', '102']
+        default: '100'
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - '.github/workflows/gridwork-transfer-replay.yml'
+permissions: {contents: read}
+jobs:
+  stratum:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      SWEEP_CASE: ${{ inputs.network || 'case2848rte' }}
+      SWEEP_PERCENT: ${{ inputs.load || '100' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: 571a76e99246320b1a9867d1fe520ca9ec88a4eb, path: original-product}
+      - uses: actions/checkout@v4
+        with: {repository: MATPOWER/matpower, ref: 1a828c7af590714499284e36ee9c81273388c594, path: mp81}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install numerical runtimes
+        run: |
+          python -m pip install numpy==2.2.6 scipy==1.15.3
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 update -qq
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 install -yq --no-install-recommends octave > octave-install.log
+          fi
+      - name: Run two native engines on three frozen treatments
+        run: |
+          export MATPOWER_ROOT="$PWD/mp81" PANEL_PRODUCT="$PWD/original-product/gridwork-acpf" PANEL_OUTPUT_DIR="$PWD/stratum"
+          python gridwork-acpf/research/diagnostic_extension/transfer/transfer.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: replay-native-states, path: stratum/, retention-days: 90}
+      - uses: actions/upload-artifact@v4
+        with: {name: replay-native-ledger, path: stratum/stratum.json}
