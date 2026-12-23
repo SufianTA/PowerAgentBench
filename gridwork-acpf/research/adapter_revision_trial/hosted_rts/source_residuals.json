@@ -1,0 +1,936 @@
+{
+  "schema": 1,
+  "case": "MATPOWER 8.1 case24_ieee_rts",
+  "submitted_case_sha256": "a383a9001fd03ab54b2bc590364a71119fd07e82ab814adfd824ce08f9eb26ce",
+  "upstream_case_git_blob": "862c195c98e319e858829ebc0dea0f928694b71d",
+  "profile": "pf-basic-v1",
+  "base_mva": 100,
+  "source_fields_matched": {
+    "bus": [
+      24,
+      13
+    ],
+    "gen": [
+      33,
+      10
+    ],
+    "branch": [
+      38,
+      13
+    ]
+  },
+  "identities": {
+    "buses": 24,
+    "branches": 38,
+    "online_generators_aggregated_by_source_bus": 33,
+    "electrically_identical_parallel_endpoint_groups": [
+      [
+        15,
+        21
+      ],
+      [
+        18,
+        21
+      ],
+      [
+        19,
+        20
+      ],
+      [
+        20,
+        23
+      ]
+    ]
+  },
+  "source_reconstruction": {
+    "matpower": {
+      "max_terminal_component_pu": 1.4779288903810084e-14,
+      "max_nodal_component_pu": 2.3084112399374135e-12,
+      "branch_residuals": [
+        {
+          "row_1based": 1,
+          "label": "1-2",
+          "from_bus": 1,
+          "to_bus": 2,
+          "max_component_residual_pu": 0
+        },
+        {
+          "row_1based": 2,
+          "label": "1-3",
+          "from_bus": 1,
+          "to_bus": 3,
+          "max_component_residual_pu": 1.0658141036401502e-16
+        },
+        {
+          "row_1based": 3,
+          "label": "1-5",
+          "from_bus": 1,
+          "to_bus": 5,
+          "max_component_residual_pu": 4.263256414560601e-16
+        },
+        {
+          "row_1based": 4,
+          "label": "2-4",
+          "from_bus": 2,
+          "to_bus": 4,
+          "max_component_residual_pu": 8.881784197001252e-16
+        },
+        {
+          "row_1based": 5,
+          "label": "2-6",
+          "from_bus": 2,
+          "to_bus": 6,
+          "max_component_residual_pu": 0
+        },
+        {
+          "row_1based": 6,
+          "label": "3-9",
+          "from_bus": 3,
+          "to_bus": 9,
+          "max_component_residual_pu": 4.618527782440651e-16
+        },
+        {
+          "row_1based": 7,
+          "label": "3-24",
+          "from_bus": 3,
+          "to_bus": 24,
+          "max_component_residual_pu": 1.7763568394002505e-15
+        },
+        {
+          "row_1based": 8,
+          "label": "4-9",
+          "from_bus": 4,
+          "to_bus": 9,
+          "max_component_residual_pu": 2.1316282072803005e-16
+        },
+        {
+          "row_1based": 9,
+          "label": "5-10",
+          "from_bus": 5,
+          "to_bus": 10,
+          "max_component_residual_pu": 6.750155989720952e-16
+        },
+        {
+          "row_1based": 10,
+          "label": "6-10",
+          "from_bus": 6,
+          "to_bus": 10,
+          "max_component_residual_pu": 1.9895196601282807e-15
+        },
+        {
+          "row_1based": 11,
+          "label": "7-8",
+          "from_bus": 7,
+          "to_bus": 8,
+          "max_component_residual_pu": 4.263256414560601e-16
+        },
+        {
+          "row_1based": 12,
+          "label": "8-9",
+          "from_bus": 8,
+          "to_bus": 9,
+          "max_component_residual_pu": 3.552713678800501e-16
+        },
+        {
+          "row_1based": 13,
+          "label": "8-10",
+          "from_bus": 8,
+          "to_bus": 10,
+          "max_component_residual_pu": 4.618527782440651e-16
+        },
+        {
+          "row_1based": 14,
+          "label": "9-11",
+          "from_bus": 9,
+          "to_bus": 11,
+          "max_component_residual_pu": 3.517186542012496e-15
+        },
+        {
+          "row_1based": 15,
+          "label": "9-12",
+          "from_bus": 9,
+          "to_bus": 12,
+          "max_component_residual_pu": 3.552713678800501e-15
+        },
+        {
+          "row_1based": 16,
+          "label": "10-11",
+          "from_bus": 10,
+          "to_bus": 11,
+          "max_component_residual_pu": 5.684341886080802e-16
+        },
+        {
+          "row_1based": 17,
+          "label": "10-12",
+          "from_bus": 10,
+          "to_bus": 12,
+          "max_component_residual_pu": 2.842170943040401e-16
+        },
+        {
+          "row_1based": 18,
+          "label": "11-13",
+          "from_bus": 11,
+          "to_bus": 13,
+          "max_component_residual_pu": 0
+        },
+        {
+          "row_1based": 19,
+          "label": "11-14",
+          "from_bus": 11,
+          "to_bus": 14,
+          "max_component_residual_pu": 5.684341886080802e-16
+        },
+        {
+          "row_1based": 20,
+          "label": "12-13",
+          "from_bus": 12,
+          "to_bus": 13,
+          "max_component_residual_pu": 4.263256414560601e-16
+        },
+        {
+          "row_1based": 21,
+          "label": "12-23",
+          "from_bus": 12,
+          "to_bus": 23,
+          "max_component_residual_pu": 0
+        },
+        {
+          "row_1based": 22,
+          "label": "13-23",
+          "from_bus": 13,
+          "to_bus": 23,
+          "max_component_residual_pu": 0
+        },
+        {
+          "row_1based": 23,
+          "label": "14-16",
+          "from_bus": 14,
+          "to_bus": 16,
+          "max_component_residual_pu": 5.684341886080802e-16
+        },
+        {
+          "row_1based": 24,
+          "label": "15-16",
+          "from_bus": 15,
+          "to_bus": 16,
+          "max_component_residual_pu": 3.552713678800501e-15
+        },
+        {
+          "row_1based": 25,
+          "label": "15-21",
+          "from_bus": 15,
+          "to_bus": 21,
+          "max_component_residual_pu": 7.673861546209083e-15
+        },
+        {
+          "row_1based": 26,
+          "label": "15-21-2",
+          "from_bus": 15,
+          "to_bus": 21,
+          "max_component_residual_pu": 7.673861546209083e-15
+        },
+        {
+          "row_1based": 27,
+          "label": "15-24",
+          "from_bus": 15,
+          "to_bus": 24,
+          "max_component_residual_pu": 3.4106051316484808e-15
+        },
+        {
+          "row_1based": 28,
+          "label": "16-17",
+          "from_bus": 16,
+          "to_bus": 17,
+          "max_component_residual_pu": 0
+        },
+        {
+          "row_1based": 29,
+          "label": "16-19",
+          "from_bus": 16,
+          "to_bus": 19,
+          "max_component_residual_pu": 1.8474111129762605e-15
+        },
+        {
+          "row_1based": 30,
+          "label": "17-18",
+          "from_bus": 17,
+          "to_bus": 18,
+          "max_component_residual_pu": 7.105427357601002e-15
+        },
+        {
+          "row_1based": 31,
+          "label": "17-22",
+          "from_bus": 17,
+          "to_bus": 22,
+          "max_component_residual_pu": 0
+        },
+        {
+          "row_1based": 32,
+          "label": "18-21",
+          "from_bus": 18,
+          "to_bus": 21,
+          "max_component_residual_pu": 1.305622276959184e-14
+        },
+        {
+          "row_1based": 33,
+          "label": "18-21-2",
+          "from_bus": 18,
+          "to_bus": 21,
+          "max_component_residual_pu": 1.305622276959184e-14
+        },
+        {
+          "row_1based": 34,
+          "label": "19-20",
+          "from_bus": 19,
+          "to_bus": 20,
+          "max_component_residual_pu": 7.496225862269057e-15
+        },
+        {
+          "row_1based": 35,
+          "label": "19-20-2",
+          "from_bus": 19,
+          "to_bus": 20,
+          "max_component_residual_pu": 7.496225862269057e-15
+        },
+        {
+          "row_1based": 36,
+          "label": "20-23",
+          "from_bus": 20,
+          "to_bus": 23,
+          "max_component_residual_pu": 1.4779288903810084e-14
+        },
+        {
+          "row_1based": 37,
+          "label": "20-23-2",
+          "from_bus": 20,
+          "to_bus": 23,
+          "max_component_residual_pu": 1.4779288903810084e-14
+        },
+        {
+          "row_1based": 38,
+          "label": "21-22",
+          "from_bus": 21,
+          "to_bus": 22,
+          "max_component_residual_pu": 4.050093593832571e-15
+        }
+      ],
+      "bus_residuals": [
+        {
+          "bus": 1,
+          "active_residual_mw": 1.645616976020392e-11,
+          "reactive_residual_mvar": 0
+        },
+        {
+          "bus": 2,
+          "active_residual_mw": 1.56035184772918e-11,
+          "reactive_residual_mvar": -8.881784197001252e-14
+        },
+        {
+          "bus": 3,
+          "active_residual_mw": 2.3084112399374135e-10,
+          "reactive_residual_mvar": 1.4265566505855531e-10
+        },
+        {
+          "bus": 4,
+          "active_residual_mw": 3.11928260998684e-11,
+          "reactive_residual_mvar": 2.4442670110147446e-12
+        },
+        {
+          "bus": 5,
+          "active_residual_mw": 3.6138203540758695e-11,
+          "reactive_residual_mvar": 7.482015007553855e-12
+        },
+        {
+          "bus": 6,
+          "active_residual_mw": 2.722799763432704e-11,
+          "reactive_residual_mvar": 9.478640095039736e-12
+        },
+        {
+          "bus": 7,
+          "active_residual_mw": 4.263256414560601e-12,
+          "reactive_residual_mvar": -7.105427357601002e-15
+        },
+        {
+          "bus": 8,
+          "active_residual_mw": 4.0188297134591267e-11,
+          "reactive_residual_mvar": 4.11404244005098e-12
+        },
+        {
+          "bus": 9,
+          "active_residual_mw": -4.888534022029489e-12,
+          "reactive_residual_mvar": 9.01110297490959e-11
+        },
+        {
+          "bus": 10,
+          "active_residual_mw": 1.0061285138363019e-11,
+          "reactive_residual_mvar": 8.908074278224376e-11
+        },
+        {
+          "bus": 11,
+          "active_residual_mw": -6.679101716144942e-11,
+          "reactive_residual_mvar": 3.5413449950283393e-11
+        },
+        {
+          "bus": 12,
+          "active_residual_mw": -7.651124178664759e-11,
+          "reactive_residual_mvar": 6.063238799924875e-11
+        },
+        {
+          "bus": 13,
+          "active_residual_mw": -2.842170943040401e-14,
+          "reactive_residual_mvar": 2.842170943040401e-14
+        },
+        {
+          "bus": 14,
+          "active_residual_mw": 1.9326762412674725e-12,
+          "reactive_residual_mvar": 7.105427357601002e-15
+        },
+        {
+          "bus": 15,
+          "active_residual_mw": -1.2647660696529783e-11,
+          "reactive_residual_mvar": -3.8191672047105385e-13
+        },
+        {
+          "bus": 16,
+          "active_residual_mw": 7.389644451905042e-13,
+          "reactive_residual_mvar": 9.237055564881302e-14
+        },
+        {
+          "bus": 17,
+          "active_residual_mw": -8.810729923425242e-13,
+          "reactive_residual_mvar": 5.151434834260726e-13
+        },
+        {
+          "bus": 18,
+          "active_residual_mw": 1.5916157281026244e-12,
+          "reactive_residual_mvar": 0
+        },
+        {
+          "bus": 19,
+          "active_residual_mw": -4.547473508864641e-13,
+          "reactive_residual_mvar": 1.5347723092418164e-12
+        },
+        {
+          "bus": 20,
+          "active_residual_mw": -6.252776074688882e-13,
+          "reactive_residual_mvar": 3.240074875066057e-12
+        },
+        {
+          "bus": 21,
+          "active_residual_mw": -1.7621459846850485e-12,
+          "reactive_residual_mvar": 4.533262654149439e-12
+        },
+        {
+          "bus": 22,
+          "active_residual_mw": 3.410605131648481e-13,
+          "reactive_residual_mvar": -3.694822225952521e-13
+        },
+        {
+          "bus": 23,
+          "active_residual_mw": -2.1600499167107046e-12,
+          "reactive_residual_mvar": -1.5631940186722204e-12
+        },
+        {
+          "bus": 24,
+          "active_residual_mw": -1.261639681615634e-10,
+          "reactive_residual_mvar": 8.546408025722485e-11
+        }
+      ]
+    },
+    "pandapower": {
+      "max_terminal_component_pu": 1.5987211554602254e-14,
+      "max_nodal_component_pu": 2.3095481083146298e-12,
+      "branch_residuals": [
+        {
+          "row_1based": 1,
+          "label": "1-2",
+          "from_bus": 1,
+          "to_bus": 2,
+          "max_component_residual_pu": 8.348877145181177e-15
+        },
+        {
+          "row_1based": 2,
+          "label": "1-3",
+          "from_bus": 1,
+          "to_bus": 3,
+          "max_component_residual_pu": 1.7408297026122454e-15
+        },
+        {
+          "row_1based": 3,
+          "label": "1-5",
+          "from_bus": 1,
+          "to_bus": 5,
+          "max_component_residual_pu": 4.04121180963557e-15
+        },
+        {
+          "row_1based": 4,
+          "label": "2-4",
+          "from_bus": 2,
+          "to_bus": 4,
+          "max_component_residual_pu": 2.5934809855243656e-15
+        },
+        {
+          "row_1based": 5,
+          "label": "2-6",
+          "from_bus": 2,
+          "to_bus": 6,
+          "max_component_residual_pu": 9.364731212713196e-16
+        },
+        {
+          "row_1based": 6,
+          "label": "3-9",
+          "from_bus": 3,
+          "to_bus": 9,
+          "max_component_residual_pu": 6.039613253960852e-16
+        },
+        {
+          "row_1based": 7,
+          "label": "3-24",
+          "from_bus": 3,
+          "to_bus": 24,
+          "max_component_residual_pu": 2.184918912462308e-15
+        },
+        {
+          "row_1based": 8,
+          "label": "4-9",
+          "from_bus": 4,
+          "to_bus": 9,
+          "max_component_residual_pu": 5.773159728050814e-16
+        },
+        {
+          "row_1based": 9,
+          "label": "5-10",
+          "from_bus": 5,
+          "to_bus": 10,
+          "max_component_residual_pu": 5.329070518200751e-16
+        },
+        {
+          "row_1based": 10,
+          "label": "6-10",
+          "from_bus": 6,
+          "to_bus": 10,
+          "max_component_residual_pu": 2.5579538487363606e-15
+        },
+        {
+          "row_1based": 11,
+          "label": "7-8",
+          "from_bus": 7,
+          "to_bus": 8,
+          "max_component_residual_pu": 7.460698725481052e-16
+        },
+        {
+          "row_1based": 12,
+          "label": "8-9",
+          "from_bus": 8,
+          "to_bus": 9,
+          "max_component_residual_pu": 1.7763568394002506e-16
+        },
+        {
+          "row_1based": 13,
+          "label": "8-10",
+          "from_bus": 8,
+          "to_bus": 10,
+          "max_component_residual_pu": 9.414691248821328e-16
+        },
+        {
+          "row_1based": 14,
+          "label": "9-11",
+          "from_bus": 9,
+          "to_bus": 11,
+          "max_component_residual_pu": 1.9184653865522706e-15
+        },
+        {
+          "row_1based": 15,
+          "label": "9-12",
+          "from_bus": 9,
+          "to_bus": 12,
+          "max_component_residual_pu": 1.4210854715202005e-15
+        },
+        {
+          "row_1based": 16,
+          "label": "10-11",
+          "from_bus": 10,
+          "to_bus": 11,
+          "max_component_residual_pu": 2.4868995751603505e-15
+        },
+        {
+          "row_1based": 17,
+          "label": "10-12",
+          "from_bus": 10,
+          "to_bus": 12,
+          "max_component_residual_pu": 3.4106051316484808e-15
+        },
+        {
+          "row_1based": 18,
+          "label": "11-13",
+          "from_bus": 11,
+          "to_bus": 13,
+          "max_component_residual_pu": 3.765876499528531e-15
+        },
+        {
+          "row_1based": 19,
+          "label": "11-14",
+          "from_bus": 11,
+          "to_bus": 14,
+          "max_component_residual_pu": 6.1817218011128716e-15
+        },
+        {
+          "row_1based": 20,
+          "label": "12-13",
+          "from_bus": 12,
+          "to_bus": 13,
+          "max_component_residual_pu": 1.3145040611561853e-15
+        },
+        {
+          "row_1based": 21,
+          "label": "12-23",
+          "from_bus": 12,
+          "to_bus": 23,
+          "max_component_residual_pu": 4.884981308350689e-16
+        },
+        {
+          "row_1based": 22,
+          "label": "13-23",
+          "from_bus": 13,
+          "to_bus": 23,
+          "max_component_residual_pu": 1.1368683772161603e-15
+        },
+        {
+          "row_1based": 23,
+          "label": "14-16",
+          "from_bus": 14,
+          "to_bus": 16,
+          "max_component_residual_pu": 4.369837824924616e-15
+        },
+        {
+          "row_1based": 24,
+          "label": "15-16",
+          "from_bus": 15,
+          "to_bus": 16,
+          "max_component_residual_pu": 2.3447910280083307e-15
+        },
+        {
+          "row_1based": 25,
+          "label": "15-21",
+          "from_bus": 15,
+          "to_bus": 21,
+          "max_component_residual_pu": 8.526512829121202e-16
+        },
+        {
+          "row_1based": 26,
+          "label": "15-21-2",
+          "from_bus": 15,
+          "to_bus": 21,
+          "max_component_residual_pu": 8.526512829121202e-16
+        },
+        {
+          "row_1based": 27,
+          "label": "15-24",
+          "from_bus": 15,
+          "to_bus": 24,
+          "max_component_residual_pu": 1.2789769243681803e-15
+        },
+        {
+          "row_1based": 28,
+          "label": "16-17",
+          "from_bus": 16,
+          "to_bus": 17,
+          "max_component_residual_pu": 8.242295734817162e-15
+        },
+        {
+          "row_1based": 29,
+          "label": "16-19",
+          "from_bus": 16,
+          "to_bus": 19,
+          "max_component_residual_pu": 2.2737367544323206e-15
+        },
+        {
+          "row_1based": 30,
+          "label": "17-18",
+          "from_bus": 17,
+          "to_bus": 18,
+          "max_component_residual_pu": 1.5987211554602254e-14
+        },
+        {
+          "row_1based": 31,
+          "label": "17-22",
+          "from_bus": 17,
+          "to_bus": 22,
+          "max_component_residual_pu": 4.2543746303636e-15
+        },
+        {
+          "row_1based": 32,
+          "label": "18-21",
+          "from_bus": 18,
+          "to_bus": 21,
+          "max_component_residual_pu": 8.952838470577262e-15
+        },
+        {
+          "row_1based": 33,
+          "label": "18-21-2",
+          "from_bus": 18,
+          "to_bus": 21,
+          "max_component_residual_pu": 8.952838470577262e-15
+        },
+        {
+          "row_1based": 34,
+          "label": "19-20",
+          "from_bus": 19,
+          "to_bus": 20,
+          "max_component_residual_pu": 6.1817218011128716e-15
+        },
+        {
+          "row_1based": 35,
+          "label": "19-20-2",
+          "from_bus": 19,
+          "to_bus": 20,
+          "max_component_residual_pu": 6.1817218011128716e-15
+        },
+        {
+          "row_1based": 36,
+          "label": "20-23",
+          "from_bus": 20,
+          "to_bus": 23,
+          "max_component_residual_pu": 7.815970093361103e-15
+        },
+        {
+          "row_1based": 37,
+          "label": "20-23-2",
+          "from_bus": 20,
+          "to_bus": 23,
+          "max_component_residual_pu": 7.815970093361103e-15
+        },
+        {
+          "row_1based": 38,
+          "label": "21-22",
+          "from_bus": 21,
+          "to_bus": 22,
+          "max_component_residual_pu": 4.014566457044566e-15
+        }
+      ],
+      "bus_residuals": [
+        {
+          "bus": 1,
+          "active_residual_mw": 1.5802470443304628e-11,
+          "reactive_residual_mvar": -1.3535839116229909e-12
+        },
+        {
+          "bus": 2,
+          "active_residual_mw": 1.6370904631912708e-11,
+          "reactive_residual_mvar": 7.194245199571014e-13
+        },
+        {
+          "bus": 3,
+          "active_residual_mw": 2.3095481083146296e-10,
+          "reactive_residual_mvar": 1.4294698758021696e-10
+        },
+        {
+          "bus": 4,
+          "active_residual_mw": 3.1164404390437994e-11,
+          "reactive_residual_mvar": 2.8812507935072063e-12
+        },
+        {
+          "bus": 5,
+          "active_residual_mw": 3.629452294262592e-11,
+          "reactive_residual_mvar": 7.435829729729448e-12
+        },
+        {
+          "bus": 6,
+          "active_residual_mw": 2.7682744985213503e-11,
+          "reactive_residual_mvar": 1.0459189070388675e-11
+        },
+        {
+          "bus": 7,
+          "active_residual_mw": 4.092726157978177e-12,
+          "reactive_residual_mvar": 0
+        },
+        {
+          "bus": 8,
+          "active_residual_mw": 4.0529357647756115e-11,
+          "reactive_residual_mvar": 4.810374321095878e-12
+        },
+        {
+          "bus": 9,
+          "active_residual_mw": -5.087485988042317e-12,
+          "reactive_residual_mvar": 8.995471034722868e-11
+        },
+        {
+          "bus": 10,
+          "active_residual_mw": 8.981260180007666e-12,
+          "reactive_residual_mvar": 8.888889624358853e-11
+        },
+        {
+          "bus": 11,
+          "active_residual_mw": -6.656364348600619e-11,
+          "reactive_residual_mvar": 3.5925040720030665e-11
+        },
+        {
+          "bus": 12,
+          "active_residual_mw": -7.645439836778678e-11,
+          "reactive_residual_mvar": 5.95559157545722e-11
+        },
+        {
+          "bus": 13,
+          "active_residual_mw": 0,
+          "reactive_residual_mvar": -3.410605131648481e-13
+        },
+        {
+          "bus": 14,
+          "active_residual_mw": 1.4779288903810084e-12,
+          "reactive_residual_mvar": 6.821210263296962e-13
+        },
+        {
+          "bus": 15,
+          "active_residual_mw": -1.0857093002414331e-11,
+          "reactive_residual_mvar": 2.9469759965650155e-12
+        },
+        {
+          "bus": 16,
+          "active_residual_mw": -5.684341886080802e-14,
+          "reactive_residual_mvar": 2.5934809855243657e-12
+        },
+        {
+          "bus": 17,
+          "active_residual_mw": -5.115907697472721e-13,
+          "reactive_residual_mvar": -1.4486190025309043e-12
+        },
+        {
+          "bus": 18,
+          "active_residual_mw": 1.5916157281026244e-12,
+          "reactive_residual_mvar": 1.7621459846850485e-12
+        },
+        {
+          "bus": 19,
+          "active_residual_mw": -8.526512829121202e-14,
+          "reactive_residual_mvar": -2.8492763703980017e-12
+        },
+        {
+          "bus": 20,
+          "active_residual_mw": -1.2789769243681803e-12,
+          "reactive_residual_mvar": 6.863842827442568e-12
+        },
+        {
+          "bus": 21,
+          "active_residual_mw": -4.718003765447065e-12,
+          "reactive_residual_mvar": 2.2026824808563106e-12
+        },
+        {
+          "bus": 22,
+          "active_residual_mw": 4.547473508864641e-13,
+          "reactive_residual_mvar": 9.485745522397337e-13
+        },
+        {
+          "bus": 23,
+          "active_residual_mw": -2.2737367544323206e-12,
+          "reactive_residual_mvar": -1.7621459846850485e-12
+        },
+        {
+          "bus": 24,
+          "active_residual_mw": -1.262492332898546e-10,
+          "reactive_residual_mvar": 8.633094239485217e-11
+        }
+      ]
+    }
+  },
+  "pairwise_hosted": {
+    "max_vm_pu": 6.661338147750939e-16,
+    "max_vm_bus": 6,
+    "max_angle_deg": 2.3092638912203256e-14,
+    "max_bus_generation_component_mva": 6.995293233558186e-12,
+    "worst_terminal": {
+      "source_row_1based": 32,
+      "source_label": "18-21",
+      "end": "to",
+      "quantity": "Q",
+      "unit": "MVAr",
+      "signed_a_minus_b": -2.0872192862952943e-12
+    },
+    "max_abs_p_mw": 9.379164112033322e-13,
+    "max_abs_q_mvar": 2.0872192862952943e-12,
+    "max_terminal_component_mva": 2.0872192862952943e-12,
+    "max_terminal_component_pu": 2.0872192862952943e-14,
+    "max_terminal_source_row_1based": 32
+  },
+  "hosted_to_local": {
+    "matpower": {
+      "native_defaults_3.5.6": {
+        "max_vm_pu": 0.03853675346267316,
+        "max_vm_bus": 9,
+        "max_angle_deg": 0.8312846665963667,
+        "max_bus_generation_component_mva": 32.64563656003496,
+        "worst_terminal": {
+          "source_row_1based": 11,
+          "source_label": "7-8",
+          "end": "from",
+          "quantity": "Q",
+          "unit": "MVAr",
+          "signed_a_minus_b": -22.511076456762773
+        },
+        "max_abs_p_mw": 2.058904144771418,
+        "max_abs_q_mvar": 22.511076456762773,
+        "max_terminal_component_mva": 22.511076456762773,
+        "max_terminal_component_pu": 0.2251107645676277,
+        "max_terminal_source_row_1based": 11
+      },
+      "native_tap_normalized_3.5.6": {
+        "max_vm_pu": 4.440892098500626e-16,
+        "max_vm_bus": 2,
+        "max_angle_deg": 6.394884621840902e-14,
+        "max_bus_generation_component_mva": 6.110667527536862e-12,
+        "worst_terminal": {
+          "source_row_1based": 30,
+          "source_label": "17-18",
+          "end": "to",
+          "quantity": "Q",
+          "unit": "MVAr",
+          "signed_a_minus_b": -3.47455397786689e-12
+        },
+        "max_abs_p_mw": 1.0089706847793423e-12,
+        "max_abs_q_mvar": 3.47455397786689e-12,
+        "max_terminal_component_mva": 3.47455397786689e-12,
+        "max_terminal_component_pu": 3.4745539778668897e-14,
+        "max_terminal_source_row_1based": 30
+      }
+    },
+    "pandapower": {
+      "native_defaults_3.5.6": {
+        "max_vm_pu": 0.03853675346267316,
+        "max_vm_bus": 9,
+        "max_angle_deg": 0.8312846665963747,
+        "max_bus_generation_component_mva": 32.6456365600323,
+        "worst_terminal": {
+          "source_row_1based": 11,
+          "source_label": "7-8",
+          "end": "from",
+          "quantity": "Q",
+          "unit": "MVAr",
+          "signed_a_minus_b": -22.51107645676322
+        },
+        "max_abs_p_mw": 2.0589041447714465,
+        "max_abs_q_mvar": 22.51107645676322,
+        "max_terminal_component_mva": 22.51107645676322,
+        "max_terminal_component_pu": 0.2251107645676322,
+        "max_terminal_source_row_1based": 11
+      },
+      "native_tap_normalized_3.5.6": {
+        "max_vm_pu": 6.661338147750939e-16,
+        "max_vm_bus": 3,
+        "max_angle_deg": 6.394884621840902e-14,
+        "max_bus_generation_component_mva": 1.0942358130705543e-11,
+        "worst_terminal": {
+          "source_row_1based": 30,
+          "source_label": "17-18",
+          "end": "to",
+          "quantity": "Q",
+          "unit": "MVAr",
+          "signed_a_minus_b": -5.044853423896711e-12
+        },
+        "max_abs_p_mw": 1.5063505998114124e-12,
+        "max_abs_q_mvar": 5.044853423896711e-12,
+        "max_terminal_component_mva": 5.044853423896711e-12,
+        "max_terminal_component_pu": 5.044853423896711e-14,
+        "max_terminal_source_row_1based": 30
+      }
+    }
+  }
+}
