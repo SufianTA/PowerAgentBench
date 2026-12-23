@@ -19,6 +19,14 @@ The checker itself needs only Python's standard library. The first command invok
 | 2 | inconsistent | The evidence identifies at least one failed check. `witnesses` identifies the failing PV buses. `failing_checks` and `max_residuals` distinguish electrical balance, generation, branch reporting and slack issues. |
 | 3 | indeterminate | The case, result, policy or identities are absent, incompatible or outside the supported contract. The reason is included. |
 
+## Verify a candidate through PowerGrid
+
+The persistent service and Docker image expose [POST /api/regulation-audit](../system/API.md#verify-one-solver-result). The endpoint returns a bounded witness list, an explicit decision and a digest of the submitted request. [HTTP and container integration tests](https://github.com/SufianTA/PowerAgentBench/actions/runs/51270663765)
+
+In a post-study replay, the server received all 27 eligible frozen states out of the 64 planned held-out operating points in the [regulator transfer study](../research/regulator_transfer/REPRODUCE.md). Each transformed case digest matched the locked record. Among these 27 states, the endpoint accepted 22 and flagged five. Four of the five had a material paired voltage difference above 1e−4 pu. For the fifth, IEEE RTS-24 at nominal load and half-width Q bounds, bus 18 missed its control graph by 8.33745e−5 pu. This is a control failure at the audit tolerance of 1e−6, below the paired study's voltage materiality threshold. All 27 service decisions agreed with the original study check. The 37 ineligible rows have no paired materiality label. The replay measures reproducibility of the delivered API. It reuses the study's case inputs and scalar network evaluator.
+
+The [per-state HTTP receipts](service-holdout.json) contain input and result hashes, ranked witnesses, and the paired materiality labels. [Executed replay](https://github.com/SufianTA/PowerAgentBench/actions/runs/51271159474)
+
 ## Candidate contract
 
 The case uses MATPOWER v2 matrix columns. Supply the original regulated bus types, setpoints and online reactive limits, before solver PV/PQ switching. Each energized component must have exactly one fixed slack. The slack holds the specified angle and voltage magnitude with unrestricted balancing P and Q for this profile. PV buses with no online generator, incompatible online setpoints, unsupported ideal branches and nonfinite inputs yield an indeterminate result. Fixed-Q generators at PQ buses use their scheduled injections.
