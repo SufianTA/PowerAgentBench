@@ -79,3 +79,5 @@ print(report["decision"], report["witnesses"])
 ```
 
 Create the example candidate with `python run.py two_bus.json --profile qlim > candidate.json`. HTTP 200 means the assessment completed. Check `decision` for `accepted` or `inconsistent`. HTTP 422 means the candidate could not be assessed and includes an `indeterminate` decision and reason. Malformed request envelopes use HTTP 400. Body, case size, host and origin restrictions match the study endpoint. The server returns the exact request-body SHA-256 and does not enqueue or retain the candidate. Bus-voltage and reactive-power figures have independent units as described in the checker contract.
+
+Preserve the original MATPOWER `case.dcline` matrix if the source includes DC lines. The AC-only regulation auditor returns HTTP 422 and `indeterminate` when it encounters an in-service DC line. It can evaluate a case with an empty or entirely out-of-service DC matrix. A receipt grades the supplied model and point at the declared tolerance. See the [native solver and adapter revision tests](../research/adapter_revision_trial/).
