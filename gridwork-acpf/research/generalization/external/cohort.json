@@ -1,0 +1,210 @@
+[
+  {
+    "case": "pglib_opf_case3_lmbd",
+    "buses": 3,
+    "blob": "b52e7555cac2692ce31e0578cdca813a4c780ef8",
+    "stratum": "external",
+    "lineage": "lmbd",
+    "provenance": "published three-bus SDP example"
+  },
+  {
+    "case": "pglib_opf_case5_pjm",
+    "buses": 5,
+    "blob": "6f84496ed619a2803243e4b55b4b28dbe0ec755d",
+    "stratum": "known_or_related",
+    "lineage": "benchmark_5",
+    "provenance": "case5"
+  },
+  {
+    "case": "pglib_opf_case14_ieee",
+    "buses": 14,
+    "blob": "2c8260fff0311c902c3d36dcabcbe861576fc97c",
+    "stratum": "known_or_related",
+    "lineage": "benchmark_14",
+    "provenance": "case14"
+  },
+  {
+    "case": "pglib_opf_case24_ieee_rts",
+    "buses": 24,
+    "blob": "00b024c2e583b82452392514d2c22881c708ba7c",
+    "stratum": "known_or_related",
+    "lineage": "rts",
+    "provenance": "case24_ieee_rts"
+  },
+  {
+    "case": "pglib_opf_case30_as",
+    "buses": 30,
+    "blob": "db5e2ad1f8cf8664b866a3270f6fa477c8a74d0e",
+    "stratum": "known_or_related",
+    "lineage": "thirty",
+    "provenance": "case30"
+  },
+  {
+    "case": "pglib_opf_case30_ieee",
+    "buses": 30,
+    "blob": "d429394621c797fa3893d4e4b6d8efa220a4015a",
+    "stratum": "known_or_related",
+    "lineage": "thirty",
+    "provenance": "case_ieee30"
+  },
+  {
+    "case": "pglib_opf_case39_epri",
+    "buses": 39,
+    "blob": "82b0d2d73484786fc5be659059427fc82bd0a5ea",
+    "stratum": "known_or_related",
+    "lineage": "benchmark_39",
+    "provenance": "case39"
+  },
+  {
+    "case": "pglib_opf_case57_ieee",
+    "buses": 57,
+    "blob": "d8b0c9e8b45265e57f52b7ab96880ad3a874cde5",
+    "stratum": "known_or_related",
+    "lineage": "benchmark_57",
+    "provenance": "case57"
+  },
+  {
+    "case": "pglib_opf_case60_c",
+    "buses": 60,
+    "blob": "af0ea6aeed7eeeaecd7c56c7219c6d45f1700278",
+    "stratum": "known_or_related",
+    "lineage": "nordic",
+    "provenance": "CIGRE Nordic family; case60nordic"
+  },
+  {
+    "case": "pglib_opf_case73_ieee_rts",
+    "buses": 73,
+    "blob": "5cec51f6e89c36b2f2de7949c8fb6702ce4fc275",
+    "stratum": "known_or_related",
+    "lineage": "rts",
+    "provenance": "RTS-96 replicates RTS-79"
+  },
+  {
+    "case": "pglib_opf_case89_pegase",
+    "buses": 89,
+    "blob": "e2ab4c36c5f1033ff5bf5842f31f0860751f115d",
+    "stratum": "known_or_related",
+    "lineage": "pegase",
+    "provenance": "case89pegase"
+  },
+  {
+    "case": "pglib_opf_case118_ieee",
+    "buses": 118,
+    "blob": "59f5b27205f8aff56339d9aa666460ce056e6482",
+    "stratum": "known_or_related",
+    "lineage": "benchmark_118",
+    "provenance": "case118"
+  },
+  {
+    "case": "pglib_opf_case162_ieee_dtc",
+    "buses": 162,
+    "blob": "29b4355c7ed28451f9acf9cdcb57c2f3a29e4fa6",
+    "stratum": "external",
+    "lineage": "ieee_dtc",
+    "provenance": "17-generator dynamic test case"
+  },
+  {
+    "case": "pglib_opf_case179_goc",
+    "buses": 179,
+    "blob": "36cec71c579f6dbf9a41b4891ad82889a3c722d5",
+    "stratum": "external",
+    "lineage": "western_us",
+    "provenance": "WECC-derived GOC 179"
+  },
+  {
+    "case": "pglib_opf_case197_snem",
+    "buses": 197,
+    "blob": "0d8592047f1714d4434b0d881553556a2e604ee5",
+    "stratum": "external",
+    "lineage": "snem",
+    "provenance": "Tasmania"
+  },
+  {
+    "case": "pglib_opf_case200_activ",
+    "buses": 200,
+    "blob": "cb84b512c731006f0c02dc6f9ecea1ccac0f2e1c",
+    "stratum": "known_or_related",
+    "lineage": "activ",
+    "provenance": "case_ACTIVSg200"
+  },
+  {
+    "case": "pglib_opf_case240_pserc",
+    "buses": 240,
+    "blob": "f559d922cd47ee6e08e28bdba33476fc8468101a",
+    "stratum": "external",
+    "lineage": "western_us",
+    "provenance": "PSERC reduced WECC"
+  },
+  {
+    "case": "pglib_opf_case300_ieee",
+    "buses": 300,
+    "blob": "92d03963ed36dd4072915b1cdfabf5a7273b02cc",
+    "stratum": "known_or_related",
+    "lineage": "benchmark_300",
+    "provenance": "case300"
+  },
+  {
+    "case": "pglib_opf_case500_goc",
+    "buses": 500,
+    "blob": "8bea65f5bd56c92ccf3032f1c14c838f75a83204",
+    "stratum": "known_or_related",
+    "lineage": "activ",
+    "provenance": "GOC Birchfield synthetic 500; possible ACTIVSg500 relative"
+  },
+  {
+    "case": "pglib_opf_case588_sdet",
+    "buses": 588,
+    "blob": "4bd36e4097c7f4716d6e88416b62a6a206f8ca0e",
+    "stratum": "external",
+    "lineage": "sdet",
+    "provenance": "SDET generator"
+  },
+  {
+    "case": "pglib_opf_case793_goc",
+    "buses": 793,
+    "blob": "2cb23ee95688438816a70421bf052ae39bd26754",
+    "stratum": "external",
+    "lineage": "sdet",
+    "provenance": "SDET generator in GOC Challenge 1"
+  },
+  {
+    "case": "pglib_opf_case1354_pegase",
+    "buses": 1354,
+    "blob": "bc161ae7f798d7526f5af6e7a1805980c3754195",
+    "stratum": "known_or_related",
+    "lineage": "pegase",
+    "provenance": "case1354pegase"
+  },
+  {
+    "case": "pglib_opf_case1803_snem",
+    "buses": 1803,
+    "blob": "411563965d440ba95685827689fbfc4cf8d55c76",
+    "stratum": "external",
+    "lineage": "snem",
+    "provenance": "mainland Australia"
+  },
+  {
+    "case": "pglib_opf_case1888_rte",
+    "buses": 1888,
+    "blob": "52b04ec2ec4e39a203fe9977cbae0a0f91c14073",
+    "stratum": "known_or_related",
+    "lineage": "rte",
+    "provenance": "case1888rte"
+  },
+  {
+    "case": "pglib_opf_case1951_rte",
+    "buses": 1951,
+    "blob": "c2c06e6bb564137c606238320427e08f3005a5cf",
+    "stratum": "known_or_related",
+    "lineage": "rte",
+    "provenance": "case1951rte"
+  },
+  {
+    "case": "pglib_opf_case2000_goc",
+    "buses": 2000,
+    "blob": "1a4d61f40fa893a056852f310fe3cbbe3c870e09",
+    "stratum": "known_or_related",
+    "lineage": "activ",
+    "provenance": "GOC Birchfield synthetic 2000; possible ACTIVSg2000 relative"
+  }
+]
