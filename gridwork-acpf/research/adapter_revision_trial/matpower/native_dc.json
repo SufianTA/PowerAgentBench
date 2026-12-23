@@ -1,0 +1,58 @@
+[
+  {
+    "service_revision": "2dc6b39608b7f18c47fadf83f1f0fa6696f9c941",
+    "case": "t_case9_dcline",
+    "native_solver": "MATPOWER 8.1",
+    "active_dc_rows": 3,
+    "rows": [
+      {
+        "native_callback_enabled": false,
+        "status": 200,
+        "decision": "accepted",
+        "failing_checks": [],
+        "reason": null,
+        "request_sha256": "686c5c0685f8a8fac8f9427815e67fab452c49333e39a369ed5c2d8e2b0fe8af",
+        "receipt_match": true
+      },
+      {
+        "native_callback_enabled": true,
+        "status": 200,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "scheduled_injections_pu",
+          "reported_generation_pu",
+          "local_pv_control"
+        ],
+        "reason": null,
+        "request_sha256": "2a6417e9cbbcfd2002fa05237219916041d15599e692f4fa8160375823740ca6",
+        "receipt_match": true
+      }
+    ]
+  },
+  {
+    "service_revision": "9a10529e3a6c70fc96aa5503dbd172d780aa2255",
+    "case": "t_case9_dcline",
+    "native_solver": "MATPOWER 8.1",
+    "active_dc_rows": 3,
+    "rows": [
+      {
+        "native_callback_enabled": false,
+        "status": 422,
+        "decision": "indeterminate",
+        "failing_checks": [],
+        "reason": "Active MATPOWER dcline at row 1 needs DC converter terminal accounting",
+        "request_sha256": "686c5c0685f8a8fac8f9427815e67fab452c49333e39a369ed5c2d8e2b0fe8af",
+        "receipt_match": true
+      },
+      {
+        "native_callback_enabled": true,
+        "status": 422,
+        "decision": "indeterminate",
+        "failing_checks": [],
+        "reason": "Active MATPOWER dcline at row 1 needs DC converter terminal accounting",
+        "request_sha256": "2a6417e9cbbcfd2002fa05237219916041d15599e692f4fa8160375823740ca6",
+        "receipt_match": true
+      }
+    ]
+  }
+]
