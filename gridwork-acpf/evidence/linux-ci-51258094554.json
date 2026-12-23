@@ -1,0 +1,443 @@
+{
+  "type": "GitHub Actions regression evidence",
+  "commit": "9175d37b5e65e4954032b3c4c4557c2281267b01",
+  "commit_url": "https://github.com/SufianTA/PowerAgentBench/tree/9175d37b5e65e4954032b3c4c4557c2281267b01/gridwork-acpf",
+  "run_url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51258094554",
+  "reference_job_url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51258094554/job/158333331263",
+  "conversion_job_url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51258094554/job/158333331714",
+  "official_powerarena_submission": false,
+  "source": "Parsed from successful GitHub Actions job logs and GitHub artifact API; raw per-repeat timings and pairwise numerical errors are in the independent-acpf-evidence archive.",
+  "conditions": {
+    "reference": "PYPOWER 5.1.19 Newton-Raphson PF",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "repetitions": 3,
+    "base_grid_count": 14,
+    "scenarios_per_grid": 3,
+    "largest_buses": 13659,
+    "baseline_q_limits": false,
+    "internal_initialization": "Both engines receive identical physical inputs. For the flat scenarios, Gridwork constructs an internal DC angle estimate and PYPOWER uses the supplied flat voltage state.",
+    "tolerance_pu": 1e-9
+  },
+  "summary": {
+    "total": 42,
+    "candidate_converged": 39,
+    "reference_converged": 38,
+    "both_converged": 38,
+    "passed_all_tolerances": 38,
+    "alternate_reference_matches": 1,
+    "both_unconverged": 3,
+    "errors": 0,
+    "maximum_errors_same_start": {
+      "vm_pu": 9.730849459543833e-11,
+      "angle_deg": 1.1314853054500418e-8,
+      "terminal_mva": 8.97252954827844e-8,
+      "residual_pu": 6.464500756919733e-10
+    }
+  },
+  "cases": [
+    {
+      "grid": "case4gs",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case4gs",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case4gs",
+      "scenario": "flat_110pct_load",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case6ww",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case6ww",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case6ww",
+      "scenario": "flat_110pct_load",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case9",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case9",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case9",
+      "scenario": "flat_110pct_load",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case14",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case14",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case14",
+      "scenario": "flat_110pct_load",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case24_ieee_rts",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case24_ieee_rts",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case24_ieee_rts",
+      "scenario": "flat_110pct_load",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case30",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case30",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case30",
+      "scenario": "flat_110pct_load",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case39",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case39",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case39",
+      "scenario": "flat_110pct_load",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case57",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case57",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case57",
+      "scenario": "flat_110pct_load",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case118",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case118",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case118",
+      "scenario": "flat_110pct_load",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case300",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case300",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case300",
+      "scenario": "flat_110pct_load",
+      "result": "both engines unconverged",
+      "candidate_status": "line_search_stalled"
+    },
+    {
+      "grid": "case1354pegase",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case1354pegase",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case1354pegase",
+      "scenario": "flat_110pct_load",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case2869pegase",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case2869pegase",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case2869pegase",
+      "scenario": "flat_110pct_load",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case9241pegase",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case9241pegase",
+      "scenario": "flat",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case9241pegase",
+      "scenario": "flat_110pct_load",
+      "result": "both engines unconverged",
+      "candidate_status": "line_search_stalled"
+    },
+    {
+      "grid": "case13659pegase",
+      "scenario": "as_supplied",
+      "result": "passed all four numerical thresholds against PYPOWER, common input arrays"
+    },
+    {
+      "grid": "case13659pegase",
+      "scenario": "flat",
+      "result": "candidate solved; matched alternate-initialization PYPOWER reference",
+      "candidate_status": "converged"
+    },
+    {
+      "grid": "case13659pegase",
+      "scenario": "flat_110pct_load",
+      "result": "both engines unconverged",
+      "candidate_status": "iteration_limit"
+    }
+  ],
+  "profile_study": [
+    {
+      "case": "case9",
+      "input_git_blob": "af12acf2bf6578362a0ad2d9a13bf2db518ee95e",
+      "q_limits": false,
+      "elapsed_seconds": 0.004657697000002514,
+      "converged": true,
+      "status": "converged",
+      "iterations": 4,
+      "solver_residual_pu": 1.5654144647214707e-13,
+      "verified": true,
+      "max_errors": {
+        "generation_pu": 5.684341886080802e-16,
+        "terminal_power_pu": 1.9184653865522706e-15,
+        "p_balance_pu": 9.038103598868475e-14,
+        "q_balance_pu": 1.5994316981959856e-13,
+        "voltage_control_pu": 0,
+        "slack_angle_rad": 0,
+        "q_bound_pu": 0
+      }
+    },
+    {
+      "case": "case9",
+      "input_git_blob": "af12acf2bf6578362a0ad2d9a13bf2db518ee95e",
+      "q_limits": true,
+      "elapsed_seconds": 0.003757993000000681,
+      "converged": true,
+      "status": "converged",
+      "iterations": 4,
+      "solver_residual_pu": 1.5654144647214707e-13,
+      "verified": true,
+      "max_errors": {
+        "generation_pu": 5.684341886080802e-16,
+        "terminal_power_pu": 1.9184653865522706e-15,
+        "p_balance_pu": 9.038103598868475e-14,
+        "q_balance_pu": 1.5994316981959856e-13,
+        "voltage_control_pu": 0,
+        "slack_angle_rad": 0,
+        "q_bound_pu": 0
+      }
+    },
+    {
+      "case": "case14",
+      "input_git_blob": "a67682c6654077a0dd71f0eab936de2ec830903d",
+      "q_limits": false,
+      "elapsed_seconds": 0.002341406999999407,
+      "converged": true,
+      "status": "converged",
+      "iterations": 2,
+      "solver_residual_pu": 4.3804087440646455e-10,
+      "verified": true,
+      "max_errors": {
+        "generation_pu": 2.1316282072803005e-15,
+        "terminal_power_pu": 5.950795411990839e-15,
+        "p_balance_pu": 6.048765044397441e-11,
+        "q_balance_pu": 4.380331608544452e-10,
+        "voltage_control_pu": 2.220446049250313e-16,
+        "slack_angle_rad": 0,
+        "q_bound_pu": 0
+      }
+    },
+    {
+      "case": "case14",
+      "input_git_blob": "a67682c6654077a0dd71f0eab936de2ec830903d",
+      "q_limits": true,
+      "elapsed_seconds": 0.0022151980000018057,
+      "converged": true,
+      "status": "converged",
+      "iterations": 2,
+      "solver_residual_pu": 4.3804087440646455e-10,
+      "verified": true,
+      "max_errors": {
+        "generation_pu": 2.1316282072803005e-15,
+        "terminal_power_pu": 5.950795411990839e-15,
+        "p_balance_pu": 6.048765044397441e-11,
+        "q_balance_pu": 4.380331608544452e-10,
+        "voltage_control_pu": 0,
+        "slack_angle_rad": 0,
+        "q_bound_pu": 0
+      }
+    },
+    {
+      "case": "case118",
+      "input_git_blob": "7c60c62743e570fbc142968874b14692338e26b6",
+      "q_limits": false,
+      "elapsed_seconds": 0.004047084999999839,
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "solver_residual_pu": 2.4009673248237837e-11,
+      "verified": true,
+      "max_errors": {
+        "generation_pu": 9.315215265814913e-14,
+        "terminal_power_pu": 9.677592061052564e-14,
+        "p_balance_pu": 1.396358584315749e-12,
+        "q_balance_pu": 2.4009239041333785e-11,
+        "voltage_control_pu": 2.220446049250313e-16,
+        "slack_angle_rad": 1.1102230246251565e-16,
+        "q_bound_pu": 0
+      }
+    },
+    {
+      "case": "case118",
+      "input_git_blob": "7c60c62743e570fbc142968874b14692338e26b6",
+      "q_limits": true,
+      "elapsed_seconds": 0.0069626589999991495,
+      "converged": true,
+      "status": "converged",
+      "iterations": 6,
+      "solver_residual_pu": 1.2749793543466404e-13,
+      "verified": true,
+      "max_errors": {
+        "generation_pu": 3.467448550509289e-14,
+        "terminal_power_pu": 3.82982534574694e-14,
+        "p_balance_pu": 2.7853275241795927e-14,
+        "q_balance_pu": 1.6541434888495133e-13,
+        "voltage_control_pu": 0,
+        "slack_angle_rad": 1.1102230246251565e-16,
+        "q_bound_pu": 4.9311665861750956e-14
+      }
+    },
+    {
+      "case": "case_ACTIVSg2000",
+      "input_git_blob": "26c5add5b09e3d24d16cef254932ac385a37ebcc",
+      "q_limits": false,
+      "elapsed_seconds": 0.026156738000000956,
+      "converged": true,
+      "status": "converged",
+      "iterations": 3,
+      "solver_residual_pu": 1.6277747725474566e-9,
+      "verified": true,
+      "max_errors": {
+        "generation_pu": 3.865352482534945e-13,
+        "terminal_power_pu": 4.358469141152455e-13,
+        "p_balance_pu": 4.1829366637102793e-10,
+        "q_balance_pu": 1.6277262959718542e-9,
+        "voltage_control_pu": 4.440892098500626e-16,
+        "slack_angle_rad": 0,
+        "q_bound_pu": 0
+      }
+    },
+    {
+      "case": "case_ACTIVSg2000",
+      "input_git_blob": "26c5add5b09e3d24d16cef254932ac385a37ebcc",
+      "q_limits": true,
+      "elapsed_seconds": 0.10922249200000067,
+      "converged": true,
+      "status": "converged",
+      "iterations": 15,
+      "solver_residual_pu": 1.163716789598368e-9,
+      "verified": true,
+      "max_errors": {
+        "generation_pu": 4.840217115997803e-13,
+        "terminal_power_pu": 5.804778879792138e-13,
+        "p_balance_pu": 2.1426558305392973e-11,
+        "q_balance_pu": 3.8458239259853147e-10,
+        "voltage_control_pu": 0,
+        "slack_angle_rad": 0,
+        "q_bound_pu": 1.163712823881724e-9
+      }
+    }
+  ],
+  "unit_tests": [
+    "test_generator_limits_change_voltage (test_profiles.ProfileTests.test_generator_limits_change_voltage) ... ok",
+    "test_generator_lower_reactive_limit (test_profiles.ProfileTests.test_generator_lower_reactive_limit) ... ok",
+    "test_known_phasor (test_profiles.ProfileTests.test_known_phasor) ... ok",
+    "test_unbounded_generator_limits (test_profiles.ProfileTests.test_unbounded_generator_limits) ... ok"
+  ],
+  "artifacts": [
+    {
+      "name": "powerio-example",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51258094554/artifacts/17631261789",
+      "sha256": "696fd91cf375c692e656c8465da811813f81e743a360f4678147728089a16a38",
+      "github_retention_expires": "2027-03-23T05:38:37Z"
+    },
+    {
+      "name": "Gridwork-ACPF-release",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51258094554/artifacts/17630323637",
+      "sha256": "c8e7d0aead81947b716d1b44ef17e8d26cdafda36e99c51e6d86eb1b7a26ae52",
+      "github_retention_expires": "2027-03-23T05:38:37Z"
+    },
+    {
+      "name": "independent-acpf-evidence",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51258094554/artifacts/17629684638",
+      "sha256": "ea5a2c870077ab4ac56c7343f33c0bfa4086b569b2df44cc189032638a04facf",
+      "github_retention_expires": "2027-03-23T05:38:37Z"
+    }
+  ],
+  "limitations": "The three 110%-demand numerical failures provide no proof of physical infeasibility. The 42 tests evaluate fixed controls with reactive limit enforcement off. Eight additional profile runs separately exercise four grids with reactive limits off and on, using case-provided starts. Counts describe these fixtures only. Timing comparisons require comparable convergence and output work."
+}
