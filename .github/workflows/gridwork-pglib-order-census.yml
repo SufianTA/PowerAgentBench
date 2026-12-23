@@ -6,12 +6,15 @@ on:
       - 'gridwork-acpf/research/continued/census/census.py'
       - 'gridwork-acpf/research/continued/census/native_read.m'
       - 'gridwork-acpf/research/continued/census/width_screen.py'
+      - 'gridwork-acpf/research/continued/census/natural/study.py'
+      - 'gridwork-acpf/research/continued/census/natural/reference.m'
       - '.github/workflows/gridwork-pglib-order-census.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   census:
+    if: github.event.head_commit.message != 'Measure held-out original files against native power flow'
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -48,3 +51,89 @@ jobs:
           path: |
             census.json
             widths.json
+
+  natural:
+    permissions:
+      contents: read
+      actions: read
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Measure held-out original files against native power flow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: power-grid-lib/pglib-opf
+          ref: dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3
+          path: pglib
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+          path: upstream
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned native checkout and independent reference
+        run: |
+          set -euo pipefail
+          python -m pip install -e ./upstream PYPOWER==5.1.19 >/tmp/pp-install.log &
+          pip_pid=$!
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave >/tmp/octave-install.log
+          fi
+          wait "$pip_pid"
+      - name: Obtain dual-reader census if it predates the committed ledger
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=gridwork-acpf/research/continued/census/census.json
+          if [ ! -f "$file" ]; then
+            run=51449092364
+            for try in {1..45}; do
+              state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .status)
+              [ "$state" = completed ] && break
+              sleep 10
+            done
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+            gh run download "$run" -n original-order-census -D "$RUNNER_TEMP/census-data"
+            cp "$RUNNER_TEMP/census-data/census.json" "$file"
+          fi
+      - name: Print selection and run all three engines on unchanged files
+        run: |
+          set -euo pipefail
+          export STUDY_OUT="$RUNNER_TEMP/natural" PGLIB_DIR="$PWD/pglib" MATPOWER_ROOT="$PWD/mp81"
+          export PROJECTOR_DIR="$PWD/gridwork-acpf/research/adapter_revision_trial/upstream"
+          study=gridwork-acpf/research/continued/census/natural/study.py
+          patch="$PWD/gridwork-acpf/research/generalization/roles/online-representative.patch"
+          echo "c076a83178985180436c2870aacbd693849c34cf7d974f544c8823ea885fedff  $patch" | sha256sum --check
+          python "$study" select
+          python "$study" matpower
+          python "$study" stock
+          git -C upstream apply "$patch"
+          python "$study" patched
+          python "$study" assemble
+          python - <<'PY'
+          import base64, hashlib, os, pathlib, zlib
+          raw=(pathlib.Path(os.environ["STUDY_OUT"])/"results.json").read_bytes()
+          print("NATURAL_SHA", hashlib.sha256(raw).hexdigest())
+          print("NATURAL_LEDGER", base64.b64encode(zlib.compress(raw,9)).decode())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unchanged-network-engine-results
+          path: |
+            ${{ runner.temp }}/natural/*.json
+            ${{ runner.temp }}/natural/*.npz
