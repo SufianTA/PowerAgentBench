@@ -1,0 +1,17 @@
+# Registered native comparison for co-located available generators
+
+The experiment tests whether changing the order of two available machines at a regulated bus changes power-flow state, changes unit allocations, or changes which reactive-limit condition is active. The controlled circuit provides a closed-form aggregate reference for each attainable PV or bound-constrained PQ operating point. The per-machine comparison tests the MATPOWER capability-range allocation convention, which is distinct from the physical power balance.
+
+## Inputs and fixed design
+
+The case is a balanced lossless two-bus system on 100 MVA with only one branch, from reference bus 1 to controlled bus 2. Series X is 0.25 pu, R and shunt charging are zero and tap is unity. The reference voltage is 1.0 pu at zero degrees. The local slack load is 60 MW and 15 MVAr. At bus 2 real demand is zero and reactive demand takes 0, 30, -40 or -80 MVAr. Machine A supplies 15 MW with reactive range [-5,5] MVAr. Machine B supplies 25 MW with range [-40,40] MVAr. Both are online, have VG=1.04 pu, and enter with QG=0.
+
+Run A first and B first for each reactive demand. Solve each of these eight unchanged source files with native MATPOWER 8.1 once with reactive limits off and once with simultaneous enforcement (pf.enforce_q_lims = 1). Use Newton polar power flow and retain every nonconvergence or exception. Bus voltage starts at 1 pu at zero angles and the regulator uses its declared VG. Use a 1e-10 pu numerical tolerance and 50 iterations. Record source-byte hash, package revision, option values, generator rows and availability, both bus voltages and angles, bus type, and sending and receiving P/Q.
+
+## Prespecified expectations
+
+Across ordering, fixed active dispatch and the intended common VG preserve physical voltages, oriented branch flows, and generation summed by original bus. For the unconstrained PV state, the required bus-2 generator Q is Qd plus the receiving-end power entering the line, approximately Qd+18.56754 MVAr. The positive voltage root gives this value independent of the two individual machines. On this finite nonzero-range fixture MATPOWER's documented range-weighted sharing predicts A gets one ninth and B gets eight ninths of the bus aggregate. No machine placement is inferred from output row order; both identities are determined by source active dispatch.
+
+We expect the basic solver to retain the PV state for all four inputs. With limits on, aggregate Q=45 MVAr at the upper-binding case Qd=30, and aggregate Q=-45 MVAr at the lower-binding case Qd=-80. In either interior case the expected corresponding PV voltages and Q sharing stay unchanged. The mathematical high-voltage root for the constrained PQ state supplies a second prediction. Differences larger than 1e-8 pu voltage, 1e-7 degrees or 1e-5 MW/MVAr are relevant. Failure or missing output will be reported independently of whether the expectation is met.
+
+The scope is one synthetic physical topology with four load levels. It has co-located active controllers with equal targets, finite nonzero capability spans, a single reference bus, and fixed dispatch. Complementarity checks use local bus demand and oriented terminal powers. Opposing active VG setpoints, nonconvex capability curves, distributed slack and unbalanced cases are outside the comparison. This protocol is a companion to the previously published offline-first study and does not estimate real-grid prevalence.
