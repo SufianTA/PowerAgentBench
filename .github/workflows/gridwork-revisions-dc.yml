@@ -2,7 +2,7 @@ name: PowerGrid DC-link source boundary
 on:
   push:
     branches: [gridwork-acpf-solver-v1]
-    paths: ['.github/workflows/gridwork-revisions-dc.yml','gridwork-acpf/research/adapter_revision_trial/dc_extension/trial.py','gridwork-acpf/regulation_audit/check.py']
+    paths: ['.github/workflows/gridwork-revisions-dc.yml','gridwork-acpf/research/adapter_revision_trial/dc_extension/trial.py','gridwork-acpf/regulation_audit/check.py','gridwork-acpf/regulation_audit/pandapower_adapter.py','gridwork-acpf/audit.py','gridwork-acpf/solver.py','gridwork-acpf/system/study.py','gridwork-acpf/powerio_input.py']
   workflow_dispatch:
 permissions: {contents: read}
 jobs:
@@ -33,8 +33,21 @@ jobs:
           python -m unittest system.test_server
           cd ..
           python gridwork-acpf/research/adapter_revision_trial/dc_extension/trial.py gridwork-acpf "$GITHUB_SHA" dc-current.json
+      - name: Recheck the 56 frozen AC states against this same built product
+        run: |
+          trial=gridwork-acpf/research/adapter_revision_trial
+          python "$trial/challenge/challenge.py" --server-dir gridwork-acpf --product-sha "$GITHUB_SHA" --out challenge-current.json
+          python gridwork-acpf/system/server.py --port 18765 --database "$RUNNER_TEMP/control-edges.sqlite" > service.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          python "$trial/control_edges/runner.py" --out edges-current.json --revision "$GITHUB_SHA"
+          python "$trial/control_edges/fold.py" --out fold-current.json --revision "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dc-extension-receipts
-          path: dc-*.json
+          path: |
+            dc-*.json
+            challenge-current.json
+            edges-current.json
+            fold-current.json
