@@ -79,6 +79,22 @@ def inputs(case, result, tol):
     source = {bus_id(b[0]): b for b in case["bus"]}
     if len(source) != len(case["bus"]) or any(b[1] not in (1, 2, 3, 4) for b in source.values()):
         raise ValueError("Duplicate source bus ID or unsupported bus type")
+    # A source DC line changes nodal injections at both converters. The
+    # AC-only terminal contract has no observations for those converters.
+    dc_lines = case.get("dcline", [])
+    if not isinstance(dc_lines, list):
+        raise ValueError("MATPOWER dcline must be a matrix")
+    for i, line in enumerate(dc_lines, 1):
+        if not isinstance(line, list) or len(line) < 17:
+            raise ValueError(f"Incomplete MATPOWER dcline row {i}: expected at least 17 columns")
+        for col in (0, 1):
+            if bus_id(line[col]) not in source:
+                raise ValueError(f"Unknown bus in MATPOWER dcline row {i}")
+        status = line[2]
+        if type(status) not in (int, float) or status not in (0, 1):
+            raise ValueError(f"Invalid MATPOWER dcline status at row {i}: expected 0 or 1")
+        if status == 1:
+            raise ValueError(f"Active MATPOWER dcline at row {i} needs DC converter terminal accounting")
     component_references(source, case["branch"])
     groups = defaultdict(list)
     for i, g in enumerate(case["gen"], 1):
