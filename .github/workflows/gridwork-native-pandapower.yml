@@ -1,0 +1,26 @@
+name: Measure native pandapower fixture output
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - gridwork-acpf/conformance/forensics/pandapower_fixture.py
+      - gridwork-acpf/conformance/forensics/unity-tap-*.json
+      - .github/workflows/gridwork-native-pandapower.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandapower==3.3.2
+      - run: python gridwork-acpf/conformance/forensics/pandapower_fixture.py --out pandapower-native.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pandapower-native-fixture
+          path: pandapower-native.json
