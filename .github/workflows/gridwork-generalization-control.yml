@@ -1,0 +1,79 @@
+name: Paired French generator control experiment
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - '.github/workflows/gridwork-generalization-control.yml'
+      - 'gridwork-acpf/research/generalization/control/experiment.py'
+      - 'gridwork-acpf/research/generalization/control/native_control.m'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 1ad34a6ae964f07a59622c236cedb815aff6a2f2
+          path: product-release
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and verify native engines
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$PWD/product-release/gridwork-acpf/research/source_validation/transformer/PowerGrid_Metered_Solver_v1.0.0.zip"
+          echo "72f208aefa0189bc07dca059f73c692285741d33fe15bf50c1fe318cafe0b4d0  $archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/control-kit" "$RUNNER_TEMP/control-work"
+          unzip -q "$archive" -d "$RUNNER_TEMP/control-kit"
+          (cd "$RUNNER_TEMP/control-kit" && sha256sum -c CONTENTS.sha256)
+          python -m pip install -q -r "$RUNNER_TEMP/control-kit/requirements.txt"
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get install -yq --no-install-recommends octave > "$RUNNER_TEMP/octave-install.log"
+          fi
+          echo "CONTROL_ARCHIVE=$archive" >> "$GITHUB_ENV"
+          echo "CONTROL_KIT=$RUNNER_TEMP/control-kit" >> "$GITHUB_ENV"
+          echo "CONTROL_TMP=$RUNNER_TEMP/control-work" >> "$GITHUB_ENV"
+          echo "CONTROL_EVIDENCE=$RUNNER_TEMP/control-evidence.json" >> "$GITHUB_ENV"
+          echo "MATPOWER_ROOT=$PWD/mp81" >> "$GITHUB_ENV"
+      - name: Solve each paired intervention and audit the original
+        shell: bash
+        run: |
+          set -euo pipefail
+          study=gridwork-acpf/research/generalization/control
+          CONTROL_MODE=export octave-cli -q "$study/native_control.m"
+          python "$study/experiment.py" prepare
+          CONTROL_MODE=solve octave-cli -q "$study/native_control.m"
+          python "$study/experiment.py" collect
+      - name: Print compressed case-level evidence for permanent archiving
+        if: always()
+        run: |
+          python - <<'PY'
+          import base64, os, pathlib, textwrap, zlib
+          location = pathlib.Path(os.environ['CONTROL_EVIDENCE'])
+          if location.is_file():
+              encoded = base64.b64encode(zlib.compress(location.read_bytes(), 9)).decode()
+              for i, block in enumerate(textwrap.wrap(encoded, 2400)):
+                  print(f'CONTROL_RESULT_{i:04d} {block}')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-control-case-level-evidence
+          path: ${{ runner.temp }}/control-evidence.json
