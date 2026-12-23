@@ -1,0 +1,45 @@
+name: Independent field-localization study
+on:
+  workflow_dispatch:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - '.github/workflows/gridwork-field-study.yml'
+      - 'gridwork-acpf/research/diagnostic_extension/challenge/**'
+      - 'gridwork-acpf/research/lab_program/localization/**'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: gridwork-acpf/research/diagnostic_extension/challenge
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Regenerate observations and verify both physical solutions
+        run: |
+          python generate.py "$RUNNER_TEMP/blind"
+          python cross_root.py "$RUNNER_TEMP/blind"
+          for file in inputs.json key.json cross_root_inputs.json cross_root_key.json; do
+            cmp "$file" "$RUNNER_TEMP/blind/$file"
+          done
+          python verify.py "$RUNNER_TEMP/blind/reconstructed-roots.json"
+      - name: Replay predictions and grade against independent planted fields
+        run: |
+          python ../../lab_program/localization/verify_explanation.py
+          python score.py --output "$RUNNER_TEMP/blind"
+          for file in primary_scores.csv cross_root_scores.csv score.json; do
+            cmp "$file" "$RUNNER_TEMP/blind/$file"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: field-localization-reproduction
+          path: ${{ runner.temp }}/blind

@@ -1,0 +1,371 @@
+{
+  "cross_root": {
+    "by_stratum": {
+      "clean": {
+        "decisions_correct": 2,
+        "independently_validated_repairs": 0,
+        "n": 2,
+        "naive_exact_set": 0,
+        "naive_extra_fields": 0,
+        "naive_field_hits": 0,
+        "product_exact_set": 0,
+        "product_exact_sites": 0,
+        "product_extra_fields": 0,
+        "product_field_hits": 0,
+        "product_rows_with_repairs": 0,
+        "replays": 0,
+        "status_counts": {
+          "already_accepted": 2
+        },
+        "witness_comparable": 0,
+        "witness_exact_set": 0,
+        "witness_site_hit": 0
+      },
+      "common_joint": {
+        "decisions_correct": 2,
+        "independently_validated_repairs": 2,
+        "n": 2,
+        "naive_exact_set": 0,
+        "naive_extra_fields": 8,
+        "naive_field_hits": 4,
+        "product_exact_set": 2,
+        "product_exact_sites": 2,
+        "product_extra_fields": 0,
+        "product_field_hits": 4,
+        "product_rows_with_repairs": 2,
+        "replays": 42,
+        "status_counts": {
+          "joint_restoration": 2
+        },
+        "witness_comparable": 2,
+        "witness_exact_set": 0,
+        "witness_site_hit": 1
+      },
+      "common_single": {
+        "decisions_correct": 6,
+        "independently_validated_repairs": 6,
+        "n": 6,
+        "naive_exact_set": 0,
+        "naive_extra_fields": 24,
+        "naive_field_hits": 6,
+        "product_exact_set": 6,
+        "product_exact_sites": 6,
+        "product_extra_fields": 0,
+        "product_field_hits": 6,
+        "product_rows_with_repairs": 6,
+        "replays": 30,
+        "status_counts": {
+          "single_restoration": 6
+        },
+        "witness_comparable": 6,
+        "witness_exact_set": 4,
+        "witness_site_hit": 4
+      },
+      "missing_value_single": {
+        "decisions_correct": 4,
+        "independently_validated_repairs": 0,
+        "n": 4,
+        "naive_exact_set": 0,
+        "naive_extra_fields": 12,
+        "naive_field_hits": 4,
+        "product_exact_set": 0,
+        "product_exact_sites": 0,
+        "product_extra_fields": 0,
+        "product_field_hits": 0,
+        "product_rows_with_repairs": 0,
+        "replays": 40,
+        "status_counts": {
+          "no_restoration": 4
+        },
+        "witness_comparable": 4,
+        "witness_exact_set": 2,
+        "witness_site_hit": 2
+      }
+    },
+    "identifiable_by_network": {
+      "fork": {
+        "decisions_correct": 12,
+        "independently_validated_repairs": 8,
+        "n": 12,
+        "naive_exact_set": 0,
+        "naive_extra_fields": 44,
+        "naive_field_hits": 14,
+        "product_exact_set": 8,
+        "product_exact_sites": 8,
+        "product_extra_fields": 0,
+        "product_field_hits": 10,
+        "product_rows_with_repairs": 8,
+        "replays": 112,
+        "status_counts": {
+          "joint_restoration": 2,
+          "no_restoration": 4,
+          "single_restoration": 6
+        },
+        "witness_comparable": 12,
+        "witness_exact_set": 6,
+        "witness_site_hit": 7
+      }
+    },
+    "overall": {
+      "decisions_correct": 14,
+      "independently_validated_repairs": 8,
+      "n": 14,
+      "naive_exact_set": 0,
+      "naive_extra_fields": 44,
+      "naive_field_hits": 14,
+      "product_exact_set": 8,
+      "product_exact_sites": 8,
+      "product_extra_fields": 0,
+      "product_field_hits": 10,
+      "product_rows_with_repairs": 8,
+      "replays": 112,
+      "status_counts": {
+        "already_accepted": 2,
+        "joint_restoration": 2,
+        "no_restoration": 4,
+        "single_restoration": 6
+      },
+      "witness_comparable": 12,
+      "witness_exact_set": 6,
+      "witness_site_hit": 7
+    }
+  },
+  "primary": {
+    "by_stratum": {
+      "ambiguous": {
+        "decisions_correct": 2,
+        "independently_validated_repairs": 2,
+        "n": 2,
+        "naive_exact_set": 1,
+        "naive_extra_fields": 2,
+        "naive_field_hits": 2,
+        "product_exact_set": 1,
+        "product_exact_sites": 1,
+        "product_extra_fields": 2,
+        "product_field_hits": 2,
+        "product_rows_with_repairs": 2,
+        "replays": 6,
+        "status_counts": {
+          "joint_restoration": 2
+        },
+        "witness_comparable": 2,
+        "witness_exact_set": 0,
+        "witness_site_hit": 1
+      },
+      "clean": {
+        "decisions_correct": 6,
+        "independently_validated_repairs": 0,
+        "n": 6,
+        "naive_exact_set": 0,
+        "naive_extra_fields": 0,
+        "naive_field_hits": 0,
+        "product_exact_set": 0,
+        "product_exact_sites": 0,
+        "product_extra_fields": 0,
+        "product_field_hits": 0,
+        "product_rows_with_repairs": 0,
+        "replays": 0,
+        "status_counts": {
+          "already_accepted": 6
+        },
+        "witness_comparable": 0,
+        "witness_exact_set": 0,
+        "witness_site_hit": 0
+      },
+      "joint": {
+        "decisions_correct": 8,
+        "independently_validated_repairs": 6,
+        "n": 8,
+        "naive_exact_set": 8,
+        "naive_extra_fields": 0,
+        "naive_field_hits": 18,
+        "product_exact_set": 6,
+        "product_exact_sites": 6,
+        "product_extra_fields": 0,
+        "product_field_hits": 12,
+        "product_rows_with_repairs": 6,
+        "replays": 30,
+        "status_counts": {
+          "joint_restoration": 6,
+          "no_restoration": 2
+        },
+        "witness_comparable": 6,
+        "witness_exact_set": 0,
+        "witness_site_hit": 6
+      },
+      "single": {
+        "decisions_correct": 18,
+        "independently_validated_repairs": 18,
+        "n": 18,
+        "naive_exact_set": 18,
+        "naive_extra_fields": 0,
+        "naive_field_hits": 18,
+        "product_exact_set": 18,
+        "product_exact_sites": 18,
+        "product_extra_fields": 0,
+        "product_field_hits": 18,
+        "product_rows_with_repairs": 18,
+        "replays": 18,
+        "status_counts": {
+          "single_restoration": 18
+        },
+        "witness_comparable": 12,
+        "witness_exact_set": 11,
+        "witness_site_hit": 16
+      },
+      "unavailable": {
+        "decisions_correct": 6,
+        "independently_validated_repairs": 0,
+        "n": 6,
+        "naive_exact_set": 0,
+        "naive_extra_fields": 0,
+        "naive_field_hits": 0,
+        "product_exact_set": 0,
+        "product_exact_sites": 0,
+        "product_extra_fields": 0,
+        "product_field_hits": 0,
+        "product_rows_with_repairs": 0,
+        "replays": 0,
+        "status_counts": {
+          "reference_unavailable": 6
+        },
+        "witness_comparable": 3,
+        "witness_exact_set": 3,
+        "witness_site_hit": 4
+      },
+      "unsupported": {
+        "decisions_correct": 3,
+        "independently_validated_repairs": 0,
+        "n": 3,
+        "naive_exact_set": 0,
+        "naive_extra_fields": 0,
+        "naive_field_hits": 0,
+        "product_exact_set": 0,
+        "product_exact_sites": 0,
+        "product_extra_fields": 0,
+        "product_field_hits": 0,
+        "product_rows_with_repairs": 0,
+        "replays": 0,
+        "status_counts": {
+          "candidate_indeterminate": 3
+        },
+        "witness_comparable": 0,
+        "witness_exact_set": 0,
+        "witness_site_hit": 0
+      }
+    },
+    "identifiable_by_network": {
+      "fork": {
+        "decisions_correct": 3,
+        "independently_validated_repairs": 3,
+        "n": 3,
+        "naive_exact_set": 3,
+        "naive_extra_fields": 0,
+        "naive_field_hits": 4,
+        "product_exact_set": 3,
+        "product_exact_sites": 3,
+        "product_extra_fields": 0,
+        "product_field_hits": 4,
+        "product_rows_with_repairs": 3,
+        "replays": 5,
+        "status_counts": {
+          "joint_restoration": 1,
+          "single_restoration": 2
+        },
+        "witness_comparable": 3,
+        "witness_exact_set": 1,
+        "witness_site_hit": 1
+      },
+      "islands": {
+        "decisions_correct": 7,
+        "independently_validated_repairs": 6,
+        "n": 7,
+        "naive_exact_set": 7,
+        "naive_extra_fields": 0,
+        "naive_field_hits": 10,
+        "product_exact_set": 6,
+        "product_exact_sites": 6,
+        "product_extra_fields": 0,
+        "product_field_hits": 7,
+        "product_rows_with_repairs": 6,
+        "replays": 14,
+        "status_counts": {
+          "joint_restoration": 1,
+          "no_restoration": 1,
+          "single_restoration": 5
+        },
+        "witness_comparable": 4,
+        "witness_exact_set": 3,
+        "witness_site_hit": 7
+      },
+      "mesh": {
+        "decisions_correct": 9,
+        "independently_validated_repairs": 8,
+        "n": 9,
+        "naive_exact_set": 9,
+        "naive_extra_fields": 0,
+        "naive_field_hits": 13,
+        "product_exact_set": 8,
+        "product_exact_sites": 8,
+        "product_extra_fields": 0,
+        "product_field_hits": 10,
+        "product_rows_with_repairs": 8,
+        "replays": 18,
+        "status_counts": {
+          "joint_restoration": 2,
+          "no_restoration": 1,
+          "single_restoration": 6
+        },
+        "witness_comparable": 6,
+        "witness_exact_set": 4,
+        "witness_site_hit": 9
+      },
+      "radial": {
+        "decisions_correct": 7,
+        "independently_validated_repairs": 7,
+        "n": 7,
+        "naive_exact_set": 7,
+        "naive_extra_fields": 0,
+        "naive_field_hits": 9,
+        "product_exact_set": 7,
+        "product_exact_sites": 7,
+        "product_extra_fields": 0,
+        "product_field_hits": 9,
+        "product_rows_with_repairs": 7,
+        "replays": 11,
+        "status_counts": {
+          "joint_restoration": 2,
+          "single_restoration": 5
+        },
+        "witness_comparable": 5,
+        "witness_exact_set": 3,
+        "witness_site_hit": 5
+      }
+    },
+    "overall": {
+      "decisions_correct": 43,
+      "independently_validated_repairs": 26,
+      "n": 43,
+      "naive_exact_set": 27,
+      "naive_extra_fields": 2,
+      "naive_field_hits": 38,
+      "product_exact_set": 25,
+      "product_exact_sites": 25,
+      "product_extra_fields": 2,
+      "product_field_hits": 32,
+      "product_rows_with_repairs": 26,
+      "replays": 54,
+      "status_counts": {
+        "already_accepted": 6,
+        "candidate_indeterminate": 3,
+        "joint_restoration": 8,
+        "no_restoration": 2,
+        "reference_unavailable": 6,
+        "single_restoration": 18
+      },
+      "witness_comparable": 23,
+      "witness_exact_set": 14,
+      "witness_site_hit": 27
+    }
+  }
+}
