@@ -10,6 +10,7 @@ ARENA = Path(__file__).resolve().parents[2]/"arena"
 sys.path.insert(0,str(ARENA))
 from replay import read_case, fetch_bundle, COLUMNS
 from identity import branch_ids, generator_ids
+sys.path.insert(0,str(ARENA/"diagnostics"))
 from diagnostics.diagnose import align, compare_fields
 
 TOL = 1e-4
