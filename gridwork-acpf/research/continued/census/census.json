@@ -1,0 +1,5134 @@
+{
+  "protocol_commit": "d7d770626166a02f3286783505aa69d8126fbf07",
+  "source_commit": "dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3",
+  "exposed_bus_columns": [
+    "source_bus",
+    "source_type",
+    "first_row_1based",
+    "first_online_row_1based",
+    "generator_rows",
+    "online_rows"
+  ],
+  "cases": [
+    {
+      "path": "pglib_opf_case10000_goc.m",
+      "git_blob": "e8641b3b90b47d2decf83106588d46646f27437b",
+      "family": "goc",
+      "source_sha256": "8387f73e8c135938c60e41538dfbb6b4cb58d37738553fb8a36c1e1647a66e7b",
+      "buses": 10000,
+      "branches": 13193,
+      "topology_sha256": "417c9b664f8098c4621848d641daa18c7d586a5a3bbcae4931028b2777caa689",
+      "native_verified_regulated_buses": 1295,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 949,
+          "several_all_online": 345,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case10192_epigrids.m",
+      "git_blob": "033bc957d44e9df0d56211752fdcad14aaa8c8d5",
+      "family": "epigrids",
+      "source_sha256": "10282ea24585b537c34fab0906da1d5d7f709f84a68b478d5f2cec832eeb43d7",
+      "buses": 10192,
+      "branches": 17043,
+      "topology_sha256": "32a8fbb9af5f5f0502ed999bdc749e6dc6a34b799b17c868bfefd59073a1cf94",
+      "native_verified_regulated_buses": 193,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 2,
+          "one_online_only": 48,
+          "several_all_online": 138,
+          "mixed_online_first": 3,
+          "mixed_offline_first": 1
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          20551,
+          2,
+          443,
+          444,
+          3,
+          2
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case10480_goc.m",
+      "git_blob": "3bd09517d5fc56a694d824ae3d561f4219128f14",
+      "family": "goc",
+      "source_sha256": "03b99c3f95b56f394f442d0d6e9573ac1ac7fcae12f29e15981eeca7a6279f29",
+      "buses": 10480,
+      "branches": 18559,
+      "topology_sha256": "aa11f24e8281973d8cd74fe373e9ae08827a2df4b41b2c196a0461ca1dcfa3c4",
+      "native_verified_regulated_buses": 339,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 154,
+          "several_all_online": 184,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case118_ieee.m",
+      "git_blob": "59f5b27205f8aff56339d9aa666460ce056e6482",
+      "family": "ieee",
+      "source_sha256": "b1af0833849040c04babc3700631cff0d9afa66b79c5d3e13ae79bdf516cec78",
+      "buses": 118,
+      "branches": 186,
+      "topology_sha256": "96b5c6c0e941f202dbf9a514cc7ff0ac3a449971b0a4c40522278c1c65a9358a",
+      "native_verified_regulated_buses": 54,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 53,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case1354_pegase.m",
+      "git_blob": "bc161ae7f798d7526f5af6e7a1805980c3754195",
+      "family": "pegase",
+      "source_sha256": "cd6d27dff4a56684f1e4f82cfa346b36d84c4e90733228aa88331cd550e17652",
+      "buses": 1354,
+      "branches": 1991,
+      "topology_sha256": "812824d17160a7386cf073ce2d5e8f27c0d384c1ff2e28345b26763629767d5e",
+      "native_verified_regulated_buses": 260,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 259,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case13659_pegase.m",
+      "git_blob": "bfda3fa540f47796faf74ef943ad3b3d0ca1e6a2",
+      "family": "pegase",
+      "source_sha256": "778ccf66f026798392340ce24967b7b1262ecc9d7524643edcd489dbdf573831",
+      "buses": 13659,
+      "branches": 20467,
+      "topology_sha256": "f880163da6670bd3984b27c163e54bcdc64e8cefa058bea6eb8f6eb48678f6eb",
+      "native_verified_regulated_buses": 4092,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 4091,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case14_ieee.m",
+      "git_blob": "2c8260fff0311c902c3d36dcabcbe861576fc97c",
+      "family": "ieee",
+      "source_sha256": "bd5c568621de65e4b0922317010868bc7fa94173807faa10ea8fdbbe77c28106",
+      "buses": 14,
+      "branches": 20,
+      "topology_sha256": "d30034484d2a5f050cce8f5d131e289d5d8b3b30d48d819fe58fbca157072660",
+      "native_verified_regulated_buses": 5,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 4,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case162_ieee_dtc.m",
+      "git_blob": "29b4355c7ed28451f9acf9cdcb57c2f3a29e4fa6",
+      "family": "ieee_dtc",
+      "source_sha256": "2671de68c1fed8177bedaa3b5425c2588e0958d68bbede94a3f235788aab3052",
+      "buses": 162,
+      "branches": 284,
+      "topology_sha256": "0c1cfaaaa81815fe1b59bf3dc317d3ba463bb4f08c8a3ac1216a518bb4513592",
+      "native_verified_regulated_buses": 12,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 11,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case179_goc.m",
+      "git_blob": "36cec71c579f6dbf9a41b4891ad82889a3c722d5",
+      "family": "goc",
+      "source_sha256": "c65eb2650de2849675778bccdfb15b48bc7fb5156207d10411746560a5da8a13",
+      "buses": 179,
+      "branches": 263,
+      "topology_sha256": "de59def1a7a4c43867af3d506143c720e5ec0f6a16cc556a504012321e0c6ded",
+      "native_verified_regulated_buses": 29,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 28,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case1803_snem.m",
+      "git_blob": "411563965d440ba95685827689fbfc4cf8d55c76",
+      "family": "snem",
+      "source_sha256": "10bc2bbb3d0634642a2ebb998bf4aed3b11e23b6a1ad131935a8f997c18d5eac",
+      "buses": 1803,
+      "branches": 2795,
+      "topology_sha256": "607d463960124bda921c1895611098a4f28031a6552b5ac1afad88567451fa8f",
+      "native_verified_regulated_buses": 228,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 225,
+          "several_all_online": 2,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case1888_rte.m",
+      "git_blob": "52b04ec2ec4e39a203fe9977cbae0a0f91c14073",
+      "family": "rte",
+      "source_sha256": "f4bc237298ed7c2e9291070f3c3a0983319565c12b801114a1e29641d0b5bff0",
+      "buses": 1888,
+      "branches": 2531,
+      "topology_sha256": "7c4963893e1a4b23605d6e5affc16f6a422c1daa4c3eb87ecc1ca6c0860472a4",
+      "native_verified_regulated_buses": 277,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 4,
+          "one_online_only": 264,
+          "several_all_online": 6,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 2
+        },
+        "ref": {
+          "no_rows": 1,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          817,
+          2,
+          7,
+          8,
+          3,
+          1
+        ],
+        [
+          973,
+          2,
+          33,
+          34,
+          2,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case19402_goc.m",
+      "git_blob": "474f0a062412769017c0638e675259d6d4f830d5",
+      "family": "goc",
+      "source_sha256": "53b6ade9dc83e81abb890b526138e0066b40e33a5f8e05f6966ef05861ba9284",
+      "buses": 19402,
+      "branches": 34704,
+      "topology_sha256": "6cfb67d8fbe161a43eeeb5017be3e21e29e61484a2c35d75654cf55c172eca43",
+      "native_verified_regulated_buses": 385,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 149,
+          "several_all_online": 235,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case1951_rte.m",
+      "git_blob": "c2c06e6bb564137c606238320427e08f3005a5cf",
+      "family": "rte",
+      "source_sha256": "a8f85eee92219d87816e464f0e8259103ef41ee06f9c8b91f75707418c10e07d",
+      "buses": 1951,
+      "branches": 2596,
+      "topology_sha256": "470c433bacf6a2ee0f5f71a4187f1f6b781248ad683cd20ed095f70c6e9abfa5",
+      "native_verified_regulated_buses": 370,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 20,
+          "one_online_only": 342,
+          "several_all_online": 6,
+          "mixed_online_first": 1,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 1,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case197_snem.m",
+      "git_blob": "0d8592047f1714d4434b0d881553556a2e604ee5",
+      "family": "snem",
+      "source_sha256": "599c83008f4736553b973060d030f1f1b3f40bcc093497a1639a2c84e6a5bfee",
+      "buses": 197,
+      "branches": 286,
+      "topology_sha256": "f74def0852f31f9a9b173e477bcd29036e3b546b3d02f277788b5f58e140a94e",
+      "native_verified_regulated_buses": 35,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 34,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case2000_goc.m",
+      "git_blob": "1a4d61f40fa893a056852f310fe3cbbe3c870e09",
+      "family": "goc",
+      "source_sha256": "af6cec27709da1f952c330e92b4eb07e0bc1673d3dc0c2e70c7d6c96a38cca6b",
+      "buses": 2000,
+      "branches": 3639,
+      "topology_sha256": "60a4629fa5fe4a8266c74412c33c57e7db7be0d637eb27c1e00ba3920473eabe",
+      "native_verified_regulated_buses": 178,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 138,
+          "several_all_online": 16,
+          "mixed_online_first": 11,
+          "mixed_offline_first": 12
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          1300,
+          2,
+          137,
+          138,
+          5,
+          4
+        ],
+        [
+          1332,
+          2,
+          172,
+          173,
+          4,
+          3
+        ],
+        [
+          1407,
+          2,
+          221,
+          222,
+          2,
+          1
+        ],
+        [
+          1423,
+          2,
+          230,
+          231,
+          2,
+          1
+        ],
+        [
+          1880,
+          2,
+          289,
+          290,
+          2,
+          1
+        ],
+        [
+          1893,
+          2,
+          298,
+          299,
+          2,
+          1
+        ],
+        [
+          1908,
+          2,
+          307,
+          308,
+          10,
+          1
+        ],
+        [
+          1917,
+          2,
+          322,
+          324,
+          4,
+          2
+        ],
+        [
+          1919,
+          2,
+          326,
+          327,
+          2,
+          1
+        ],
+        [
+          1931,
+          2,
+          340,
+          341,
+          4,
+          2
+        ],
+        [
+          1933,
+          2,
+          344,
+          345,
+          2,
+          1
+        ],
+        [
+          1934,
+          2,
+          346,
+          347,
+          2,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case200_activ.m",
+      "git_blob": "cb84b512c731006f0c02dc6f9ecea1ccac0f2e1c",
+      "family": "activ",
+      "source_sha256": "676e6f54a3b6726b199b531e7758ad8bf75ba2b076ea3fee86dc3f5cf5846f6b",
+      "buses": 200,
+      "branches": 245,
+      "topology_sha256": "2e78dd190393fb74900244991ff381e86c1c46ca99842cf6ac224ae7e1b3ad26",
+      "native_verified_regulated_buses": 49,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 11,
+          "one_online_only": 37,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case20758_epigrids.m",
+      "git_blob": "0f5d36440589786a0259cc8dc88826adc2258c5c",
+      "family": "epigrids",
+      "source_sha256": "07d33b87954baf465239c96c81d3b60c1ca6293f95a6a7ec84bf93d78634c70f",
+      "buses": 20758,
+      "branches": 33368,
+      "topology_sha256": "451fe62d871ac3686ed8aa3b34ec1ac4a642d139dab4d448e7c1f0f21522e834",
+      "native_verified_regulated_buses": 781,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 14,
+          "one_online_only": 288,
+          "several_all_online": 473,
+          "mixed_online_first": 4,
+          "mixed_offline_first": 1
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          58659,
+          2,
+          282,
+          283,
+          57,
+          33
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case2312_goc.m",
+      "git_blob": "c8293f17233803a8db5c8da14f58fc4ff8ec8852",
+      "family": "goc",
+      "source_sha256": "78fb54258f8912692997c3c7925437aeaf4d11451fd33a03249e384bd55fc5aa",
+      "buses": 2312,
+      "branches": 3013,
+      "topology_sha256": "45b9fabec4e3e67824de745fd6cb323d13210c99ca98469cfd0967c381ac8f49",
+      "native_verified_regulated_buses": 220,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 205,
+          "several_all_online": 2,
+          "mixed_online_first": 3,
+          "mixed_offline_first": 9
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          77,
+          2,
+          12,
+          13,
+          2,
+          1
+        ],
+        [
+          98,
+          2,
+          17,
+          18,
+          2,
+          1
+        ],
+        [
+          289,
+          2,
+          55,
+          56,
+          3,
+          1
+        ],
+        [
+          757,
+          2,
+          185,
+          186,
+          2,
+          1
+        ],
+        [
+          805,
+          2,
+          195,
+          197,
+          3,
+          1
+        ],
+        [
+          1832,
+          2,
+          362,
+          363,
+          2,
+          1
+        ],
+        [
+          2081,
+          2,
+          401,
+          402,
+          2,
+          1
+        ],
+        [
+          2082,
+          2,
+          403,
+          404,
+          2,
+          1
+        ],
+        [
+          2094,
+          2,
+          409,
+          410,
+          2,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case2383wp_k.m",
+      "git_blob": "c6bb27c850a7a4a396e4f78279dce0a352015ee7",
+      "family": "k",
+      "source_sha256": "b3721a381ed2dc29616ed7318a07b0ebd3d5914205f222aa8c6a05c99f9ff70e",
+      "buses": 2383,
+      "branches": 2896,
+      "topology_sha256": "786205234b9ca696fa109f28317a15598ea37f73d018d4820b5239faec4d3b40",
+      "native_verified_regulated_buses": 327,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 326,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case240_pserc.m",
+      "git_blob": "f559d922cd47ee6e08e28bdba33476fc8468101a",
+      "family": "pserc",
+      "source_sha256": "57ea179d628ea6e94d9c78a62d842c01165afd515c09dca1c2fa2f2f3360f4cf",
+      "buses": 240,
+      "branches": 448,
+      "topology_sha256": "d6b2c6790086c7aa1d952fb08c14b5d76c52e2776f993e57438a56a72ae1f80f",
+      "native_verified_regulated_buses": 53,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 13,
+          "several_all_online": 39,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case24464_goc.m",
+      "git_blob": "5a488d41289d0aa9777a63af2b3c571ee1f0e341",
+      "family": "goc",
+      "source_sha256": "a508250f87a1a3651d95046d95b48015849d3668d7cd9358a218e1ed543042d0",
+      "buses": 24464,
+      "branches": 37816,
+      "topology_sha256": "aea8661362547dfe06a70faeecfb9fe84f5fd82daba5037844cef0ef70403601",
+      "native_verified_regulated_buses": 683,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 294,
+          "several_all_online": 388,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case24_ieee_rts.m",
+      "git_blob": "00b024c2e583b82452392514d2c22881c708ba7c",
+      "family": "ieee_rts",
+      "source_sha256": "5d4fc2d4a1a282f700c51747e592f5a5ac15fa6d5eadb7df7ae937bbe3063374",
+      "buses": 24,
+      "branches": 38,
+      "topology_sha256": "6cbf5860ced0ebf0aefba79006aeb02b2150c619984a63afed87e72838d8c358",
+      "native_verified_regulated_buses": 11,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 4,
+          "several_all_online": 6,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case2736sp_k.m",
+      "git_blob": "99ba0f80159fcbb241eaad379f2f182e2b3b6623",
+      "family": "k",
+      "source_sha256": "1a7c244ccf832979e682cc9cda5827d21e4358ce0136369d0a8fa33ee82190c6",
+      "buses": 2736,
+      "branches": 3504,
+      "topology_sha256": "b51496b798a433f3dbf403f9815395d13f98d83430bec81e3cbf1c1bd3c8b9a1",
+      "native_verified_regulated_buses": 275,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 41,
+          "one_online_only": 163,
+          "several_all_online": 12,
+          "mixed_online_first": 36,
+          "mixed_offline_first": 22
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 0,
+          "mixed_online_first": 1,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          17,
+          2,
+          1,
+          410,
+          3,
+          1
+        ],
+        [
+          29,
+          2,
+          11,
+          12,
+          3,
+          2
+        ],
+        [
+          78,
+          2,
+          32,
+          33,
+          3,
+          2
+        ],
+        [
+          133,
+          2,
+          55,
+          56,
+          2,
+          1
+        ],
+        [
+          147,
+          2,
+          61,
+          64,
+          4,
+          1
+        ],
+        [
+          155,
+          2,
+          72,
+          73,
+          4,
+          2
+        ],
+        [
+          163,
+          2,
+          77,
+          78,
+          2,
+          1
+        ],
+        [
+          309,
+          2,
+          94,
+          96,
+          7,
+          1
+        ],
+        [
+          900,
+          2,
+          162,
+          163,
+          3,
+          1
+        ],
+        [
+          1113,
+          2,
+          183,
+          185,
+          2,
+          1
+        ],
+        [
+          1343,
+          2,
+          208,
+          209,
+          2,
+          1
+        ],
+        [
+          1351,
+          2,
+          210,
+          212,
+          2,
+          1
+        ],
+        [
+          1363,
+          2,
+          214,
+          215,
+          2,
+          1
+        ],
+        [
+          1673,
+          2,
+          239,
+          240,
+          2,
+          1
+        ],
+        [
+          1685,
+          2,
+          243,
+          246,
+          4,
+          1
+        ],
+        [
+          1793,
+          2,
+          249,
+          250,
+          4,
+          1
+        ],
+        [
+          1997,
+          2,
+          275,
+          276,
+          3,
+          1
+        ],
+        [
+          2014,
+          2,
+          282,
+          284,
+          3,
+          1
+        ],
+        [
+          2063,
+          2,
+          292,
+          293,
+          2,
+          1
+        ],
+        [
+          2090,
+          2,
+          295,
+          296,
+          2,
+          1
+        ],
+        [
+          2328,
+          2,
+          317,
+          319,
+          3,
+          1
+        ],
+        [
+          2354,
+          2,
+          322,
+          323,
+          2,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case2737sop_k.m",
+      "git_blob": "0ad1d94c97de43d96796412e33c286e59070e0d8",
+      "family": "k",
+      "source_sha256": "f2d0f0437abe57862850f05db5c9fac1ea184da6024315ff72ff1f3d2d5ed4fb",
+      "buses": 2737,
+      "branches": 3506,
+      "topology_sha256": "860df7ecfd511c71df1693685ac06a987f931de9ab131ce7527eba97e71b3ffa",
+      "native_verified_regulated_buses": 193,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 133,
+          "several_all_online": 7,
+          "mixed_online_first": 33,
+          "mixed_offline_first": 19
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 0,
+          "mixed_online_first": 1,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          29,
+          2,
+          11,
+          12,
+          3,
+          2
+        ],
+        [
+          43,
+          2,
+          17,
+          18,
+          3,
+          1
+        ],
+        [
+          79,
+          2,
+          32,
+          34,
+          3,
+          1
+        ],
+        [
+          126,
+          2,
+          47,
+          48,
+          2,
+          1
+        ],
+        [
+          133,
+          2,
+          53,
+          54,
+          2,
+          1
+        ],
+        [
+          148,
+          2,
+          61,
+          64,
+          4,
+          1
+        ],
+        [
+          156,
+          2,
+          72,
+          73,
+          4,
+          2
+        ],
+        [
+          164,
+          2,
+          77,
+          78,
+          2,
+          1
+        ],
+        [
+          310,
+          2,
+          94,
+          96,
+          7,
+          1
+        ],
+        [
+          901,
+          2,
+          162,
+          163,
+          3,
+          1
+        ],
+        [
+          1114,
+          2,
+          183,
+          185,
+          2,
+          1
+        ],
+        [
+          1344,
+          2,
+          208,
+          209,
+          2,
+          1
+        ],
+        [
+          1686,
+          2,
+          243,
+          246,
+          4,
+          1
+        ],
+        [
+          1794,
+          2,
+          249,
+          250,
+          4,
+          1
+        ],
+        [
+          2015,
+          2,
+          282,
+          284,
+          3,
+          1
+        ],
+        [
+          2064,
+          2,
+          292,
+          293,
+          2,
+          1
+        ],
+        [
+          2091,
+          2,
+          295,
+          296,
+          2,
+          1
+        ],
+        [
+          2329,
+          2,
+          317,
+          319,
+          3,
+          1
+        ],
+        [
+          2355,
+          2,
+          322,
+          323,
+          2,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case2742_goc.m",
+      "git_blob": "9f27f71abcec6ac60bcdc0a202000ee6acd00cdc",
+      "family": "goc",
+      "source_sha256": "3eb4f62f03e6a0e22cd5fc11af789585730c81efabac756b802a262f80a0d83c",
+      "buses": 2742,
+      "branches": 4673,
+      "topology_sha256": "be6bbaadfa05593428f7aee6dd1f83e8fbc968521f9cd5c0b8a806bf5ae6d21b",
+      "native_verified_regulated_buses": 51,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 13,
+          "several_all_online": 37,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case2746wop_k.m",
+      "git_blob": "8825b832496dc7a10be4164bd0fa496078319ed3",
+      "family": "k",
+      "source_sha256": "81890d6b2aeaae0310909529edd9584405210534ab6387e1a4e4bb9c31e5f160",
+      "buses": 2746,
+      "branches": 3514,
+      "topology_sha256": "f705b26a336ae47ef4735f715d3107339153b76950a2d71ebde2068b854b9dd4",
+      "native_verified_regulated_buses": 374,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 24,
+          "one_online_only": 276,
+          "several_all_online": 39,
+          "mixed_online_first": 15,
+          "mixed_offline_first": 19
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 1
+        }
+      },
+      "exposed_buses": [
+        [
+          26,
+          2,
+          3,
+          4,
+          2,
+          1
+        ],
+        [
+          28,
+          3,
+          8,
+          9,
+          3,
+          2
+        ],
+        [
+          45,
+          2,
+          20,
+          21,
+          2,
+          1
+        ],
+        [
+          58,
+          2,
+          26,
+          27,
+          3,
+          1
+        ],
+        [
+          79,
+          2,
+          32,
+          34,
+          3,
+          1
+        ],
+        [
+          134,
+          2,
+          53,
+          54,
+          2,
+          1
+        ],
+        [
+          156,
+          2,
+          70,
+          71,
+          4,
+          3
+        ],
+        [
+          364,
+          2,
+          109,
+          110,
+          2,
+          1
+        ],
+        [
+          896,
+          2,
+          197,
+          199,
+          3,
+          1
+        ],
+        [
+          1111,
+          2,
+          224,
+          225,
+          2,
+          1
+        ],
+        [
+          1178,
+          2,
+          232,
+          234,
+          3,
+          1
+        ],
+        [
+          1350,
+          2,
+          252,
+          253,
+          2,
+          1
+        ],
+        [
+          1416,
+          2,
+          263,
+          264,
+          2,
+          1
+        ],
+        [
+          1462,
+          2,
+          272,
+          274,
+          3,
+          1
+        ],
+        [
+          1647,
+          2,
+          285,
+          286,
+          5,
+          2
+        ],
+        [
+          1676,
+          2,
+          291,
+          292,
+          2,
+          1
+        ],
+        [
+          1688,
+          2,
+          296,
+          299,
+          5,
+          2
+        ],
+        [
+          1841,
+          2,
+          308,
+          309,
+          2,
+          1
+        ],
+        [
+          2068,
+          2,
+          341,
+          342,
+          2,
+          1
+        ],
+        [
+          2508,
+          2,
+          368,
+          369,
+          3,
+          2
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case2746wp_k.m",
+      "git_blob": "002bde7ed14b2cd629f6021f4e2507b7836abea5",
+      "family": "k",
+      "source_sha256": "22b8a8fa6ad2302e3ecc344724ebdce3a5e6eaade29fd6e7a60e94d5518f84cb",
+      "buses": 2746,
+      "branches": 3514,
+      "topology_sha256": "e2c88d4c4961d22c5f81db93891127e60dadc40ee23884f5b2df3cdbf9dcb511",
+      "native_verified_regulated_buses": 382,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 18,
+          "one_online_only": 288,
+          "several_all_online": 43,
+          "mixed_online_first": 16,
+          "mixed_offline_first": 16
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          45,
+          2,
+          20,
+          21,
+          2,
+          1
+        ],
+        [
+          58,
+          2,
+          26,
+          27,
+          3,
+          2
+        ],
+        [
+          79,
+          2,
+          32,
+          34,
+          3,
+          1
+        ],
+        [
+          133,
+          2,
+          51,
+          52,
+          2,
+          1
+        ],
+        [
+          134,
+          2,
+          53,
+          54,
+          2,
+          1
+        ],
+        [
+          156,
+          2,
+          70,
+          71,
+          4,
+          3
+        ],
+        [
+          896,
+          2,
+          189,
+          191,
+          3,
+          1
+        ],
+        [
+          1111,
+          2,
+          216,
+          217,
+          2,
+          1
+        ],
+        [
+          1178,
+          2,
+          224,
+          226,
+          3,
+          1
+        ],
+        [
+          1350,
+          2,
+          244,
+          245,
+          2,
+          1
+        ],
+        [
+          1416,
+          2,
+          255,
+          256,
+          2,
+          1
+        ],
+        [
+          1676,
+          2,
+          283,
+          284,
+          2,
+          1
+        ],
+        [
+          1688,
+          2,
+          288,
+          291,
+          5,
+          2
+        ],
+        [
+          1841,
+          2,
+          300,
+          301,
+          2,
+          1
+        ],
+        [
+          2068,
+          2,
+          333,
+          334,
+          2,
+          1
+        ],
+        [
+          2508,
+          2,
+          361,
+          362,
+          3,
+          2
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case2848_rte.m",
+      "git_blob": "fc1abe7232b6e38b4c6cdfbcb7cb280354575947",
+      "family": "rte",
+      "source_sha256": "9d1ec26a6aef3e47bc23707a6c81db8d0528ff6ad90068b2f92df3d6e76ef591",
+      "buses": 2848,
+      "branches": 3776,
+      "topology_sha256": "2ca724e474369226bb4be5c30920a3dda7540b8c3065d5c8a01e78ffb279cf36",
+      "native_verified_regulated_buses": 396,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 25,
+          "one_online_only": 303,
+          "several_all_online": 60,
+          "mixed_online_first": 4,
+          "mixed_offline_first": 3
+        },
+        "ref": {
+          "no_rows": 1,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          697,
+          2,
+          331,
+          332,
+          2,
+          1
+        ],
+        [
+          1474,
+          2,
+          134,
+          135,
+          3,
+          2
+        ],
+        [
+          1536,
+          2,
+          262,
+          263,
+          2,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case2853_sdet.m",
+      "git_blob": "a3e8e0d1272f89f8a9f2f764e208f515e4628a3b",
+      "family": "sdet",
+      "source_sha256": "5f4300939c61dd0bf412bee77318e86b64d4a685b0222e4654fcab97bb82db30",
+      "buses": 2853,
+      "branches": 3921,
+      "topology_sha256": "49afcdf370efb64016fdce436ec30431d5dc75d42c0da200b9a723f87541fab4",
+      "native_verified_regulated_buses": 902,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 103,
+          "one_online_only": 769,
+          "several_all_online": 15,
+          "mixed_online_first": 13,
+          "mixed_offline_first": 1
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          2781,
+          2,
+          940,
+          941,
+          2,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case2868_rte.m",
+      "git_blob": "dc0aa5c3893df2117c3d8b7cea6d8c0c81c033de",
+      "family": "rte",
+      "source_sha256": "52f6e1465a40a5fe7e163439bdd9144ecea55a7863afa6f21242d45147b8d466",
+      "buses": 2868,
+      "branches": 3808,
+      "topology_sha256": "af851df26ebbfb2d35086d862aee188c88c979e72033970f5633abd9559b6b05",
+      "native_verified_regulated_buses": 443,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 29,
+          "one_online_only": 344,
+          "several_all_online": 67,
+          "mixed_online_first": 1,
+          "mixed_offline_first": 1
+        },
+        "ref": {
+          "no_rows": 1,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          1474,
+          2,
+          134,
+          135,
+          3,
+          2
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case2869_pegase.m",
+      "git_blob": "6816978b2f894d202ab4e15aec868f08362403cb",
+      "family": "pegase",
+      "source_sha256": "6c8e80fba6fc2fa78d65fce64cf4801425b01a0aa093661caf581b6551d4a7ac",
+      "buses": 2869,
+      "branches": 4582,
+      "topology_sha256": "8544232d4de8f7091a3d3bf4019efbd3c0dd1939f74abde25899c7d7111348aa",
+      "native_verified_regulated_buses": 510,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 509,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case30000_goc.m",
+      "git_blob": "749418a013aa7382702f99cf4308a14005ba20ac",
+      "family": "goc",
+      "source_sha256": "30e100ad8f2d25291223d5bc130407a4b5b603dcadb60f0fa0b0a0ce795c872a",
+      "buses": 30000,
+      "branches": 35393,
+      "topology_sha256": "94b8e8afd7bf90b3ed0e7a85abe6bcdb1a84db3cf4db55d6e9c335cd1eebd1ce",
+      "native_verified_regulated_buses": 2278,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1530,
+          "several_all_online": 747,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case300_ieee.m",
+      "git_blob": "92d03963ed36dd4072915b1cdfabf5a7273b02cc",
+      "family": "ieee",
+      "source_sha256": "7ecf056d5942135765200ad7ae8791c28f0d35fb1dc888ba2c32dfc950f3c2f5",
+      "buses": 300,
+      "branches": 411,
+      "topology_sha256": "2950710f991d9028826b06f44479d79f6f5506b2d43c6fb8d18a9a91aef30aef",
+      "native_verified_regulated_buses": 69,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 68,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case3012wp_k.m",
+      "git_blob": "854ffaa78062cc52ee8f2082fa38936936331e3a",
+      "family": "k",
+      "source_sha256": "a419e8f5a0ba9c472c0ed6f36081d1e59039422fa4f55a4f2928194a23206b6e",
+      "buses": 3012,
+      "branches": 3572,
+      "topology_sha256": "7f5ec513026c6509e380c6638e167a800fd71b20a306dd18d80130725c7f5099",
+      "native_verified_regulated_buses": 347,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 49,
+          "one_online_only": 201,
+          "several_all_online": 50,
+          "mixed_online_first": 22,
+          "mixed_offline_first": 24
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          72,
+          2,
+          25,
+          26,
+          2,
+          1
+        ],
+        [
+          1008,
+          2,
+          195,
+          196,
+          2,
+          1
+        ],
+        [
+          1056,
+          2,
+          201,
+          202,
+          4,
+          3
+        ],
+        [
+          1111,
+          2,
+          206,
+          207,
+          2,
+          1
+        ],
+        [
+          1354,
+          2,
+          228,
+          230,
+          4,
+          2
+        ],
+        [
+          1401,
+          2,
+          237,
+          238,
+          2,
+          1
+        ],
+        [
+          1469,
+          2,
+          240,
+          241,
+          2,
+          1
+        ],
+        [
+          1570,
+          2,
+          252,
+          253,
+          3,
+          2
+        ],
+        [
+          1644,
+          2,
+          265,
+          267,
+          3,
+          1
+        ],
+        [
+          1910,
+          2,
+          287,
+          288,
+          2,
+          1
+        ],
+        [
+          1911,
+          2,
+          289,
+          291,
+          4,
+          2
+        ],
+        [
+          2094,
+          2,
+          297,
+          298,
+          3,
+          2
+        ],
+        [
+          2222,
+          2,
+          313,
+          314,
+          3,
+          2
+        ],
+        [
+          2291,
+          2,
+          336,
+          337,
+          2,
+          1
+        ],
+        [
+          2320,
+          2,
+          344,
+          345,
+          2,
+          1
+        ],
+        [
+          2565,
+          2,
+          382,
+          384,
+          3,
+          1
+        ],
+        [
+          2677,
+          2,
+          395,
+          396,
+          2,
+          1
+        ],
+        [
+          2698,
+          2,
+          403,
+          404,
+          3,
+          2
+        ],
+        [
+          2736,
+          2,
+          417,
+          418,
+          2,
+          1
+        ],
+        [
+          2749,
+          2,
+          423,
+          424,
+          3,
+          2
+        ],
+        [
+          2782,
+          2,
+          432,
+          435,
+          5,
+          2
+        ],
+        [
+          2943,
+          2,
+          473,
+          475,
+          4,
+          2
+        ],
+        [
+          2973,
+          2,
+          486,
+          489,
+          4,
+          1
+        ],
+        [
+          2994,
+          2,
+          493,
+          494,
+          2,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case3022_goc.m",
+      "git_blob": "085b92b03e595a57e066e89ad311c00b7f36101e",
+      "family": "goc",
+      "source_sha256": "71ecb75ad9cf66806cd19c44eef6c07bf04624626e59e29723d25ce3b6ee375c",
+      "buses": 3022,
+      "branches": 4135,
+      "topology_sha256": "662af8557ad429f7922d25e5de813cdc8619ac5a39e6cb0499c3ed31e1702057",
+      "native_verified_regulated_buses": 319,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 308,
+          "several_all_online": 3,
+          "mixed_online_first": 2,
+          "mixed_offline_first": 5
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          630,
+          2,
+          100,
+          102,
+          6,
+          2
+        ],
+        [
+          652,
+          2,
+          108,
+          110,
+          6,
+          3
+        ],
+        [
+          816,
+          2,
+          144,
+          145,
+          4,
+          2
+        ],
+        [
+          992,
+          2,
+          174,
+          177,
+          4,
+          1
+        ],
+        [
+          1514,
+          2,
+          266,
+          267,
+          2,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case30_as.m",
+      "git_blob": "db5e2ad1f8cf8664b866a3270f6fa477c8a74d0e",
+      "family": "as",
+      "source_sha256": "46dc01a6e4528eafe417e32f2e548d7d1585e0d6de566a62544f43a481e5e9c3",
+      "buses": 30,
+      "branches": 41,
+      "topology_sha256": "ca4ce9a723cd51270d04fe0d5ccc0cfb6e14f9c08d2464073e815b8c0c5a2811",
+      "native_verified_regulated_buses": 6,
+      "counts": {
+        "pv": {
+          "no_rows": 3,
+          "all_offline": 0,
+          "one_online_only": 2,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case30_ieee.m",
+      "git_blob": "d429394621c797fa3893d4e4b6d8efa220a4015a",
+      "family": "ieee",
+      "source_sha256": "cae3290639d989731d32428aacf30c0b918bc91db73bc54791f3aa62d3f76c70",
+      "buses": 30,
+      "branches": 41,
+      "topology_sha256": "ca4ce9a723cd51270d04fe0d5ccc0cfb6e14f9c08d2464073e815b8c0c5a2811",
+      "native_verified_regulated_buses": 6,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 5,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case3120sp_k.m",
+      "git_blob": "05fdb65175c0fdcfbfa9678585e55662eac09348",
+      "family": "k",
+      "source_sha256": "8e59aa29b4086948ab5cf1a2eb2194c97c433ee818efcff13ed5710c7a7d47f8",
+      "buses": 3120,
+      "branches": 3693,
+      "topology_sha256": "bdd302e40861c501ff77ac81b4c8f35bfaeb6b400103e2ddbbcbab108a5db693",
+      "native_verified_regulated_buses": 349,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 101,
+          "one_online_only": 163,
+          "several_all_online": 27,
+          "mixed_online_first": 24,
+          "mixed_offline_first": 33
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          35,
+          2,
+          3,
+          5,
+          3,
+          1
+        ],
+        [
+          56,
+          2,
+          16,
+          17,
+          2,
+          1
+        ],
+        [
+          93,
+          2,
+          31,
+          32,
+          3,
+          2
+        ],
+        [
+          113,
+          2,
+          36,
+          38,
+          3,
+          1
+        ],
+        [
+          170,
+          2,
+          60,
+          62,
+          3,
+          1
+        ],
+        [
+          172,
+          2,
+          64,
+          65,
+          2,
+          1
+        ],
+        [
+          178,
+          2,
+          68,
+          69,
+          4,
+          3
+        ],
+        [
+          409,
+          2,
+          105,
+          106,
+          3,
+          1
+        ],
+        [
+          411,
+          2,
+          108,
+          109,
+          2,
+          1
+        ],
+        [
+          741,
+          2,
+          142,
+          144,
+          5,
+          2
+        ],
+        [
+          772,
+          2,
+          149,
+          150,
+          2,
+          1
+        ],
+        [
+          773,
+          2,
+          151,
+          154,
+          4,
+          1
+        ],
+        [
+          1071,
+          2,
+          190,
+          191,
+          4,
+          1
+        ],
+        [
+          1086,
+          2,
+          194,
+          195,
+          2,
+          1
+        ],
+        [
+          1188,
+          2,
+          205,
+          206,
+          2,
+          1
+        ],
+        [
+          1302,
+          2,
+          217,
+          218,
+          2,
+          1
+        ],
+        [
+          1429,
+          2,
+          227,
+          229,
+          4,
+          2
+        ],
+        [
+          1477,
+          2,
+          236,
+          237,
+          2,
+          1
+        ],
+        [
+          1648,
+          2,
+          251,
+          252,
+          3,
+          2
+        ],
+        [
+          1681,
+          2,
+          261,
+          263,
+          3,
+          1
+        ],
+        [
+          1739,
+          2,
+          267,
+          268,
+          2,
+          1
+        ],
+        [
+          1993,
+          2,
+          286,
+          287,
+          2,
+          1
+        ],
+        [
+          2146,
+          2,
+          290,
+          291,
+          2,
+          1
+        ],
+        [
+          2237,
+          2,
+          300,
+          301,
+          2,
+          1
+        ],
+        [
+          2306,
+          2,
+          309,
+          310,
+          3,
+          1
+        ],
+        [
+          2404,
+          2,
+          340,
+          341,
+          2,
+          1
+        ],
+        [
+          2679,
+          2,
+          385,
+          386,
+          2,
+          1
+        ],
+        [
+          2774,
+          2,
+          394,
+          395,
+          2,
+          1
+        ],
+        [
+          2794,
+          2,
+          400,
+          401,
+          3,
+          1
+        ],
+        [
+          2836,
+          2,
+          417,
+          418,
+          3,
+          1
+        ],
+        [
+          2846,
+          2,
+          421,
+          422,
+          3,
+          1
+        ],
+        [
+          2880,
+          2,
+          431,
+          434,
+          5,
+          2
+        ],
+        [
+          3043,
+          2,
+          472,
+          474,
+          4,
+          2
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case3375wp_k.m",
+      "git_blob": "95455970a32b94395870c1255fbc6c2f4e0080c2",
+      "family": "k",
+      "source_sha256": "86da8d30be1d3908649ad6c170db867579ecaf53a03c2d0b89b41ce043d92a4a",
+      "buses": 3374,
+      "branches": 4161,
+      "topology_sha256": "390f72ccc4f84b5ca85a39ef4e85f712917070c982d0d5541b0d168b4cb92020",
+      "native_verified_regulated_buses": 441,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 49,
+          "one_online_only": 295,
+          "several_all_online": 50,
+          "mixed_online_first": 22,
+          "mixed_offline_first": 24
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          72,
+          2,
+          119,
+          120,
+          2,
+          1
+        ],
+        [
+          1008,
+          2,
+          289,
+          290,
+          2,
+          1
+        ],
+        [
+          1056,
+          2,
+          295,
+          296,
+          4,
+          3
+        ],
+        [
+          1111,
+          2,
+          300,
+          301,
+          2,
+          1
+        ],
+        [
+          1354,
+          2,
+          322,
+          324,
+          4,
+          2
+        ],
+        [
+          1401,
+          2,
+          331,
+          332,
+          2,
+          1
+        ],
+        [
+          1469,
+          2,
+          334,
+          335,
+          2,
+          1
+        ],
+        [
+          1570,
+          2,
+          346,
+          347,
+          3,
+          2
+        ],
+        [
+          1644,
+          2,
+          359,
+          361,
+          3,
+          1
+        ],
+        [
+          1910,
+          2,
+          381,
+          382,
+          2,
+          1
+        ],
+        [
+          1911,
+          2,
+          383,
+          385,
+          4,
+          2
+        ],
+        [
+          2094,
+          2,
+          391,
+          392,
+          3,
+          2
+        ],
+        [
+          2222,
+          2,
+          407,
+          408,
+          3,
+          2
+        ],
+        [
+          2291,
+          2,
+          430,
+          431,
+          2,
+          1
+        ],
+        [
+          2320,
+          2,
+          438,
+          439,
+          2,
+          1
+        ],
+        [
+          2565,
+          2,
+          476,
+          478,
+          3,
+          1
+        ],
+        [
+          2677,
+          2,
+          489,
+          490,
+          2,
+          1
+        ],
+        [
+          2698,
+          2,
+          497,
+          498,
+          3,
+          2
+        ],
+        [
+          2736,
+          2,
+          511,
+          512,
+          2,
+          1
+        ],
+        [
+          2749,
+          2,
+          517,
+          518,
+          3,
+          2
+        ],
+        [
+          2782,
+          2,
+          526,
+          529,
+          5,
+          2
+        ],
+        [
+          2943,
+          2,
+          567,
+          569,
+          4,
+          2
+        ],
+        [
+          2973,
+          2,
+          580,
+          583,
+          4,
+          1
+        ],
+        [
+          2994,
+          2,
+          587,
+          588,
+          2,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case3970_goc.m",
+      "git_blob": "be8210204e1e5d5a3b3a8b9e9e7a9ad307069634",
+      "family": "goc",
+      "source_sha256": "31fd5ba846060ff8f55882cb62969aaec433d328ced1d889408622019207f410",
+      "buses": 3970,
+      "branches": 6641,
+      "topology_sha256": "a3cc4e73f1769035ad0502604c0cd3e9dade1bf4e5f293f640e694c1211f23ab",
+      "native_verified_regulated_buses": 123,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 42,
+          "several_all_online": 80,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case39_epri.m",
+      "git_blob": "82b0d2d73484786fc5be659059427fc82bd0a5ea",
+      "family": "epri",
+      "source_sha256": "83a1a6ec49c9a0533b51e928f6bd95b93aea745a620e5123bedcd88f716c286b",
+      "buses": 39,
+      "branches": 46,
+      "topology_sha256": "14d8d9828b9fed7ecb23fcceaa6ef5b2a91f2f28d6258b5969e29c9db1aa2ad0",
+      "native_verified_regulated_buses": 10,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 9,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case3_lmbd.m",
+      "git_blob": "b52e7555cac2692ce31e0578cdca813a4c780ef8",
+      "family": "lmbd",
+      "source_sha256": "168f73f389aa8abd7707fae04d26ee2046ef3622e8ea2f6661a89d815e9c637d",
+      "buses": 3,
+      "branches": 3,
+      "topology_sha256": "07f14fb522d613bb1f8174a069548cd41e524d5b0f5962b5c25cd19acfe7733c",
+      "native_verified_regulated_buses": 3,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 2,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case4020_goc.m",
+      "git_blob": "6647d8b740886426994fdf80257744feb5ec7710",
+      "family": "goc",
+      "source_sha256": "6dea3966c5b1632d87327b8c31abbd4e249febbb908cf2d1654a6d3b2882cf79",
+      "buses": 4020,
+      "branches": 6988,
+      "topology_sha256": "09e3f983e29ed94fd5ffdb3b6c7d203f278136b4d1165ab5aa4205359032f701",
+      "native_verified_regulated_buses": 89,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 23,
+          "several_all_online": 65,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case4601_goc.m",
+      "git_blob": "907866e3ffa00c2c101268c214a05c655e190485",
+      "family": "goc",
+      "source_sha256": "ea5aa0212fc1d7312ccb44205da700d647666120c4ecbe0b33896d2c0450f91b",
+      "buses": 4601,
+      "branches": 7199,
+      "topology_sha256": "959d3b778c6bfaab7ea71b3f49606574facc6bb89b6c2ddbcdd9d9ab72dd4050",
+      "native_verified_regulated_buses": 133,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 47,
+          "several_all_online": 85,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case4619_goc.m",
+      "git_blob": "d3232bbd68588c4f1c84c7c7d9e98a8ca5101951",
+      "family": "goc",
+      "source_sha256": "fe65eab03e8919c5bad9d52b91f4f9b0c3b824658ec06d6f52f8f340cbb3e654",
+      "buses": 4619,
+      "branches": 8150,
+      "topology_sha256": "7384e3c9e89e1336c475404580670aca40957c41d8749353f3f447565b9afeeb",
+      "native_verified_regulated_buses": 130,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 44,
+          "several_all_online": 85,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case4661_sdet.m",
+      "git_blob": "f8ff4a6af87dbf19f23b7cb44fec6aead1fa2636",
+      "family": "sdet",
+      "source_sha256": "d24d1f61bdd2c7b9ecde796a88cbfcf178247e04dc7048ae0e043ec893a70c84",
+      "buses": 4661,
+      "branches": 5997,
+      "topology_sha256": "e359f9cc4bbebd05840efdbd86c15d7a1e2571061f0fe7687119eef77772e739",
+      "native_verified_regulated_buses": 922,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 291,
+          "one_online_only": 488,
+          "several_all_online": 53,
+          "mixed_online_first": 43,
+          "mixed_offline_first": 46
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          80,
+          2,
+          23,
+          24,
+          2,
+          1
+        ],
+        [
+          98,
+          2,
+          28,
+          29,
+          3,
+          1
+        ],
+        [
+          120,
+          2,
+          36,
+          39,
+          5,
+          2
+        ],
+        [
+          153,
+          2,
+          50,
+          52,
+          4,
+          2
+        ],
+        [
+          495,
+          2,
+          133,
+          134,
+          2,
+          1
+        ],
+        [
+          627,
+          2,
+          167,
+          168,
+          2,
+          1
+        ],
+        [
+          912,
+          2,
+          247,
+          249,
+          4,
+          2
+        ],
+        [
+          922,
+          2,
+          255,
+          256,
+          2,
+          1
+        ],
+        [
+          982,
+          2,
+          272,
+          273,
+          2,
+          1
+        ],
+        [
+          1019,
+          2,
+          283,
+          284,
+          2,
+          1
+        ],
+        [
+          1073,
+          2,
+          295,
+          296,
+          3,
+          1
+        ],
+        [
+          1117,
+          2,
+          309,
+          312,
+          5,
+          2
+        ],
+        [
+          1175,
+          2,
+          330,
+          332,
+          4,
+          2
+        ],
+        [
+          1954,
+          2,
+          442,
+          444,
+          3,
+          1
+        ],
+        [
+          1969,
+          2,
+          455,
+          456,
+          2,
+          1
+        ],
+        [
+          2004,
+          2,
+          470,
+          471,
+          3,
+          2
+        ],
+        [
+          2018,
+          2,
+          475,
+          477,
+          3,
+          1
+        ],
+        [
+          2228,
+          2,
+          522,
+          523,
+          2,
+          1
+        ],
+        [
+          2282,
+          2,
+          530,
+          531,
+          4,
+          1
+        ],
+        [
+          2295,
+          2,
+          534,
+          535,
+          2,
+          1
+        ],
+        [
+          2372,
+          2,
+          548,
+          550,
+          3,
+          1
+        ],
+        [
+          2373,
+          2,
+          551,
+          552,
+          2,
+          1
+        ],
+        [
+          2391,
+          2,
+          560,
+          562,
+          4,
+          2
+        ],
+        [
+          2536,
+          2,
+          591,
+          592,
+          2,
+          1
+        ],
+        [
+          2624,
+          2,
+          603,
+          605,
+          3,
+          1
+        ],
+        [
+          2640,
+          2,
+          616,
+          617,
+          2,
+          1
+        ],
+        [
+          2650,
+          2,
+          622,
+          624,
+          3,
+          1
+        ],
+        [
+          2663,
+          2,
+          631,
+          632,
+          3,
+          2
+        ],
+        [
+          2674,
+          2,
+          637,
+          639,
+          3,
+          1
+        ],
+        [
+          2710,
+          2,
+          652,
+          654,
+          3,
+          1
+        ],
+        [
+          2712,
+          2,
+          656,
+          657,
+          2,
+          1
+        ],
+        [
+          2718,
+          2,
+          660,
+          661,
+          4,
+          3
+        ],
+        [
+          2851,
+          2,
+          683,
+          684,
+          3,
+          1
+        ],
+        [
+          2853,
+          2,
+          686,
+          687,
+          2,
+          1
+        ],
+        [
+          3058,
+          2,
+          715,
+          717,
+          4,
+          2
+        ],
+        [
+          3094,
+          2,
+          726,
+          727,
+          2,
+          1
+        ],
+        [
+          3177,
+          2,
+          748,
+          749,
+          2,
+          1
+        ],
+        [
+          3361,
+          2,
+          779,
+          780,
+          3,
+          1
+        ],
+        [
+          3402,
+          2,
+          793,
+          796,
+          5,
+          2
+        ],
+        [
+          3475,
+          2,
+          821,
+          823,
+          4,
+          2
+        ],
+        [
+          3528,
+          2,
+          853,
+          854,
+          2,
+          1
+        ],
+        [
+          3824,
+          2,
+          941,
+          943,
+          3,
+          1
+        ],
+        [
+          3961,
+          2,
+          985,
+          986,
+          4,
+          1
+        ],
+        [
+          4131,
+          2,
+          1023,
+          1024,
+          2,
+          1
+        ],
+        [
+          4564,
+          2,
+          1140,
+          1141,
+          3,
+          2
+        ],
+        [
+          4574,
+          2,
+          1147,
+          1149,
+          3,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case4837_goc.m",
+      "git_blob": "bcc63b55ae006f8d31bfb4f13af88cbb6106984b",
+      "family": "goc",
+      "source_sha256": "ebab27403ce8e8ca4805763b5b34a080ea0a1043dd7f588ee2f3b783602ec402",
+      "buses": 4837,
+      "branches": 7765,
+      "topology_sha256": "d1c60594e3defbac2434c1a07daacadbac079e148cfbd09a188ec63eff807746",
+      "native_verified_regulated_buses": 150,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 67,
+          "several_all_online": 82,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case4917_goc.m",
+      "git_blob": "cc33627756a35ed2b63259c8294087e52895bdd7",
+      "family": "goc",
+      "source_sha256": "6c3541b1dbab6ceee74a053b6c974b63c30120148ab58e6a341b5a923cd90611",
+      "buses": 4917,
+      "branches": 6726,
+      "topology_sha256": "897fa51e9d85f8e05dcba5b0c49a5202a8a24f96878fe9061d2f77bd608ec5cc",
+      "native_verified_regulated_buses": 553,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 508,
+          "several_all_online": 11,
+          "mixed_online_first": 8,
+          "mixed_offline_first": 25
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          622,
+          2,
+          100,
+          101,
+          6,
+          3
+        ],
+        [
+          764,
+          2,
+          131,
+          132,
+          2,
+          1
+        ],
+        [
+          910,
+          2,
+          189,
+          190,
+          2,
+          1
+        ],
+        [
+          947,
+          2,
+          210,
+          211,
+          2,
+          1
+        ],
+        [
+          955,
+          2,
+          215,
+          217,
+          3,
+          1
+        ],
+        [
+          982,
+          2,
+          229,
+          230,
+          2,
+          1
+        ],
+        [
+          1035,
+          2,
+          273,
+          274,
+          2,
+          1
+        ],
+        [
+          1224,
+          2,
+          324,
+          326,
+          3,
+          1
+        ],
+        [
+          1266,
+          2,
+          340,
+          342,
+          3,
+          1
+        ],
+        [
+          1379,
+          2,
+          389,
+          390,
+          2,
+          1
+        ],
+        [
+          1591,
+          2,
+          444,
+          445,
+          2,
+          1
+        ],
+        [
+          1831,
+          2,
+          504,
+          505,
+          2,
+          1
+        ],
+        [
+          1839,
+          2,
+          508,
+          509,
+          2,
+          1
+        ],
+        [
+          1905,
+          2,
+          523,
+          524,
+          4,
+          2
+        ],
+        [
+          2042,
+          2,
+          578,
+          579,
+          2,
+          1
+        ],
+        [
+          2252,
+          2,
+          632,
+          633,
+          2,
+          1
+        ],
+        [
+          2401,
+          2,
+          680,
+          681,
+          2,
+          1
+        ],
+        [
+          2600,
+          2,
+          729,
+          730,
+          2,
+          1
+        ],
+        [
+          3704,
+          2,
+          934,
+          935,
+          2,
+          1
+        ],
+        [
+          3731,
+          2,
+          945,
+          946,
+          2,
+          1
+        ],
+        [
+          3992,
+          2,
+          1024,
+          1025,
+          2,
+          1
+        ],
+        [
+          3996,
+          2,
+          1026,
+          1027,
+          2,
+          1
+        ],
+        [
+          4228,
+          2,
+          1097,
+          1098,
+          2,
+          1
+        ],
+        [
+          4336,
+          2,
+          1157,
+          1158,
+          2,
+          1
+        ],
+        [
+          4346,
+          2,
+          1164,
+          1165,
+          2,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case500_goc.m",
+      "git_blob": "8bea65f5bd56c92ccf3032f1c14c838f75a83204",
+      "family": "goc",
+      "source_sha256": "36c298d571605019ef16c17dd74680adca1386d91ed47d69a0d909aebc90a1b6",
+      "buses": 500,
+      "branches": 733,
+      "topology_sha256": "3ac039a8350af6398959dfcff0ec9648bd4fa935949f091f3de4b05fa33498e3",
+      "native_verified_regulated_buses": 114,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 79,
+          "several_all_online": 18,
+          "mixed_online_first": 8,
+          "mixed_offline_first": 8
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 1,
+          "one_online_only": 0,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          306,
+          2,
+          27,
+          28,
+          2,
+          1
+        ],
+        [
+          347,
+          2,
+          62,
+          63,
+          3,
+          2
+        ],
+        [
+          359,
+          2,
+          78,
+          79,
+          2,
+          1
+        ],
+        [
+          382,
+          2,
+          95,
+          96,
+          4,
+          3
+        ],
+        [
+          384,
+          2,
+          99,
+          100,
+          4,
+          3
+        ],
+        [
+          421,
+          2,
+          145,
+          146,
+          2,
+          1
+        ],
+        [
+          453,
+          2,
+          172,
+          173,
+          3,
+          2
+        ],
+        [
+          475,
+          2,
+          188,
+          189,
+          2,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case5658_epigrids.m",
+      "git_blob": "8668ea9158166d4aafc5d4cc1dfbdd87370dc80b",
+      "family": "epigrids",
+      "source_sha256": "391206901084891e4f2c3df1ed2053154195258f9adc2475679adefb4261e97a",
+      "buses": 5658,
+      "branches": 9078,
+      "topology_sha256": "e250a4b8da83ae6b2ebdf2715e7597f7066e775c7b6a7f7be16e44db81ab4cf8",
+      "native_verified_regulated_buses": 105,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 22,
+          "several_all_online": 82,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case57_ieee.m",
+      "git_blob": "d8b0c9e8b45265e57f52b7ab96880ad3a874cde5",
+      "family": "ieee",
+      "source_sha256": "aa3b48f7cbaade2afd69cb3790ef72be981db8494dcef9277bee460f754bdb22",
+      "buses": 57,
+      "branches": 80,
+      "topology_sha256": "5014f806346923b164967bf9c2def7fbd05aff833bf1cea409897b95f0ca3260",
+      "native_verified_regulated_buses": 7,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 6,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case588_sdet.m",
+      "git_blob": "4bd36e4097c7f4716d6e88416b62a6a206f8ca0e",
+      "family": "sdet",
+      "source_sha256": "6bb56e78edbb351a6959e8b90acccb99ba671471f33406722a92c0d0d069d6ff",
+      "buses": 588,
+      "branches": 686,
+      "topology_sha256": "09356e56250405510e6a007a0d81c03eab12b851484f20cc199dcabcaf8b88cb",
+      "native_verified_regulated_buses": 124,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 43,
+          "one_online_only": 60,
+          "several_all_online": 6,
+          "mixed_online_first": 9,
+          "mixed_offline_first": 5
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          184,
+          2,
+          62,
+          64,
+          3,
+          1
+        ],
+        [
+          186,
+          2,
+          66,
+          67,
+          2,
+          1
+        ],
+        [
+          365,
+          2,
+          109,
+          110,
+          2,
+          1
+        ],
+        [
+          455,
+          2,
+          138,
+          140,
+          4,
+          2
+        ],
+        [
+          545,
+          2,
+          151,
+          153,
+          3,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case5_pjm.m",
+      "git_blob": "6f84496ed619a2803243e4b55b4b28dbe0ec755d",
+      "family": "pjm",
+      "source_sha256": "cadf7501a15c2d508820493cef6acc85757274197e74c40bcec4fc4ecf619e6f",
+      "buses": 5,
+      "branches": 6,
+      "topology_sha256": "1ec398c158068c1c917395a896c00c76de473b758d93a5c0184469ca4a6b174a",
+      "native_verified_regulated_buses": 4,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 2,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case60_c.m",
+      "git_blob": "af0ea6aeed7eeeaecd7c56c7219c6d45f1700278",
+      "family": "c",
+      "source_sha256": "037a3b165bb75c336fd98f61562a3a80f925f74c5390545a19fbcb591f658d94",
+      "buses": 60,
+      "branches": 88,
+      "topology_sha256": "8fdb8345da8647215b8b698680fcd96e8b763efcd97982d11a9978ea10f8e4dc",
+      "native_verified_regulated_buses": 23,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 22,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case6468_rte.m",
+      "git_blob": "43242f30a493d73d47135debf198f5c51494b2e6",
+      "family": "rte",
+      "source_sha256": "b10fbfb66104bc8592e9546d4c7370497fe249406c8915fe53b3a01b1f2dc631",
+      "buses": 6468,
+      "branches": 9000,
+      "topology_sha256": "1822b2ba2cac2f57c2b7c43234acfe2ee0d2a8e8c2c2040fe0e65fbd621c78f6",
+      "native_verified_regulated_buses": 642,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 350,
+          "one_online_only": 239,
+          "several_all_online": 37,
+          "mixed_online_first": 7,
+          "mixed_offline_first": 8
+        },
+        "ref": {
+          "no_rows": 1,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          761,
+          2,
+          168,
+          170,
+          2,
+          1
+        ],
+        [
+          762,
+          2,
+          169,
+          171,
+          2,
+          1
+        ],
+        [
+          2255,
+          2,
+          421,
+          422,
+          2,
+          1
+        ],
+        [
+          3605,
+          2,
+          690,
+          691,
+          2,
+          1
+        ],
+        [
+          4608,
+          2,
+          859,
+          860,
+          2,
+          1
+        ],
+        [
+          4997,
+          2,
+          939,
+          940,
+          2,
+          1
+        ],
+        [
+          6034,
+          2,
+          994,
+          995,
+          3,
+          1
+        ],
+        [
+          6249,
+          2,
+          1090,
+          1092,
+          7,
+          2
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case6470_rte.m",
+      "git_blob": "35c7fdd26cdcb3f340963b1d38afe970fdf96766",
+      "family": "rte",
+      "source_sha256": "7aa5946a62279c9c24a82d4b06002e40cf202c8a7b878f913e3a44f7445c4fff",
+      "buses": 6470,
+      "branches": 9005,
+      "topology_sha256": "50aeffec5bccc7dec5f0a2b064b935e3befe6ae5f2fe1c058893a391983aa321",
+      "native_verified_regulated_buses": 676,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 222,
+          "one_online_only": 352,
+          "several_all_online": 54,
+          "mixed_online_first": 22,
+          "mixed_offline_first": 25
+        },
+        "ref": {
+          "no_rows": 1,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          137,
+          2,
+          34,
+          35,
+          2,
+          1
+        ],
+        [
+          529,
+          2,
+          104,
+          106,
+          3,
+          1
+        ],
+        [
+          635,
+          2,
+          129,
+          130,
+          2,
+          1
+        ],
+        [
+          759,
+          2,
+          169,
+          171,
+          2,
+          1
+        ],
+        [
+          760,
+          2,
+          170,
+          172,
+          2,
+          1
+        ],
+        [
+          825,
+          2,
+          195,
+          196,
+          2,
+          1
+        ],
+        [
+          1290,
+          2,
+          261,
+          263,
+          3,
+          1
+        ],
+        [
+          1314,
+          2,
+          265,
+          266,
+          3,
+          1
+        ],
+        [
+          2246,
+          2,
+          426,
+          427,
+          2,
+          1
+        ],
+        [
+          2463,
+          2,
+          466,
+          467,
+          2,
+          1
+        ],
+        [
+          2647,
+          2,
+          504,
+          505,
+          3,
+          1
+        ],
+        [
+          2661,
+          2,
+          513,
+          514,
+          2,
+          1
+        ],
+        [
+          2900,
+          2,
+          554,
+          555,
+          3,
+          1
+        ],
+        [
+          3159,
+          2,
+          607,
+          609,
+          3,
+          1
+        ],
+        [
+          3418,
+          2,
+          653,
+          654,
+          5,
+          1
+        ],
+        [
+          3491,
+          2,
+          674,
+          675,
+          2,
+          1
+        ],
+        [
+          3587,
+          2,
+          696,
+          697,
+          2,
+          1
+        ],
+        [
+          3988,
+          2,
+          771,
+          773,
+          3,
+          1
+        ],
+        [
+          4585,
+          2,
+          867,
+          868,
+          2,
+          1
+        ],
+        [
+          4671,
+          2,
+          884,
+          887,
+          2,
+          1
+        ],
+        [
+          4824,
+          2,
+          918,
+          921,
+          2,
+          1
+        ],
+        [
+          4970,
+          2,
+          945,
+          946,
+          2,
+          1
+        ],
+        [
+          6093,
+          2,
+          1034,
+          1036,
+          3,
+          1
+        ],
+        [
+          6116,
+          2,
+          1047,
+          1048,
+          2,
+          1
+        ],
+        [
+          6219,
+          2,
+          1096,
+          1098,
+          7,
+          2
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case6495_rte.m",
+      "git_blob": "5e90a96b09c7817fd04d79879ed81581112a4405",
+      "family": "rte",
+      "source_sha256": "c24cb44481a5a2ff657ac6b040cd9b82cb7f503d980258ab27b37a98b208995e",
+      "buses": 6495,
+      "branches": 9019,
+      "topology_sha256": "d8b0a13b08b0dcf938cf10e61267d9e714631502ee9f4e50ee1430674137c139",
+      "native_verified_regulated_buses": 714,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 220,
+          "one_online_only": 385,
+          "several_all_online": 67,
+          "mixed_online_first": 15,
+          "mixed_offline_first": 26
+        },
+        "ref": {
+          "no_rows": 1,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          137,
+          2,
+          34,
+          35,
+          2,
+          1
+        ],
+        [
+          636,
+          2,
+          129,
+          130,
+          2,
+          1
+        ],
+        [
+          705,
+          2,
+          152,
+          154,
+          4,
+          1
+        ],
+        [
+          760,
+          2,
+          169,
+          171,
+          2,
+          1
+        ],
+        [
+          761,
+          2,
+          170,
+          172,
+          2,
+          1
+        ],
+        [
+          1286,
+          2,
+          261,
+          263,
+          3,
+          1
+        ],
+        [
+          1325,
+          2,
+          273,
+          274,
+          2,
+          1
+        ],
+        [
+          1363,
+          2,
+          283,
+          284,
+          2,
+          1
+        ],
+        [
+          2240,
+          2,
+          425,
+          426,
+          2,
+          1
+        ],
+        [
+          2638,
+          2,
+          503,
+          504,
+          3,
+          2
+        ],
+        [
+          2652,
+          2,
+          512,
+          513,
+          2,
+          1
+        ],
+        [
+          2892,
+          2,
+          553,
+          554,
+          3,
+          1
+        ],
+        [
+          3015,
+          2,
+          572,
+          573,
+          2,
+          1
+        ],
+        [
+          3411,
+          2,
+          654,
+          655,
+          5,
+          2
+        ],
+        [
+          3484,
+          2,
+          675,
+          676,
+          2,
+          1
+        ],
+        [
+          3579,
+          2,
+          695,
+          696,
+          2,
+          1
+        ],
+        [
+          3979,
+          2,
+          769,
+          771,
+          3,
+          1
+        ],
+        [
+          4267,
+          2,
+          805,
+          806,
+          2,
+          1
+        ],
+        [
+          4666,
+          2,
+          885,
+          888,
+          5,
+          1
+        ],
+        [
+          4818,
+          2,
+          920,
+          927,
+          2,
+          1
+        ],
+        [
+          4820,
+          2,
+          921,
+          922,
+          2,
+          1
+        ],
+        [
+          4963,
+          2,
+          951,
+          952,
+          2,
+          1
+        ],
+        [
+          5992,
+          2,
+          1000,
+          1002,
+          6,
+          2
+        ],
+        [
+          6082,
+          2,
+          1040,
+          1042,
+          3,
+          2
+        ],
+        [
+          6186,
+          2,
+          1095,
+          1096,
+          2,
+          1
+        ],
+        [
+          6208,
+          2,
+          1102,
+          1104,
+          7,
+          3
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case6515_rte.m",
+      "git_blob": "796739a4ad478ee5cb450a2a979208373c561c14",
+      "family": "rte",
+      "source_sha256": "13719af32751f64cab5f859472271a75b820b61c0c19bf62e1bbd6473fa51685",
+      "buses": 6515,
+      "branches": 9037,
+      "topology_sha256": "f7b792b2327f60da7a8dd8861204a8a926c1a4aef56b59315e8fab5d0a6decc7",
+      "native_verified_regulated_buses": 727,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 233,
+          "one_online_only": 383,
+          "several_all_online": 71,
+          "mixed_online_first": 16,
+          "mixed_offline_first": 23
+        },
+        "ref": {
+          "no_rows": 1,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          137,
+          2,
+          34,
+          35,
+          2,
+          1
+        ],
+        [
+          636,
+          2,
+          129,
+          130,
+          2,
+          1
+        ],
+        [
+          710,
+          2,
+          152,
+          154,
+          4,
+          1
+        ],
+        [
+          765,
+          2,
+          169,
+          171,
+          2,
+          1
+        ],
+        [
+          766,
+          2,
+          170,
+          172,
+          2,
+          1
+        ],
+        [
+          1291,
+          2,
+          261,
+          263,
+          3,
+          1
+        ],
+        [
+          1330,
+          2,
+          273,
+          274,
+          2,
+          1
+        ],
+        [
+          1368,
+          2,
+          283,
+          284,
+          2,
+          1
+        ],
+        [
+          2247,
+          2,
+          427,
+          428,
+          2,
+          1
+        ],
+        [
+          2659,
+          2,
+          514,
+          515,
+          2,
+          1
+        ],
+        [
+          2899,
+          2,
+          555,
+          556,
+          3,
+          1
+        ],
+        [
+          3418,
+          2,
+          656,
+          657,
+          5,
+          2
+        ],
+        [
+          3491,
+          2,
+          677,
+          678,
+          2,
+          1
+        ],
+        [
+          3586,
+          2,
+          697,
+          698,
+          2,
+          1
+        ],
+        [
+          3987,
+          2,
+          771,
+          773,
+          3,
+          1
+        ],
+        [
+          4275,
+          2,
+          807,
+          808,
+          2,
+          1
+        ],
+        [
+          4674,
+          2,
+          887,
+          890,
+          5,
+          1
+        ],
+        [
+          4827,
+          2,
+          922,
+          933,
+          2,
+          1
+        ],
+        [
+          4973,
+          2,
+          957,
+          958,
+          2,
+          1
+        ],
+        [
+          6002,
+          2,
+          1006,
+          1008,
+          6,
+          2
+        ],
+        [
+          6092,
+          2,
+          1046,
+          1048,
+          3,
+          2
+        ],
+        [
+          6196,
+          2,
+          1101,
+          1102,
+          2,
+          1
+        ],
+        [
+          6218,
+          2,
+          1108,
+          1110,
+          7,
+          3
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case7336_epigrids.m",
+      "git_blob": "b60dfe9121a7bcef8c7056bb2ceba35d6913df1b",
+      "family": "epigrids",
+      "source_sha256": "d0a4b4ca5c438544f1e73fafc32331f388f73a7806a0835ff74b3102023075d5",
+      "buses": 7336,
+      "branches": 11521,
+      "topology_sha256": "c1c892091e11a3fa70d42c09d4f5e5673364f7a4314ca2a06d6fed140f5bee3b",
+      "native_verified_regulated_buses": 240,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 87,
+          "several_all_online": 151,
+          "mixed_online_first": 1,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case73_ieee_rts.m",
+      "git_blob": "5cec51f6e89c36b2f2de7949c8fb6702ce4fc275",
+      "family": "ieee_rts",
+      "source_sha256": "fe8f15a2391e2c92138b712d146b04c038f0727e8e9220e1c6065507ea12a22c",
+      "buses": 73,
+      "branches": 120,
+      "topology_sha256": "c9242286b6f7b84a9aff649d7016052884bdd6b42ff21f45f1ea317a27207a85",
+      "native_verified_regulated_buses": 33,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 12,
+          "several_all_online": 20,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case78484_epigrids.m",
+      "git_blob": "ff7302f9c9fb60e4a66fb42150171529930e5278",
+      "family": "epigrids",
+      "source_sha256": "b9d8f673e4e409747f67ccb9989a38609d8327f800e8d18caf3eb4575eb3a7f2",
+      "buses": 78484,
+      "branches": 126146,
+      "topology_sha256": "360bf71cf4d70c81355e8524f419d418831e7c61bcd1abeabdc2d052b63756b2",
+      "native_verified_regulated_buses": 2056,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 17,
+          "one_online_only": 582,
+          "several_all_online": 1429,
+          "mixed_online_first": 25,
+          "mixed_offline_first": 2
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          27919,
+          2,
+          2600,
+          2601,
+          5,
+          2
+        ],
+        [
+          40123,
+          2,
+          4310,
+          4315,
+          6,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case793_goc.m",
+      "git_blob": "2cb23ee95688438816a70421bf052ae39bd26754",
+      "family": "goc",
+      "source_sha256": "bd4eee7cdbc22f5ea1fdb2b5756a46c0d2b2e871a19df8b6169008435025992f",
+      "buses": 793,
+      "branches": 913,
+      "topology_sha256": "a7ee813ec7094ace13980d22d58c1aa09430174ead5a518ce61dc0fd50cd6609",
+      "native_verified_regulated_buses": 89,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 74,
+          "several_all_online": 3,
+          "mixed_online_first": 7,
+          "mixed_offline_first": 4
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [
+        [
+          151,
+          2,
+          40,
+          41,
+          3,
+          2
+        ],
+        [
+          224,
+          2,
+          57,
+          58,
+          3,
+          2
+        ],
+        [
+          236,
+          2,
+          61,
+          62,
+          2,
+          1
+        ],
+        [
+          579,
+          2,
+          150,
+          152,
+          3,
+          1
+        ]
+      ],
+      "positive": true,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case8387_pegase.m",
+      "git_blob": "d2c0113b19bb2ae8691f2e6f67123af6c9739d87",
+      "family": "pegase",
+      "source_sha256": "b49ec5bbde46dfd6c5b2b2abb8146326bcb5234dd7578945198f11e6a886ee06",
+      "buses": 8387,
+      "branches": 14561,
+      "topology_sha256": "49bc62ced49e3b9760fbe0c984a40a626074d1eb6012e02f624b3d09a047595b",
+      "native_verified_regulated_buses": 1865,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1864,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case89_pegase.m",
+      "git_blob": "e2ab4c36c5f1033ff5bf5842f31f0860751f115d",
+      "family": "pegase",
+      "source_sha256": "0c2ca484db566e587df8565141dbbf053c275e9246968391cc2f560fb4e995ca",
+      "buses": 89,
+      "branches": 210,
+      "topology_sha256": "aafef9bde881341f28e7a684480304916a5cddf94ac68bd99380f9d0e14bcb0a",
+      "native_verified_regulated_buses": 12,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 11,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case9241_pegase.m",
+      "git_blob": "061df83cb2fde3e28bf53d7cf1b662b748cc11e3",
+      "family": "pegase",
+      "source_sha256": "d55833986cc4e3e417cad93458f39810e1ed6a54aaa2a979200b0232f271474d",
+      "buses": 9241,
+      "branches": 16049,
+      "topology_sha256": "49022b047fa80d624d950736b2920d0b0faa473d0b268bf65720dd17c6dbf62a",
+      "native_verified_regulated_buses": 1445,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1444,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 1,
+          "several_all_online": 0,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    },
+    {
+      "path": "pglib_opf_case9591_goc.m",
+      "git_blob": "b774ee941b91872bb5a4a6ec7214d0c17ccd6e62",
+      "family": "goc",
+      "source_sha256": "ff834cb9cb70532c262860ddcca6c7f50d000cb44d7ed0998ba321b4077caac6",
+      "buses": 9591,
+      "branches": 15915,
+      "topology_sha256": "9fcfe45ee378f268d755601fa66fb2a9e7bdcc8517e00ec566723151153b8da0",
+      "native_verified_regulated_buses": 168,
+      "counts": {
+        "pv": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 79,
+          "several_all_online": 88,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        },
+        "ref": {
+          "no_rows": 0,
+          "all_offline": 0,
+          "one_online_only": 0,
+          "several_all_online": 1,
+          "mixed_online_first": 0,
+          "mixed_offline_first": 0
+        }
+      },
+      "exposed_buses": [],
+      "positive": false,
+      "outcome": "assessed"
+    }
+  ],
+  "summary": {
+    "sources": {
+      "total": 66,
+      "assessed": 66,
+      "positive": 26
+    },
+    "unique_source_contents": 66,
+    "unique_assessed_labeled_topologies": 65,
+    "positive_labeled_topologies": 26,
+    "repeated_labeled_topologies": {
+      "ca4ce9a723cd51270d04fe0d5ccc0cfb6e14f9c08d2464073e815b8c0c5a2811": [
+        {
+          "path": "pglib_opf_case30_as.m",
+          "positive": false
+        },
+        {
+          "path": "pglib_opf_case30_ieee.m",
+          "positive": false
+        }
+      ]
+    },
+    "native_verified_regulated_buses": 28374,
+    "counts": {
+      "pv": {
+        "no_rows": 3,
+        "all_offline": 1866,
+        "one_online_only": 20219,
+        "several_all_online": 5485,
+        "mixed_online_first": 371,
+        "mixed_offline_first": 364
+      },
+      "ref": {
+        "no_rows": 8,
+        "all_offline": 1,
+        "one_online_only": 31,
+        "several_all_online": 23,
+        "mixed_online_first": 2,
+        "mixed_offline_first": 1
+      }
+    },
+    "families": {
+      "activ": {
+        "total": 1,
+        "assessed": 1,
+        "positive": 0
+      },
+      "as": {
+        "total": 1,
+        "assessed": 1,
+        "positive": 0
+      },
+      "c": {
+        "total": 1,
+        "assessed": 1,
+        "positive": 0
+      },
+      "epigrids": {
+        "total": 5,
+        "assessed": 5,
+        "positive": 3
+      },
+      "epri": {
+        "total": 1,
+        "assessed": 1,
+        "positive": 0
+      },
+      "goc": {
+        "total": 19,
+        "assessed": 19,
+        "positive": 6
+      },
+      "ieee": {
+        "total": 5,
+        "assessed": 5,
+        "positive": 0
+      },
+      "ieee_dtc": {
+        "total": 1,
+        "assessed": 1,
+        "positive": 0
+      },
+      "ieee_rts": {
+        "total": 2,
+        "assessed": 2,
+        "positive": 0
+      },
+      "k": {
+        "total": 8,
+        "assessed": 8,
+        "positive": 7
+      },
+      "lmbd": {
+        "total": 1,
+        "assessed": 1,
+        "positive": 0
+      },
+      "pegase": {
+        "total": 6,
+        "assessed": 6,
+        "positive": 0
+      },
+      "pjm": {
+        "total": 1,
+        "assessed": 1,
+        "positive": 0
+      },
+      "pserc": {
+        "total": 1,
+        "assessed": 1,
+        "positive": 0
+      },
+      "rte": {
+        "total": 8,
+        "assessed": 8,
+        "positive": 7
+      },
+      "sdet": {
+        "total": 3,
+        "assessed": 3,
+        "positive": 3
+      },
+      "snem": {
+        "total": 2,
+        "assessed": 2,
+        "positive": 0
+      }
+    }
+  }
+}
