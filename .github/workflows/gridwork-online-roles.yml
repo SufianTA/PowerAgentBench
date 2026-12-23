@@ -49,9 +49,16 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM_REV"
-          if [ "$TEST_ARM" = patched ]; then git -C upstream apply "$GITHUB_WORKSPACE/$ROLE/online-representative.patch"; fi
+          if [ "$TEST_ARM" = patched ]; then
+            patch=online-representative.patch
+            if [ "$UPSTREAM_REV" = 083ea0e52924f018d11168805d699c5dccc77ceb ]; then patch=merge-online-representative.patch; fi
+            git -C upstream apply "$GITHUB_WORKSPACE/$ROLE/$patch"
+          fi
           python -m pip install ./upstream PYPOWER==5.1.19
           python -c 'import inspect,pathlib;from pandapower.converter.pypower.from_ppc import from_ppc; assert pathlib.Path(inspect.getfile(from_ppc)).read_bytes()==pathlib.Path("upstream/pandapower/converter/pypower/from_ppc.py").read_bytes()'
+      - name: Exercise the minimal upstream regression
+        if: matrix.arm == 'patched'
+        run: python "$ROLE/test_native_roles.py"
       - name: Solve native MATPOWER references and test unchanged case rows
         run: |
           set -euo pipefail

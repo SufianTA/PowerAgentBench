@@ -1,0 +1,61 @@
+--- a/pandapower/converter/pypower/from_ppc.py
++++ b/pandapower/converter/pypower/from_ppc.py
+@@ -159,11 +159,6 @@
+     # determine which gen should considered as ext_grid, gen or sgen
+     is_ext_grid, is_gen, is_sgen = _gen_to_which(ppc, bus_pos=bus_pos)
+ 
+-    # take VG of the last gen of each bus
+-    vg_bus_lookup = pd.DataFrame({"vg": ppc["gen"][:, VG], "bus": bus_pos})
+-    # vg_bus_lookup = vg_bus_lookup.drop_duplicates(subset=["bus"], keep="last").set_index("bus")["vg"]
+-    vg_bus_lookup = vg_bus_lookup.drop_duplicates(subset=["bus"]).set_index("bus")["vg"]
+-
+     gen_name = ppc.get("gen_name", np.array([None] * n_gen))
+ 
+     # create ext_grid
+@@ -173,7 +168,7 @@
+             create_ext_grid(
+                 net,
+                 bus=net.bus.index[bus_pos[i]],
+-                vm_pu=vg_bus_lookup.at[bus_pos[i]],
++                vm_pu=float(ppc["gen"][i, VG]),
+                 va_degree=ppc["bus"][bus_pos[i], VA],
+                 in_service=(ppc["gen"][i, GEN_STATUS] > 0).astype(bool),
+                 max_p_mw=ppc["gen"][i, PMAX],
+@@ -188,7 +183,7 @@
+     idx_gen = create_gens(
+         net,
+         buses=net.bus.index[bus_pos[is_gen]],
+-        vm_pu=vg_bus_lookup.loc[bus_pos[is_gen]].values,
++        vm_pu=ppc["gen"][is_gen, VG],
+         p_mw=ppc["gen"][is_gen, PG],
+         sn_mva=ppc["gen"][is_gen, MBASE],
+         in_service=(ppc["gen"][is_gen, GEN_STATUS] > 0),
+@@ -459,20 +454,14 @@
+ def _gen_to_which(ppc, bus_pos=None, flattened=True):
+     if bus_pos is None:
+         bus_pos = _get_bus_pos(ppc, ppc["gen"][:, GEN_BUS])
+-    bus_type_df = pd.DataFrame({"bus_type": ppc["bus"][bus_pos, BUS_TYPE], "bus": ppc["gen"][:, GEN_BUS]}).astype(
+-        np.int64
+-    )
+-    bus_type_df = pd.concat(
+-        [
+-            bus_type_df.loc[bus_type_df.bus_type == 3],
+-            bus_type_df.loc[bus_type_df.bus_type == 2],
+-            bus_type_df.loc[bus_type_df.bus_type == 1],
+-            bus_type_df.loc[bus_type_df.bus_type == 4],
+-        ]
+-    )
+-    is_ext_grid = ((bus_type_df["bus_type"] == 3) & ~bus_type_df.duplicated(subset=["bus"])).sort_index().values
+-    is_gen = ((bus_type_df["bus_type"] == 2) & ~bus_type_df.duplicated(subset=["bus"])).sort_index().values
+-    is_sgen = ~(is_ext_grid | is_gen) & bus_type_df["bus_type"].sort_index().isin([3, 2, 1]).values
++    # Prefer an in-service representative; preserve source order for ties and the returned masks.
++    generators = pd.DataFrame({"bus": ppc["gen"][:, GEN_BUS], "online": ppc["gen"][:, GEN_STATUS] > 0})
++    priority = generators.sort_values("online", ascending=False, kind="stable")
++    first = (~priority["bus"].duplicated()).sort_index().to_numpy()
++    bus_type = ppc["bus"][bus_pos, BUS_TYPE]
++    is_ext_grid = (bus_type == 3) & first
++    is_gen = (bus_type == 2) & first
++    is_sgen = ~(is_ext_grid | is_gen) & np.isin(bus_type, [1, 2, 3])
+     return is_ext_grid, is_gen, is_sgen
+ 
+ 
