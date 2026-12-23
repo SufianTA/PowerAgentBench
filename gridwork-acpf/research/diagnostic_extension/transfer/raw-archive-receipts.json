@@ -1,0 +1,79 @@
+[
+  {
+    "run": 51408507805,
+    "original_name": "states-case89pegase-100",
+    "original_zip_id": 17695655790,
+    "original_zip_sha256": "146002c9ddf569b2be3356848d6414dcd284139c6b69b10301c6ae3102b0dab3",
+    "archive_in_bundle": "states-case89pegase-100.zip"
+  },
+  {
+    "run": 51408507805,
+    "original_name": "states-case89pegase-102",
+    "original_zip_id": 17694796640,
+    "original_zip_sha256": "026bd6af4e80fcf7561de7d96fbf21d27042b0d47ed864594ac64013547a7ede",
+    "archive_in_bundle": "states-case89pegase-102.zip"
+  },
+  {
+    "run": 51408507805,
+    "original_name": "states-case89pegase-98",
+    "original_zip_id": 17694213104,
+    "original_zip_sha256": "affb3d0486b2ac7a67aefc6b526be130962d0460f33afc89aacb0b9ba7a3652a",
+    "archive_in_bundle": "states-case89pegase-98.zip"
+  },
+  {
+    "run": 51408507805,
+    "original_name": "states-case2848rte-100",
+    "original_zip_id": 17694069574,
+    "original_zip_sha256": "f1900c0904185144b3d715b8a7fa7474a25e7d043ef95175cc51968722badaac",
+    "archive_in_bundle": "states-case2848rte-100.zip"
+  },
+  {
+    "run": 51408507805,
+    "original_name": "states-case2848rte-98",
+    "original_zip_id": 17693832645,
+    "original_zip_sha256": "03a2322d9b918ddca93f62dacd21f2cd9ea6232302eea9d881f040e09f297c82",
+    "archive_in_bundle": "states-case2848rte-98.zip"
+  },
+  {
+    "run": 51408507805,
+    "original_name": "states-case2848rte-102",
+    "original_zip_id": 17693259196,
+    "original_zip_sha256": "24da6580e4b25ddcf91215414951b3fa146eaf70c1cb5d24e5cbd17552172dde",
+    "archive_in_bundle": "states-case2848rte-102.zip"
+  },
+  {
+    "run": 51411140830,
+    "original_name": "replay-native-states",
+    "original_zip_id": 17695377123,
+    "original_zip_sha256": "06a6eb58d59c3985f9c992a2c6c6cdb2e57d2d97b5a14593ef874656b5289b66",
+    "archive_in_bundle": "states-case2848rte-100.zip"
+  },
+  {
+    "run": 51410184149,
+    "original_name": "states-case2746wop-102",
+    "original_zip_id": 17696605581,
+    "original_zip_sha256": "9f9727d1303b471bf521f0564085313488d8b150c63f676c926189952064af25",
+    "archive_in_bundle": "states-case2746wop-102.zip"
+  },
+  {
+    "run": 51410184149,
+    "original_name": "states-case2746wop-100",
+    "original_zip_id": 17695857834,
+    "original_zip_sha256": "86c70d80365b76e4848e7a655ea56264f600f923e9c15a3ae199403e7429fecc",
+    "archive_in_bundle": "states-case2746wop-100.zip"
+  },
+  {
+    "run": 51410184149,
+    "original_name": "states-case2746wop-98",
+    "original_zip_id": 17695431833,
+    "original_zip_sha256": "0f0a80a3c97e3ebaec2e58f550d70ea0f6170f55b682b521147b433fc8623daa",
+    "archive_in_bundle": "states-case2746wop-98.zip"
+  },
+  {
+    "run": 51411049988,
+    "original_name": "polish-control-states",
+    "original_zip_id": 17696093295,
+    "original_zip_sha256": "e78547533b982507ebd669767b62fbd8f389a7539d86e701fa8989c1b4906b0f",
+    "archive_in_bundle": "polish-control-states.zip"
+  }
+]
