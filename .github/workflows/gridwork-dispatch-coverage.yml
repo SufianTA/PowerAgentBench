@@ -1,0 +1,64 @@
+name: Public source fixed-dispatch active-power screen
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/continued/dispatch_screen/screen.py'
+      - 'gridwork-acpf/research/continued/dispatch_screen/test_screen.py'
+      - 'gridwork-acpf/research/continued/dispatch_screen/native_source.m'
+      - 'gridwork-acpf/research/continued/dispatch_screen/study.py'
+      - '.github/workflows/gridwork-dispatch-coverage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-crosscheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      STUDY: gridwork-acpf/research/continued/dispatch_screen
+      ROSTER: gridwork-acpf/research/continued/census/roster.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: power-grid-lib/pglib-opf
+          ref: dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3
+          path: pglib
+      - name: Exercise assumptions and the documented case command
+        run: |
+          set -euo pipefail
+          test "$(git -C pglib rev-parse HEAD)" = "dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3"
+          python -m unittest discover -s "$STUDY" -v
+          python "$STUDY/screen.py" pglib/pglib_opf_case73_ieee_rts.m > case73.json
+      - name: Compare the original input readings on all registered files
+        run: |
+          set -euo pipefail
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave >/tmp/apt-octave.log
+          fi
+          export PGLIB_DIR="$PWD/pglib" NATIVE_REPORT="$PWD/native-source.json"
+          octave-cli --quiet "$STUDY/native_source.m"
+          python "$STUDY/study.py" "$ROSTER" "$NATIVE_REPORT" pglib "gridwork-acpf/research/continued/natural_pv" dispatch.json
+          python - <<'PY'
+          import pathlib,base64,lzma,json
+          checks=json.loads(pathlib.Path('dispatch.json').read_bytes())
+          for k in ('signed_demand_mw','reference_units','all_reference_flexible','first_reference_flexible'):
+              assert json.loads(pathlib.Path('case73.json').read_bytes())[k]==checks['cases']['pglib_opf_case73_ieee_rts.m'][k]
+          for k in ("dispatch","native-source"):
+              blob=lzma.compress(pathlib.Path(k+".json").read_bytes(),preset=9)
+              pathlib.Path(k+".json.xz").write_bytes(blob)
+              data=base64.b64encode(blob).decode()
+              for i in range(0,len(data),2500):
+                  print("PANEL_DATA",k,i,data[i:i+2500])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dispatch-coverage-sources
+          path: |
+            dispatch.json
+            native-source.json
+            case73.json
+            dispatch.json.xz
+            native-source.json.xz
