@@ -1,0 +1,1776 @@
+{
+  "schema": "adapter-explanation-trial/v1",
+  "product_version": "1.1.0",
+  "input_sha256": "b23678415310a94e231e11ff80d6bd7967164f72d7222b11ccd6c2281860db29",
+  "python": "3.12.10",
+  "rows": [
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:311",
+        "quantity": "scheduled_Qg",
+        "unit": "MVAr",
+        "expected": 0,
+        "observed": 63.667739971795434,
+        "absolute_residual": 63.667739971795434,
+        "threshold": 0.00015,
+        "normalized_residual": 0.42445159981196956
+      },
+      "original_reason": "scheduled_injections_pu, reported_terminal_powers_pu",
+      "reference_decision": "inconsistent",
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "reference_unavailable",
+      "reason": "The reference does not pass the same source and profile checks",
+      "id": "L01",
+      "elapsed_ns": 1400600,
+      "input_sha256": "17a96ec0988f3e2fb1145f709b2a5d3dad08e6c0ee10a60775613eb105d7247c"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "branch:4:from",
+        "quantity": "terminal_Q",
+        "unit": "MVAr",
+        "expected": -6.834444813976034,
+        "observed": -1.0344448089,
+        "absolute_residual": 5.800000005076034,
+        "threshold": 5.9999999999999995e-05,
+        "normalized_residual": 0.09666666675126723,
+        "source_buses": [
+          124,
+          950
+        ]
+      },
+      "original_reason": "reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "29ce10bae6c540fdef6977cb94b7b64cb83f399a027619495167863a68ea0eba",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "branch_from_mva": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "branch:4:from",
+              "quantity": "q_mvar",
+              "unit": "MVAr",
+              "candidate": -1.0344448089,
+              "reference": -6.8344448089,
+              "normalized_difference": 0.09666666666666666
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L02",
+      "elapsed_ns": 2756800,
+      "input_sha256": "782dfe507b11dc586fdac40c5e741d8505ad5ca35b1cb47b79d7774ba7e38177"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "accepted",
+      "primary_witness": null,
+      "original_reason": null,
+      "reference_decision": null,
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "already_accepted",
+      "reason": "The original state satisfies the checks; no restoration is indicated",
+      "id": "L03",
+      "elapsed_ns": 736100,
+      "input_sha256": "cab41df8e7ec05924986d9a59a7337f5a6032e930043f7c90fac1819c54d71db"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "indeterminate",
+      "primary_witness": null,
+      "original_reason": "Active MATPOWER dcline at row 1 needs DC converter terminal accounting",
+      "reference_decision": null,
+      "case_sha256": "617eb5b5808906ce34274c6d90357871336fbb95193b2fdc8b85f589f77c602d",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "candidate_indeterminate",
+      "reason": "The source checker cannot grade the original state",
+      "id": "L04",
+      "elapsed_ns": 126400,
+      "input_sha256": "6d256b3599cbba483d10687bbd058cd75531f7434b5c09ca42ae377435da351e"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:35",
+        "quantity": "reported_Pg",
+        "unit": "MW",
+        "expected": 56.532776828586954,
+        "observed": 67.0450281426,
+        "absolute_residual": 10.51225131401305,
+        "threshold": 9.6e-05,
+        "normalized_residual": 0.1095026178543026
+      },
+      "original_reason": "scheduled_injections_pu, reported_generation_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "94422d8288a7efa5af2693e6518cd0dfa46267dfeff4f6d8bdb714190d9c00c6",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 2,
+      "families": {
+        "branch_to_mva": 1,
+        "va_deg": 1
+      },
+      "restoration_evaluations": 3,
+      "minimum_cardinality": 2,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:99",
+              "quantity": "va_deg",
+              "unit": "deg",
+              "candidate": -1.7620334774,
+              "reference": -3.2620334774,
+              "normalized_difference": 0.026179938779914945
+            },
+            {
+              "location": "branch:1:to",
+              "quantity": "q_mvar",
+              "unit": "MVAr",
+              "candidate": -41.05,
+              "reference": -34.65,
+              "normalized_difference": 0.06666666666666665
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "joint_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L05",
+      "elapsed_ns": 1169900,
+      "input_sha256": "f08e2c3b7aed891681e6c9790576a1d0c2ae223859dcf2c4300b6dc881ee1364"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "branch:2:to",
+        "quantity": "terminal_P",
+        "unit": "MW",
+        "expected": 5.75399703981711,
+        "observed": -0.9460029542,
+        "absolute_residual": 6.6999999940171096,
+        "threshold": 7.999999999999999e-05,
+        "normalized_residual": 0.08374999992521387,
+        "source_buses": [
+          178,
+          23
+        ]
+      },
+      "original_reason": "reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "ccfc38995854952fd4fbc5019ba70bd710aa01eefc16c32b58f0fff1e4de0f29",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "branch_to_mva": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "branch:2:to",
+              "quantity": "p_mw",
+              "unit": "MW",
+              "candidate": -0.9460029542,
+              "reference": 5.7539970458,
+              "normalized_difference": 0.08375
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L06",
+      "elapsed_ns": 945800,
+      "input_sha256": "350e0952bfe7520b0324786f27567b96d7125f174d2f665726f4afcb86200778"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "branch:3:from",
+        "quantity": "terminal_Q",
+        "unit": "MVAr",
+        "expected": 8.670542320330977,
+        "observed": 15.3705423563,
+        "absolute_residual": 6.700000035969023,
+        "threshold": 0.00015,
+        "normalized_residual": 0.04466666690646015,
+        "source_buses": [
+          92,
+          44
+        ]
+      },
+      "original_reason": "reported_terminal_powers_pu",
+      "reference_decision": null,
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "reference_unavailable",
+      "reason": "The supplied reference lacks a matching source-case digest",
+      "id": "L07",
+      "elapsed_ns": 614600,
+      "input_sha256": "11bd1ae5646a700ee5831e89705ba489f2669deadcc8c078c1b5e227a2274266"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:67",
+        "quantity": "scheduled_Pg",
+        "unit": "MW",
+        "expected": 0,
+        "observed": 15.331153088155427,
+        "absolute_residual": 15.331153088155427,
+        "threshold": 5.9999999999999995e-05,
+        "normalized_residual": 0.25551921813592376
+      },
+      "original_reason": "scheduled_injections_pu, reported_generation_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "29ce10bae6c540fdef6977cb94b7b64cb83f399a027619495167863a68ea0eba",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 3,
+      "families": {
+        "branch_from_mva": 1,
+        "generation_by_bus_mva": 1,
+        "va_deg": 1
+      },
+      "restoration_evaluations": 6,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "no_restoration",
+      "reason": "No one- or two-field reference substitution restored admission",
+      "id": "L08",
+      "elapsed_ns": 5885700,
+      "input_sha256": "d01173bb0dadf2358754bd91228483109a10352a86a1971aed333181b7c347e6"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "branch:2:to",
+        "quantity": "terminal_P",
+        "unit": "MW",
+        "expected": -23.891932458025227,
+        "observed": -20.4919324578,
+        "absolute_residual": 3.4000000002252264,
+        "threshold": 9.6e-05,
+        "normalized_residual": 0.035416666669012775,
+        "source_buses": [
+          35,
+          99
+        ]
+      },
+      "original_reason": "reported_terminal_powers_pu",
+      "reference_decision": "indeterminate",
+      "case_sha256": "94422d8288a7efa5af2693e6518cd0dfa46267dfeff4f6d8bdb714190d9c00c6",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "reference_unavailable",
+      "reason": "The reference does not pass the same source and profile checks",
+      "id": "L09",
+      "elapsed_ns": 570400,
+      "input_sha256": "619234cc315226fda9b3161020a5fd27d92dd24eadfbdc603db5a5d8e5d0343f"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "branch:3:to",
+        "quantity": "terminal_Q",
+        "unit": "MVAr",
+        "expected": -10.210812699695127,
+        "observed": -19.0108127347,
+        "absolute_residual": 8.800000035004873,
+        "threshold": 0.00015,
+        "normalized_residual": 0.058666666900032485,
+        "source_buses": [
+          92,
+          44
+        ]
+      },
+      "original_reason": "reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "branch_to_mva": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "branch:3:to",
+              "quantity": "q_mvar",
+              "unit": "MVAr",
+              "candidate": -19.0108127347,
+              "reference": -10.2108127347,
+              "normalized_difference": 0.05866666666666667
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L10",
+      "elapsed_ns": 2000400,
+      "input_sha256": "256811a920294a7d2b4a3187a8c9bfd16e359127d24f2d36beb8374f80299fd7"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:35",
+        "quantity": "reported_Pg",
+        "unit": "MW",
+        "expected": 71.72705104005226,
+        "observed": 67.0450281426,
+        "absolute_residual": 4.682022897452256,
+        "threshold": 9.6e-05,
+        "normalized_residual": 0.048771071848461
+      },
+      "original_reason": "scheduled_injections_pu, reported_generation_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "94422d8288a7efa5af2693e6518cd0dfa46267dfeff4f6d8bdb714190d9c00c6",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "va_deg": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:873",
+              "quantity": "va_deg",
+              "unit": "deg",
+              "candidate": -10.2806591505,
+              "reference": -8.8806591505,
+              "normalized_difference": 0.02443460952792062
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L11",
+      "elapsed_ns": 846600,
+      "input_sha256": "226788dd2efdbf56097e74bc74a53ca1c8241fd373f58c0840dcea2065a02784"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:67",
+        "quantity": "scheduled_Qg",
+        "unit": "MVAr",
+        "expected": 0,
+        "observed": 10.489334118886452,
+        "absolute_residual": 10.489334118886452,
+        "threshold": 5.9999999999999995e-05,
+        "normalized_residual": 0.1748222353147742
+      },
+      "original_reason": "scheduled_injections_pu, reported_generation_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "29ce10bae6c540fdef6977cb94b7b64cb83f399a027619495167863a68ea0eba",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "vm_pu": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:67",
+              "quantity": "vm_pu",
+              "unit": "pu",
+              "candidate": 1.0250710735,
+              "reference": 1.0130710735,
+              "normalized_difference": 0.01200000000000001
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L12",
+      "elapsed_ns": 1760200,
+      "input_sha256": "48442aba2620a60f2abd50adbd90dcd153a897e875da8c017ab2c1dc8c01718d"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "branch:1:from",
+        "quantity": "terminal_Q",
+        "unit": "MVAr",
+        "expected": 7.446859210899327,
+        "observed": 0.1468591719,
+        "absolute_residual": 7.300000038999327,
+        "threshold": 7.999999999999999e-05,
+        "normalized_residual": 0.09125000048749159,
+        "source_buses": [
+          804,
+          23
+        ]
+      },
+      "original_reason": "reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "ccfc38995854952fd4fbc5019ba70bd710aa01eefc16c32b58f0fff1e4de0f29",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "branch_from_mva": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "branch:1:from",
+              "quantity": "q_mvar",
+              "unit": "MVAr",
+              "candidate": 0.1468591719,
+              "reference": 7.4468591719,
+              "normalized_difference": 0.09125
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L13",
+      "elapsed_ns": 1525600,
+      "input_sha256": "ffcdbb27ef59dc832afd38b4823851099ee6a131a879518fbc84044fddb994a7"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "indeterminate",
+      "primary_witness": null,
+      "original_reason": "Duplicate, missing, or extra solution bus ID",
+      "reference_decision": null,
+      "case_sha256": "29ce10bae6c540fdef6977cb94b7b64cb83f399a027619495167863a68ea0eba",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "candidate_indeterminate",
+      "reason": "The source checker cannot grade the original state",
+      "id": "L14",
+      "elapsed_ns": 408500,
+      "input_sha256": "be9c4df06d983cf1347f13a80eced9ead8aa5137cd4ce12084f444ef1b30740d"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:92",
+        "quantity": "reported_Pg",
+        "unit": "MW",
+        "expected": 57.50982896132736,
+        "observed": 62.5098289706,
+        "absolute_residual": 5.0000000092726395,
+        "threshold": 0.00015,
+        "normalized_residual": 0.03333333339515093
+      },
+      "original_reason": "reported_generation_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 2,
+      "families": {
+        "generation_by_bus_mva": 2
+      },
+      "restoration_evaluations": 3,
+      "minimum_cardinality": 2,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:92",
+              "quantity": "p_mw",
+              "unit": "MW",
+              "candidate": 62.5098289706,
+              "reference": 57.5098289706,
+              "normalized_difference": 0.03333333333333333
+            },
+            {
+              "location": "bus:92",
+              "quantity": "q_mvar",
+              "unit": "MVAr",
+              "candidate": 7.8626029175,
+              "reference": 3.8626029175,
+              "normalized_difference": 0.02666666666666667
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "joint_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L15",
+      "elapsed_ns": 3435800,
+      "input_sha256": "9a05b552a9f72826974bd549b47ad8783208d75eac0a6a433fd9b996e9865fde"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "branch:2:from",
+        "quantity": "terminal_Q",
+        "unit": "MVAr",
+        "expected": -8.229476133751689,
+        "observed": -1.2294761647,
+        "absolute_residual": 6.9999999690516885,
+        "threshold": 7.999999999999999e-05,
+        "normalized_residual": 0.08749999961314611,
+        "source_buses": [
+          178,
+          23
+        ]
+      },
+      "original_reason": "reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "ccfc38995854952fd4fbc5019ba70bd710aa01eefc16c32b58f0fff1e4de0f29",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 2,
+      "families": {
+        "branch_from_mva": 1,
+        "branch_to_mva": 1
+      },
+      "restoration_evaluations": 3,
+      "minimum_cardinality": 2,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "branch:2:from",
+              "quantity": "q_mvar",
+              "unit": "MVAr",
+              "candidate": -1.2294761647,
+              "reference": -8.2294761647,
+              "normalized_difference": 0.0875
+            },
+            {
+              "location": "branch:2:to",
+              "quantity": "q_mvar",
+              "unit": "MVAr",
+              "candidate": 1.2811318305,
+              "reference": 7.4811318305,
+              "normalized_difference": 0.0775
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "joint_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L16",
+      "elapsed_ns": 2416300,
+      "input_sha256": "dde598ab9222dd905dcb7f0126ce401a89e442686af21d157016c514a61c99b2"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:124",
+        "quantity": "scheduled_Pg",
+        "unit": "MW",
+        "expected": 0,
+        "observed": 10.453077378408796,
+        "absolute_residual": 10.453077378408796,
+        "threshold": 5.9999999999999995e-05,
+        "normalized_residual": 0.17421795630681328
+      },
+      "original_reason": "scheduled_injections_pu, reported_generation_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "29ce10bae6c540fdef6977cb94b7b64cb83f399a027619495167863a68ea0eba",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "va_deg": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:124",
+              "quantity": "va_deg",
+              "unit": "deg",
+              "candidate": -2.5447919125,
+              "reference": -3.4347919125,
+              "normalized_difference": 0.015533430342749534
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L17",
+      "elapsed_ns": 2517100,
+      "input_sha256": "8e62db58eaa56c2a2ded0c6ebdce0d627e2e861a7707ee3f28a18697bfef0133"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "accepted",
+      "primary_witness": null,
+      "original_reason": null,
+      "reference_decision": null,
+      "case_sha256": "29ce10bae6c540fdef6977cb94b7b64cb83f399a027619495167863a68ea0eba",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "already_accepted",
+      "reason": "The original state satisfies the checks; no restoration is indicated",
+      "id": "L18",
+      "elapsed_ns": 635500,
+      "input_sha256": "a8a8dfea3c87783734c8ddd7b0438cdc8dd47c71689d64b1205039dc5aecc093"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:23",
+        "quantity": "scheduled_Qg",
+        "unit": "MVAr",
+        "expected": 0,
+        "observed": -7.366044440093365,
+        "absolute_residual": 7.366044440093365,
+        "threshold": 7.999999999999999e-05,
+        "normalized_residual": 0.09207555550116706
+      },
+      "original_reason": "scheduled_injections_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "ccfc38995854952fd4fbc5019ba70bd710aa01eefc16c32b58f0fff1e4de0f29",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "vm_pu": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:178",
+              "quantity": "vm_pu",
+              "unit": "pu",
+              "candidate": 1.008040867,
+              "reference": 0.991040867,
+              "normalized_difference": 0.017000000000000015
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L19",
+      "elapsed_ns": 1292600,
+      "input_sha256": "9b69bb2661d84aa4e42fa6d2b8daf8f5f764ee781d9689e2d27853f4e0a6880d"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:44",
+        "quantity": "scheduled_Pg",
+        "unit": "MW",
+        "expected": 0,
+        "observed": 88.10478447751741,
+        "absolute_residual": 88.10478447751741,
+        "threshold": 0.00015,
+        "normalized_residual": 0.5873652298501161
+      },
+      "original_reason": "scheduled_injections_pu, reported_generation_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 3,
+      "families": {
+        "branch_to_mva": 1,
+        "va_deg": 1,
+        "vm_pu": 1
+      },
+      "restoration_evaluations": 6,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "no_restoration",
+      "reason": "No one- or two-field reference substitution restored admission",
+      "id": "L20",
+      "elapsed_ns": 4000400,
+      "input_sha256": "1c33c2a45a181e912e912095a475ae96797b906404ba35bcab22924c265c5c1d"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:15",
+        "quantity": "reported_Qg",
+        "unit": "MVAr",
+        "expected": 6.466838946082413,
+        "observed": -1.8331611874,
+        "absolute_residual": 8.300000133482413,
+        "threshold": 0.00015,
+        "normalized_residual": 0.05533333422321609
+      },
+      "original_reason": "reported_generation_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "generation_by_bus_mva": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:15",
+              "quantity": "q_mvar",
+              "unit": "MVAr",
+              "candidate": -1.8331611874,
+              "reference": 6.4668388126,
+              "normalized_difference": 0.05533333333333334
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L21",
+      "elapsed_ns": 1465500,
+      "input_sha256": "128098385ec2195a48d3771e90e39eccf3f836988f346427d78df9b1f6384af8"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:804",
+        "quantity": "reported_Qg",
+        "unit": "MVAr",
+        "expected": 11.446859210899326,
+        "observed": 19.6468591719,
+        "absolute_residual": 8.199999961000675,
+        "threshold": 7.999999999999999e-05,
+        "normalized_residual": 0.10249999951250843
+      },
+      "original_reason": "reported_generation_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "ccfc38995854952fd4fbc5019ba70bd710aa01eefc16c32b58f0fff1e4de0f29",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "generation_by_bus_mva": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:804",
+              "quantity": "q_mvar",
+              "unit": "MVAr",
+              "candidate": 19.6468591719,
+              "reference": 11.4468591719,
+              "normalized_difference": 0.10250000000000001
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L22",
+      "elapsed_ns": 870600,
+      "input_sha256": "1c3b4c83d69a35c88e83e73428222911cc247861d23bb6971d76be9187ce443d"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:950",
+        "quantity": "reported_Qg",
+        "unit": "MVAr",
+        "expected": 6.593302763300385,
+        "observed": 12.843302755,
+        "absolute_residual": 6.249999991699615,
+        "threshold": 5.9999999999999995e-05,
+        "normalized_residual": 0.10416666652832691
+      },
+      "original_reason": "reported_generation_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "29ce10bae6c540fdef6977cb94b7b64cb83f399a027619495167863a68ea0eba",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "generation_by_bus_mva": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:950",
+              "quantity": "q_mvar",
+              "unit": "MVAr",
+              "candidate": 12.843302755,
+              "reference": 6.593302755,
+              "normalized_difference": 0.10416666666666667
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L23",
+      "elapsed_ns": 1285800,
+      "input_sha256": "d123bbd28f0271c6e81744da86339a0dd26a16fb5b1ef8504ba4fdff554d792a"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "indeterminate",
+      "primary_witness": null,
+      "original_reason": "Incomplete branch_to_mva",
+      "reference_decision": null,
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "candidate_indeterminate",
+      "reason": "The source checker cannot grade the original state",
+      "id": "L24",
+      "elapsed_ns": 355000,
+      "input_sha256": "89da9d11bfb6b6fec502a28bacf5ef349a05fd7604cae2c81be8bed091213efb"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:23",
+        "quantity": "scheduled_Pg",
+        "unit": "MW",
+        "expected": 0,
+        "observed": -9.521441812884607,
+        "absolute_residual": 9.521441812884607,
+        "threshold": 7.999999999999999e-05,
+        "normalized_residual": 0.11901802266105758
+      },
+      "original_reason": "scheduled_injections_pu, reported_terminal_powers_pu",
+      "reference_decision": null,
+      "case_sha256": "ccfc38995854952fd4fbc5019ba70bd710aa01eefc16c32b58f0fff1e4de0f29",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "reference_unavailable",
+      "reason": "A supplied reference state is required",
+      "id": "L25",
+      "elapsed_ns": 492800,
+      "input_sha256": "a66c9fdbeb958652c22b46e0536effa2493f36a964d7c1f78169877fe4fe6c19"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:92",
+        "quantity": "reported_Pg",
+        "unit": "MW",
+        "expected": 57.50982896132736,
+        "observed": 66.9098289706,
+        "absolute_residual": 9.400000009272645,
+        "threshold": 0.00015,
+        "normalized_residual": 0.0626666667284843
+      },
+      "original_reason": "reported_generation_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "generation_by_bus_mva": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:92",
+              "quantity": "p_mw",
+              "unit": "MW",
+              "candidate": 66.9098289706,
+              "reference": 57.5098289706,
+              "normalized_difference": 0.0626666666666667
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L26",
+      "elapsed_ns": 2186500,
+      "input_sha256": "688049df2fbac9c5a83bf8c2fd6221508968b3c9fe5ae39240997c28661fb53d"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:411",
+        "quantity": "reported_Qg",
+        "unit": "MVAr",
+        "expected": 11.082003131981285,
+        "observed": 3.0820031223,
+        "absolute_residual": 8.000000009681285,
+        "threshold": 5.9999999999999995e-05,
+        "normalized_residual": 0.1333333334946881
+      },
+      "original_reason": "reported_generation_pu",
+      "reference_decision": null,
+      "case_sha256": "29ce10bae6c540fdef6977cb94b7b64cb83f399a027619495167863a68ea0eba",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "reference_unavailable",
+      "reason": "The supplied reference lacks a matching source-case digest",
+      "id": "L27",
+      "elapsed_ns": 692000,
+      "input_sha256": "3535286c42fbad73c5bae38e7851fd124c4f0b44dbca9e9486e2e64c26a70c00"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "branch:8:from",
+        "quantity": "terminal_P",
+        "unit": "MW",
+        "expected": 0.0,
+        "observed": 4.2,
+        "absolute_residual": 4.2,
+        "threshold": 0.00015,
+        "normalized_residual": 0.028,
+        "source_buses": [
+          92,
+          311
+        ]
+      },
+      "original_reason": "reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "branch_from_mva": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "branch:8:from",
+              "quantity": "p_mw",
+              "unit": "MW",
+              "candidate": 4.2,
+              "reference": 0.0,
+              "normalized_difference": 0.028
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L28",
+      "elapsed_ns": 2259000,
+      "input_sha256": "0b60204664077e43f3873f72188dff2a0d25ee803e99bf333a141ae33e64a2cc"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:35",
+        "quantity": "reported_Qg",
+        "unit": "MVAr",
+        "expected": 208.51782364898247,
+        "observed": 64.5178236398,
+        "absolute_residual": 144.0000000091825,
+        "threshold": 9.6e-05,
+        "normalized_residual": 1.5000000000956508
+      },
+      "original_reason": "reported_generation_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "94422d8288a7efa5af2693e6518cd0dfa46267dfeff4f6d8bdb714190d9c00c6",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 2,
+      "families": {
+        "va_deg": 1,
+        "vm_pu": 1
+      },
+      "restoration_evaluations": 3,
+      "minimum_cardinality": 2,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:873",
+              "quantity": "vm_pu",
+              "unit": "pu",
+              "candidate": 0.2358495283,
+              "reference": 0.809706737,
+              "normalized_difference": 0.5738572087
+            },
+            {
+              "location": "bus:873",
+              "quantity": "va_deg",
+              "unit": "deg",
+              "candidate": -32.0053832081,
+              "reference": -8.8806591505,
+              "normalized_difference": 0.4036025734202628
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "joint_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L29",
+      "elapsed_ns": 1949000,
+      "input_sha256": "9b869b69b92a5e9021e290d07de2d9c18ba86013f8430fd8a92e1ed42a46f724"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:23",
+        "quantity": "scheduled_Pg",
+        "unit": "MW",
+        "expected": 0,
+        "observed": 70.63562742830499,
+        "absolute_residual": 70.63562742830499,
+        "threshold": 7.999999999999999e-05,
+        "normalized_residual": 0.8829453428538123
+      },
+      "original_reason": "scheduled_injections_pu, reported_generation_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "ccfc38995854952fd4fbc5019ba70bd710aa01eefc16c32b58f0fff1e4de0f29",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "va_deg": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:23",
+              "quantity": "va_deg",
+              "unit": "deg",
+              "candidate": 3.6766485418,
+              "reference": 1.0766485418,
+              "normalized_difference": 0.04537856055185257
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L30",
+      "elapsed_ns": 1658200,
+      "input_sha256": "7b841aa90e6c09b9d71182a0c719129854b4038d9edb779c311e954670ab87e9"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "accepted",
+      "primary_witness": null,
+      "original_reason": null,
+      "reference_decision": null,
+      "case_sha256": "ccfc38995854952fd4fbc5019ba70bd710aa01eefc16c32b58f0fff1e4de0f29",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "already_accepted",
+      "reason": "The original state satisfies the checks; no restoration is indicated",
+      "id": "L31",
+      "elapsed_ns": 255100,
+      "input_sha256": "c1173f1a509d7144678045c1289d82f3f1b4a3269e521869dca51f88c62e8b11"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:67",
+        "quantity": "scheduled_Pg",
+        "unit": "MW",
+        "expected": 0,
+        "observed": -9.739998258996208,
+        "absolute_residual": 9.739998258996208,
+        "threshold": 5.9999999999999995e-05,
+        "normalized_residual": 0.16233330431660345
+      },
+      "original_reason": "scheduled_injections_pu, reported_terminal_powers_pu",
+      "reference_decision": "indeterminate",
+      "case_sha256": "29ce10bae6c540fdef6977cb94b7b64cb83f399a027619495167863a68ea0eba",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "reference_unavailable",
+      "reason": "The reference does not pass the same source and profile checks",
+      "id": "L32",
+      "elapsed_ns": 477700,
+      "input_sha256": "96aaf19bc4da0031d12655ad1c8c99586f2cc1da700262047e438856a30fbfde"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "accepted",
+      "primary_witness": null,
+      "original_reason": null,
+      "reference_decision": null,
+      "case_sha256": "94422d8288a7efa5af2693e6518cd0dfa46267dfeff4f6d8bdb714190d9c00c6",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "already_accepted",
+      "reason": "The original state satisfies the checks; no restoration is indicated",
+      "id": "L33",
+      "elapsed_ns": 202300,
+      "input_sha256": "97b4ab010e9eb0c7f118b044e94774906ff82363ab818f27cbc6cb9d8e258fb8"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "accepted",
+      "primary_witness": null,
+      "original_reason": null,
+      "reference_decision": null,
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "already_accepted",
+      "reason": "The original state satisfies the checks; no restoration is indicated",
+      "id": "L34",
+      "elapsed_ns": 411400,
+      "input_sha256": "7537631358ba769fbccc123182997076347645a2a588688ed02ad61f464c7e3f"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "branch:3:from",
+        "quantity": "terminal_Q",
+        "unit": "MVAr",
+        "expected": 24.5916861033336,
+        "observed": 15.3848262462,
+        "absolute_residual": 9.206859857133601,
+        "threshold": 7.999999999999999e-05,
+        "normalized_residual": 0.11508574821417002,
+        "source_buses": [
+          23,
+          62
+        ]
+      },
+      "original_reason": "scheduled_injections_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "ccfc38995854952fd4fbc5019ba70bd710aa01eefc16c32b58f0fff1e4de0f29",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 2,
+      "families": {
+        "va_deg": 1,
+        "vm_pu": 1
+      },
+      "restoration_evaluations": 3,
+      "minimum_cardinality": 2,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:62",
+              "quantity": "vm_pu",
+              "unit": "pu",
+              "candidate": 0.960041495,
+              "reference": 0.976041495,
+              "normalized_difference": 0.016000000000000014
+            },
+            {
+              "location": "bus:62",
+              "quantity": "va_deg",
+              "unit": "deg",
+              "candidate": 0.6216727456,
+              "reference": -0.5283272544,
+              "normalized_difference": 0.020071286397934786
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "joint_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L35",
+      "elapsed_ns": 1360800,
+      "input_sha256": "cf4db67375950b560dbb799dbf5bc7e668dda08f99fd915608cf9c603d92a67b"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "branch:2:to",
+        "quantity": "terminal_P",
+        "unit": "MW",
+        "expected": -23.891932458025227,
+        "observed": -26.6919324578,
+        "absolute_residual": 2.799999999774773,
+        "threshold": 9.6e-05,
+        "normalized_residual": 0.02916666666432055,
+        "source_buses": [
+          35,
+          99
+        ]
+      },
+      "original_reason": "reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "94422d8288a7efa5af2693e6518cd0dfa46267dfeff4f6d8bdb714190d9c00c6",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "branch_to_mva": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "branch:2:to",
+              "quantity": "p_mw",
+              "unit": "MW",
+              "candidate": -26.6919324578,
+              "reference": -23.8919324578,
+              "normalized_difference": 0.029166666666666674
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L36",
+      "elapsed_ns": 688400,
+      "input_sha256": "1784ae9c410070a825ad4f2ba1ef118c0dad34dbbd5a35469989633984b1000e"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:44",
+        "quantity": "scheduled_Pg",
+        "unit": "MW",
+        "expected": 0,
+        "observed": -138.55590171122913,
+        "absolute_residual": 138.55590171122913,
+        "threshold": 0.00015,
+        "normalized_residual": 0.9237060114081942
+      },
+      "original_reason": "scheduled_injections_pu, reported_generation_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "va_deg": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:44",
+              "quantity": "va_deg",
+              "unit": "deg",
+              "candidate": -4.209062789,
+              "reference": -2.309062789,
+              "normalized_difference": 0.03316125578789226
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L37",
+      "elapsed_ns": 1236700,
+      "input_sha256": "17420b887e580a5869222730b945cc09db3eccfcae82882a572652b5065aa994"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:35",
+        "quantity": "reported_Qg",
+        "unit": "MVAr",
+        "expected": 208.51782364898247,
+        "observed": 64.5178236398,
+        "absolute_residual": 144.0000000091825,
+        "threshold": 9.6e-05,
+        "normalized_residual": 1.5000000000956508
+      },
+      "original_reason": "reported_generation_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "94422d8288a7efa5af2693e6518cd0dfa46267dfeff4f6d8bdb714190d9c00c6",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 2,
+      "families": {
+        "va_deg": 1,
+        "vm_pu": 1
+      },
+      "restoration_evaluations": 3,
+      "minimum_cardinality": 2,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:873",
+              "quantity": "vm_pu",
+              "unit": "pu",
+              "candidate": 0.2358495283,
+              "reference": 0.809706737,
+              "normalized_difference": 0.5738572087
+            },
+            {
+              "location": "bus:873",
+              "quantity": "va_deg",
+              "unit": "deg",
+              "candidate": -32.0053832081,
+              "reference": -8.8806591505,
+              "normalized_difference": 0.4036025734202628
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "joint_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L38",
+      "elapsed_ns": 1247100,
+      "input_sha256": "8ab3fe475a8cd5099380aca42317683981cc3bd5bea47c5784238a7340d758d7"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "accepted",
+      "primary_witness": null,
+      "original_reason": null,
+      "reference_decision": null,
+      "case_sha256": "29ce10bae6c540fdef6977cb94b7b64cb83f399a027619495167863a68ea0eba",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": null,
+      "families": {},
+      "restoration_evaluations": 0,
+      "minimum_cardinality": null,
+      "repair_sets": [],
+      "implementation_cause": "unestablished",
+      "status": "already_accepted",
+      "reason": "The original state satisfies the checks; no restoration is indicated",
+      "id": "L39",
+      "elapsed_ns": 677700,
+      "input_sha256": "8f85c14b2c9ff9e19585e7f765922fa0438c586d4fd4ab7035e61675b1446a86"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:311",
+        "quantity": "scheduled_Qg",
+        "unit": "MVAr",
+        "expected": 0,
+        "observed": -65.52212812450709,
+        "absolute_residual": 65.52212812450709,
+        "threshold": 0.00015,
+        "normalized_residual": 0.43681418749671397
+      },
+      "original_reason": "scheduled_injections_pu, reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "vm_pu": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:311",
+              "quantity": "vm_pu",
+              "unit": "pu",
+              "candidate": 0.9584211497,
+              "reference": 0.9844211497,
+              "normalized_difference": 0.026000000000000023
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L40",
+      "elapsed_ns": 2476300,
+      "input_sha256": "552b3ef09e9a8ba66baaeda85beaf5cc61db720a0eae5089390b29fca88d057d"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "bus:411",
+        "quantity": "reported_Pg",
+        "unit": "MW",
+        "expected": 22.034144330659043,
+        "observed": 26.2341443299,
+        "absolute_residual": 4.1999999992409585,
+        "threshold": 5.9999999999999995e-05,
+        "normalized_residual": 0.0699999999873493
+      },
+      "original_reason": "reported_generation_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "29ce10bae6c540fdef6977cb94b7b64cb83f399a027619495167863a68ea0eba",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 2,
+      "families": {
+        "generation_by_bus_mva": 2
+      },
+      "restoration_evaluations": 3,
+      "minimum_cardinality": 2,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "bus:411",
+              "quantity": "p_mw",
+              "unit": "MW",
+              "candidate": 26.2341443299,
+              "reference": 22.0341443299,
+              "normalized_difference": 0.07000000000000005
+            },
+            {
+              "location": "bus:53",
+              "quantity": "q_mvar",
+              "unit": "MVAr",
+              "candidate": 12.4160990088,
+              "reference": 16.6160990088,
+              "normalized_difference": 0.06999999999999999
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "joint_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L41",
+      "elapsed_ns": 3605000,
+      "input_sha256": "f93e54c64c9f595f473b19d0abe6de8e1823963b30612566508cfc1fdbcbdc09"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "branch:1:to",
+        "quantity": "terminal_P",
+        "unit": "MW",
+        "expected": 10.166655315711811,
+        "observed": 0.1666553226,
+        "absolute_residual": 9.99999999311181,
+        "threshold": 0.00015,
+        "normalized_residual": 0.0666666666207454,
+        "source_buses": [
+          15,
+          92
+        ]
+      },
+      "original_reason": "reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "11114d204a94c8bbeecaf8ec5bcb3be707972f619e225e65bc707c13037e55a1",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 2,
+      "families": {
+        "branch_from_mva": 1,
+        "branch_to_mva": 1
+      },
+      "restoration_evaluations": 3,
+      "minimum_cardinality": 2,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "branch:1:from",
+              "quantity": "p_mw",
+              "unit": "MW",
+              "candidate": -0.1464402396,
+              "reference": -10.1464402396,
+              "normalized_difference": 0.06666666666666667
+            },
+            {
+              "location": "branch:1:to",
+              "quantity": "p_mw",
+              "unit": "MW",
+              "candidate": 0.1666553226,
+              "reference": 10.1666553226,
+              "normalized_difference": 0.06666666666666667
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "joint_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L42",
+      "elapsed_ns": 3128200,
+      "input_sha256": "d07a91cb18ac02dc59364e38c6e76b47182e92ead7e5feda061b58105ece55a9"
+    },
+    {
+      "schema": "adapter-explanation/v1",
+      "decision": "inconsistent",
+      "primary_witness": {
+        "location": "branch:2:to",
+        "quantity": "terminal_P",
+        "unit": "MW",
+        "expected": -11.293076923320047,
+        "observed": -3.2930769231,
+        "absolute_residual": 8.000000000220048,
+        "threshold": 5.9999999999999995e-05,
+        "normalized_residual": 0.1333333333370008,
+        "source_buses": [
+          67,
+          720
+        ]
+      },
+      "original_reason": "reported_terminal_powers_pu",
+      "reference_decision": "accepted",
+      "case_sha256": "29ce10bae6c540fdef6977cb94b7b64cb83f399a027619495167863a68ea0eba",
+      "profile": "basic",
+      "tolerance": 1e-06,
+      "maximum_fields": 12,
+      "eligible_fields": 1,
+      "families": {
+        "branch_to_mva": 1
+      },
+      "restoration_evaluations": 1,
+      "minimum_cardinality": 1,
+      "repair_sets": [
+        {
+          "fields": [
+            {
+              "location": "branch:2:to",
+              "quantity": "p_mw",
+              "unit": "MW",
+              "candidate": -3.2930769231,
+              "reference": -11.2930769231,
+              "normalized_difference": 0.13333333333333333
+            }
+          ]
+        }
+      ],
+      "implementation_cause": "unestablished",
+      "status": "single_restoration",
+      "reason": "One minimum field set restored admission within the tested reference-based search",
+      "id": "L43",
+      "elapsed_ns": 1156300,
+      "input_sha256": "2144e54333a41d0fc5c4fe16db8a55b104719d9e603e82e55c0e0076fd35d82f"
+    }
+  ]
+}
