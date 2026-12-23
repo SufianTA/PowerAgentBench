@@ -80,6 +80,17 @@ class AdapterTests(unittest.TestCase):
                 prepare_pandapower_case(case, aggregate_pv=True)
             self.assertEqual(prepare_pandapower_case(case)[0]["gen"], case["gen"])
 
+    def test_infinite_bounds_are_explicit_and_original_rows_remain_identifiable(self):
+        for column, marker in ((3, "+inf"), (4, "-inf"), (3, math.inf)):
+            case = sample()
+            case["gen"][2][column] = marker
+            preserved, groups = prepare_pandapower_case(case)
+            self.assertEqual(preserved["gen"][2][column], marker)
+            self.assertEqual(groups["source_generators_1based"], [[1], [2], [3], [4]])
+            with self.assertRaisesRegex(ValueError, "finite numeric generator fields and Q bounds"):
+                prepare_pandapower_case(case, aggregate_pv=True)
+            self.assertEqual(case["gen"][2][column], marker)
+
     def test_refuse_unsupported_transformer_parameters(self):
         for index, value in ((4, .02), (8, -1.), (8, math.inf), (9, 2.)):
             case = sample()
