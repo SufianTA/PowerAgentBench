@@ -1,0 +1,224 @@
+[
+  {
+    "arm": "quantity",
+    "runner": "7d082f1ba44d68001bf785c47edd80859920b9bd",
+    "run_id": "51449368606",
+    "cases": [
+      {
+        "name": "case14",
+        "all_original_kv_zero": true,
+        "matpower_format_pypower_reference_max_change_all_variant_vm_va_pq": 0.0,
+        "native_bus_difference_110_to_220": {
+          "max_vm_difference_pu": 0.0,
+          "max_va_difference_deg": 0.0
+        },
+        "variants": [
+          {
+            "nominal_kv": 0,
+            "status": "unavailable",
+            "reason": "FloatingPointError: invalid value encountered in divide"
+          },
+          {
+            "nominal_kv": 110,
+            "status": "assessed",
+            "results": {
+              "unrounded": {
+                "max_vm_pu": 6.661338147750939e-16,
+                "max_va_deg": 3.907985046680551e-14,
+                "expected_accept": true,
+                "native_accept": true
+              },
+              "rounded": {
+                "max_vm_pu": 6.661338147750939e-16,
+                "max_va_deg": 4.529205558156946e-06,
+                "expected_accept": true,
+                "native_accept": true
+              }
+            }
+          },
+          {
+            "nominal_kv": 220,
+            "status": "assessed",
+            "results": {
+              "unrounded": {
+                "max_vm_pu": 6.661338147750939e-16,
+                "max_va_deg": 3.907985046680551e-14,
+                "expected_accept": true,
+                "native_accept": true
+              },
+              "rounded": {
+                "max_vm_pu": 6.661338147750939e-16,
+                "max_va_deg": 4.529205558156946e-06,
+                "expected_accept": true,
+                "native_accept": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "case57",
+        "all_original_kv_zero": true,
+        "matpower_format_pypower_reference_max_change_all_variant_vm_va_pq": 0.0,
+        "native_bus_difference_110_to_220": {
+          "max_vm_difference_pu": 0.0,
+          "max_va_difference_deg": 0.0
+        },
+        "variants": [
+          {
+            "nominal_kv": 0,
+            "status": "unavailable",
+            "reason": "FloatingPointError: invalid value encountered in divide"
+          },
+          {
+            "nominal_kv": 110,
+            "status": "assessed",
+            "results": {
+              "unrounded": {
+                "max_vm_pu": 2.040034807748725e-12,
+                "max_va_deg": 1.1261036547693948e-10,
+                "expected_accept": true,
+                "native_accept": true
+              },
+              "rounded": {
+                "max_vm_pu": 2.040034807748725e-12,
+                "max_va_deg": 4.985158875925322e-06,
+                "expected_accept": true,
+                "native_accept": true
+              }
+            }
+          },
+          {
+            "nominal_kv": 220,
+            "status": "assessed",
+            "results": {
+              "unrounded": {
+                "max_vm_pu": 2.040034807748725e-12,
+                "max_va_deg": 1.1261036547693948e-10,
+                "expected_accept": true,
+                "native_accept": true
+              },
+              "rounded": {
+                "max_vm_pu": 2.040034807748725e-12,
+                "max_va_deg": 4.985158875925322e-06,
+                "expected_accept": true,
+                "native_accept": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "released",
+    "runner": "7d082f1ba44d68001bf785c47edd80859920b9bd",
+    "run_id": "51449368606",
+    "cases": [
+      {
+        "name": "case14",
+        "all_original_kv_zero": true,
+        "matpower_format_pypower_reference_max_change_all_variant_vm_va_pq": 0.0,
+        "native_bus_difference_110_to_220": {
+          "max_vm_difference_pu": 0.0,
+          "max_va_difference_deg": 0.0
+        },
+        "variants": [
+          {
+            "nominal_kv": 0,
+            "status": "unavailable",
+            "reason": "FloatingPointError: invalid value encountered in divide"
+          },
+          {
+            "nominal_kv": 110,
+            "status": "assessed",
+            "results": {
+              "unrounded": {
+                "max_vm_pu": 6.661338147750939e-16,
+                "max_va_deg": 3.907985046680551e-14,
+                "expected_accept": true,
+                "native_accept": true
+              },
+              "rounded": {
+                "max_vm_pu": 6.661338147750939e-16,
+                "max_va_deg": 4.529205558156946e-06,
+                "expected_accept": true,
+                "native_accept": false
+              }
+            }
+          },
+          {
+            "nominal_kv": 220,
+            "status": "assessed",
+            "results": {
+              "unrounded": {
+                "max_vm_pu": 6.661338147750939e-16,
+                "max_va_deg": 3.907985046680551e-14,
+                "expected_accept": true,
+                "native_accept": true
+              },
+              "rounded": {
+                "max_vm_pu": 6.661338147750939e-16,
+                "max_va_deg": 4.529205558156946e-06,
+                "expected_accept": true,
+                "native_accept": false
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "case57",
+        "all_original_kv_zero": true,
+        "matpower_format_pypower_reference_max_change_all_variant_vm_va_pq": 0.0,
+        "native_bus_difference_110_to_220": {
+          "max_vm_difference_pu": 0.0,
+          "max_va_difference_deg": 0.0
+        },
+        "variants": [
+          {
+            "nominal_kv": 0,
+            "status": "unavailable",
+            "reason": "FloatingPointError: invalid value encountered in divide"
+          },
+          {
+            "nominal_kv": 110,
+            "status": "assessed",
+            "results": {
+              "unrounded": {
+                "max_vm_pu": 2.040034807748725e-12,
+                "max_va_deg": 1.1261036547693948e-10,
+                "expected_accept": true,
+                "native_accept": true
+              },
+              "rounded": {
+                "max_vm_pu": 2.040034807748725e-12,
+                "max_va_deg": 4.985158875925322e-06,
+                "expected_accept": true,
+                "native_accept": false
+              }
+            }
+          },
+          {
+            "nominal_kv": 220,
+            "status": "assessed",
+            "results": {
+              "unrounded": {
+                "max_vm_pu": 2.040034807748725e-12,
+                "max_va_deg": 1.1261036547693948e-10,
+                "expected_accept": true,
+                "native_accept": true
+              },
+              "rounded": {
+                "max_vm_pu": 2.040034807748725e-12,
+                "max_va_deg": 4.985158875925322e-06,
+                "expected_accept": true,
+                "native_accept": false
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

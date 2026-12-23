@@ -4,6 +4,7 @@ on:
     branches: [gridwork-acpf-solver-v1]
     paths:
       - 'gridwork-acpf/research/continued/identity/trial.py'
+      - 'gridwork-acpf/research/continued/identity/kit/**'
       - 'gridwork-acpf/research/continued/identity/precision_panel.py'
       - 'gridwork-acpf/research/continued/identity/nominal_control.py'
       - 'gridwork-acpf/research/continued/identity/quantity-tolerances.patch'
@@ -86,3 +87,63 @@ jobs:
           print("NATIVE_PRECISION_RECEIPT=" + base64.b64encode(zlib.compress(json.dumps(panels).encode())).decode())
           print("NATIVE_IDENTITY_RECEIPT=" + base64.b64encode(zlib.compress(json.dumps(data).encode())).decode())
           PY
+
+  package-conformance-kit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rebuild checked-in distribution from the tagged release
+        run: |
+          set -euo pipefail
+          name=PowerGrid_Converter_Conformance_Kit.zip
+          curl -fsSL --retry 3 'https://github.com/SufianTA/PowerAgentBench/releases/download/powergrid-conversion-generalization-v1.1.0/PowerGrid_Converter_Regression_Kit.zip' -o original.zip
+          python "$DIR/kit/build.py" original.zip "$RUNNER_TEMP/$name"
+          cmp "$RUNNER_TEMP/$name" "$DIR/kit/$name"
+          sha256sum "$RUNNER_TEMP/$name"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: three-patch-conformance-kit
+          path: ${{ runner.temp }}/PowerGrid_Converter_Conformance_Kit.zip
+  portable:
+    needs: package-conformance-kit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: ${{ env.UPSTREAM }}
+          path: upstream
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: three-patch-conformance-kit
+          path: downloaded
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute all three stages from the downloaded distribution
+        run: |
+          set -euo pipefail
+          python -m zipfile -e downloaded/PowerGrid_Converter_Conformance_Kit.zip kit
+          (cd kit && sha256sum -c SHA256SUMS.txt)
+          python -m pip install -e ./upstream pytest pytest-timeout PYPOWER==5.1.19
+          python kit/run.py stock upstream --receipt stock.json
+          git -C upstream apply --check ../kit/online-representative.patch ../kit/generator-active-power.patch
+          git -C upstream apply ../kit/online-representative.patch ../kit/generator-active-power.patch
+          python kit/run.py released upstream --receipt released.json
+          git -C upstream apply --check ../kit/quantity-tolerances.patch
+          git -C upstream apply ../kit/quantity-tolerances.patch
+          python kit/run.py fixed upstream --receipt fixed.json
+          git -C upstream apply --check ../kit/transformer-reference.diff
+          git -C upstream apply ../kit/transformer-reference.diff
+          (cd upstream && python -m pytest -q test/converter/test_from_ppc.py)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extracted-conformance-kit-receipts
+          path: |
+            stock.json
+            released.json
+            fixed.json
