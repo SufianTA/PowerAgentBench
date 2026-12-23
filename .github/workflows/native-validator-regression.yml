@@ -1,0 +1,58 @@
+name: Native generator active-power validator regression
+on:
+  push:
+    paths:
+      - 'gridwork-acpf/research/generalization/related/validator_regression.py'
+      - 'gridwork-acpf/research/generalization/related/generator-active-power.patch'
+      - '.github/workflows/native-validator-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      UPSTREAM_REF: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+          path: pp-dev
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect paired observations from the native validator
+        run: |
+          set -euo pipefail
+          test "$(git -C pp-dev rev-parse HEAD)" = "$UPSTREAM_REF"
+          python -m pip install -e ./pp-dev PYPOWER==5.1.19 numpy==2.4.6 scipy==1.18.1 pandas==3.0.6
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > /tmp/octave-install.log
+          fi
+          export PRODUCT="$PWD/gridwork-acpf" TRIAL_OUT="$PWD/measurements" MATPOWER_ROOT="$PWD/mp81" PANEL_FILE="$PWD/panel.txt" PP_SOURCE="$PWD/pp-dev"
+          related="$PRODUCT/research/generalization/related"
+          mkdir "$TRIAL_OUT"
+          python "$related/native_compare.py" prepare
+          echo fixture_01 > "$PANEL_FILE"
+          octave-cli --quiet "$PRODUCT/research/source_validation/native/run_matpower.m"
+          git -C pp-dev apply --check "$related/generator-active-power.patch"
+          python "$related/validator_regression.py" original
+          git -C pp-dev apply "$related/generator-active-power.patch"
+          python "$related/validator_regression.py" patched
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generator-validator-regression
+          path: measurements/
