@@ -8,6 +8,7 @@ on:
       - 'gridwork-acpf/research/source_validation/native/source_panel.txt'
       - 'gridwork-acpf/research/source_validation/native/run_matpower.m'
       - 'gridwork-acpf/research/source_validation/native/run_panel.py'
+      - 'gridwork-acpf/research/source_validation/native/bound_controls.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -49,6 +50,11 @@ jobs:
           octave-cli --quiet "$trial/run_matpower.m"
           python "$trial/run_panel.py"
           python "$trial/verify.py" "$TRIAL_OUT"
+      - name: Compare the two registered Australian generator reporting controls
+        run: |
+          trial=gridwork-acpf/research/source_validation/native
+          export TRIAL_OUT="$PWD/ledger" MATPOWER_ROOT="$PWD/mp81" PRODUCT="$PWD/product/gridwork-acpf" PANEL_FILE="$PWD/$trial/panel.txt"
+          python "$trial/bound_controls.py"
       - name: Measure four registered source-initialized follow-up cells
         run: |
           trial=gridwork-acpf/research/source_validation/native

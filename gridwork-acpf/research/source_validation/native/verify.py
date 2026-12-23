@@ -38,6 +38,40 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def verify_comparisons(summary, cases, states):
+    for name, pairs in summary["comparisons"].items():
+        for label, pair in pairs.items():
+            a, b = label.split("_vs_")
+            first = states.get((name, a))
+            second = states.get((name, b))
+            if first is None or second is None:
+                require(pair is None, f"{name} {label}: comparison has an absent arm")
+                continue
+            require(first["bus_ids"] == second["bus_ids"], f"{name} {label}: bus identity")
+            vm = [abs(x - y) for x, y in zip(first["vm_pu"], second["vm_pu"], strict=True)]
+            require(max(vm) == pair["max_vm_pu"] and first["bus_ids"][vm.index(max(vm))] == pair["bus"],
+                    f"{name} {label}: voltage extreme")
+            case = cases[name]
+            extremes = []
+            for left, right, left2, right2 in zip(first["branch_from_mva"], first["branch_to_mva"],
+                                                  second["branch_from_mva"], second["branch_to_mva"], strict=True):
+                extremes.append(max(abs(x-y) for x,y in zip(left + right, left2 + right2, strict=True)))
+            require(max(extremes) == pair["terminal"]["abs_delta"], f"{name} {label}: terminal extreme")
+            eligible = summary["cases"][name]["rows"]["eligible"]
+            if eligible:
+                require(max(extremes[i-1] for i in eligible) == pair["eligible_terminal"]["abs_delta"],
+                        f"{name} {label}: eligible-terminal extreme")
+            else:
+                require(pair["eligible_terminal"] is None, f"{name} {label}: empty eligible stratum")
+            witness = pair["terminal"]
+            i = witness["row"] - 1
+            col = int(witness["component"] == "Q")
+            side = int(witness["side"] == "to")
+            key = "branch_" + witness["side"] + "_mva"
+            require(first[key][i][col] == witness["reference"] and second[key][i][col] == witness["reported"]
+                    and case["branch"][i][side] == witness["bus"], f"{name} {label}: witness identity")
+
+
 def verify(ledger):
     summary = read(ledger / "summary.json")
     panel_file = "source_panel.txt" if summary.get("pandapower_initialization") == "source" else "panel.txt"
@@ -47,6 +81,7 @@ def verify(ledger):
     require([(r["case"], r["arm"]) for r in summary["rows"]] ==
             [(c, a) for c in panel for a in arms], "Missing or duplicated study cells")
     total = checked = 0
+    cases, states = {}, {}
     largest = 0.
     for row in summary["rows"]:
         name, arm = row["case"], row["arm"]
@@ -56,6 +91,8 @@ def verify(ledger):
             continue
         case = read(ledger / (name + "-source.json"))
         state = read(ledger / (stem + "-state.json"))
+        cases[name] = case
+        states[(name, arm)] = state
         require(summary["cases"][name]["case_sha256"] == digest(case), stem + ": source hash")
         receipt = read(ledger / (stem + "-receipt.json"))
         request = {"case": case, "solution": state, "profile": "basic", "tolerance": 1e-6}
@@ -76,6 +113,7 @@ def verify(ledger):
         require(above == row["branch_rows_over_threshold"], stem + ": threshold classification")
         require(max(residuals) == row["worst_source"]["abs_delta"], stem + ": maximum residual")
         checked += 1
+    verify_comparisons(summary, cases, states)
     print(f"{len(summary['rows'])} registered cells; {checked} bound HTTP receipts; "
           f"{total} terminal components checked; max scalar/sparse gap {largest:.12g} MW or MVAr")
 

@@ -181,7 +181,7 @@ def preserve_native(net, stem):
     save(OUT / (stem + "-tables.json"), tables)
 
 
-def measure(name, case, groups, arm, row, port):
+def measure(name, case, groups, arm, row, port, *, diagnostic_bounds=None):
     stem = name + "-" + arm
     row["stage"] = "solve"
     if arm == "matpower":
@@ -201,6 +201,16 @@ def measure(name, case, groups, arm, row, port):
         else:
             row["reoriented"] = []
         ppc = {**converted, **{k: np.array(converted[k], dtype=float, copy=True) for k in FIELDS}}
+        if diagnostic_bounds is not None:
+            if arm != "tap_only" or name != "case59" or INITIALIZATION != "flat":
+                raise ValueError("Bound controls apply only to the registered Australian flat-start arm")
+            columns = {"bounded_q": [(3, 1e6), (4, -1e6)], "bounded_pmax": [(8, 1e6)]}[diagnostic_bounds]
+            row["bound_edits"] = []
+            for col, value in columns:
+                indices = np.flatnonzero(~np.isfinite(ppc["gen"][:, col]))
+                row["bound_edits"].append({"column_1based": col + 1, "rows_1based": (indices + 1).tolist(),
+                                           "new_value": value})
+                ppc["gen"][indices, col] = value
         row["stage"] = "convert"
         net = from_ppc(ppc, f_hz=60, validate_conversion=False)
         row["stage"] = "solve"
