@@ -1,0 +1,70 @@
+name: Native generator representative permutation and patch trial
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/generalization/roles/*.py'
+      - 'gridwork-acpf/research/generalization/roles/*.m'
+      - 'gridwork-acpf/research/generalization/roles/*.patch'
+      - '.github/workflows/gridwork-online-roles.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [stock,patched]
+        revision: [083ea0e52924f018d11168805d699c5dccc77ceb,9860f086ccfa9b3a578b5a7c5c6a536e832fa183]
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      UPSTREAM_REV: ${{ matrix.revision }}
+      TEST_ARM: ${{ matrix.arm }}
+      ROLE: gridwork-acpf/research/generalization/roles
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: ${{ matrix.revision }}
+          path: upstream
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp
+      - uses: actions/checkout@v4
+        with:
+          repository: power-grid-lib/pglib-opf
+          ref: dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3
+          path: pglib
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and bind the native converter
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM_REV"
+          if [ "$TEST_ARM" = patched ]; then git -C upstream apply "$GITHUB_WORKSPACE/$ROLE/online-representative.patch"; fi
+          python -m pip install ./upstream PYPOWER==5.1.19
+          python -c 'import inspect,pathlib;from pandapower.converter.pypower.from_ppc import from_ppc; assert pathlib.Path(inspect.getfile(from_ppc)).read_bytes()==pathlib.Path("upstream/pandapower/converter/pypower/from_ppc.py").read_bytes()'
+      - name: Solve native MATPOWER references and test unchanged case rows
+        run: |
+          set -euo pipefail
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > /tmp/octave-install.log
+          fi
+          export MATPOWER_DIR="$PWD/mp" STUDY_DIR="$PWD/inputs" PGLIB_DIR="$PWD/pglib"
+          python "$ROLE/cases.py" inputs gridwork-acpf/research/source_validation/native/native-receipts.tar.xz
+          octave-cli --quiet "$ROLE/reference.m"
+          python "$ROLE/trial.py" inputs /tmp/roles.json
+          python -c 'import pathlib,zlib,base64;print("ROLE_DATA "+base64.b64encode(zlib.compress(pathlib.Path("/tmp/roles.json").read_bytes(),9)).decode())'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roles-${{ matrix.arm }}-${{ matrix.revision }}
+          path: /tmp/roles.json
