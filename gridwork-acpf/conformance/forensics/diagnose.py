@@ -9,7 +9,7 @@ import sys
 ARENA = Path(__file__).resolve().parents[2]/"arena"
 sys.path.insert(0,str(ARENA))
 from replay import read_case, fetch_bundle, COLUMNS
-from identity import branch_ids
+from identity import branch_ids, generator_ids
 
 TOL = 1e-4
 CASES = {"case118": [("pypsa","pf-basic-v1"), ("lightsim2grid","pf-basic-v1"),
@@ -81,6 +81,33 @@ def branch_receipt(row, uid, output, base):
             "model_max_abs_q_residual_pu":errors,"models_within_tolerance":[k for k,e in errors.items() if e<=TOL]}
 
 
+def q_balance(case, rows, all_rows, predicted):
+    """Nodal Q residual using reported generation and both published branch terminals."""
+    base = case["baseMVA"]
+    gap = {int(b[0]): (b[3] - b[5]*abs(voltage(rows,int(b[0])))**2)/base
+           for b in case["bus"] if int(b[1]) != 4}
+    gen_map = generator_ids(case)
+    for i, g in enumerate(case["gen"]):
+        if g[7] > 0:
+            gap[int(g[0])] -= rows["gen"][gen_map[i]]["q_mvar"]/base
+    corrected_delta = {n:0. for n in gap}
+    for uid,line in all_rows.items():
+        f,t = int(line[0]),int(line[1])
+        branch = rows["branch"][uid]
+        gap[f] += branch["q_from_mvar"]/base
+        gap[t] += branch["q_to_mvar"]/base
+        if uid in predicted:
+            tap = line[8] or 1
+            corrected_delta[f] -= .5*line[4]*abs(voltage(rows,f)/tap)**2
+            corrected_delta[t] -= .5*line[4]*abs(voltage(rows,t))**2
+    fixed = {n:v + corrected_delta[n] for n,v in gap.items()}
+    def summarize(values):
+        bus = max(values,key=lambda n:abs(values[n]))
+        return {"max_abs_pu":abs(values[bus]),"bus":bus,"signed_pu":values[bus],
+                "buses_over_arena_threshold":sum(abs(x)>TOL for x in values.values())}
+    return {"as_published":summarize(gap),"after_adding_predicted_missing_terminal_charging":summarize(fixed)}
+
+
 def charging(name,case,ref,trial):
     base = case["baseMVA"]
     labels = branch_ids(name,case["branch"])
@@ -105,7 +132,9 @@ def charging(name,case,ref,trial):
     max_error = lambda receipts, model:max((r["model_max_abs_q_residual_pu"][model] for r in receipts),default=0.)
     held = [evidence[u] for u in retained]
     test = [evidence[u] for u in expected]
-    return {"branch_count":len(all_rows),"raw_failing_branch_uids":raw,"full_pi_failing_branch_uids":failed_pi,
+    return {"trial_bus_q_balance":q_balance(case,trial,all_rows,set(expected)),
+            "matpower_bus_q_balance":q_balance(case,ref,all_rows,set(expected)),
+            "branch_count":len(all_rows),"raw_failing_branch_uids":raw,"full_pi_failing_branch_uids":failed_pi,
             "predicted_explicit_unity_charged_branch_uids":expected,
             "sets_identical":bool(expected) and set(raw)==set(expected)==set(failed_pi),
             "affected_terminals":[evidence[u] for u in sorted(details)],
