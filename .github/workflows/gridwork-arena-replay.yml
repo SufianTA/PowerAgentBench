@@ -22,6 +22,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install pyarrow==19.0.1 numpy==2.2.6 scipy==1.15.3
+      - name: Export a new network without reference data
+        run: |
+          python arena/bundle.py two_bus.json demo-bundle --case-id analytical-two-bus --profile pf-basic-v1
+          python - <<'PY'
+          import json, pathlib
+          import pyarrow.parquet as pq
+          p = pathlib.Path("demo-bundle")
+          assert json.loads((p / "summary.json").read_text())["termination"] == "converged"
+          for name, count in {"bus": 2, "gen": 1, "branch": 1}.items():
+              assert pq.ParquetFile(p / (name + ".parquet")).metadata.num_rows == count
+          PY
       - name: Compare with published result tables
         run: python arena/replay.py
       - uses: actions/upload-artifact@v4
