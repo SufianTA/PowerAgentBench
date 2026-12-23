@@ -1,0 +1,410 @@
+{
+  "reference": 113,
+  "source_rows": [
+    12,
+    13,
+    14
+  ],
+  "attempts": [
+    {
+      "arm": "matpower",
+      "reversed": 0,
+      "limits": 0,
+      "status": "assessed",
+      "input_hash": "99aca6af186ca99fa709c960852a63ba130d90a6a35980a5d13e0e4e925ec10e",
+      "reference_pq": [
+        [
+          2333.427737257207,
+          141.82001572119128
+        ],
+        [
+          133.0,
+          141.82001572119128
+        ],
+        [
+          133.0,
+          141.82001572119128
+        ]
+      ],
+      "reference_total_q_mvar": 425.46004716357385,
+      "reference_total_p_mw": 2599.427737257207
+    },
+    {
+      "arm": "direct",
+      "reversed": 0,
+      "limits": 0,
+      "status": "assessed",
+      "input_hash": "99aca6af186ca99fa709c960852a63ba130d90a6a35980a5d13e0e4e925ec10e",
+      "native_reference_q_stages_mvar": [],
+      "reference_pq": [
+        [
+          2333.4277372572064,
+          345.46004716357214
+        ],
+        [
+          133.0,
+          40.0
+        ],
+        [
+          133.0,
+          40.0
+        ]
+      ],
+      "reference_total_q_mvar": 425.46004716357214,
+      "reference_total_p_mw": 2599.4277372572064
+    },
+    {
+      "arm": "parallel",
+      "reversed": 0,
+      "limits": 0,
+      "status": "assessed",
+      "input_hash": "99aca6af186ca99fa709c960852a63ba130d90a6a35980a5d13e0e4e925ec10e",
+      "native_reference_q_stages_mvar": [],
+      "reference_pq": [
+        [
+          2333.427737257214,
+          141.8200157211922
+        ],
+        [
+          133.0,
+          141.8200157211922
+        ],
+        [
+          133.0,
+          141.8200157211922
+        ]
+      ],
+      "reference_total_q_mvar": 425.4600471635766,
+      "reference_total_p_mw": 2599.427737257214
+    },
+    {
+      "arm": "matpower",
+      "reversed": 0,
+      "limits": 1,
+      "status": "unavailable",
+      "input_hash": "99aca6af186ca99fa709c960852a63ba130d90a6a35980a5d13e0e4e925ec10e",
+      "stage": "solve",
+      "reason": "mp.net_model.ensure_ref_node: must have at least one REF or PV node"
+    },
+    {
+      "arm": "direct",
+      "reversed": 0,
+      "limits": 1,
+      "status": "assessed",
+      "input_hash": "99aca6af186ca99fa709c960852a63ba130d90a6a35980a5d13e0e4e925ec10e",
+      "native_reference_q_stages_mvar": [],
+      "reference_pq": [
+        [
+          2350.6503408541894,
+          536.6580620565196
+        ],
+        [
+          133.0,
+          40.0
+        ],
+        [
+          133.0,
+          40.0
+        ]
+      ],
+      "reference_total_q_mvar": 616.6580620565196,
+      "reference_total_p_mw": 2616.6503408541894
+    },
+    {
+      "arm": "parallel",
+      "reversed": 0,
+      "limits": 1,
+      "status": "unavailable",
+      "input_hash": "99aca6af186ca99fa709c960852a63ba130d90a6a35980a5d13e0e4e925ec10e",
+      "native_reference_q_stages_mvar": [
+        425.4600471635766,
+        483.5033251132203,
+        484.9173870369875
+      ],
+      "stage": "project",
+      "reason": "UnsupportedCase: reference Q is at, outside or unresolved near aggregate capability"
+    },
+    {
+      "arm": "matpower",
+      "reversed": 1,
+      "limits": 0,
+      "status": "assessed",
+      "input_hash": "a60aac29659f13799031b9c0c0aceefba09d1b7089999c87a22b64edeeabbf55",
+      "reference_pq": [
+        [
+          2333.427737257207,
+          141.82001572119128
+        ],
+        [
+          133.0,
+          141.82001572119128
+        ],
+        [
+          133.0,
+          141.82001572119128
+        ]
+      ],
+      "reference_total_q_mvar": 425.46004716357385,
+      "reference_total_p_mw": 2599.427737257207
+    },
+    {
+      "arm": "direct",
+      "reversed": 1,
+      "limits": 0,
+      "status": "assessed",
+      "input_hash": "a60aac29659f13799031b9c0c0aceefba09d1b7089999c87a22b64edeeabbf55",
+      "native_reference_q_stages_mvar": [],
+      "reference_pq": [
+        [
+          2333.4277372572087,
+          345.46004716357356
+        ],
+        [
+          133.0,
+          40.0
+        ],
+        [
+          133.0,
+          40.0
+        ]
+      ],
+      "reference_total_q_mvar": 425.46004716357356,
+      "reference_total_p_mw": 2599.4277372572087
+    },
+    {
+      "arm": "parallel",
+      "reversed": 1,
+      "limits": 0,
+      "status": "assessed",
+      "input_hash": "a60aac29659f13799031b9c0c0aceefba09d1b7089999c87a22b64edeeabbf55",
+      "native_reference_q_stages_mvar": [],
+      "reference_pq": [
+        [
+          2333.427737257214,
+          141.8200157211922
+        ],
+        [
+          133.0,
+          141.8200157211922
+        ],
+        [
+          133.0,
+          141.8200157211922
+        ]
+      ],
+      "reference_total_q_mvar": 425.4600471635766,
+      "reference_total_p_mw": 2599.427737257214
+    },
+    {
+      "arm": "matpower",
+      "reversed": 1,
+      "limits": 1,
+      "status": "unavailable",
+      "input_hash": "a60aac29659f13799031b9c0c0aceefba09d1b7089999c87a22b64edeeabbf55",
+      "stage": "solve",
+      "reason": "mp.net_model.ensure_ref_node: must have at least one REF or PV node"
+    },
+    {
+      "arm": "direct",
+      "reversed": 1,
+      "limits": 1,
+      "status": "assessed",
+      "input_hash": "a60aac29659f13799031b9c0c0aceefba09d1b7089999c87a22b64edeeabbf55",
+      "native_reference_q_stages_mvar": [],
+      "reference_pq": [
+        [
+          2348.9702824880933,
+          509.60579728350626
+        ],
+        [
+          133.0,
+          40.0
+        ],
+        [
+          133.0,
+          40.0
+        ]
+      ],
+      "reference_total_q_mvar": 589.6057972835063,
+      "reference_total_p_mw": 2614.9702824880933
+    },
+    {
+      "arm": "parallel",
+      "reversed": 1,
+      "limits": 1,
+      "status": "unavailable",
+      "input_hash": "a60aac29659f13799031b9c0c0aceefba09d1b7089999c87a22b64edeeabbf55",
+      "native_reference_q_stages_mvar": [
+        425.4600471635766,
+        483.5033251132203,
+        484.9173870369875
+      ],
+      "stage": "project",
+      "reason": "UnsupportedCase: reference Q is at, outside or unresolved near aggregate capability"
+    }
+  ],
+  "comparisons": [
+    {
+      "kind": "row_order",
+      "limits": 0,
+      "arm": "matpower",
+      "status": "assessed",
+      "max_vm_pu": 0.0,
+      "max_relative_angle_deg": 0.0,
+      "max_terminal_pu": 0.0,
+      "max_unit_p_pu": 0.0,
+      "max_unit_q_pu": 3.552713678800501e-17,
+      "agreement": true
+    },
+    {
+      "kind": "row_order",
+      "limits": 0,
+      "arm": "direct",
+      "status": "assessed",
+      "max_vm_pu": 6.661338147750939e-16,
+      "max_relative_angle_deg": 1.4210854715202004e-13,
+      "max_terminal_pu": 3.126388037344441e-14,
+      "max_unit_p_pu": 2.2737367544323207e-14,
+      "max_unit_q_pu": 0.3597289637354472,
+      "agreement": false
+    },
+    {
+      "kind": "reference",
+      "limits": 0,
+      "reversed": 0,
+      "arm": "direct",
+      "status": "assessed",
+      "max_vm_pu": 5.551115123125783e-16,
+      "max_relative_angle_deg": 2.2737367544323206e-13,
+      "max_terminal_pu": 4.092726157978177e-14,
+      "max_unit_p_pu": 4.547473508864641e-15,
+      "max_unit_q_pu": 3.292525512223271,
+      "agreement": false
+    },
+    {
+      "kind": "reference",
+      "limits": 0,
+      "reversed": 1,
+      "arm": "direct",
+      "status": "assessed",
+      "max_vm_pu": 4.440892098500626e-16,
+      "max_relative_angle_deg": 1.7053025658242404e-13,
+      "max_terminal_pu": 3.467448550509289e-14,
+      "max_unit_p_pu": 1.8189894035458565e-14,
+      "max_unit_q_pu": 3.292525512223287,
+      "agreement": false
+    },
+    {
+      "kind": "row_order",
+      "limits": 0,
+      "arm": "parallel",
+      "status": "assessed",
+      "max_vm_pu": 0.0,
+      "max_relative_angle_deg": 0.0,
+      "max_terminal_pu": 0.0,
+      "max_unit_p_pu": 0.0,
+      "max_unit_q_pu": 0.0,
+      "agreement": true
+    },
+    {
+      "kind": "reference",
+      "limits": 0,
+      "reversed": 0,
+      "arm": "parallel",
+      "status": "assessed",
+      "max_vm_pu": 5.551115123125783e-16,
+      "max_relative_angle_deg": 2.5579538487363607e-13,
+      "max_terminal_pu": 5.2864379540551457e-14,
+      "max_unit_p_pu": 7.275957614183426e-14,
+      "max_unit_q_pu": 6.73594513500575e-14,
+      "agreement": true
+    },
+    {
+      "kind": "reference",
+      "limits": 0,
+      "reversed": 1,
+      "arm": "parallel",
+      "status": "assessed",
+      "max_vm_pu": 5.551115123125783e-16,
+      "max_relative_angle_deg": 2.5579538487363607e-13,
+      "max_terminal_pu": 5.2864379540551457e-14,
+      "max_unit_p_pu": 7.275957614183426e-14,
+      "max_unit_q_pu": 6.73594513500575e-14,
+      "agreement": true
+    },
+    {
+      "kind": "row_order",
+      "limits": 1,
+      "arm": "matpower",
+      "status": "unassessed",
+      "reasons": [
+        "mp.net_model.ensure_ref_node: must have at least one REF or PV node",
+        "mp.net_model.ensure_ref_node: must have at least one REF or PV node"
+      ]
+    },
+    {
+      "kind": "row_order",
+      "limits": 1,
+      "arm": "direct",
+      "status": "assessed",
+      "max_vm_pu": 0.02606686294492777,
+      "max_relative_angle_deg": 0.39837974511800667,
+      "max_terminal_pu": 0.11435324154701476,
+      "max_unit_p_pu": 0.016800583660960912,
+      "max_unit_q_pu": 0.275,
+      "agreement": false
+    },
+    {
+      "kind": "reference",
+      "limits": 1,
+      "reversed": 0,
+      "arm": "direct",
+      "status": "unassessed",
+      "reasons": [
+        "mp.net_model.ensure_ref_node: must have at least one REF or PV node"
+      ]
+    },
+    {
+      "kind": "reference",
+      "limits": 1,
+      "reversed": 1,
+      "arm": "direct",
+      "status": "unassessed",
+      "reasons": [
+        "mp.net_model.ensure_ref_node: must have at least one REF or PV node"
+      ]
+    },
+    {
+      "kind": "row_order",
+      "limits": 1,
+      "arm": "parallel",
+      "status": "unassessed",
+      "reasons": [
+        "UnsupportedCase: reference Q is at, outside or unresolved near aggregate capability",
+        "UnsupportedCase: reference Q is at, outside or unresolved near aggregate capability"
+      ]
+    },
+    {
+      "kind": "reference",
+      "limits": 1,
+      "reversed": 0,
+      "arm": "parallel",
+      "status": "unassessed",
+      "reasons": [
+        "mp.net_model.ensure_ref_node: must have at least one REF or PV node",
+        "UnsupportedCase: reference Q is at, outside or unresolved near aggregate capability"
+      ]
+    },
+    {
+      "kind": "reference",
+      "limits": 1,
+      "reversed": 1,
+      "arm": "parallel",
+      "status": "unassessed",
+      "reasons": [
+        "mp.net_model.ensure_ref_node: must have at least one REF or PV node",
+        "UnsupportedCase: reference Q is at, outside or unresolved near aggregate capability"
+      ]
+    }
+  ]
+}
