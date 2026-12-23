@@ -54,7 +54,9 @@ def run(auditor, revision):
                 rows.append({"case":name,"profile":profile,"expected":predicted,"observed":report.get("decision"),
                              "reason":report.get("reason"),"failing_checks":report.get("failing_checks",[]),
                              "http_status":status,"request_sha256":digest,"receipt_match":report.get("request_sha256")==digest,
-                             "matched":correct and status==200 and report.get("request_sha256")==digest})
+                             "original_forecast_met":correct and status==200 and report.get("request_sha256")==digest,
+                             "expected_http_status":422 if predicted=="indeterminate" else 200,
+                             "matched":correct and status==(422 if predicted=="indeterminate" else 200) and report.get("request_sha256")==digest})
     return {"service_revision":revision,"matched":sum(r["matched"] for r in rows),"planned":len(rows),"rows":rows}
 
 if __name__ == "__main__":
