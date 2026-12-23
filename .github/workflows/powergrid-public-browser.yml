@@ -3,7 +3,8 @@ on:
   push:
     branches: [gridwork-acpf-solver-v1]
     paths:
-      - 'gridwork-acpf/research/diagnostic_extension/try/**'
+      - 'gridwork-acpf/research/diagnostic_extension/try/index.html'
+      - 'gridwork-acpf/research/diagnostic_extension/try/check_browser.py'
       - '.github/workflows/powergrid-public-browser.yml'
   workflow_dispatch:
 permissions:
