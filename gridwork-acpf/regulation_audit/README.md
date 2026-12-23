@@ -1,0 +1,69 @@
+# Independent admission check for local AC voltage regulation
+
+A converged Newton solve can satisfy the network equations while leaving a voltage regulator on the wrong reactive limit. This Python tool checks one candidate state against the original case. It reconstructs terminal currents and bus injections with the repository's [scalar network evaluator](../audit.py), then evaluates every local PV bus against its specified voltage and the aggregate reactive capability of its online generators. It accepts results produced by any solver that implements the documented input contract.
+
+## Run a local candidate
+
+From `gridwork-acpf/`:
+
+```sh
+python run.py two_bus.json --profile qlim > candidate.json
+python regulation_audit/check.py two_bus.json candidate.json
+```
+
+The checker itself needs only Python's standard library. The first command invokes the example Gridwork solver and requires NumPy and SciPy. A case with zero PV buses has zero regulator checks. To see a nontrivial public comparison, use the replay below. To check an external solver, supply a raw solution JSON object and explicitly select `--profile qlim` or `--profile basic`. The checker returns JSON on standard output and exits with one of the following codes.
+
+| Exit | Decision | Meaning |
+| ---: | --- | --- |
+| 0 | accepted | The supplied state passes the supported local control, fixed slack, source-network and reported-output checks at the stated tolerance. |
+| 2 | inconsistent | The evidence identifies at least one failed check. `witnesses` identifies the failing PV buses. `failing_checks` and `max_residuals` distinguish electrical balance, generation, branch reporting and slack issues. |
+| 3 | indeterminate | The case, result, policy or identities are absent, incompatible or outside the supported contract. The reason is included. |
+
+## Candidate contract
+
+The case uses MATPOWER v2 matrix columns. Supply the original regulated bus types, setpoints and online reactive limits, before solver PV/PQ switching. Each energized component must have exactly one fixed slack. The slack holds the specified angle and voltage magnitude with unrestricted balancing P and Q for this profile. PV buses with no online generator, incompatible online setpoints, unsupported ideal branches and nonfinite inputs yield an indeterminate result. Fixed-Q generators at PQ buses use their scheduled injections.
+
+A result has `converged: true`, `bus_ids`, `vm_pu`, `va_deg`, `generation_by_bus_mva`, `branch_from_mva` and `branch_to_mva`. Bus arrays follow the provided IDs, whose order may differ from the input. Branch arrays follow the **original case rows and orientation**, including zero rows for offline branches. Each power entry is an ordered [MW, MVAr] pair. Positive generation injects power into the bus. Positive branch power enters the named circuit at that terminal. Report the sum of online units at each bus and zero for a bus without online generation. Retain out-of-service bus IDs, using null voltage magnitude and angle together for omitted voltages. The checker attributes no individual-unit dispatch when several units share a bus.
+
+The companion PowerArena replay verifies complete generator, branch and bus identities in the published tables before aligning them. It tests for nonzero offline unit outputs. The JSON CLI checks an input checksum when the envelope declares one, otherwise it marks source pairing as supplied by the caller. A hash identifies bytes. Signatures and source authenticity are separate concerns.
+
+## What the number means
+
+For a PV bus, define `dv = V − Vset`, `q = Q / baseMVA`, and bounds `l, h` on that same base. The allowed control graph has three pieces:
+
+* Hold the voltage target while reactive generation is within [l, h].
+* Above the target, generation must be at the lower bound.
+* Below the target, generation must be at the upper bound.
+
+The returned `control_distance_linf_pu` is the exact minimum common tolerance in the two coordinates (per-unit voltage, per-unit reactive injection) that admits the point. The three candidate distances are:
+
+```text
+target: max(abs(dv), max(l-q, q-h, 0))
+Qmin:   max(max(-dv, 0), abs(q-l))
+Qmax:   max(max( dv, 0), abs(q-h))
+```
+
+Take their minimum. This ranks a tiny voltage miss near a limit by the smallest change that could make the state consistent. Each witness retains the original voltage error, the required bound and the raw Q gap. Each coordinate has its own physical unit and base. This normalized distance expresses tolerance sensitivity and does not estimate economic cost or the operating-point shift after a control change. In the basic profile, the graph consists solely of the fixed-voltage target with unrestricted Q. A zero-range regulator in the reactive-limit profile may sit at its fixed reactive output on either side of its setpoint.
+
+The default tolerance is 1e−6 in voltage per unit, powers per unit on the system base, and radians for the fixed slack-angle check. A constant angle shift can therefore trigger the named slack-angle check even when relative physics agree. Fixed tap, shunt and phase-shift values use the source case. Remote regulation, voltage droop, discrete deadbands or slack-limit switching require a different declared policy. Each check concerns a steady-state operating point. Stability, uniqueness, thermal security and contingency clearance require separate evidence.
+
+## Reproduce the reference-free decision on public outputs
+
+From `gridwork-acpf/`:
+
+```sh
+python -m pip install numpy==2.2.6 scipy==1.15.3 pyarrow==19.0.1
+python regulation_audit/replay_public.py ACTIVSg2000 matpower --profile qlim --out matpower.json
+python regulation_audit/replay_public.py ACTIVSg2000 helmpy --profile qlim --out helmpy.json
+```
+
+The second replayed solver returns exit 2. To test both expected outcomes and verify all eight published result-file hashes and the source digest, run `python regulation_audit/verify_public.py`.
+
+| Texas published solution | PV buses | Violations at 1e−6 | At 1e−4 | At 1e−3 | At 0.01 | Largest graph distance |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| MATPOWER | 391 | 0 | 0 | 0 | 0 | 3.71e−13 |
+| HELMpy | 391 | 32 | 31 | 27 | 11 | 0.03076044 |
+
+The HELMpy bundle's scheduled-injection residual was below 8.8e−10 pu, and its reported terminal powers agreed with its own voltages within 4.1e−13 pu. Its largest local control inconsistency was at bus 1070. Each solution is checked independently. PowerArena had already documented the underlying control issue on this case. The example demonstrates a portable decision and its tolerance sensitivity. These known outputs are development examples and are excluded from any claim of held-out predictive validation.
+
+[Recorded numerical evidence](evidence.json) · [Executed regression and published-data replay](https://github.com/SufianTA/PowerAgentBench/actions/runs/51270172688) · [PowerArena's MATPOWER adapter notes](https://powerarena.dev/solvers/matpower/)
