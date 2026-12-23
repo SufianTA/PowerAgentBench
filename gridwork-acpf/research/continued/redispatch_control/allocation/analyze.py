@@ -8,6 +8,7 @@ from fractions import Fraction
 import gzip
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -184,6 +185,30 @@ def analyze(archive, endpoint_file):
     }
 
 
+def check_receipt(measured, archived, path="receipt", rounding=None):
+    """Keep decimal-token measurements exact; permit roundoff in floating AC replay."""
+    if type(measured) is not type(archived):
+        raise ValueError(f"Data type changed at {path}")
+    if isinstance(measured, dict):
+        if set(measured) != set(archived):
+            raise ValueError(f"Keys changed at {path}")
+        for key in measured:
+            check_receipt(measured[key], archived[key], f"{path}.{key}", rounding)
+    elif isinstance(measured, list):
+        if len(measured) != len(archived):
+            raise ValueError(f"Length changed at {path}")
+        for i, (left, right) in enumerate(zip(measured, archived, strict=True)):
+            check_receipt(left, right, f"{path}[{i}]", rounding)
+    elif measured != archived:
+        if isinstance(measured, float) and math.isclose(
+            measured, archived, rel_tol=1e-13, abs_tol=1e-12
+        ):
+            if rounding is not None:
+                rounding.append((abs(measured - archived), path))
+        else:
+            raise ValueError(f"{path}: computed {measured!r}, archived {archived!r}")
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
@@ -198,7 +223,17 @@ if __name__ == "__main__":
             json.dump(record, f, indent=2, allow_nan=False)
             f.write("\n")
     else:
-        assert record == json.loads((HERE / "allocation.json").read_bytes())
+        rounding = []
+        check_receipt(
+            record,
+            json.loads((HERE / "allocation.json").read_bytes()),
+            rounding=rounding,
+        )
+        if rounding:
+            gap, path = max(rounding)
+            print(
+                f"Largest floating AC replay roundoff {gap:.5g} at {path}; {len(rounding)} fields."
+            )
         print(
             "Verified all 99 active source rows, 33 bus groups, four native PF checks and fixed-total alternatives."
         )

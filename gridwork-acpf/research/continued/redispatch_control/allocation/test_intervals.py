@@ -1,9 +1,24 @@
 import unittest
 from itertools import product
 from intervals import construct, decimal_text, exact, intervals, summarize
+from analyze import check_receipt
 
 
 class IntervalTests(unittest.TestCase):
+    def test_replay_preserves_exact_decimal_results_and_rejects_material_drift(self):
+        audit = []
+        check_receipt(
+            {"ac": [1e-15], "q": "0.000001"},
+            {"ac": [2e-15], "q": "0.000001"},
+            rounding=audit,
+        )
+        self.assertEqual(audit, [(1e-15, "receipt.ac[0]")])
+        for changed in ({"q": "0.000001000001"}, {"q": 0.000001}):
+            with self.assertRaises(ValueError):
+                check_receipt(changed, {"q": "0.000001"})
+        with self.assertRaises(ValueError):
+            check_receipt(2e-10, 1e-10)
+
     def test_coordinate_projections_against_exhaustive_integer_grid(self):
         options = [(-2, 0), (-1, 2), (1, 1)]
         for boxes in product(options, repeat=3):
