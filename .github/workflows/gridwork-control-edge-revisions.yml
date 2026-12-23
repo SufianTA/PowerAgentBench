@@ -9,7 +9,7 @@ on:
       product_revision:
         description: Exact product commit to challenge
         required: true
-        default: 2dc6b39608b7f18c47fadf83f1f0fa6696f9c941
+        default: c713b8196995238f1b4d701a84daa15c2115e1b0
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      PRODUCT: ${{ inputs.product_revision || '2dc6b39608b7f18c47fadf83f1f0fa6696f9c941' }}
+      PRODUCT: ${{ inputs.product_revision || 'c713b8196995238f1b4d701a84daa15c2115e1b0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
