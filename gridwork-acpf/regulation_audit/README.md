@@ -31,6 +31,12 @@ The [per-state HTTP receipts](service-holdout.json) contain input and result has
 
 The case uses MATPOWER v2 matrix columns. Supply the original regulated bus types, setpoints and online reactive limits, before solver PV/PQ switching. Each energized component must have exactly one fixed slack. The slack holds the specified angle and voltage magnitude with unrestricted balancing P and Q for this profile. PV buses with no online generator, incompatible online setpoints, unsupported ideal branches and nonfinite physical inputs yield an indeterminate result. Fixed-Q generators at PQ buses use their scheduled injections.
 
+### DC lines and the scope of an accepted state
+
+Adapters must preserve the original MATPOWER `dcline` matrix when one exists. The checker uses its third column to identify in-service converters. It returns `indeterminate` for an active DC line because the AC output contract cannot account for its terminal injections. It can assess an ordinary AC candidate when the matrix is empty or all DC lines are out of service. An invalid row or ambiguous status yields an indeterminate decision. An adapter that drops active source equipment before submission has destroyed evidence the checker needs.
+
+An accepted state meets the stated residual and control tolerances. Several distinct AC solutions can each pass. Close to a voltage-collapse point, even a small mismatch can correspond to a large voltage error, and a tolerance-level residual can occur when there is no exact solution. The [paired adapter revision trial](../research/adapter_revision_trial/) includes reproducible examples.
+
 ### Unbounded reactive capability in JSON
 
 For MATPOWER generator Qmax (column 4, one-based), use the exact JSON string `"+inf"` to represent an absent upper bound. For generator Qmin (column 5), use `"-inf"` for an absent lower bound. Finite bounds are numbers in MVAr. Each marker is valid only in its specified field and sign. JSON `null`, numeric NaN or Infinity, opposite signs, and other string spellings are indeterminate. Publish a marker only when the original source explicitly states that capability is unbounded. The result reports each unbounded bus aggregate with the same string. All distance and residual fields are finite numbers.
