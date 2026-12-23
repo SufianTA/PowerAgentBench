@@ -6,6 +6,10 @@ PowerGrid v1.1 checks an AC power-flow export against the original circuit and c
 
 [Research addendum (PDF)](paper/restoration-study.pdf) · [Methods and reproduction](challenge/README.md)
 
+[Run the public two-bus browser trial](https://powergrid-source-review.steve-d-engineering.chatgpt.site/) · [Use the offline reviewer on your own export](https://github.com/SufianTA/PowerAgentBench/releases/download/powergrid-diagnostic-research-v1.0.0/PowerArena_Source_Review.zip)
+
+In the browser, press **Run source review** at the default +4 MVAr setting. The two-bus circuit implies −1 MVAr at the branch's sending end. The adjusted export reports +3 MVAr and retains its archived verified label. Set the adjustment to zero and rerun to see both exports pass. The public page uses generated inputs. For your own compatible PowerArena export, run the offline CLI with its original MATPOWER file.
+
 ## Locating a bad reported field
 
 | Condition | Equation-checked substitutions | List every difference | Largest equation residual |
