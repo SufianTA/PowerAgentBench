@@ -1,0 +1,45 @@
+name: Prospective AC comparison on six additional public cases
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['.github/workflows/gridwork-lab-panel.yml','gridwork-acpf/research/lab_program/panel/panel.py','gridwork-acpf/research/lab_program/panel/native.m','gridwork-acpf/research/lab_program/panel/intervene.py']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  panel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 571a76e99246320b1a9867d1fe520ca9ec88a4eb
+          path: frozen
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          python -m pip install numpy==2.2.6 scipy==1.15.3
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > octave-install.log
+          fi
+      - name: Run and archive the frozen panel
+        run: |
+          export MATPOWER_ROOT="$PWD/mp81" PANEL_PRODUCT="$PWD/frozen/gridwork-acpf" PANEL_OUTPUT_DIR="$PWD/panel-out"
+          dir=gridwork-acpf/research/lab_program/panel
+          python "$dir/panel.py"
+          if [ -e "$dir/intervene.py" ]; then python "$dir/intervene.py"; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: registered-six-network-panel
+          path: panel-out/
