@@ -1,0 +1,53 @@
+{
+  "basis": "Fixture-specific ownership reviewed against the pinned source row, converter branch ID map, source orientation and the only native transformer in that run. These sidecars do not establish ownership for other conversions.",
+  "receipt_revision": "5bec396e462a5c8bc64434a3aa0902b1520b3f2e",
+  "runs": {
+    "b51dbc3e18ca3b0a125fd1e860cd58d0581b88fb170fa4efd850da48367ff3a4": {
+      "source_taps": [
+        0,
+        1
+      ],
+      "ownership": [
+        {
+          "shunt_id": "shunt:0",
+          "circuit_id": "1-2-2",
+          "end": "from",
+          "provenance": "PowerIO 0.12.5 unity-tap receipt, source taps 0/1, source circuit 1-2-2, source bus 1"
+        },
+        {
+          "shunt_id": "shunt:1",
+          "circuit_id": "1-2-2",
+          "end": "to",
+          "provenance": "PowerIO 0.12.5 unity-tap receipt, source taps 0/1, source circuit 1-2-2, source bus 2"
+        }
+      ]
+    },
+    "828158e66bd3ae3fbe414a7b2a4053936e9b65dd0ab5ea4a78bcd65e8cd95e41": {
+      "source_taps": [
+        1,
+        0
+      ],
+      "ownership": [
+        {
+          "shunt_id": "shunt:0",
+          "circuit_id": "1-2",
+          "end": "from",
+          "provenance": "PowerIO 0.12.5 unity-tap receipt, source taps 1/0, source circuit 1-2, source bus 1"
+        },
+        {
+          "shunt_id": "shunt:1",
+          "circuit_id": "1-2",
+          "end": "to",
+          "provenance": "PowerIO 0.12.5 unity-tap receipt, source taps 1/0, source circuit 1-2, source bus 2"
+        }
+      ]
+    },
+    "ba7162708331804dbf1f1a0752b4befa320a4e0c5485f89379c5e952ae032c68": {
+      "source_taps": [
+        0,
+        0
+      ],
+      "ownership": []
+    }
+  }
+}
