@@ -18,3 +18,5 @@ Supply the original MATPOWER v2 file used for the custom run, including its exac
 The [current CLI build](https://github.com/SufianTA/PowerAgentBench/raw/78aaf2a2fde73549c483cacd749bdf262d46b696/gridwork-acpf/research/diagnostic_extension/arena_bridge/PowerArena_Source_Review.zip) preserves an existing receipt and gives a short message with exit 1 for an unwritable output path. The browser, original research release and CI reproduction retain their original package digest. [Windows and Ubuntu check](https://github.com/SufianTA/PowerAgentBench/actions/runs/51418296362).
 
 The public trial runs on the PowerGrid project's own site. Installing a solver or verifier in PowerArena's official runner follows the platform's maintainer process. [Project contribution record](../../../POWERARENA_CONTRIBUTION.md).
+
+[Launch qualification and the seven PRs](QUALIFICATION.md) · [Measured scale trial](../scale_trial/README.md)
