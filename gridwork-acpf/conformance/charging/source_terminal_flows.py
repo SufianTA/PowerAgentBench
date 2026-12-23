@@ -124,6 +124,38 @@ def source_terminal_flows(branches, shunts, ownership):
                        "ownership": deepcopy(ownership)}}
 
 
+def ownership_from_powerio_id_map(id_map):
+    """Read explicit original-end ownership emitted on a PowerIO branch ID map.
+
+    The shunt table's native label is encoded as 'shunt:<key>'. The positional
+    index is also retained for auditing. Original-end tags work across tap flips.
+    """
+    if not isinstance(id_map, dict) or not isinstance(id_map.get("branch"), dict):
+        raise ValueError("powerio_id_map requires a branch object")
+    output, indices, labels = [], set(), set()
+    for cid, branch_map in id_map["branch"].items():
+        if not isinstance(branch_map, dict):
+            raise ValueError(f"invalid PowerIO entry for circuit {cid!r}")
+        charging = branch_map.get("terminal_charging", {})
+        if not isinstance(charging, dict):
+            raise ValueError(f"invalid terminal_charging for circuit {cid!r}")
+        for end, native in charging.items():
+            if end not in ENDS or not isinstance(native, dict) or native.get("table") != "shunt":
+                raise ValueError(f"invalid PowerIO terminal charging entry for {cid!r} {end!r}")
+            key = identity(native, "key")
+            index = native.get("index")
+            if type(index) is not int or index < 0:
+                raise ValueError("PowerIO charging entry requires a nonnegative native index")
+            sid = f"shunt:{key}"
+            if index in indices or sid in labels:
+                raise ValueError(f"duplicate native PowerIO charging shunt {sid!r} at index {index}")
+            labels.add(sid)
+            indices.add(index)
+            output.append({"shunt_id": sid, "circuit_id": cid, "end": end, "native_index": index,
+                           "provenance": f"PowerIO id_map.branch[{cid!r}].terminal_charging[{end!r}]"})
+    return output
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", nargs="?", default="-", help="JSON file, or - for stdin")
@@ -136,7 +168,13 @@ def main():
                 data = json.load(stream)
         if not isinstance(data, dict):
             raise ValueError("input must be a JSON object")
-        result = source_terminal_flows(data["branches"], data["shunts"], data["ownership"])
+        if ("ownership" in data) == ("powerio_id_map" in data):
+            raise ValueError("supply exactly one of ownership or powerio_id_map")
+        owners = (data["ownership"] if "ownership" in data else
+                  ownership_from_powerio_id_map(data["powerio_id_map"]))
+        result = source_terminal_flows(data["branches"], data["shunts"], owners)
+        if "powerio_id_map" in data:
+            result["native"]["powerio_id_map"] = data["powerio_id_map"]
         output = json.dumps(result, allow_nan=False, indent=2)
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(2, f"source_terminal_flows: {exc}\n")
