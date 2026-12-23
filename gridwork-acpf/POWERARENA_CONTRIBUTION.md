@@ -28,6 +28,12 @@ The previous PowerGrid Engineering Lab already implemented a polar PV/PQ power f
 | Can another engine participate? | The [standalone grader](conformance/README.md) checks bus relabeling, branch reordering, common angle shifts and splitting a parallel circuit. Two independently run engines passed 24 comparisons on three grids and the grader detected ten deliberately corrupted outputs. |
 | Can engineers run a study? | The [desktop and local-service application](system/README.md) runs load sweeps and fixed-shunt interventions under two reactive-control profiles. It provides paired numerical results, element IDs and export. |
 
+## Code for adapter authors
+
+The [source-terminal projection utility](conformance/charging/README.md) consumes signed native branch results, shunt results and explicit attribution to the source circuit and end. It retains the native rows and preserves physical bus shunts as separate devices. When several circuits share a bus, the source circuit ID resolves which one owns the auxiliary shunt. Missing or duplicate ownership fails the operation.
+
+On the public fixture, the two restored reactive contributions are −6.3654 and −5.8806 MVAr. The [regression run](https://github.com/SufianTA/PowerAgentBench/actions/runs/51265118890) includes a swapped circuit order, an all-line control and a deliberately wrong allocation. These tests complement the larger public result comparisons.
+
 ## First contribution to seek adoption for
 
 1. Deliver the two-bus fixture, its analytic expected values, the input hash, the converter and solver versions, and native plus normalized branch outputs as one reviewable unit. Use the published official adapter notes as prior work.
