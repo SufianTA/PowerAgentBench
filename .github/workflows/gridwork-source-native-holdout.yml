@@ -1,0 +1,55 @@
+name: Source validation on seven native converter holdouts
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - '.github/workflows/gridwork-source-native-holdout.yml'
+      - 'gridwork-acpf/research/source_validation/native/panel.txt'
+      - 'gridwork-acpf/research/source_validation/native/run_matpower.m'
+      - 'gridwork-acpf/research/source_validation/native/run_panel.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 2a7f85fbba56c276a89776dc578eb31207eef66e
+          path: product
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install engines and numerical libraries
+        run: |
+          mkdir -p ledger
+          python -m pip install --report ledger/pip-install.json numpy==2.2.6 scipy==1.15.3 pandas==2.3.3 PYPOWER==5.1.19 pandapower==3.5.6
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > octave-install.log
+          fi
+          octave-cli --version > ledger/octave-version.txt
+      - name: Measure the complete registered panel
+        run: |
+          trial=gridwork-acpf/research/source_validation/native
+          export TRIAL_OUT="$PWD/ledger" MATPOWER_ROOT="$PWD/mp81" PRODUCT="$PWD/product/gridwork-acpf" PANEL_FILE="$PWD/$trial/panel.txt"
+          octave-cli --quiet "$trial/run_matpower.m"
+          python "$trial/run_panel.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-source-panel
+          path: ledger/
+          if-no-files-found: error
