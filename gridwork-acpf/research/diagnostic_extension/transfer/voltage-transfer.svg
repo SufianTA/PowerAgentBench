@@ -16,27 +16,27 @@
 <path d="M805.00 155 V465" stroke="#d3dcd9"/><text x="805.00" y="490" font-size="13" text-anchor="middle">1e-3</text>
 <path d="M899.00 155 V465" stroke="#d3dcd9"/><text x="899.00" y="490" font-size="13" text-anchor="middle">1e-1</text>
 <path d="M758.0 150 V466" stroke="#454545" stroke-dasharray="5 5"/><text x="758.0" y="145" font-size="12" text-anchor="middle">Voltage cutoff</text>
-<text x="36" y="190" font-size="15">case2848rte  �  98%</text>
+<text x="36" y="190" font-size="15">case2848rte  ·  98%</text>
 <path d="M746.45 181 L373.02 189" stroke="#8c9b99" stroke-width="2"/>
 <circle cx="746.45" cy="181" r="5.5" fill="#9a3d27"/>
 <path d="M373.02 182 l7 7 -7 7 -7 -7z" fill="#086a64"/>
-<text x="36" y="240" font-size="15">case2848rte  �  100%</text>
+<text x="36" y="240" font-size="15">case2848rte  ·  100%</text>
 <path d="M801.31 231 L544.16 239" stroke="#8c9b99" stroke-width="2"/>
 <circle cx="801.31" cy="231" r="5.5" fill="#9a3d27"/>
 <path d="M544.16 232 l7 7 -7 7 -7 -7z" fill="#086a64"/>
-<text x="36" y="290" font-size="15">case2848rte  �  102%</text>
+<text x="36" y="290" font-size="15">case2848rte  ·  102%</text>
 <path d="M749.34 281 L549.33 289" stroke="#8c9b99" stroke-width="2"/>
 <circle cx="749.34" cy="281" r="5.5" fill="#9a3d27"/>
 <path d="M549.33 282 l7 7 -7 7 -7 -7z" fill="#086a64"/>
-<text x="36" y="340" font-size="15">case89pegase  �  98%</text>
+<text x="36" y="340" font-size="15">case89pegase  ·  98%</text>
 <path d="M481.09 331 L481.09 339" stroke="#8c9b99" stroke-width="2"/>
 <circle cx="481.09" cy="331" r="5.5" fill="#9a3d27"/>
 <path d="M481.09 332 l7 7 -7 7 -7 -7z" fill="#086a64"/>
-<text x="36" y="390" font-size="15">case89pegase  �  100%</text>
+<text x="36" y="390" font-size="15">case89pegase  ·  100%</text>
 <path d="M485.06 381 L485.06 389" stroke="#8c9b99" stroke-width="2"/>
 <circle cx="485.06" cy="381" r="5.5" fill="#9a3d27"/>
 <path d="M485.06 382 l7 7 -7 7 -7 -7z" fill="#086a64"/>
-<text x="36" y="440" font-size="15">case89pegase  �  102%</text>
+<text x="36" y="440" font-size="15">case89pegase  ·  102%</text>
 <path d="M318.94 431 L318.94 439" stroke="#8c9b99" stroke-width="2"/>
 <circle cx="318.94" cy="431" r="5.5" fill="#9a3d27"/>
 <path d="M318.94 432 l7 7 -7 7 -7 -7z" fill="#086a64"/>
