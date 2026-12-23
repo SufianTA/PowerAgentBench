@@ -1,0 +1,28 @@
+{
+  "base_mva": 50,
+  "check_abs_tolerance_mva": 1e-8,
+  "source_injections_mw_mvar": {
+    "81": [36.21, 8.20182],
+    "24": [-19.1734, -3.980252325],
+    "57": [-16.3576, -4.3974865625]
+  },
+  "clean_terminals_mw_mvar": {
+    "81-24": {"from": [36.21, 8.20182], "to": [-35.677, -8.0533817]},
+    "24-57": {"from": [16.5036, 4.073129375], "to": [-16.3576, -4.3974865625]}
+  },
+  "runs": {
+    "clean.zip": {"cli_exit": 0, "source_decision": "accepted"},
+    "changed.zip": {
+      "cli_exit": 2,
+      "source_decision": "inconsistent",
+      "source_branch_row_one_based": 2,
+      "branch_uid": "24-57",
+      "terminal": "to",
+      "field": "q_to_mvar",
+      "expected_mvar": -4.3974865625,
+      "reported_mvar": -2.6474865625,
+      "signed_error_mvar": 1.75,
+      "absolute_error_pu": 0.035
+    }
+  }
+}

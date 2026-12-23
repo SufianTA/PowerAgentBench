@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "8d4aae3e03102eccca39d4adbec706839ff9d2d1f1c4ec64107c9887eafd708d",
+  "binding": "upload_sha256_and_case_sha256_matched",
+  "bridge_status": "reviewed",
+  "powerio": "0.12.5",
+  "profile": "pf-basic-v1",
+  "reason": null,
+  "reviewer_version": "1.1.0",
+  "schema": "powerarena-source-bridge/v1",
+  "solvers": {
+    "rectangular-reference": {
+      "hosted_manifest": {
+        "result": true,
+        "status": "verified",
+        "termination": "converged"
+      },
+      "source_review": {
+        "decision": "accepted",
+        "failing_checks": [],
+        "location": null,
+        "max_residuals": {
+          "reported_generation_pu": 4.875744252785808e-12,
+          "reported_terminal_powers_pu": 4.875744252785808e-12,
+          "scheduled_injections_pu": 3.2953106909872077e-12,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "pv_checked": 0,
+        "reason": null,
+        "witness": null,
+        "worst_by_check": {}
+      }
+    }
+  },
+  "source_counts": {
+    "branch": 2,
+    "bus": 3,
+    "gen": 1
+  },
+  "source_model": "original MATPOWER v2, zero restatements",
+  "source_sha256": "04f024a9a46cf094c8113c29465c3f282a2d76a227404022037acd52790eb1f5",
+  "tolerance": 1e-06
+}
