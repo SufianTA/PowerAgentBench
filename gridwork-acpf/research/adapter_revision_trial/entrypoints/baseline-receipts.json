@@ -1,0 +1,520 @@
+{
+  "failed_expected_behaviors": [
+    "active",
+    "invalid_status",
+    "short"
+  ],
+  "product_commit": "c713b8196995238f1b4d701a84daa15c2115e1b0",
+  "rows": [
+    {
+      "case": "absent",
+      "input_sha256": "82100d855f88091df8298cbae5469470bcdd3813ad78a9fbe964d4af01a3784a",
+      "numpy_caller": {
+        "converged": true,
+        "error": null,
+        "status": "converged"
+      },
+      "scalar": {
+        "passed": true
+      },
+      "solver": {
+        "audit_passed": true,
+        "cli_exit": 0,
+        "converged": true,
+        "error": null,
+        "status": "converged"
+      },
+      "study": {
+        "case_sha256": "94e1129093280656895647b3a324f27f8d087dd1ca4404d2ddbd8f07e358ddde",
+        "comparison": [
+          {
+            "baseline_status": "verified",
+            "comparable": true,
+            "delta_max_loading_pct": -0.16752836770603707,
+            "delta_min_voltage_pu": 0.0020086049748356816,
+            "delta_overloads": 0,
+            "delta_voltage_violations": 0,
+            "intervention_status": "verified",
+            "load_multiplier": 1.0,
+            "outcome": "within_limits",
+            "profile": "basic"
+          },
+          {
+            "baseline_status": "verified",
+            "comparable": true,
+            "delta_max_loading_pct": -0.16752836770603707,
+            "delta_min_voltage_pu": 0.0020086049748356816,
+            "delta_overloads": 0,
+            "delta_voltage_violations": 0,
+            "intervention_status": "verified",
+            "load_multiplier": 1.0,
+            "outcome": "within_limits",
+            "profile": "qlim"
+          }
+        ],
+        "download_equals_record": true,
+        "job_status": "succeeded",
+        "post_http": 202,
+        "rows": [
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "basic",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "qlim",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "basic",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "qlim",
+            "solver_status": "converged",
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "case": "empty",
+      "input_sha256": "9b8a284b72fbe1fd079a4349211c9accf3d7935299ea9744542cdcab13f762dc",
+      "numpy_caller": {
+        "converged": true,
+        "error": null,
+        "status": "converged"
+      },
+      "scalar": {
+        "passed": true
+      },
+      "solver": {
+        "audit_passed": true,
+        "cli_exit": 0,
+        "converged": true,
+        "error": null,
+        "status": "converged"
+      },
+      "study": {
+        "case_sha256": "94e1129093280656895647b3a324f27f8d087dd1ca4404d2ddbd8f07e358ddde",
+        "comparison": [
+          {
+            "baseline_status": "verified",
+            "comparable": true,
+            "delta_max_loading_pct": -0.16752836770603707,
+            "delta_min_voltage_pu": 0.0020086049748356816,
+            "delta_overloads": 0,
+            "delta_voltage_violations": 0,
+            "intervention_status": "verified",
+            "load_multiplier": 1.0,
+            "outcome": "within_limits",
+            "profile": "basic"
+          },
+          {
+            "baseline_status": "verified",
+            "comparable": true,
+            "delta_max_loading_pct": -0.16752836770603707,
+            "delta_min_voltage_pu": 0.0020086049748356816,
+            "delta_overloads": 0,
+            "delta_voltage_violations": 0,
+            "intervention_status": "verified",
+            "load_multiplier": 1.0,
+            "outcome": "within_limits",
+            "profile": "qlim"
+          }
+        ],
+        "download_equals_record": true,
+        "job_status": "succeeded",
+        "post_http": 202,
+        "rows": [
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "basic",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "qlim",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "basic",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "qlim",
+            "solver_status": "converged",
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "case": "offline",
+      "input_sha256": "4f004b8536f51f54b4a9eab02963800de65f70eb65c1200861e8ace46e8e964b",
+      "numpy_caller": {
+        "converged": true,
+        "error": null,
+        "status": "converged"
+      },
+      "scalar": {
+        "passed": true
+      },
+      "solver": {
+        "audit_passed": true,
+        "cli_exit": 0,
+        "converged": true,
+        "error": null,
+        "status": "converged"
+      },
+      "study": {
+        "case_sha256": "94e1129093280656895647b3a324f27f8d087dd1ca4404d2ddbd8f07e358ddde",
+        "comparison": [
+          {
+            "baseline_status": "verified",
+            "comparable": true,
+            "delta_max_loading_pct": -0.16752836770603707,
+            "delta_min_voltage_pu": 0.0020086049748356816,
+            "delta_overloads": 0,
+            "delta_voltage_violations": 0,
+            "intervention_status": "verified",
+            "load_multiplier": 1.0,
+            "outcome": "within_limits",
+            "profile": "basic"
+          },
+          {
+            "baseline_status": "verified",
+            "comparable": true,
+            "delta_max_loading_pct": -0.16752836770603707,
+            "delta_min_voltage_pu": 0.0020086049748356816,
+            "delta_overloads": 0,
+            "delta_voltage_violations": 0,
+            "intervention_status": "verified",
+            "load_multiplier": 1.0,
+            "outcome": "within_limits",
+            "profile": "qlim"
+          }
+        ],
+        "download_equals_record": true,
+        "job_status": "succeeded",
+        "post_http": 202,
+        "rows": [
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "basic",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "qlim",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "basic",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "qlim",
+            "solver_status": "converged",
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "case": "active",
+      "input_sha256": "90ee3f0a5113995a8344d17b095280462d6d4f031b1501da1b2b792388073a65",
+      "numpy_caller": {
+        "converged": true,
+        "error": null,
+        "status": "converged"
+      },
+      "scalar": {
+        "passed": true
+      },
+      "solver": {
+        "audit_passed": true,
+        "cli_exit": 0,
+        "converged": true,
+        "error": null,
+        "status": "converged"
+      },
+      "study": {
+        "case_sha256": "94e1129093280656895647b3a324f27f8d087dd1ca4404d2ddbd8f07e358ddde",
+        "comparison": [
+          {
+            "baseline_status": "verified",
+            "comparable": true,
+            "delta_max_loading_pct": -0.16752836770603707,
+            "delta_min_voltage_pu": 0.0020086049748356816,
+            "delta_overloads": 0,
+            "delta_voltage_violations": 0,
+            "intervention_status": "verified",
+            "load_multiplier": 1.0,
+            "outcome": "within_limits",
+            "profile": "basic"
+          },
+          {
+            "baseline_status": "verified",
+            "comparable": true,
+            "delta_max_loading_pct": -0.16752836770603707,
+            "delta_min_voltage_pu": 0.0020086049748356816,
+            "delta_overloads": 0,
+            "delta_voltage_violations": 0,
+            "intervention_status": "verified",
+            "load_multiplier": 1.0,
+            "outcome": "within_limits",
+            "profile": "qlim"
+          }
+        ],
+        "download_equals_record": true,
+        "job_status": "succeeded",
+        "post_http": 202,
+        "rows": [
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "basic",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "qlim",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "basic",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "qlim",
+            "solver_status": "converged",
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "case": "invalid_status",
+      "input_sha256": "58c4185383129af8889af41eeba925905b1445113457db75825f6410a2b70656",
+      "numpy_caller": {
+        "converged": true,
+        "error": null,
+        "status": "converged"
+      },
+      "scalar": {
+        "passed": true
+      },
+      "solver": {
+        "audit_passed": true,
+        "cli_exit": 0,
+        "converged": true,
+        "error": null,
+        "status": "converged"
+      },
+      "study": {
+        "case_sha256": "94e1129093280656895647b3a324f27f8d087dd1ca4404d2ddbd8f07e358ddde",
+        "comparison": [
+          {
+            "baseline_status": "verified",
+            "comparable": true,
+            "delta_max_loading_pct": -0.16752836770603707,
+            "delta_min_voltage_pu": 0.0020086049748356816,
+            "delta_overloads": 0,
+            "delta_voltage_violations": 0,
+            "intervention_status": "verified",
+            "load_multiplier": 1.0,
+            "outcome": "within_limits",
+            "profile": "basic"
+          },
+          {
+            "baseline_status": "verified",
+            "comparable": true,
+            "delta_max_loading_pct": -0.16752836770603707,
+            "delta_min_voltage_pu": 0.0020086049748356816,
+            "delta_overloads": 0,
+            "delta_voltage_violations": 0,
+            "intervention_status": "verified",
+            "load_multiplier": 1.0,
+            "outcome": "within_limits",
+            "profile": "qlim"
+          }
+        ],
+        "download_equals_record": true,
+        "job_status": "succeeded",
+        "post_http": 202,
+        "rows": [
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "basic",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "qlim",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "basic",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "qlim",
+            "solver_status": "converged",
+            "status": "verified"
+          }
+        ]
+      }
+    },
+    {
+      "case": "short",
+      "input_sha256": "b11afd20f2210cfb436756fa3850a3e9b5da89fe958beec1caa00fd1462901a7",
+      "numpy_caller": {
+        "converged": true,
+        "error": null,
+        "status": "converged"
+      },
+      "scalar": {
+        "passed": true
+      },
+      "solver": {
+        "audit_passed": true,
+        "cli_exit": 0,
+        "converged": true,
+        "error": null,
+        "status": "converged"
+      },
+      "study": {
+        "case_sha256": "94e1129093280656895647b3a324f27f8d087dd1ca4404d2ddbd8f07e358ddde",
+        "comparison": [
+          {
+            "baseline_status": "verified",
+            "comparable": true,
+            "delta_max_loading_pct": -0.16752836770603707,
+            "delta_min_voltage_pu": 0.0020086049748356816,
+            "delta_overloads": 0,
+            "delta_voltage_violations": 0,
+            "intervention_status": "verified",
+            "load_multiplier": 1.0,
+            "outcome": "within_limits",
+            "profile": "basic"
+          },
+          {
+            "baseline_status": "verified",
+            "comparable": true,
+            "delta_max_loading_pct": -0.16752836770603707,
+            "delta_min_voltage_pu": 0.0020086049748356816,
+            "delta_overloads": 0,
+            "delta_voltage_violations": 0,
+            "intervention_status": "verified",
+            "load_multiplier": 1.0,
+            "outcome": "within_limits",
+            "profile": "qlim"
+          }
+        ],
+        "download_equals_record": true,
+        "job_status": "succeeded",
+        "post_http": 202,
+        "rows": [
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "basic",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "qlim",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "basic",
+            "solver_status": "converged",
+            "status": "verified"
+          },
+          {
+            "audit_passed": true,
+            "converged": true,
+            "error": null,
+            "profile": "qlim",
+            "solver_status": "converged",
+            "status": "verified"
+          }
+        ]
+      }
+    }
+  ]
+}
