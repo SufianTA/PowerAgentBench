@@ -1,0 +1,84 @@
+[
+  {
+    "arm": "stock",
+    "upstream_revision": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+    "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+    "workflow_run": "51436361863",
+    "runner_revision": "0f9ad442c9dba50b4b695ba8540af4681c8d4358",
+    "rows": [
+      {
+        "offline_first": false,
+        "source_row_roles": [
+          "ext_grid",
+          "gen",
+          "sgen"
+        ],
+        "readings": {
+          "v_pu": 1.0399999999999996,
+          "va_degree": 5.517734373780506,
+          "p_from_mw": -39.99999999999999,
+          "q_from_mvar": -14.072457427440899,
+          "p_to_mw": 39.99999999999999,
+          "q_to_mvar": 18.567542572558736
+        }
+      },
+      {
+        "offline_first": true,
+        "source_row_roles": [
+          "ext_grid",
+          "gen",
+          "sgen"
+        ],
+        "readings": {
+          "v_pu": 0.9949361530051242,
+          "va_degree": 5.768479516407744,
+          "p_from_mw": -40,
+          "q_from_mvar": 4.040820577345716,
+          "p_to_mw": 40,
+          "q_to_mvar": 3.599275787404449e-14
+        }
+      }
+    ]
+  },
+  {
+    "arm": "patched",
+    "upstream_revision": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+    "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+    "workflow_run": "51436361863",
+    "runner_revision": "0f9ad442c9dba50b4b695ba8540af4681c8d4358",
+    "rows": [
+      {
+        "offline_first": false,
+        "source_row_roles": [
+          "ext_grid",
+          "gen",
+          "sgen"
+        ],
+        "readings": {
+          "v_pu": 1.0399999999999996,
+          "va_degree": 5.517734373780506,
+          "p_from_mw": -39.99999999999999,
+          "q_from_mvar": -14.072457427440899,
+          "p_to_mw": 39.99999999999999,
+          "q_to_mvar": 18.567542572558736
+        }
+      },
+      {
+        "offline_first": true,
+        "source_row_roles": [
+          "ext_grid",
+          "sgen",
+          "gen"
+        ],
+        "readings": {
+          "v_pu": 1.0399999999999996,
+          "va_degree": 5.517734373780506,
+          "p_from_mw": -39.99999999999999,
+          "q_from_mvar": -14.072457427440899,
+          "p_to_mw": 39.99999999999999,
+          "q_to_mvar": 18.567542572558736
+        }
+      }
+    ]
+  }
+]
