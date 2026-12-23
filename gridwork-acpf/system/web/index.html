@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103a35"><title>PowerGrid · AC study workspace</title>
+<link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to study workspace</a>
+<header class="mast"><div class="mast-inner">
+  <a class="brand" href="./" aria-label="PowerGrid home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>PowerGrid</a>
+  <nav aria-label="Workspace"><button type="button" id="nav-study" aria-current="page">Study</button><button type="button" id="nav-history">History</button></nav>
+  <span id="engine" class="engine"><i></i><span>Connecting</span></span>
+</div></header>
+<main id="main">
+<section id="workspace">
+<div class="page-head"><div><p class="eyebrow">AC POWER FLOW</p><h1>Study workspace</h1></div><div id="case-badge" class="case-badge" aria-live="polite"></div></div>
+<div class="layout"><aside class="card configuration"><form id="setup">
+  <div class="card-title"><h2>Study inputs</h2></div>
+  <label for="case">Network</label>
+  <select id="case"><option value="case9">WSCC 9-bus</option><option value="case14">IEEE 14-bus</option><option value="case118">IEEE 118-bus</option><option value="custom">Import a case…</option></select>
+  <div id="file-wrap" hidden><label for="file">MATPOWER array JSON</label><input type="file" id="file" accept=".json,application/json"><p class="help">Include baseMVA, bus, gen and branch matrices.</p></div>
+  <label for="title">Study name</label><input type="text" id="title" maxlength="80" value="WSCC 9-bus demand sweep" required>
+  <label for="loads">Demand multipliers</label><input type="text" id="loads" value="0.8, 1.0, 1.2" spellcheck="false" required aria-describedby="loads-help">
+  <p class="help" id="loads-help">Use comma-separated values. 1.0 is the case demand.</p>
+  <fieldset><legend>Generator reactive limits</legend>
+  <label class="check"><input type="checkbox" id="basic" checked> <span>Basic <small>Hold regulated voltage</small></span></label>
+  <label class="check"><input type="checkbox" id="qlim" checked> <span>Enforce Q limits <small>Release voltage at a reactive limit</small></span></label></fieldset>
+  <fieldset><legend>Equipment comparison</legend><label class="check"><input type="checkbox" id="shunt"><span>Compare a shunt</span></label>
+  <div id="shunt-controls" hidden><label for="shunt-bus">Bus</label><select id="shunt-bus"></select><label for="mvar">Shunt at nominal voltage (MVAr)</label><input id="mvar" type="text" value="10" inputmode="decimal"><p class="help">Positive adds capacitive support. Negative adds inductive load.</p></div></fieldset>
+  <div class="run-footer"><button class="primary" id="run" type="submit" disabled>Run study <span aria-hidden="true">→</span></button>
+  <p id="status" class="status" role="status">Loading network…</p></div>
+</form></aside>
+<div class="content">
+<section id="overview" class="network-card" aria-labelledby="network-title"><div class="network-head"><p class="eyebrow">NETWORK MODEL</p><h2 id="network-title">Loading network…</h2></div>
+<div class="network-body"><div id="network-facts" class="facts"></div><div class="diagram-wrap" id="topology"></div></div>
+<div class="network-foot"><span>Source topology</span><span>In-service connections</span></div></section>
+<section class="card pending" id="empty"><span class="signal" aria-hidden="true">∿</span><div><h2>Operating points</h2><p>Run the study to compare voltages, branch loading and solver checks across demand levels.</p></div></section>
+<section id="results" hidden aria-labelledby="result-title">
+  <div class="result-head"><div><p class="eyebrow">STUDY RESULTS</p><h2 id="result-title">Demand sweep</h2></div>
+  <div class="downloads"><button type="button" id="json">Export JSON</button><button type="button" id="csv">Export CSV</button></div></div>
+  <p class="results-context" id="result-context"></p><div class="tiles" id="tiles"></div>
+  <section class="card"><div class="section-head"><h3>Demand response</h3><div class="legend"><span class="basic-key">Basic</span><span class="qlim-key">Q limits</span></div></div>
+  <div id="charts" class="charts"></div><p class="help">Plots include operating points that passed the independent solver check.</p></section>
+  <section class="card"><h3>First observed limit crossing</h3><div id="crossings"></div></section>
+  <section class="card" id="change-card" hidden><h3>Shunt comparison</h3><p id="change-note" class="help"></p><div class="scroll" id="changes"></div><div id="change-crossings"></div></section>
+  <section class="card"><h3>Operating points</h3><p class="help">Select a row to inspect its buses, branches and numerical checks.</p><div id="points" class="scroll"></div></section>
+  <section class="card detail"><div class="section-head"><h3>Operating point detail</h3><span id="point-label"></span></div><div id="detail"></div></section>
+</section>
+</div></div></section>
+<section id="history" hidden><div class="page-head"><div><p class="eyebrow">STUDIES</p><h1>Run history</h1></div><button type="button" id="back">Return to study</button></div><div class="card"><p id="history-note" class="help"></p><div id="history-list"></div></div></section>
+</main><footer><span>PowerGrid</span><span>Gridwork ACPF · Steady-state analysis</span></footer>
+<noscript>Enable JavaScript to run a study.</noscript>
+</body></html>
