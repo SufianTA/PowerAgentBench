@@ -53,9 +53,7 @@ def check(folder=HERE):
                 assert controls[k]["failing_checks"] == [check_name]
                 assert math.isclose(controls[k]["max_residuals"][check_name], 0.01, abs_tol=1e-9)
             assert fixtures[0]["request_sha256"] == controls["clean"]["request_sha256"]
-    stock_runs = {ledgers[a]["runner_commit"] for a in ("release", "upstream-parent", "upstream-fix")}
-    assert stock_runs == {"907626d0ac56090ccd12ac80f081754dab011e34"}
-    assert ledgers["release-adapter"]["runner_commit"] in stock_runs | {"f054c06b91fae64804adfd0f84178fe54771b0bf"}
+    assert {d["runner_commit"] for d in ledgers.values()} == {"907626d0ac56090ccd12ac80f081754dab011e34"}
     assert ledgers["upstream-parent"]["versions"] == ledgers["upstream-fix"]["versions"]
     assert ledgers["release"]["versions"] == ledgers["release-adapter"]["versions"]
     paired = json.loads((folder / "validator-paired.json").read_bytes())
