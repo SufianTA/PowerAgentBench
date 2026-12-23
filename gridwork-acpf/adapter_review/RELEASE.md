@@ -1,3 +1,5 @@
-# PowerGrid adapter review 1.0.0
+# PowerGrid adapter review 1.1.0
 
-This standalone package reviews two AC power-flow adapter outputs on supplied MATPOWER sources. It includes a real IEEE RTS-24 default-versus-corrected pandapower replay and a hand-calculable parallel-circuit regression. From the unzipped directory, run `cd gridwork-acpf` followed by `python adapter_review/replay_rts24.py rts24-review`. Python 3.10+ is the only runtime requirement. The replay preserves its inputs, physical witnesses, model/solver metadata and decisions. See `gridwork-acpf/adapter_review/README.md` for control-policy boundaries and the CI entry point.
+This release adds a bounded reference-conditioned explanation to the offline source auditor. It reports which scalar substitutions restore admission, names the original equation witness separately, and retains alternate minimum restoration sets. It verifies the source binding and control contract before testing an independent reference. Original solver decisions and input bytes remain unchanged.
+
+From the unzipped directory, run the phasor-restoration example in `gridwork-acpf/adapter_review/README.md`. The existing one-command RTS-24 replay and shared-source comparison remain available. Python 3.10+ and its standard library suffice. The release includes the same original native archives and case-license notice as v1.0.0. The research results and method freeze are recorded in `gridwork-acpf/research/lab_program/localization` on the project branch.

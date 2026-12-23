@@ -9,6 +9,8 @@ on:
       - 'gridwork-acpf/regulation_audit/check.py'
       - 'gridwork-acpf/research/lab_program/challenge/inputs.json'
       - 'gridwork-acpf/research/lab_program/predictions/**'
+      - 'gridwork-acpf/research/lab_program/localization/**'
+      - 'gridwork-acpf/research/diagnostic_extension/challenge/*inputs.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,34 +31,47 @@ jobs:
           python -m unittest discover -s adapter_review -p 'test*.py' -v
           python -m unittest discover -s regulation_audit -p 'test*.py' -v
           python research/lab_program/predictions/verify_replay.py
+          python research/lab_program/localization/verify_explanation.py
       - name: Build and execute the standalone distribution from an empty directory
         run: |
-          git archive --format=zip --output="$RUNNER_TEMP/powergrid-adapter-review-v1.0.0.zip" HEAD \
+          git archive --format=zip --output="$RUNNER_TEMP/powergrid-adapter-review-v1.1.0.zip" HEAD \
             LICENSE gridwork-acpf/audit.py gridwork-acpf/regulation_audit/check.py \
             gridwork-acpf/adapter_review \
             gridwork-acpf/research/adapter_revision_trial/upstream/native-receipts.zip \
             gridwork-acpf/research/adapter_revision_trial/upstream/diagnostic-receipts.zip \
             gridwork-acpf/research/adapter_revision_trial/upstream/PYPOWER-LICENSE.txt
           mkdir "$RUNNER_TEMP/unpacked"
-          unzip -q "$RUNNER_TEMP/powergrid-adapter-review-v1.0.0.zip" -d "$RUNNER_TEMP/unpacked"
+          unzip -q "$RUNNER_TEMP/powergrid-adapter-review-v1.1.0.zip" -d "$RUNNER_TEMP/unpacked"
           cd "$RUNNER_TEMP/unpacked/gridwork-acpf"
           python adapter_review/replay_rts24.py "$RUNNER_TEMP/rts24-basic" > "$RUNNER_TEMP/basic.json"
           python adapter_review/replay_rts24.py "$RUNNER_TEMP/rts24-qlim" --profile qlim --aggregate-pv > "$RUNNER_TEMP/qlim.json"
           python - <<'PY'
-          import json,os
+          import json,os,subprocess,sys
           from pathlib import Path
           for name in ("basic","qlim"):
               r=json.loads((Path(os.environ["RUNNER_TEMP"])/(name+".json")).read_bytes())
               assert (r["old"]["decision"], r["new"]["decision"]) == ("inconsistent","accepted")
               print(name, r["old"]["methods"]["physics"]["worst_by_check"]["terminal"],r["new"]["decision"])
+          sample = Path("adapter_review/example")
+          p = subprocess.run([sys.executable, "adapter_review/review.py", "explain",
+                              sample/"case.json", sample/"phasor-fault.json", "--profile", "basic",
+                              "--reference", sample/"new.json", "--reference-case-sha256",
+                              "c0c2b74abfa119c84caddd4ececdf3a93b515fbc29bc28dd677dff43f24c8610"],
+                             capture_output=True)
+          result = json.loads(p.stdout)
+          assert p.returncode == 2 and result["decision"] == "inconsistent", result
+          assert result["reference_decision"] == "accepted" and result["status"] == "single_restoration"
+          fields = result["repair_sets"][0]["fields"]
+          assert [(f["location"], f["quantity"]) for f in fields] == [("bus:27", "vm_pu")]
+          print("Packaged command retained the rejection and identified bus 27 voltage magnitude.")
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: standalone
-          path: ${{ runner.temp }}/powergrid-adapter-review-v1.0.0.zip
+          path: ${{ runner.temp }}/powergrid-adapter-review-v1.1.0.zip
   release:
     needs: regression
-    if: github.repository == 'SufianTA/PowerAgentBench' && github.event_name == 'push' && github.event.head_commit.message == 'Publish v1.0.0 certified adapter reviewer'
+    if: github.repository == 'SufianTA/PowerAgentBench' && github.event_name == 'push' && github.event.head_commit.message == 'Publish v1.1.0 certified adapter reviewer'
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -72,6 +87,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create powergrid-adapter-review-v1.0.0 dist/powergrid-adapter-review-v1.0.0.zip \
-            --target "$GITHUB_SHA" --title "PowerGrid adapter review 1.0.0" \
+          gh release create powergrid-adapter-review-v1.1.0 dist/powergrid-adapter-review-v1.1.0.zip \
+            --target "$GITHUB_SHA" --title "PowerGrid adapter review 1.1.0" \
             --notes-file gridwork-acpf/adapter_review/RELEASE.md
