@@ -5,6 +5,7 @@ on:
     paths:
       - 'gridwork-acpf/research/continued/identity/trial.py'
       - 'gridwork-acpf/research/continued/identity/precision_panel.py'
+      - 'gridwork-acpf/research/continued/identity/nominal_control.py'
       - 'gridwork-acpf/research/continued/identity/quantity-tolerances.patch'
       - '.github/workflows/gridwork-reading-identity-study.yml'
   workflow_dispatch:
@@ -50,6 +51,7 @@ jobs:
           python kit/check_regressions.py patched upstream
           python "$DIR/trial.py" released kit released.json
           python "$DIR/precision_panel.py" released
+          python "$DIR/nominal_control.py" released
       - name: Match physical quantities to their own thresholds
         run: |
           set -euo pipefail
@@ -57,6 +59,7 @@ jobs:
           git -C upstream apply ../kit/transformer-reference.diff
           python "$DIR/trial.py" quantity kit quantity.json
           python "$DIR/precision_panel.py" quantity
+          python "$DIR/nominal_control.py" quantity
           python kit/check_regressions.py patched upstream
           (cd upstream && python -m pytest -q test/converter/test_from_ppc.py)
       - name: Save scientific measurements
@@ -69,6 +72,7 @@ jobs:
             released.json
             quantity.json
             panel-*.json
+            nominal-*.json
       - name: Print portable compressed native receipt
         if: always()
         run: |
@@ -76,6 +80,8 @@ jobs:
           import base64, json, pathlib, zlib
           files=[pathlib.Path(arm + ".json") for arm in ("stock", "released", "quantity")]
           data=[json.loads(f.read_bytes()) for f in files if f.is_file()]
+          nominal=[json.loads(p.read_bytes()) for p in sorted(pathlib.Path(".").glob("nominal-*.json"))]
+          print("NATIVE_NOMINAL_RECEIPT=" + base64.b64encode(zlib.compress(json.dumps(nominal).encode())).decode())
           panels=[json.loads(p.read_bytes()) for p in sorted(pathlib.Path(".").glob("panel-*.json"))]
           print("NATIVE_PRECISION_RECEIPT=" + base64.b64encode(zlib.compress(json.dumps(panels).encode())).decode())
           print("NATIVE_IDENTITY_RECEIPT=" + base64.b64encode(zlib.compress(json.dumps(data).encode())).decode())
