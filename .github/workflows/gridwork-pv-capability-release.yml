@@ -1,0 +1,48 @@
+name: Publish qualified reactive capability release
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['gridwork-acpf/research/continued/RELEASE.md']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'SufianTA/PowerAgentBench' && github.event.head_commit.message == 'Publish PowerGrid reactive capability 1.2.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    env:
+      ROOT: gridwork-acpf/research/continued
+      GH_TOKEN: ${{ github.token }}
+      TAG: powergrid-reactive-capability-v1.2.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check archived numerical endpoints and qualification runs
+        run: |
+          set -euo pipefail
+          python "$ROOT/verify_release.py"
+          for run in 51449092364 51448770200 51449350096 51451023353 51448625869 51448343936 51449339463 51451350817 51451366490 51449676363 51450446131 51449368606 51449386992 51449864112 51451971001 51452073881; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+          done
+      - name: Validate both extracted data archives, publish, download and verify all assets
+        run: |
+          set -euo pipefail
+          python "$ROOT/assemble.py" dist
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          python -m zipfile -e dist/PowerGrid_Capability_Evidence.zip "$RUNNER_TEMP/evidence"
+          python -m zipfile -e dist/PowerArena_Reactive_Sharing_Cases.zip "$RUNNER_TEMP/inputs"
+          (cd "$RUNNER_TEMP/evidence" && sha256sum --quiet -c CONTENTS_SHA256.txt && python verify_release.py)
+          (cd "$RUNNER_TEMP/inputs" && sha256sum --quiet -c CONTENTS_SHA256.txt)
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG"; then
+            echo "Release tag already exists." >&2
+            exit 1
+          fi
+          gh release create "$TAG" dist/* --target "$GITHUB_SHA" --latest=false --title "PowerGrid reactive capability 1.2.0" --notes-file "$ROOT/RELEASE.md"
+          gh release download "$TAG" --dir downloaded
+          (cd downloaded && sha256sum --quiet -c SHA256SUMS.txt)
+          diff -qr dist downloaded
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" = "$GITHUB_SHA"
