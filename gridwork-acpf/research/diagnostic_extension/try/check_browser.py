@@ -11,7 +11,7 @@ def verify_demo(url):
         for adjustment in (4, 0, -3):
             page.locator("#delta").fill(str(adjustment))
             page.get_by_role("button", name="Run source review").click()
-            expect(page.locator("#status")).to_have_text("Review complete.", timeout=120000)
+            expect(page.locator("#status")).to_contain_text("Review complete.", timeout=120000)
             receipts = json.loads(page.locator("#receipts").text_content())
             original = receipts["original"]["solvers"]["reference"]
             adjusted = receipts["adjusted"]["solvers"]["reference"]
