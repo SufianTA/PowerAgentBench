@@ -1,0 +1,249 @@
+{
+  "protocol_commit": "c6d0fdab2fc237297f02d2630f3ebbafc5ebe08e",
+  "runner": "8f1fcbe0026e067511d91439c641baf376a6845b",
+  "selected": [
+    {
+      "path": "pglib_opf_case10192_epigrids.m",
+      "buses": 10192,
+      "family": "epigrids",
+      "positive": true,
+      "source_sha256": "10282ea24585b537c34fab0906da1d5d7f709f84a68b478d5f2cec832eeb43d7",
+      "topology_sha256": "32a8fbb9af5f5f0502ed999bdc749e6dc6a34b799b17c868bfefd59073a1cf94",
+      "exposed_buses": 1,
+      "native": {
+        "matpower": {
+          "status": "unavailable",
+          "stage": "solve",
+          "reason": "ValueError: Newton did not converge within 50 iterations"
+        },
+        "stock": {
+          "status": "unavailable",
+          "stage": "solve",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "pandapower": "4.0.0",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!"
+        },
+        "patched": {
+          "status": "unavailable",
+          "stage": "solve",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "pandapower": "4.0.0",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!"
+        }
+      },
+      "comparisons": {
+        "stock_versus_matpower": null,
+        "patched_versus_matpower": null,
+        "patched_versus_stock": null
+      }
+    },
+    {
+      "path": "pglib_opf_case7336_epigrids.m",
+      "buses": 7336,
+      "family": "epigrids",
+      "positive": false,
+      "source_sha256": "d0a4b4ca5c438544f1e73fafc32331f388f73a7806a0835ff74b3102023075d5",
+      "topology_sha256": "c1c892091e11a3fa70d42c09d4f5e5673364f7a4314ca2a06d6fed140f5bee3b",
+      "exposed_buses": 0,
+      "native": {
+        "matpower": {
+          "status": "assessed",
+          "stage": "complete"
+        },
+        "stock": {
+          "status": "unavailable",
+          "stage": "project",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "pandapower": "4.0.0",
+          "reason": "ValueError: Branch in-service mismatch at row 803"
+        },
+        "patched": {
+          "status": "unavailable",
+          "stage": "project",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "pandapower": "4.0.0",
+          "reason": "ValueError: Branch in-service mismatch at row 803"
+        }
+      },
+      "comparisons": {
+        "stock_versus_matpower": null,
+        "patched_versus_matpower": null,
+        "patched_versus_stock": null
+      }
+    },
+    {
+      "path": "pglib_opf_case3022_goc.m",
+      "buses": 3022,
+      "family": "goc",
+      "positive": true,
+      "source_sha256": "71ecb75ad9cf66806cd19c44eef6c07bf04624626e59e29723d25ce3b6ee375c",
+      "topology_sha256": "662af8557ad429f7922d25e5de813cdc8619ac5a39e6cb0499c3ed31e1702057",
+      "exposed_buses": 5,
+      "native": {
+        "matpower": {
+          "status": "unavailable",
+          "stage": "solve",
+          "reason": "ValueError: Newton did not converge within 50 iterations"
+        },
+        "stock": {
+          "status": "unavailable",
+          "stage": "solve",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "pandapower": "4.0.0",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!"
+        },
+        "patched": {
+          "status": "unavailable",
+          "stage": "solve",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "pandapower": "4.0.0",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!"
+        }
+      },
+      "comparisons": {
+        "stock_versus_matpower": null,
+        "patched_versus_matpower": null,
+        "patched_versus_stock": null
+      }
+    },
+    {
+      "path": "pglib_opf_case2742_goc.m",
+      "buses": 2742,
+      "family": "goc",
+      "positive": false,
+      "source_sha256": "3eb4f62f03e6a0e22cd5fc11af789585730c81efabac756b802a262f80a0d83c",
+      "topology_sha256": "be6bbaadfa05593428f7aee6dd1f83e8fbc968521f9cd5c0b8a806bf5ae6d21b",
+      "exposed_buses": 0,
+      "native": {
+        "matpower": {
+          "status": "unavailable",
+          "stage": "solve",
+          "reason": "ValueError: Newton did not converge within 50 iterations"
+        },
+        "stock": {
+          "status": "unavailable",
+          "stage": "solve",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "pandapower": "4.0.0",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!"
+        },
+        "patched": {
+          "status": "unavailable",
+          "stage": "solve",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "pandapower": "4.0.0",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!"
+        }
+      },
+      "comparisons": {
+        "stock_versus_matpower": null,
+        "patched_versus_matpower": null,
+        "patched_versus_stock": null
+      }
+    },
+    {
+      "path": "pglib_opf_case2736sp_k.m",
+      "buses": 2736,
+      "family": "k",
+      "positive": true,
+      "source_sha256": "1a7c244ccf832979e682cc9cda5827d21e4358ce0136369d0a8fa33ee82190c6",
+      "topology_sha256": "b51496b798a433f3dbf403f9815395d13f98d83430bec81e3cbf1c1bd3c8b9a1",
+      "exposed_buses": 22,
+      "native": {
+        "matpower": {
+          "status": "assessed",
+          "stage": "complete"
+        },
+        "stock": {
+          "status": "unavailable",
+          "stage": "project",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "pandapower": "4.0.0",
+          "reason": "ValueError: Branch in-service mismatch at row 208"
+        },
+        "patched": {
+          "status": "unavailable",
+          "stage": "project",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "pandapower": "4.0.0",
+          "reason": "ValueError: Branch in-service mismatch at row 208"
+        }
+      },
+      "comparisons": {
+        "stock_versus_matpower": null,
+        "patched_versus_matpower": null,
+        "patched_versus_stock": null
+      }
+    },
+    {
+      "path": "pglib_opf_case2868_rte.m",
+      "buses": 2868,
+      "family": "rte",
+      "positive": true,
+      "source_sha256": "52f6e1465a40a5fe7e163439bdd9144ecea55a7863afa6f21242d45147b8d466",
+      "topology_sha256": "af851df26ebbfb2d35086d862aee188c88c979e72033970f5633abd9559b6b05",
+      "exposed_buses": 1,
+      "native": {
+        "matpower": {
+          "status": "unavailable",
+          "stage": "solve",
+          "reason": "ValueError: ij(_,1): out of bound 0 (dimensions are 1x0)"
+        },
+        "stock": {
+          "status": "unavailable",
+          "stage": "convert",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "pandapower": "4.0.0",
+          "reason": "TypeError: Invalid value '[]' for dtype 'int64'"
+        },
+        "patched": {
+          "status": "unavailable",
+          "stage": "convert",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "pandapower": "4.0.0",
+          "reason": "TypeError: Invalid value '[]' for dtype 'int64'"
+        }
+      },
+      "comparisons": {
+        "stock_versus_matpower": null,
+        "patched_versus_matpower": null,
+        "patched_versus_stock": null
+      }
+    },
+    {
+      "path": "pglib_opf_case4661_sdet.m",
+      "buses": 4661,
+      "family": "sdet",
+      "positive": true,
+      "source_sha256": "d24d1f61bdd2c7b9ecde796a88cbfcf178247e04dc7048ae0e043ec893a70c84",
+      "topology_sha256": "e359f9cc4bbebd05840efdbd86c15d7a1e2571061f0fe7687119eef77772e739",
+      "exposed_buses": 46,
+      "native": {
+        "matpower": {
+          "status": "unavailable",
+          "stage": "solve",
+          "reason": "ValueError: Newton did not converge within 50 iterations"
+        },
+        "stock": {
+          "status": "unavailable",
+          "stage": "solve",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "pandapower": "4.0.0",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!"
+        },
+        "patched": {
+          "status": "unavailable",
+          "stage": "solve",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "pandapower": "4.0.0",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!"
+        }
+      },
+      "comparisons": {
+        "stock_versus_matpower": null,
+        "patched_versus_matpower": null,
+        "patched_versus_stock": null
+      }
+    }
+  ]
+}
