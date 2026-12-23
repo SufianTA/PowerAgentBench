@@ -1,0 +1,59 @@
+name: Independent AC source-equation replay
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - '.github/workflows/gridwork-source-oracle.yml'
+      - 'gridwork-acpf/research/source_validation/oracle/**'
+      - 'gridwork-acpf/adapter_review/review.py'
+      - 'gridwork-acpf/audit.py'
+      - 'gridwork-acpf/regulation_audit/check.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        reviewer: [release, branch]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: project
+      - uses: actions/checkout@v4
+        if: matrix.reviewer == 'release'
+        with:
+          ref: 5c67ff28fa6d50cb85a8c4b139b3451515fc1a4a
+          path: release
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check measured decisions and every single-terminal witness
+        shell: bash
+        env:
+          REVIEWER: ${{ matrix.reviewer }}
+        run: |
+          checkout=project
+          if [ "$REVIEWER" = release ]; then checkout=release; fi
+          python project/gridwork-acpf/research/source_validation/oracle/run.py \
+            "$checkout/gridwork-acpf/adapter_review/review.py" receipts
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          baseline = json.loads(Path("project/gridwork-acpf/research/source_validation/oracle/results.json").read_text())
+          actual = json.loads(Path("receipts/results.json").read_text())
+          for key in ("methods", "families", "single_terminal", "profile_modes"):
+              assert actual[key] == baseline[key], key
+          assert len(actual["source_rows"]) == 24
+          assert len(actual["mismatches"]) == 0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-equations-${{ matrix.reviewer }}
+          path: receipts/
