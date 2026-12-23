@@ -65,7 +65,8 @@ jobs:
           cmd = [sys.executable, "replay_study.py"]
           subprocess.run(cmd, cwd=folder, check=True)
           result = json.loads(subprocess.check_output(cmd + ["--json"], cwd=folder))
-          assert result["warm_start_electrical_matches"] == 12
+          assert result["warm_start_electrical_matches"] == result["cold_start_electrical_matches"] == 12
+          assert result["observed_newton_starts"] == 24 and result["largest_unit_q_difference_source_row"] == 33
           original = folder / "cases" / "pglib_opf_case73_ieee_rts.m"
           original.write_bytes(original.read_bytes() + b"\n")
           broken = subprocess.run(cmd, cwd=folder, capture_output=True, text=True)

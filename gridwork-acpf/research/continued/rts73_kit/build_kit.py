@@ -35,6 +35,12 @@ def build_pack(research, original_case, out):
         members["code/" + name] = (control / name).read_bytes()
     for name in ("evidence.json.gz", "endpoints.json"):
         members["records/" + name] = (control / name).read_bytes()
+    for name in ("cold_observations.json.gz", "cold_endpoints.json"):
+        members["records/" + name] = (control / "cold_start" / name).read_bytes()
+    members["records/allocation.json"] = (control / "allocation/allocation.json").read_bytes()
+    members["code/intervals.py"] = (control / "allocation/intervals.py").read_bytes()
+    members["code/allocation_analysis.py"] = (control / "allocation/analyze.py").read_bytes()
+    members["code/cold_analysis.py"] = (control / "cold_start/endpoints.py").read_bytes()
     members["study/PROTOCOL.md"] = (control / "PROTOCOL.md").read_bytes()
     case_bundle = control / "PowerGrid_RTS73_Redispatch_Cases.zip"
     members["cases/" + case_bundle.name] = case_bundle.read_bytes()
