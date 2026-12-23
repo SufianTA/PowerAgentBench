@@ -1,0 +1,42 @@
+name: Native MATPOWER reactive capability sharing reference
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/continued/reference/native.m'
+      - 'gridwork-acpf/research/continued/reference/inputs.py'
+      - '.github/workflows/gridwork-reactive-capability-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      MATPOWER_REV: 1a828c7af590714499284e36ee9c81273388c594
+      STUDY: gridwork-acpf/research/continued/reference
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp
+      - name: Compute both native profiles on eight source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C mp rev-parse HEAD)" = "$MATPOWER_REV"
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave >/tmp/apt-octave.log
+          fi
+          export MATPOWER_DIR="$PWD/mp" STUDY_DIR="$PWD/reference-cases"
+          python "$STUDY/inputs.py" "$STUDY_DIR"
+          octave-cli --quiet "$STUDY/native.m"
+          python -c 'import base64,pathlib;print("NATIVE_RECEIPT_B64 "+base64.b64encode(pathlib.Path("reference-cases/native.json").read_bytes()).decode())'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matpower-capability-reference
+          path: reference-cases
