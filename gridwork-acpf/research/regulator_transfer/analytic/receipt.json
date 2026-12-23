@@ -1,0 +1,38 @@
+{
+  "parameter_groups": 81,
+  "states": 405,
+  "strict_states": 324,
+  "strict_observed_releases": 81,
+  "strict_linear_false_positives": 81,
+  "strict_linear_false_negatives": 0,
+  "all_guarded_linear_false_positives_vs_voltage_deadband": 52,
+  "all_guarded_linear_false_negatives_vs_voltage_deadband": 0,
+  "max_boundary_error_pu_q": 3.8691272408186705e-14,
+  "max_frozen_power_error_pu_q": 1.0075273948473296e-13,
+  "control_pair": [
+    {
+      "c": 4.0,
+      "b": 0.25,
+      "h": 10,
+      "d": 10,
+      "a": 0.1,
+      "frozen_va": 0.9976672958563398,
+      "frozen_vb": 1.016893989456574,
+      "a_regulates": false,
+      "accepted_va": 0.9976672958563398,
+      "accepted_vb": 1.016893989456574
+    },
+    {
+      "c": 20.0,
+      "b": 0.25,
+      "h": 10,
+      "d": 10,
+      "a": 0.1,
+      "frozen_va": 1.0039160247197607,
+      "frozen_vb": 1.0108545333331955,
+      "a_regulates": true,
+      "accepted_va": 1.0,
+      "accepted_vb": 1.0082650227325636
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+name: Verify analytical reactive-limit release boundary
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/regulator_transfer/analytic/**'
+      - 'gridwork-acpf/research/regulator_transfer/risk.py'
+      - 'gridwork-acpf/solver.py'
+      - '.github/workflows/gridwork-analytic-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-and-numeric:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: gridwork-acpf/research/regulator_transfer/analytic
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Enumerate four control masks and check the analytical crossing
+        run: |
+          python -m unittest -v test_three_bus
+          python three_bus.py --output sweep.json --cases fixtures
+      - name: Compare the actual production screen, Gridwork control and upstream PYPOWER
+        run: |
+          python -m pip install numpy==2.2.6 scipy==1.15.3 PYPOWER==5.1.19
+          python reference.py > reference-results.json
+          cat reference-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: analytic-boundary-reproduction
+          path: |
+            gridwork-acpf/research/regulator_transfer/analytic/fixtures
+            gridwork-acpf/research/regulator_transfer/analytic/sweep.json
+            gridwork-acpf/research/regulator_transfer/analytic/reference-results.json
