@@ -1,0 +1,140 @@
+{
+  "old": {
+    "profile": "basic",
+    "case_sha256": "97e203177d18affa0f3fb0df915bd94e96bae530394a9514904207b2b4a4d321",
+    "state_sha256": "e723c32970824fd790a551fb2218e73c2401ed5a6f01ddf167d67e27e357b70a",
+    "reference_sha256": null,
+    "methods": {
+      "convergence": {
+        "decision": "accepted",
+        "reason": null,
+        "location": null,
+        "witness": null
+      },
+      "physics_without_terminals": {
+        "decision": "accepted",
+        "reason": null,
+        "location": null,
+        "witness": null,
+        "failing_checks": [],
+        "max_residuals": {
+          "scheduled_injections_pu": 2.0864121097474708e-10,
+          "reported_generation_pu": 7.566981707896048e-11,
+          "slack_voltage_pu": 0.0,
+          "slack_angle_rad": 0.0
+        },
+        "pv_checked": 2,
+        "worst_by_check": {}
+      },
+      "physics": {
+        "decision": "accepted",
+        "reason": null,
+        "location": null,
+        "witness": null,
+        "failing_checks": [],
+        "max_residuals": {
+          "scheduled_injections_pu": 2.0864121097474708e-10,
+          "reported_generation_pu": 7.566981707896048e-11,
+          "reported_terminal_powers_pu": 1.2434497875801752e-15,
+          "slack_voltage_pu": 0.0,
+          "slack_angle_rad": 0.0
+        },
+        "pv_checked": 2,
+        "worst_by_check": {}
+      }
+    },
+    "decision": "accepted"
+  },
+  "new": {
+    "profile": "basic",
+    "case_sha256": "97e203177d18affa0f3fb0df915bd94e96bae530394a9514904207b2b4a4d321",
+    "state_sha256": "5d2d31eda9907da2a49b1a8127381bd87f7630007d0f88de0c558b47232df4aa",
+    "reference_sha256": null,
+    "methods": {
+      "convergence": {
+        "decision": "accepted",
+        "reason": null,
+        "location": null,
+        "witness": null
+      },
+      "physics_without_terminals": {
+        "decision": "accepted",
+        "reason": null,
+        "location": null,
+        "witness": null,
+        "failing_checks": [],
+        "max_residuals": {
+          "scheduled_injections_pu": 2.0864121097474708e-10,
+          "reported_generation_pu": 7.566981707896048e-11,
+          "slack_voltage_pu": 0.0,
+          "slack_angle_rad": 0.0
+        },
+        "pv_checked": 2,
+        "worst_by_check": {}
+      },
+      "physics": {
+        "decision": "inconsistent",
+        "reason": "reported_terminal_powers_pu",
+        "location": "branch:8:to",
+        "witness": {
+          "location": "branch:8:to",
+          "quantity": "terminal_Q",
+          "unit": "MVAr",
+          "expected": -26.09504436951264,
+          "observed": -19.97004436951266,
+          "absolute_residual": 6.124999999999979,
+          "threshold": 9.999999999999999e-05,
+          "normalized_residual": 0.061249999999999784,
+          "source_buses": [
+            3,
+            5
+          ]
+        },
+        "failing_checks": [
+          "reported_terminal_powers_pu"
+        ],
+        "max_residuals": {
+          "scheduled_injections_pu": 2.0864121097474708e-10,
+          "reported_generation_pu": 7.566981707896048e-11,
+          "reported_terminal_powers_pu": 0.061249999999999784,
+          "slack_voltage_pu": 0.0,
+          "slack_angle_rad": 0.0
+        },
+        "pv_checked": 2,
+        "worst_by_check": {
+          "terminal": {
+            "location": "branch:8:to",
+            "quantity": "terminal_Q",
+            "unit": "MVAr",
+            "expected": -26.09504436951264,
+            "observed": -19.97004436951266,
+            "absolute_residual": 6.124999999999979,
+            "threshold": 9.999999999999999e-05,
+            "normalized_residual": 0.061249999999999784,
+            "source_buses": [
+              3,
+              5
+            ]
+          }
+        }
+      }
+    },
+    "decision": "inconsistent"
+  },
+  "source_fields_changed": [],
+  "magnitude_comparison": {
+    "decision": "accepted",
+    "reason": null,
+    "location": null,
+    "witness": null
+  },
+  "interpretation": [
+    "A reported state violates a checked constraint; inspect its physical witness"
+  ],
+  "decision": "inconsistent",
+  "old_revision": null,
+  "new_revision": null,
+  "schema": "adapter-review/v1",
+  "product_version": "1.0.0",
+  "tolerance": 1e-06
+}

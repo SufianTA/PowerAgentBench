@@ -1,0 +1,1 @@
+Revision A agrees. Revision B has a reporting error on source branch row 8, buses 3 to 5, at bus 5 (to terminal): Q shifted +6.125 MVAr. Bus ID reordering alone is benign. These observations do not identify the implementation cause.
