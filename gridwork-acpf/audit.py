@@ -67,7 +67,7 @@ def evaluate(case, result, enforce_q_limits=False, tolerance=1e-6):
             target = online[0][5]
             dv = abs(v) - target
             if enforce_q_limits and kind == 2:
-                lo, hi = sum(g[4] for g in online), sum(g[3] for g in online)
+                lo, hi = sum(float(g[4]) for g in online), sum(float(g[3]) for g in online)
                 record("q_bound_pu", max(0., lo - total.imag, total.imag - hi) / base)
                 if dv > tolerance:
                     record("q_bound_pu", (total.imag - lo) / base)
