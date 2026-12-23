@@ -1,0 +1,184 @@
+{
+  "original": {
+    "controls": [
+      {
+        "decision": "accepted",
+        "failing_checks": [],
+        "field": null,
+        "increment": 0,
+        "label": "clean",
+        "max_residuals": {
+          "reported_generation_pu": 2.486899575160351e-16,
+          "reported_terminal_powers_pu": 1.283417816466681e-15,
+          "scheduled_injections_pu": 1.3713652435853873e-12,
+          "slack_angle_rad": 0,
+          "slack_voltage_pu": 0
+        },
+        "native_match": true,
+        "request_sha256": "1b67fe66f96607193f6ae9373b388a312136614437b567d784206ce5d8779e6a",
+        "table": null
+      },
+      {
+        "decision": "inconsistent",
+        "failing_checks": [
+          "reported_generation_pu"
+        ],
+        "field": "p_mw",
+        "increment": 1,
+        "label": "generator_P",
+        "max_residuals": {
+          "reported_generation_pu": 0.009999999999999752,
+          "reported_terminal_powers_pu": 1.283417816466681e-15,
+          "scheduled_injections_pu": 1.3713652435853873e-12,
+          "slack_angle_rad": 0,
+          "slack_voltage_pu": 0
+        },
+        "native_match": true,
+        "request_sha256": "878620b270915258d0a8ce959e6d1c1d173dc232a4f03429eb047b8157ee55aa",
+        "table": "res_ext_grid"
+      },
+      {
+        "decision": "inconsistent",
+        "failing_checks": [
+          "reported_generation_pu"
+        ],
+        "field": "q_mvar",
+        "increment": 1,
+        "label": "generator_Q",
+        "max_residuals": {
+          "reported_generation_pu": 0.009999999999999858,
+          "reported_terminal_powers_pu": 1.283417816466681e-15,
+          "scheduled_injections_pu": 1.3713652435853873e-12,
+          "slack_angle_rad": 0,
+          "slack_voltage_pu": 0
+        },
+        "native_match": false,
+        "request_sha256": "e1e9149e37ac62d76c6a04ee972fa16af86656e008f672d34b2376fa27533c41",
+        "table": "res_ext_grid"
+      },
+      {
+        "decision": "inconsistent",
+        "failing_checks": [
+          "reported_terminal_powers_pu"
+        ],
+        "field": "p_hv_mw",
+        "increment": 1,
+        "label": "branch_P",
+        "max_residuals": {
+          "reported_generation_pu": 2.486899575160351e-16,
+          "reported_terminal_powers_pu": 0.009999999999999752,
+          "scheduled_injections_pu": 1.3713652435853873e-12,
+          "slack_angle_rad": 0,
+          "slack_voltage_pu": 0
+        },
+        "native_match": false,
+        "request_sha256": "1e8d0a8ba0343e54c1cc33ccc94f91e4097a587a19c667859793849090ea5e5d",
+        "table": "res_trafo"
+      }
+    ],
+    "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+    "mode": "original",
+    "restored_request_sha256": "1b67fe66f96607193f6ae9373b388a312136614437b567d784206ce5d8779e6a",
+    "revision": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+    "runner_commit": "90e56fb9fd253b080d7a20b2701874c883f0b7b7",
+    "source_sha256": "5ed4f1030ac7593728e30defd49a911a5cdebf19b0749a28a331ecb7a9aa7ab9",
+    "versions": {
+      "PYPOWER": "5.1.19",
+      "numpy": "2.4.6",
+      "pandapower": "4.0.0",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1"
+    }
+  },
+  "patched": {
+    "mode": "patched",
+    "revision": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+    "runner_commit": "90e56fb9fd253b080d7a20b2701874c883f0b7b7",
+    "converter_sha256": "8ca7a2a8ecaaee10b9ce6b1158eec6298b3059aff96e1a253d0f06bc6e115335",
+    "source_sha256": "5ed4f1030ac7593728e30defd49a911a5cdebf19b0749a28a331ecb7a9aa7ab9",
+    "versions": {
+      "pandapower": "4.0.0",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1",
+      "pandas": "3.0.6",
+      "PYPOWER": "5.1.19"
+    },
+    "controls": [
+      {
+        "label": "clean",
+        "table": null,
+        "field": null,
+        "increment": 0,
+        "native_match": true,
+        "decision": "accepted",
+        "failing_checks": [],
+        "max_residuals": {
+          "scheduled_injections_pu": 1.3713652435853873e-12,
+          "reported_generation_pu": 2.486899575160351e-16,
+          "reported_terminal_powers_pu": 1.283417816466681e-15,
+          "slack_voltage_pu": 0,
+          "slack_angle_rad": 0
+        },
+        "request_sha256": "1b67fe66f96607193f6ae9373b388a312136614437b567d784206ce5d8779e6a"
+      },
+      {
+        "label": "generator_P",
+        "table": "res_ext_grid",
+        "field": "p_mw",
+        "increment": 1,
+        "native_match": false,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "reported_generation_pu"
+        ],
+        "max_residuals": {
+          "scheduled_injections_pu": 1.3713652435853873e-12,
+          "reported_generation_pu": 0.009999999999999752,
+          "reported_terminal_powers_pu": 1.283417816466681e-15,
+          "slack_voltage_pu": 0,
+          "slack_angle_rad": 0
+        },
+        "request_sha256": "878620b270915258d0a8ce959e6d1c1d173dc232a4f03429eb047b8157ee55aa"
+      },
+      {
+        "label": "generator_Q",
+        "table": "res_ext_grid",
+        "field": "q_mvar",
+        "increment": 1,
+        "native_match": false,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "reported_generation_pu"
+        ],
+        "max_residuals": {
+          "scheduled_injections_pu": 1.3713652435853873e-12,
+          "reported_generation_pu": 0.009999999999999858,
+          "reported_terminal_powers_pu": 1.283417816466681e-15,
+          "slack_voltage_pu": 0,
+          "slack_angle_rad": 0
+        },
+        "request_sha256": "e1e9149e37ac62d76c6a04ee972fa16af86656e008f672d34b2376fa27533c41"
+      },
+      {
+        "label": "branch_P",
+        "table": "res_trafo",
+        "field": "p_hv_mw",
+        "increment": 1,
+        "native_match": false,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "reported_terminal_powers_pu"
+        ],
+        "max_residuals": {
+          "scheduled_injections_pu": 1.3713652435853873e-12,
+          "reported_generation_pu": 2.486899575160351e-16,
+          "reported_terminal_powers_pu": 0.009999999999999752,
+          "slack_voltage_pu": 0,
+          "slack_angle_rad": 0
+        },
+        "request_sha256": "1e8d0a8ba0343e54c1cc33ccc94f91e4097a587a19c667859793849090ea5e5d"
+      }
+    ],
+    "restored_request_sha256": "1b67fe66f96607193f6ae9373b388a312136614437b567d784206ce5d8779e6a"
+  }
+}
