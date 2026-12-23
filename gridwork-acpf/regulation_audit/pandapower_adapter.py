@@ -46,7 +46,10 @@ def _generator_groups(case, buses, aggregate_pv):
         if len(members) > 1:
             if "gencost" in case:
                 raise ValueError("PV aggregation with generator costs is unsupported; provide an AC-only case")
-            if any(len(g) < 10 or g[5] != row[5] or g[5] <= 0 or g[4] > g[3]
+            if any(len(g) < 10 or any(type(v) not in (int, float) or not isfinite(v) for v in g[:10])
+                   for g in members):
+                raise ValueError("PV aggregation requires finite numeric generator fields and Q bounds")
+            if any(g[5] != row[5] or g[5] <= 0 or g[4] > g[3]
                    or any(g[10:16]) or any(g[21:]) for g in members):
                 raise ValueError("PV aggregation requires shared local targets, box Q limits and unsolved rows")
             for col in (1, 2, 3, 4, 6, 8, 9):
@@ -66,8 +69,10 @@ def prepare_pandapower_case(case, *, normalize_taps=True, aggregate_pv=False):
     Restore original side order when reading native terminal results. Keep
     the original case for independent admission.
 
-    PV aggregation models a common local setpoint and summed online capability.
-    It does not represent per-machine Q dispatch, costs or capability curves.
+    Opt-in grouping requires an AC-only input without gencost and finite numeric
+    generator fields including Q bounds. String infinity markers are unsupported.
+    The grouping models one common local setpoint and summed online capability;
+    individual machine Q dispatch and nonrectangular curves are outside its scope.
     """
     if any(name in case for name in ("branch_g", "branch_r_asym", "branch_x_asym",
                                      "branch_g_asym", "branch_b_asym", "dcline")):
