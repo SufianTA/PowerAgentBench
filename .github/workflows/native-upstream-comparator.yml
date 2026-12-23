@@ -21,6 +21,9 @@ jobs:
           - arm: upstream-fix
             version: 4.0.0
             revision: 083ea0e52924f018d11168805d699c5dccc77ceb
+          - arm: upstream-parent
+            version: 4.0.0
+            revision: 889abde6b49ff8413766ac37fcb4269307c33095
           - arm: release-adapter
             version: 3.5.6
             revision: fe517927858f8ffb8ef28db5a15f1a175f57dbbd
@@ -39,7 +42,7 @@ jobs:
           ref: 1a828c7af590714499284e36ee9c81273388c594
           path: mp81
       - uses: actions/checkout@v4
-        if: matrix.arm == 'upstream-fix'
+        if: startsWith(matrix.arm, 'upstream-')
         with:
           repository: e2nIEE/pandapower
           ref: ${{ matrix.revision }}
@@ -48,13 +51,13 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install native release dependencies
-        if: matrix.arm != 'upstream-fix'
+        if: "!startsWith(matrix.arm, 'upstream-')"
         run: python -m pip install -r gridwork-acpf/research/source_validation/transformer/requirements.txt
       - name: Install upstream development revision and its declared dependencies
-        if: matrix.arm == 'upstream-fix'
+        if: startsWith(matrix.arm, 'upstream-')
         run: |
           test "$(git -C pp-fixed rev-parse HEAD)" = "$UPSTREAM_REF"
-          python -m pip install ./pp-fixed PYPOWER==5.1.19
+          python -m pip install ./pp-fixed PYPOWER==5.1.19 numpy==2.4.6 scipy==1.18.1 pandas==3.0.6
           python -c 'import inspect, pathlib; from pandapower.converter.pypower.from_ppc import from_ppc; assert pathlib.Path(inspect.getfile(from_ppc)).read_bytes() == pathlib.Path("pp-fixed/pandapower/converter/pypower/from_ppc.py").read_bytes()'
       - name: Solve independent reference and measure native converter
         run: |
