@@ -1,0 +1,202 @@
+{
+  "archive_count": 3,
+  "public_reproduction": "synthetic regression only; historical custom archives and original uploaded bytes held privately",
+  "records": [
+    {
+      "binding": "upload_sha256_and_case_sha256_matched",
+      "bridge_status": "reviewed",
+      "dataset": "RTS 24",
+      "powerio": "0.12.5",
+      "profile": "pf-basic-v1",
+      "reason": null,
+      "reviewer_version": "1.1.0",
+      "solvers": {
+        "matpower": {
+          "decision": "accepted",
+          "hosted": {
+            "result": true,
+            "status": "verified",
+            "termination": "converged"
+          },
+          "largest_reported_witness": null,
+          "max_residuals": {
+            "reported_generation_pu": 1.6257217794191092e-13,
+            "reported_terminal_powers_pu": 2.071232074740692e-14,
+            "scheduled_injections_pu": 2.3086954570317176e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "reason": null
+        },
+        "pandapower": {
+          "decision": "accepted",
+          "hosted": {
+            "result": true,
+            "status": "verified",
+            "termination": "converged"
+          },
+          "largest_reported_witness": null,
+          "max_residuals": {
+            "reported_generation_pu": 1.6143530956469475e-13,
+            "reported_terminal_powers_pu": 3.2969182939268646e-14,
+            "scheduled_injections_pu": 2.3101165425032378e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "reason": null
+        }
+      },
+      "source_counts": {
+        "branch": 38,
+        "bus": 24,
+        "gen": 33
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "binding": "upload_sha256_and_case_sha256_matched",
+      "bridge_status": "reviewed",
+      "dataset": "two-bus parallel fixture",
+      "powerio": "0.12.5",
+      "profile": "pf-basic-v1",
+      "reason": null,
+      "reviewer_version": "1.1.0",
+      "solvers": {
+        "matpower": {
+          "decision": "accepted",
+          "hosted": {
+            "result": true,
+            "status": "verified",
+            "termination": "converged"
+          },
+          "largest_reported_witness": null,
+          "max_residuals": {
+            "reported_generation_pu": 1.4210854715202005e-15,
+            "reported_terminal_powers_pu": 7.105427357601002e-16,
+            "scheduled_injections_pu": 1.4210854715202004e-16,
+            "slack_angle_rad": 1.1102230246251565e-16,
+            "slack_voltage_pu": 0.0
+          },
+          "reason": null
+        },
+        "pandapower": {
+          "decision": "inconsistent",
+          "hosted": {
+            "result": true,
+            "status": "verified",
+            "termination": "converged"
+          },
+          "largest_reported_witness": {
+            "absolute_residual": 6.365400000000001,
+            "expected": 14.546995656167155,
+            "location": "branch:2:from",
+            "normalized_residual": 0.06365400000000002,
+            "observed": 20.912395656167156,
+            "quantity": "terminal_Q",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.2737367544323206e-15,
+            "reported_terminal_powers_pu": 0.06365400000000002,
+            "scheduled_injections_pu": 1.4210854715202005e-15,
+            "slack_angle_rad": 1.1102230246251565e-16,
+            "slack_voltage_pu": 0.0
+          },
+          "reason": "reported_terminal_powers_pu"
+        }
+      },
+      "source_counts": {
+        "branch": 2,
+        "bus": 2,
+        "gen": 1
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "binding": "upload_sha256_and_case_sha256_matched",
+      "bridge_status": "reviewed",
+      "dataset": "IEEE 57 half-Q range",
+      "powerio": "0.12.5",
+      "profile": "pf-qlim-v1",
+      "reason": null,
+      "reviewer_version": "1.1.0",
+      "solvers": {
+        "matpower": {
+          "decision": "accepted",
+          "hosted": {
+            "result": true,
+            "status": "verified",
+            "termination": "converged"
+          },
+          "largest_reported_witness": null,
+          "max_residuals": {
+            "reported_generation_pu": 1.1510792319313624e-14,
+            "reported_terminal_powers_pu": 7.434053372890048e-15,
+            "scheduled_injections_pu": 1.3926637620897963e-14,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "reason": null
+        },
+        "pandapower": {
+          "decision": "inconsistent",
+          "hosted": {
+            "result": true,
+            "status": "failed",
+            "termination": "converged"
+          },
+          "largest_reported_witness": {
+            "absolute_residual": 0.0005605233090564266,
+            "expected": 0.985,
+            "location": "bus:3",
+            "normalized_residual": 0.0005605233090564266,
+            "observed": 0.9844394766909436,
+            "quantity": "regulator_voltage:target",
+            "unit": "pu"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.0373923942097462e-14,
+            "reported_terminal_powers_pu": 9.094947017729283e-15,
+            "scheduled_injections_pu": 2.0650148258027912e-14,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "reason": "local_pv_control"
+        },
+        "surge": {
+          "decision": "inconsistent",
+          "hosted": {
+            "result": true,
+            "status": "failed",
+            "termination": "converged"
+          },
+          "largest_reported_witness": {
+            "absolute_residual": 0.0005605233090555384,
+            "expected": 0.985,
+            "location": "bus:3",
+            "normalized_residual": 0.0005605233090555384,
+            "observed": 0.9844394766909444,
+            "quantity": "regulator_voltage:target",
+            "unit": "pu"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 9.947598300641402e-15,
+            "reported_terminal_powers_pu": 8.384404281969182e-15,
+            "scheduled_injections_pu": 1.2043699371133699e-14,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "reason": "local_pv_control"
+        }
+      },
+      "source_counts": {
+        "branch": 80,
+        "bus": 57,
+        "gen": 7
+      },
+      "tolerance": 1e-06
+    }
+  ],
+  "schema": "powerarena-source-bridge/sanitized-measurements-v1",
+  "unit_basis": "per unit on original MATPOWER system base, angles in radians where normalized"
+}

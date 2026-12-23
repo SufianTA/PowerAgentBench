@@ -1,0 +1,42 @@
+name: PowerArena custom export bridge
+on:
+  workflow_dispatch:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - '.github/workflows/gridwork-arena-bridge.yml'
+      - 'gridwork-acpf/research/diagnostic_extension/arena_bridge/**'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Run regression suite and build the distributable
+        working-directory: gridwork-acpf/research/diagnostic_extension/arena_bridge
+        run: |
+          python -m unittest discover -s . -p "test_*.py" -v
+          python build_kit.py reproduction.zip
+          python -c "from pathlib import Path; assert Path('reproduction.zip').read_bytes() == Path('PowerArena_Source_Review.zip').read_bytes()"
+          python -m zipfile -e PowerArena_Source_Review.zip shipped
+      - name: Run the unpacked offline product with a separate working directory
+        working-directory: gridwork-acpf/research/diagnostic_extension/arena_bridge
+        run: |
+          python shipped/make-example.py example-new
+          python shipped/review-export.py example-new/results.zip example-new/teaching.m --output public-receipt.json
+          python -c "import json; r=json.load(open('public-receipt.json')); assert r['solvers']['reference']['source_review']['decision'] == 'accepted' and r['binding'] == 'upload_sha256_and_case_sha256_matched'"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bridge-receipt-${{ matrix.os }}
+          path: gridwork-acpf/research/diagnostic_extension/arena_bridge/public-receipt.json
