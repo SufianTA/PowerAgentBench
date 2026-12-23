@@ -1,0 +1,3 @@
+# Separate French source-start follow-up
+
+Before running this candidate, the original tap-only holdout reported two remaining own-state terminal discrepancies on case1888rte under initialization from the published bus voltages. Both are same-voltage transformers with phase shift and charging. Include one separate case1888rte comparison starting from the source VM and VA. Record stock and candidate failures, terminal discoveries and full control verdicts. The previous flat-start outcomes are preserved in the native holdout study. This case was selected from the prior failure. It is a mechanism check and is excluded from independent holdout success rates.
