@@ -22,6 +22,8 @@
     "3": 3,
     "4": 3
   },
+  "independently_checked_capped_scores": 72,
+  "independently_checked_pairs": 12,
   "estimator_independent_recalculation": "matched",
   "reviewer_sha256": "99734189557a79aff5ff81ce05984bd5d1237e802dd787c877722007ca9ce8f0",
   "forms_sha256": "7e3c11048c71bcd66676c2d4fc75921e95ea27c9ecde7b99cda3bf9af9366f08"
