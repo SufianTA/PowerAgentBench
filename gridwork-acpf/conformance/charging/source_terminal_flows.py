@@ -98,6 +98,8 @@ def source_terminal_flows(branches, shunts, ownership):
         if not isinstance(item.get("provenance"), str) or not item["provenance"].strip():
             raise ValueError(f"shunt {sid!r} requires ownership provenance")
         shunt = devices[sid]
+        if "native_index" in item and "native_index" in shunt and item["native_index"] != shunt["native_index"]:
+            raise ValueError(f"native index differs from ownership for shunt {sid!r}")
         if shunt["bus"] != circuits[cid][f"{end}_bus"]:
             raise ValueError(f"shunt {sid!r} bus does not match {cid!r} {end} endpoint")
         for quantity, unit in QUANTITIES:
