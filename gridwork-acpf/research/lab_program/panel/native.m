@@ -22,6 +22,10 @@ else
     r = struct('converged',logical(ok),'bus_ids',sol.bus(:,1),'vm_pu',sol.bus(:,8), ...
         'va_deg',sol.bus(:,9),'generation_by_bus_mva',totals, ...
         'branch_from_mva',sol.branch(:,[14 15]),'branch_to_mva',sol.branch(:,[16 17]));
+    % Octave jsonencode flattens a one-row numeric matrix. Force the
+    % declared list-of-terminal-pairs schema, including a one-branch circuit.
+    r.branch_from_mva = num2cell(sol.branch(:,[14 15]),2);
+    r.branch_to_mva = num2cell(sol.branch(:,[16 17]),2);
     if isfield(sol,'iterations'), r.iterations = sol.iterations; end
     r.final_bus_types = sol.bus(:,2);
     r.solved_generator_rows = sol.gen(:,1:3);
