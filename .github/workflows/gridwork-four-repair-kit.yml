@@ -1,0 +1,96 @@
+name: Qualify four-patch converter repair kit
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/continued/census/natural/kit/**'
+      - '.github/workflows/gridwork-four-repair-kit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  STUDY: gridwork-acpf/research/continued
+  NAME: PowerGrid_Converter_Repair_Kit.zip
+  REVISION: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare rebuilt distribution byte for byte
+        run: |
+          set -euo pipefail
+          kit="$STUDY/census/natural/kit"
+          python "$kit/build.py" "$STUDY/identity/kit/PowerGrid_Converter_Conformance_Kit.zip" "$RUNNER_TEMP/$NAME"
+          cmp "$RUNNER_TEMP/$NAME" "$kit/$NAME"
+          sha256sum "$RUNNER_TEMP/$NAME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: powergrid-four-repair-zip
+          path: ${{ runner.temp }}/PowerGrid_Converter_Repair_Kit.zip
+  qualify:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: ${{ env.REVISION }}
+          path: upstream
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: powergrid-four-repair-zip
+          path: downloaded
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extract delivered ZIP and reproduce stock controls
+        run: |
+          set -euo pipefail
+          python -m zipfile -e "downloaded/$NAME" kit
+          (cd kit && sha256sum --check SHA256SUMS.txt)
+          python -m pip install -e ./upstream pytest pytest-timeout PYPOWER==5.1.19 >/tmp/repair-pip.log
+          python kit/run.py stock upstream --receipt stock.json
+          python kit/check_branch_service.py stock upstream --receipt branch-stock.json
+      - name: Apply and retest first two and first three repairs
+        run: |
+          set -euo pipefail
+          git -C upstream apply --check ../kit/online-representative.patch ../kit/generator-active-power.patch
+          git -C upstream apply ../kit/online-representative.patch ../kit/generator-active-power.patch
+          python kit/run.py released upstream --receipt two.json
+          git -C upstream apply --check ../kit/quantity-tolerances.patch
+          git -C upstream apply ../kit/quantity-tolerances.patch
+          python kit/run.py fixed upstream --receipt three.json
+          python kit/check_branch_service.py stock upstream --receipt branch-three.json
+      - name: Apply branch-status propagation on top and rerun all controls
+        run: |
+          set -euo pipefail
+          git -C upstream apply --check ../kit/branch-status.patch
+          git -C upstream apply ../kit/branch-status.patch
+          python kit/run.py fixed upstream --receipt four.json
+          python kit/check_branch_service.py fixed upstream --receipt branch-four.json
+      - name: Apply independent test fixture correction and run complete upstream module
+        run: |
+          set -euo pipefail
+          git -C upstream apply --check ../kit/transformer-reference.diff
+          git -C upstream apply ../kit/transformer-reference.diff
+          (cd upstream && python -m pytest -q test/converter/test_from_ppc.py)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-repair-validation-receipts
+          path: |
+            stock.json
+            two.json
+            three.json
+            four.json
+            branch-stock.json
+            branch-three.json
+            branch-four.json
