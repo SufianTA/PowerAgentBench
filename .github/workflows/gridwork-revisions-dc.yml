@@ -1,0 +1,40 @@
+name: PowerGrid DC-link source boundary
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['.github/workflows/gridwork-revisions-dc.yml','gridwork-acpf/research/adapter_revision_trial/dc_extension/trial.py','gridwork-acpf/regulation_audit/check.py']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 2dc6b39608b7f18c47fadf83f1f0fa6696f9c941
+          path: reference
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Preserve original service decisions
+        run: |
+          set +e
+          python gridwork-acpf/research/adapter_revision_trial/dc_extension/trial.py reference/gridwork-acpf 2dc6b39608b7f18c47fadf83f1f0fa6696f9c941 dc-baseline.json
+          trial_status=$?
+          set -e
+          test "$trial_status" -le 1
+          test -s dc-baseline.json
+      - name: Grade current service and run existing audit and HTTP suites
+        run: |
+          cd gridwork-acpf
+          python -m unittest discover -s regulation_audit -p 'test*.py'
+          python -m unittest system.test_server
+          cd ..
+          python gridwork-acpf/research/adapter_revision_trial/dc_extension/trial.py gridwork-acpf "$GITHUB_SHA" dc-current.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dc-extension-receipts
+          path: dc-*.json
