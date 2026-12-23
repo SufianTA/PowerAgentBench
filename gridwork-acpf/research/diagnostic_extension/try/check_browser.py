@@ -19,6 +19,7 @@ def verify_demo(url):
             assert original["source_review"]["decision"] == "accepted"
             result = adjusted["source_review"]
             assert result["decision"] == ("inconsistent" if adjustment else "accepted")
+            expect(page.get_by_role("status")).to_contain_text(f"Adjusted {result['decision']}.")
             if adjustment:
                 w = result["witness"]
                 assert (w["location"], w["quantity"], w["unit"]) == ("branch:1:from", "terminal_Q", "MVAr")
