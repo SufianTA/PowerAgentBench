@@ -34,6 +34,10 @@ The [source-terminal projection utility](conformance/charging/README.md) consume
 
 On the public fixture, the two restored reactive contributions are −6.3654 and −5.8806 MVAr. The [regression run](https://github.com/SufianTA/PowerAgentBench/actions/runs/51265118890) includes a swapped circuit order, an all-line control and a deliberately wrong allocation. These tests complement the larger public result comparisons.
 
+### A small upstream change
+
+The [PowerIO v0.12.5 patch](conformance/charging/powerio-v0.12.5-terminal-ownership.patch) records source circuit and endpoint ownership at the moment each auxiliary shunt is created. This permits independent reconstruction when two converted transformers share a pair of buses. An [upstream-source build](https://github.com/SufianTA/PowerAgentBench/actions/runs/51265862556) applies the patch to the pinned release and runs the actual Rust writer. The regression uses two distinct parallel transformers, reversed nominal voltage order, four generated shunts and one physical shunt. The physical shunt remains separate.
+
 ## First contribution to seek adoption for
 
 1. Deliver the two-bus fixture, its analytic expected values, the input hash, the converter and solver versions, and native plus normalized branch outputs as one reviewable unit. Use the published official adapter notes as prior work.
