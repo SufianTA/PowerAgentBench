@@ -15,4 +15,6 @@ python review-export.py results.zip original.m --output receipt.json
 
 Supply the original MATPOWER v2 file used for the custom run, including its exact bytes and line endings. The supported PowerArena v1 CSV exports use `pf-basic-v1` or `pf-qlim-v1`, PowerIO 0.12.5 and unchanged bus-type declarations. The tool retains both the hosted solver status and its own source decision. Use a new receipt filename on each run. [Input contract and historical measurements](../arena_bridge/README.md).
 
+The [current CLI build](https://github.com/SufianTA/PowerAgentBench/raw/78aaf2a2fde73549c483cacd749bdf262d46b696/gridwork-acpf/research/diagnostic_extension/arena_bridge/PowerArena_Source_Review.zip) preserves an existing receipt and gives a short message with exit 1 for an unwritable output path. The browser, original research release and CI reproduction retain their original package digest. [Windows and Ubuntu check](https://github.com/SufianTA/PowerAgentBench/actions/runs/51418296362).
+
 The public trial runs on the PowerGrid project's own site. Installing a solver or verifier in PowerArena's official runner follows the platform's maintainer process. [Project contribution record](../../../POWERARENA_CONTRIBUTION.md).
