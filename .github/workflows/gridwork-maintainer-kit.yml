@@ -56,13 +56,13 @@ jobs:
       - name: Install upstream and extract the downloaded archive
         run: |
           test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM"
-          python -m pip install -e ./upstream pytest pytest-timeout
+          python -m pip install -e ./upstream pytest pytest-timeout PYPOWER==5.1.19
           python -m zipfile -e "downloaded/$ARCHIVE" kit
       - name: Reproduce both defects on unmodified source
         run: python kit/check_regressions.py stock upstream
-      - name: Run upstream transformer controls before patching
+      - name: Run the full upstream PPC converter test module before patching
         working-directory: upstream
-        run: python -m pytest -q test/converter/test_from_ppc.py -k 'trafo_tap_at_lv_bus or trafo_positive_susceptance'
+        run: python -m pytest -q test/converter/test_from_ppc.py
       - name: Apply both source patches together
         run: |
           git -C upstream apply --check ../kit/online-representative.patch ../kit/generator-active-power.patch
@@ -70,6 +70,11 @@ jobs:
           test "$(git -C upstream diff --name-only)" = pandapower/converter/pypower/from_ppc.py
       - name: Repeat both regressions with the repairs
         run: python kit/check_regressions.py patched upstream
-      - name: Run the same upstream transformer controls after patching
+      - name: Refresh the upstream transformer fixture's calculated readings
+        run: |
+          git -C upstream apply --check ../kit/transformer-reference.diff
+          git -C upstream apply ../kit/transformer-reference.diff
+          git -C upstream diff --check
+      - name: Run the full upstream PPC converter test module after patching
         working-directory: upstream
-        run: python -m pytest -q test/converter/test_from_ppc.py -k 'trafo_tap_at_lv_bus or trafo_positive_susceptance'
+        run: python -m pytest -q test/converter/test_from_ppc.py

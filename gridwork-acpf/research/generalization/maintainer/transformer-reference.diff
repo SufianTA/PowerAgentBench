@@ -1,0 +1,14 @@
+diff --git a/test/converter/test_from_ppc.py b/test/converter/test_from_ppc.py
+--- a/test/converter/test_from_ppc.py
++++ b/test/converter/test_from_ppc.py
+@@ -213,7 +213,9 @@ def test_from_ppc_trafo_positive_susceptance():
+     ppc["bus"][:, [VM, VA]] = np.column_stack([vm, va])
+     gen_bus = bus_pos.loc[ppc["gen"][:, GEN_BUS].astype(np.int64)].values
+     ppc["gen"] = ppc["gen"].astype(np.float64)
+-    ppc["gen"][:, QG] = (v * np.conj(ybus @ v)).imag[gen_bus] * ppc["baseMVA"] + ppc["bus"][gen_bus, QD]
++    injection = (v * np.conj(ybus @ v))[gen_bus] * ppc["baseMVA"]
++    ppc["gen"][:, PG] = injection.real + ppc["bus"][gen_bus, PD]
++    ppc["gen"][:, QG] = injection.imag + ppc["bus"][gen_bus, QD]
+     assert validate_from_ppc(ppc, net, max_diff_values=max_diff_values1)
+ 
+ 

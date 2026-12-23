@@ -16,7 +16,9 @@ def build(root, output):
         "online-representative.patch": general / "roles/online-representative.patch",
         "generator-active-power.patch": general / "related/generator-active-power.patch",
         "test_native_roles.py": general / "roles/test_native_roles.py",
-        **{name: HERE / name for name in ("README.md", "check_regressions.py", "test_generator_readings.py")},
+        **{name: HERE / name for name in (
+            "README.md", "check_regressions.py", "test_generator_readings.py", "transformer-reference.diff"
+        )},
     }
     with zipfile.ZipFile(output, "w") as archive:
         for name, path in sorted(sources.items()):

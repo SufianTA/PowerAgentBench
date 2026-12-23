@@ -31,4 +31,16 @@ The stock runner succeeds only when the two offline-first role cases and the gen
 
 `test_generator_readings.py` prescribes both complex bus voltages on a lossless line. Ohm's law gives the current and complex power at each end, which fix the source generation and receiving load. The converted network solves from a flat start. Each modified reading is tested in isolation using the validator's default tolerances.
 
+## Upstream converter tests
+
+The two production patches above change only the converter. A separate test-data correction, `transformer-reference.diff`, updates the expected readings in upstream's existing nine-bus positive-susceptance test. That test changes transformer taps and charging, then recomputes reactive generation while retaining the original active generation. Both expected readings now come from its existing admittance matrix and solved bus voltages. All upstream assertions and tolerances are retained.
+
+To run the complete upstream PPC import test module on the patched checkout:
+
+```sh
+git -C pandapower apply ../kit/transformer-reference.diff
+python -m pip install pytest pytest-timeout PYPOWER==5.1.19
+(cd pandapower && python -m pytest -q test/converter/test_from_ppc.py)
+```
+
 The converter patches include pandapower code under the BSD 3-Clause license in `PANDAPOWER_LICENSE.txt`. The kit's test and packaging code use the repository MIT license in `LICENSE`.
