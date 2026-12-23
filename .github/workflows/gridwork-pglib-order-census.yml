@@ -5,6 +5,7 @@ on:
     paths:
       - 'gridwork-acpf/research/continued/census/census.py'
       - 'gridwork-acpf/research/continued/census/native_read.m'
+      - 'gridwork-acpf/research/continued/census/width_screen.py'
       - '.github/workflows/gridwork-pglib-order-census.yml'
   workflow_dispatch:
 permissions:
@@ -20,6 +21,8 @@ jobs:
           repository: power-grid-lib/pglib-opf
           ref: dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3
           path: pglib
+      - name: Count PV cases with unequal capability widths and equal targets
+        run: python gridwork-acpf/research/continued/census/width_screen.py pglib widths.json
       - name: Install native reader
         run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends octave > /tmp/octave-install.log
       - name: Evaluate original matrices and independently classify each regulated bus
@@ -42,4 +45,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: original-order-census
-          path: census.json
+          path: |
+            census.json
+            widths.json
