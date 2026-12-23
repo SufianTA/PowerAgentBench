@@ -58,6 +58,39 @@ class LocalVoltageControl(unittest.TestCase):
         self.assertTrue(row["nearest_admissible_mode"] in ("target", "at_qmax"))
         self.assertEqual(audit_state(case, state, tolerance=.051)["decision"], "accepted")
 
+    def test_unbounded_pv_requires_target_and_produces_portable_json(self):
+        case, state = case_and_state(qmin="-inf", qmax="+inf")
+        accepted = audit_state(case, state)
+        self.assertEqual(accepted["decision"], "accepted")
+        check = accepted["pv_checks"][0]
+        self.assertEqual((check["qmin_mvar"], check["qmax_mvar"]), ("-inf", "+inf"))
+        self.assertEqual(check["nearest_admissible_mode"], "target")
+        for target, expected in [(1, "above_target_without_qmin"), (1.10, "below_target_without_qmax")]:
+            case["gen"][1][5] = target
+            report = audit_state(case, state)
+            self.assertEqual(report["failing_checks"], ["local_pv_control"])
+            self.assertEqual(report["witnesses"][0]["rule"], expected)
+            self.assertAlmostEqual(report["witnesses"][0]["control_distance_linf_pu"], .05)
+            json.dumps(report, allow_nan=False)
+
+    def test_one_sided_and_colocated_bounds(self):
+        for vm, lo, hi in [(1.05, 52.5, "+inf"), (.95, "-inf", -47.5)]:
+            case, state = case_and_state(vm, 1, lo, hi)
+            self.assertEqual(audit_state(case, state)["decision"], "accepted")
+        case, state = case_and_state(1.05, 1, 30, 45)
+        case["gen"].append([70, 0, 0, "+inf", 22.5, 1, 100, 1])
+        row = audit_state(case, state)["pv_checks"][0]
+        self.assertTrue(row["passes"])
+        self.assertEqual((row["qmin_mvar"], row["qmax_mvar"]), (52.5, "+inf"))
+
+    def test_bound_sentinels_are_field_and_direction_specific(self):
+        for column, value in [(3, "-inf"), (4, "+inf"), (3, None), (4, "inf"),
+                              (3, float("inf")), (4, float("nan")), (5, "+inf")]:
+            case, state = case_and_state()
+            case["gen"][1][column] = value
+            with self.subTest(column=column, value=value):
+                self.assertEqual(audit_state(case, state)["decision"], "indeterminate")
+
     def test_colocated_limits_aggregate_and_offline_is_excluded(self):
         case, state = case_and_state(qmin=0, qmax=20)
         case["gen"].append([70, 0, 0, 40, 0, 1.05, 100, 1])

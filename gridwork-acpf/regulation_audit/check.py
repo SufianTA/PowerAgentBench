@@ -18,6 +18,14 @@ def finite(value):
     return value
 
 
+def reactive_bound(value, upper):
+    if upper and value == "+inf":
+        return math.inf
+    if not upper and value == "-inf":
+        return -math.inf
+    return finite(value)
+
+
 def bus_id(value):
     x = finite(value)
     if x != int(x) or abs(x) >= 2**53:
@@ -63,8 +71,11 @@ def inputs(case, result, tol):
         for row in case[key]:
             if len(row) < width:
                 raise ValueError(f"Incomplete source {key} row")
-            for x in row[:width]:
-                finite(x)
+            for column, x in enumerate(row[:width]):
+                if key == "gen" and column in (3, 4):
+                    reactive_bound(x, upper=column == 3)
+                else:
+                    finite(x)
     source = {bus_id(b[0]): b for b in case["bus"]}
     if len(source) != len(case["bus"]) or any(b[1] not in (1, 2, 3, 4) for b in source.values()):
         raise ValueError("Duplicate source bus ID or unsupported bus type")
@@ -75,7 +86,7 @@ def inputs(case, result, tol):
         if n not in source:
             raise ValueError(f"Generator row {i} references an unknown bus")
         if g[7] > 0:
-            if g[4] > g[3] or source[n][1] == 4:
+            if reactive_bound(g[4], False) > reactive_bound(g[3], True) or source[n][1] == 4:
                 raise ValueError(f"Invalid online generator bounds or bus at source row {i}")
             groups[n].append((i, g))
     for n, row in source.items():
@@ -117,20 +128,26 @@ def inputs(case, result, tol):
 
 
 def regulator(n, group, vm, q, reported, base, tol, profile):
-    lo = math.fsum(g[4] for _, g in group)
-    hi = math.fsum(g[3] for _, g in group)
+    lo = math.fsum(reactive_bound(g[4], False) for _, g in group)
+    hi = math.fsum(reactive_bound(g[3], True) for _, g in group)
     target = group[0][1][5]
     dv = vm - target
     # Distance in L-infinity to the union of three closed subsets of (V,Q/base).
     # Each value is the smallest simultaneous voltage and power tolerance
     # admitting that mode. This avoids ranking tiny voltage misses using huge Q gaps.
     outside = max(lo-q, q-hi, 0.0)/base
-    mode_distances = {"target": max(abs(dv), outside),
-                      "at_qmin": max(max(-dv, 0.0), abs(q-lo)/base),
-                      "at_qmax": max(max(dv, 0.0), abs(q-hi)/base)}
+    mode_distances = {"target": max(abs(dv), outside)}
+    if math.isfinite(lo):
+        mode_distances["at_qmin"] = max(max(-dv, 0.0), abs(q-lo)/base)
+    if math.isfinite(hi):
+        mode_distances["at_qmax"] = max(max(dv, 0.0), abs(q-hi)/base)
     if profile == "basic":
         rule, residual, unit = "hold_voltage", abs(dv), "pu_voltage"
         mode_distances = {"target": abs(dv)}
+    elif dv > tol and not math.isfinite(lo):
+        rule, residual, unit = "above_target_without_qmin", abs(dv), "pu_voltage"
+    elif dv < -tol and not math.isfinite(hi):
+        rule, residual, unit = "below_target_without_qmax", abs(dv), "pu_voltage"
     elif dv > tol:
         rule, residual, unit = "upper_voltage_requires_qmin", abs(q-lo)/base, "pu_power"
     elif dv < -tol:
@@ -142,7 +159,8 @@ def regulator(n, group, vm, q, reported, base, tol, profile):
     return {"bus": n, "source_generator_rows_1based": [i for i, _ in group],
             "vm_pu": vm, "target_pu": target, "vm_minus_target_pu": dv,
             "q_reconstructed_mvar": q, "q_reported_mvar": reported,
-            "qmin_mvar": lo, "qmax_mvar": hi, "rule": rule,
+            "qmin_mvar": lo if math.isfinite(lo) else "-inf",
+            "qmax_mvar": hi if math.isfinite(hi) else "+inf", "rule": rule,
             "residual": residual, "residual_unit": unit, "nearest_admissible_mode": nearest,
             "control_distance_linf_pu": distance, "passes": distance <= tol}
 
@@ -157,7 +175,7 @@ def audit_state(case, result, profile="qlim", tolerance=1e-6):
         base, buses, groups, ordered = inputs(case, result, tolerance)
         # Core audit reconstructs complex terminal currents in source orientation.
         # Its aggregate control verdict is replaced here by independent per-PV witnesses.
-        audit = evaluate(case, ordered, enforce_q_limits=True, tolerance=tolerance)
+        audit = evaluate(case, ordered, enforce_q_limits=False, tolerance=tolerance)
         errors = audit["max_errors"]
         q = {r["bus"]: r["qg_mvar"] for r in audit["generation_by_bus"]}
         pv, unowned = [], 0.0

@@ -120,6 +120,16 @@ class ApiTests(unittest.TestCase):
             self.assertEqual((limited["witnesses"], limited["witnesses_omitted"]), ([], 1))
             code, report = post({**payload, "solution": {**solution, "bus_ids": [10, 10]}})
             self.assertEqual((code, report["decision"]), (422, "indeterminate"))
+            case["gen"][1][3:5] = ["+inf", "-inf"]
+            code, report = post(payload)
+            self.assertEqual((code, report["decision"]), (200, "inconsistent"))
+            self.assertEqual(report["witnesses"][0]["rule"], "above_target_without_qmin")
+            self.assertEqual(report["witnesses"][0]["qmin_mvar"], "-inf")
+            self.assertEqual(report["witnesses"][0]["qmax_mvar"], "+inf")
+            case["gen"][1][5] = 1.05
+            self.assertEqual(post(payload)[1]["decision"], "accepted")
+            case["gen"][1][3] = None
+            self.assertEqual(post(payload)[0], 422)
             self.assertEqual(post({**payload, "witness_limit": 101})[0], 400)
             self.assertEqual(post({**payload, "tolerance": 0})[0], 400)
             self.assertEqual(request(port, "GET", "/api/studies")[1]["studies"], [])
