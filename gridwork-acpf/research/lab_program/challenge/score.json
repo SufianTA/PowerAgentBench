@@ -1,0 +1,158 @@
+{
+  "methods": {
+    "convergence": {
+      "confusion": {
+        "accepted": {
+          "accepted": 8,
+          "inconsistent": 0,
+          "indeterminate": 0
+        },
+        "inconsistent": {
+          "accepted": 8,
+          "inconsistent": 0,
+          "indeterminate": 0
+        },
+        "indeterminate": {
+          "accepted": 7,
+          "inconsistent": 0,
+          "indeterminate": 1
+        }
+      },
+      "correct": 9,
+      "false_accept_unsafe": 15,
+      "false_reject_valid": 0,
+      "unsupported_abstained": 1,
+      "valid_accepted": 8,
+      "inconsistent_detected": 0,
+      "inconsistent_primary_located": 0,
+      "per_case_repeat_median_us": {
+        "median": 0.22,
+        "minimum": 0.21,
+        "maximum": 0.231
+      },
+      "per_case_first_pass_us": {
+        "median": 0.646,
+        "minimum": 0.391,
+        "maximum": 1.832
+      }
+    },
+    "voltage": {
+      "confusion": {
+        "accepted": {
+          "accepted": 7,
+          "inconsistent": 1,
+          "indeterminate": 0
+        },
+        "inconsistent": {
+          "accepted": 7,
+          "inconsistent": 1,
+          "indeterminate": 0
+        },
+        "indeterminate": {
+          "accepted": 6,
+          "inconsistent": 0,
+          "indeterminate": 2
+        }
+      },
+      "correct": 10,
+      "false_accept_unsafe": 13,
+      "false_reject_valid": 1,
+      "unsupported_abstained": 2,
+      "valid_accepted": 7,
+      "inconsistent_detected": 1,
+      "inconsistent_primary_located": 1,
+      "per_case_repeat_median_us": {
+        "median": 5.188,
+        "minimum": 2.844,
+        "maximum": 5.438
+      },
+      "per_case_first_pass_us": {
+        "median": 8.0215,
+        "minimum": 5.688,
+        "maximum": 20.22
+      }
+    },
+    "physics_without_terminals": {
+      "confusion": {
+        "accepted": {
+          "accepted": 8,
+          "inconsistent": 0,
+          "indeterminate": 0
+        },
+        "inconsistent": {
+          "accepted": 4,
+          "inconsistent": 4,
+          "indeterminate": 0
+        },
+        "indeterminate": {
+          "accepted": 1,
+          "inconsistent": 0,
+          "indeterminate": 7
+        }
+      },
+      "correct": 19,
+      "false_accept_unsafe": 5,
+      "false_reject_valid": 0,
+      "unsupported_abstained": 7,
+      "valid_accepted": 8,
+      "inconsistent_detected": 4,
+      "inconsistent_primary_located": 3,
+      "per_case_repeat_median_us": {
+        "median": 38.7625,
+        "minimum": 0.981,
+        "maximum": 54.551
+      },
+      "per_case_first_pass_us": {
+        "median": 48.611999999999995,
+        "minimum": 1.913,
+        "maximum": 113.999
+      }
+    },
+    "physics": {
+      "confusion": {
+        "accepted": {
+          "accepted": 8,
+          "inconsistent": 0,
+          "indeterminate": 0
+        },
+        "inconsistent": {
+          "accepted": 0,
+          "inconsistent": 8,
+          "indeterminate": 0
+        },
+        "indeterminate": {
+          "accepted": 0,
+          "inconsistent": 0,
+          "indeterminate": 8
+        }
+      },
+      "correct": 24,
+      "false_accept_unsafe": 0,
+      "false_reject_valid": 0,
+      "unsupported_abstained": 8,
+      "valid_accepted": 8,
+      "inconsistent_detected": 8,
+      "inconsistent_primary_located": 7,
+      "per_case_repeat_median_us": {
+        "median": 32.5235,
+        "minimum": 0.941,
+        "maximum": 59.068
+      },
+      "per_case_first_pass_us": {
+        "median": 57.585499999999996,
+        "minimum": 1.141,
+        "maximum": 136.482
+      }
+    }
+  },
+  "test_cases": 24,
+  "group_size": 8,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "repeats": 11,
+  "input_sha256": "c7ab19baff89cc0c219cdebb4b170931dd07cb7dd271675437f23fc8676cb3b4",
+  "predictions_sha256": "a00a702a351a081c22c20185edc2126a6c6b986462df53d4bc2b49ab8c626977",
+  "predictions_commit": "f6b217c39ad9347acfc470e803038a2006d5091f",
+  "key_commitment": "8c367eb9db8db752f127d34f22aeaf16a3d932b2",
+  "key_disclosure": "5017b490f8cf1cc9f695a0e28a9b3e734f1cf20d"
+}
