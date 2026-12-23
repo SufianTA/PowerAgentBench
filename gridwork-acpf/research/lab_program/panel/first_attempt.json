@@ -1,0 +1,271 @@
+{
+  "workflow_run": 51386304666,
+  "sources": {
+    "case10ba": {
+      "source_sha256": "c50621f5c1d2e070303f0714cb9b3c387549deeb3d2005f1db3c5323df56e4e1",
+      "prior_name_matches": [],
+      "base_mva": 10,
+      "buses": 10,
+      "generators": 1,
+      "branches": 9,
+      "case_sha256": "e7478e1999e34b83a295aa6820c5070c961545bceb52efe0f82bf27af991bbe3"
+    },
+    "case74ds": {
+      "source_sha256": "ccff07e44d3bc0f98d46a3f91233e02d24a7df2f9cb3da460a454778148c9be1",
+      "prior_name_matches": [],
+      "base_mva": 1,
+      "buses": 74,
+      "generators": 1,
+      "branches": 73,
+      "case_sha256": "79707a4668d36d3b950ccf0cbb93c9f4da0f7d72bf08c8b0276daf95907f7968"
+    },
+    "case1197": {
+      "source_sha256": "fe3f2aea0b34f0b4f93387ddec5164e3b7b6c3bec2994dcd884a2e99ec5db666",
+      "prior_name_matches": [],
+      "base_mva": 100,
+      "buses": 1197,
+      "generators": 1,
+      "branches": 1196,
+      "case_sha256": "69061f1e5a955cc5f98aed54df56c395967d4dc68bf3ded0e3d23ccb56fee4dc"
+    },
+    "case59": {
+      "source_sha256": "548c63ea26bb9669795b3813bdea414f43511714a05c7562530e9de2130173f5",
+      "prior_name_matches": []
+    },
+    "case2737sop": {
+      "source_sha256": "8b0a269c9358465bf6d5453f2de3a31063e431a214bf8408a018502b1ce8651e",
+      "prior_name_matches": [],
+      "base_mva": 100,
+      "buses": 2737,
+      "generators": 399,
+      "branches": 3506,
+      "case_sha256": "637a7ccfeb6bd30b163fd49c3f4b2b0c5000bc186efc41118d4049a70f5608fb"
+    },
+    "case2848rte": {
+      "source_sha256": "42cb38c0a62e5e8b8bdedbb0a23b1f8cf5dcce17b748f7978f310d8a8a467142",
+      "prior_name_matches": [],
+      "base_mva": 100,
+      "buses": 2848,
+      "generators": 548,
+      "branches": 3776,
+      "case_sha256": "287b1ea7eada6c766e866156d32f948b78b272462408f105c6da6a541365631a"
+    }
+  },
+  "hardest": {
+    "tier": 2,
+    "pair": {
+      "case": "case2848rte",
+      "profile": "qlim",
+      "statuses": [
+        "converged",
+        "converged"
+      ],
+      "decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "max_vm_pu": 0.0008346455993744062,
+      "bus": 19,
+      "max_terminal_component_pu": 0.027877939643903532,
+      "branch_row": 5,
+      "branch_end": "to",
+      "component": "Q",
+      "max_relative_branch_angle_rad": 0.0015673637048036985,
+      "material": true
+    }
+  },
+  "cells": [
+    [
+      "case10ba",
+      "basic",
+      "matpower",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case10ba",
+      "basic",
+      "powergrid",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case10ba",
+      "qlim",
+      "matpower",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case10ba",
+      "qlim",
+      "powergrid",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case74ds",
+      "basic",
+      "matpower",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case74ds",
+      "basic",
+      "powergrid",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case74ds",
+      "qlim",
+      "matpower",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case74ds",
+      "qlim",
+      "powergrid",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case1197",
+      "basic",
+      "matpower",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case1197",
+      "basic",
+      "powergrid",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case1197",
+      "qlim",
+      "matpower",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case1197",
+      "qlim",
+      "powergrid",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case59",
+      "basic",
+      "matpower",
+      "source_error",
+      null,
+      "Out of range float values are not JSON compliant: inf"
+    ],
+    [
+      "case59",
+      "basic",
+      "powergrid",
+      "source_error",
+      null,
+      "Out of range float values are not JSON compliant: inf"
+    ],
+    [
+      "case59",
+      "qlim",
+      "matpower",
+      "source_error",
+      null,
+      "Out of range float values are not JSON compliant: inf"
+    ],
+    [
+      "case59",
+      "qlim",
+      "powergrid",
+      "source_error",
+      null,
+      "Out of range float values are not JSON compliant: inf"
+    ],
+    [
+      "case2737sop",
+      "basic",
+      "matpower",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case2737sop",
+      "basic",
+      "powergrid",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case2737sop",
+      "qlim",
+      "matpower",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case2737sop",
+      "qlim",
+      "powergrid",
+      "converged",
+      "accepted",
+      null
+    ],
+    [
+      "case2848rte",
+      "basic",
+      "matpower",
+      "converged",
+      "indeterminate",
+      null
+    ],
+    [
+      "case2848rte",
+      "basic",
+      "powergrid",
+      "converged",
+      "indeterminate",
+      null
+    ],
+    [
+      "case2848rte",
+      "qlim",
+      "matpower",
+      "converged",
+      "indeterminate",
+      null
+    ],
+    [
+      "case2848rte",
+      "qlim",
+      "powergrid",
+      "converged",
+      "indeterminate",
+      null
+    ]
+  ]
+}
