@@ -1,4 +1,5 @@
 """Compare native metered transformer terminal readings with the original independent source oracle."""
+from copy import deepcopy
 import itertools
 import json
 import os
@@ -24,12 +25,31 @@ def fixture(order,tap,shift,b):
             "branch":[[7,23,.015,.15,b,100,100,100,tap,shift,1,-40,70]]}
 
 
+def treatment(case, arm):
+    if arm=="stock":
+        return case,{"shunts":[],"flipped_rows":[]}
+    inp,plan=prepare(case)
+    if arm=="candidate":
+        return inp,plan
+    if arm=="series_only":
+        flipped=set(plan["flipped_rows"])
+        for i,(original,row) in enumerate(zip(case["branch"],inp["branch"]),1):
+            row[4]=original[4]/(original[8] or 1.)**2 if i in flipped else original[4]
+        return inp,{**plan,"shunts":[]}
+    if arm=="charging_only":
+        inp=deepcopy(case)
+        for spec in plan["shunts"]:
+            inp["branch"][spec["row"]-1][4]=0.
+        return inp,{**plan,"flipped_rows":[]}
+    raise ValueError("unknown experimental arm")
+
+
 def runarm(name,case,arm,port,source_start):
     if arm=="matpower":
         st=native.matpower_state(name,case)
         plan={"shunts":[],"flipped_rows":[]}; readings=[]
     else:
-        inp,plan=(prepare(case) if arm=="candidate" else (case,{"shunts":[],"flipped_rows":[]}))
+        inp,plan=treatment(case,arm)
         ppc={**inp,**{k:np.array(inp[k],dtype=float,copy=True) for k in native.FIELDS}}
         net=native.from_ppc(ppc,f_hz=60,validate_conversion=False)
         meters=install(net,plan)
@@ -71,14 +91,17 @@ def main():
             if not real:
                 r["fixture"]=case
             states={}
-            for arm in (("matpower","stock","candidate") if real else ("stock","candidate")):
+            arms=["stock","candidate","series_only","charging_only"]
+            if real:
+                arms.insert(0,"matpower")
+            for arm in arms:
                 try:
                     res,state=runarm(name,case,arm,port,source_start=(name=="case1888rte"))
                     r["run"][arm]=res; states[arm]=state
                 except Exception as exc:
                     r["run"][arm]={"status":"unavailable","type":type(exc).__name__,"reason":str(exc)}
             if "matpower" in states:
-                for arm in ("stock","candidate"):
+                for arm in ("stock","candidate","series_only","charging_only"):
                     if arm in states:
                         r["run"][arm]["versus_matpower"]=native.between(case,{"eligible":[]},states["matpower"],states[arm])
             summary.append(r)

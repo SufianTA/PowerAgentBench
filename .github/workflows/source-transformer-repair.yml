@@ -41,7 +41,8 @@ jobs:
           mkdir "$TRIAL_OUT"
           octave-cli --quiet "$study/native/run_matpower.m"
           python "$study/transformer/trial.py"
-          python -c 'import base64,zlib,pathlib; d=zlib.compress(pathlib.Path("measurements/transformer-ledger.json").read_bytes(),9); print("METERED1 "+base64.b64encode(d).decode())'
+          python "$study/transformer/check_qualification.py" measurements/transformer-ledger.json
+          python -c 'import base64,zlib,pathlib; d=zlib.compress(pathlib.Path("measurements/transformer-ledger.json").read_bytes(),9); print("METERED2 "+base64.b64encode(d).decode())'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
