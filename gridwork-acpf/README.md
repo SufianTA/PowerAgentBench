@@ -2,6 +2,10 @@
 
 This folder contains an independent balanced, steady-state AC power-flow solver and the tools to check a run. The numerical solver uses NumPy and SciPy. PYPOWER supplies the independent reference in the benchmark. Cases are public research networks.
 
+## Review and use the system
+
+[PowerArena contribution and evidence](POWERARENA_CONTRIBUTION.md) maps the public projects to this implementation and links the seven existing upstream draft PRs. The [PowerGrid study workspace](system/README.md) runs locally and offline. The [solver-neutral fixtures and grader](conformance/README.md) and [two-bus converter comparison](conformance/forensics/README.md) can be used with another adapter.
+
 ## Run
 
 Use Python 3.12. From this directory:
