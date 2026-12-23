@@ -4,7 +4,7 @@ PowerGrid lets an engineer change a network, run a paired AC power-flow study, a
 
 ## Open the application
 
-Download the offline workspace artifact from the [verified desktop build](https://github.com/SufianTA/PowerAgentBench/actions/runs/51263256289), extract the ZIP, then run `Start-PowerGrid.cmd` on Windows or `python launch_offline.py` from the extracted application directory. The launcher requires Python 3 and a browser. It serves the application on the local machine. The archive includes the numerical runtime and dependencies. The build tests the extracted package with external requests blocked. GitHub may require sign-in for build artifacts and limits their retention.
+Download the offline workspace artifact from the [verified desktop build](https://github.com/SufianTA/PowerAgentBench/actions/runs/51264771407), extract the ZIP, then run `Start-PowerGrid.cmd` on Windows or `python launch_offline.py` from the extracted application directory. The launcher requires Python 3 and a browser. It serves the application on the local machine. The archive includes the numerical runtime and dependencies. The build tests the extracted package with external requests blocked. GitHub may require sign-in for build artifacts and limits their retention. To rebuild from source, run the documented commands in the [offline distribution workflow](../../.github/workflows/gridwork-offline-app.yml) or select a newer successful build.
 
 For a persistent local service, use the [Python or Docker startup instructions](API.md). That version stores jobs and results in SQLite and resumes interrupted studies. The portable browser build computes inside the browser worker. Export JSON for a portable numerical record.
 
