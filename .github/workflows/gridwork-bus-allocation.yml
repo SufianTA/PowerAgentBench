@@ -1,0 +1,24 @@
+name: GridWork exact bus allocation
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/continued/redispatch_control/**'
+      - '.github/workflows/gridwork-bus-allocation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gridwork-acpf/research/continued/redispatch_control/allocation
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify box projections and attainable endpoints
+        run: python3 -m unittest discover -s .
+      - name: Rebuild all bus and machine measurements from original-row witnesses
+        run: python3 analyze.py
+      - name: Run documented CLI
+        run: python3 intervals.py --total '24.7946274070148163' --unit -50 80 --unit -50 80 --unit -25 150 --pin 3 '35.262206424923086'
