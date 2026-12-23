@@ -130,6 +130,13 @@ if __name__ == "__main__":
           "discriminating_cases":[k for k,v in data["cases"].items() if v["profiles_distinguishable"]],
           "opposite_profile":[[r["case"],r["solver"],r["profile"]] for r in records if r["result"]=="matches_opposite_profile"],
           "generator_allocation_only":[[r["case"],r["solver"],r["profile"]] for r in records if r["result"]=="match" and (r["unit_q_differences"] or r["unit_p_differences"])]}),flush=True)
+    for r in records:
+        counts = {k:f["count"] for k,f in r.get("comparison",{}).get("fields",{}).items() if f["count"]}
+        peaks = {k:{"max":f["max"],"example":f["examples"][0]["id"]} for k,f in r.get("comparison",{}).get("fields",{}).items() if f["count"]}
+        print("RUN_RECORD",json.dumps({"case":r["case"],"profile":r["profile"],"solver":r["solver"],
+              "result":r["result"],"url":r["url"],"unit_p":r.get("unit_p_differences"),
+              "unit_q":r.get("unit_q_differences"),"field_counts":counts,"peaks":peaks,
+              "summary_sha256":r.get("file_hashes",{}).get("summary.json")}),flush=True)
     Path("public-diagnostics.json").write_text(json.dumps(data,allow_nan=False,separators=(",",":")))
     if not records or any(r["result"]=="unavailable" for r in records):
         raise SystemExit("Evidence incomplete: see public-diagnostics.json")
