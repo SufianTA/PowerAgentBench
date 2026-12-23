@@ -1,0 +1,35 @@
+name: AC power flow metamorphic conformance
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - gridwork-acpf/solver.py
+      - gridwork-acpf/conformance/**
+      - .github/workflows/gridwork-conformance.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: gridwork-acpf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 PYPOWER==5.1.19
+      - name: Check physical equivalences against two independent engines
+        run: python conformance/suite.py --out conformance_results.json
+      - name: Emit auditable result
+        if: always()
+        run: python -c "import json; print('CONFORMANCE_RESULT='+json.dumps(json.load(open('conformance_results.json')),separators=(',',':')))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: solver-neutral-conformance
+          path: gridwork-acpf/conformance_results.json
+          if-no-files-found: error
