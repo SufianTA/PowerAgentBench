@@ -21,6 +21,9 @@ for k = 1:numel(paths)
         if any(on)
             earliest = accumarray(idx(on), rows(on), [n, 1], @min, 0);
         end
+        % Empty groups have no source row. Octave @min can insert NaN for an empty bin.
+        first(total == 0) = 0;
+        earliest(available == 0) = 0;
         reg = (kind == 2) | (kind == 3);
         result = [bus_id(reg), kind(reg), total(reg), available(reg), first(reg), earliest(reg)];
         dlmwrite(fullfile(out, [name, '.tsv']), result, 'delimiter', '\t', 'precision', '%d');
