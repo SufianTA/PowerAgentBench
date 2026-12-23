@@ -1,0 +1,36 @@
+name: Offline PowerGrid workspace
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['gridwork-acpf/system/**','gridwork-acpf/solver.py','gridwork-acpf/audit.py','.github/workflows/gridwork-offline-app.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency:
+  group: offline-workspace-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Build self-contained distribution
+        run: |
+          python gridwork-acpf/system/build_web.py release/web
+          python gridwork-acpf/system/vendor_runtime.py release/web
+          cp gridwork-acpf/system/launch_offline.py release/
+          cp gridwork-acpf/system/Start-PowerGrid.cmd release/
+      - name: Test the packaged application with off-origin requests blocked
+        run: |
+          python -m pip install playwright==1.52.0
+          python -m playwright install chromium
+          python gridwork-acpf/system/offline_smoke.py release/web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PowerGrid-Offline-Workspace
+          path: release/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with: {name: Offline-workspace-solve, path: offline-smoke-study.json}
