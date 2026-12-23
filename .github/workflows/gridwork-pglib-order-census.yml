@@ -1,0 +1,45 @@
+name: Complete PGLib generator-order census
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/continued/census/census.py'
+      - 'gridwork-acpf/research/continued/census/native_read.m'
+      - '.github/workflows/gridwork-pglib-order-census.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: power-grid-lib/pglib-opf
+          ref: dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3
+          path: pglib
+      - name: Install native reader
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends octave > /tmp/octave-install.log
+      - name: Evaluate original matrices and independently classify each regulated bus
+        env:
+          CENSUS: gridwork-acpf/research/continued/census
+        run: |
+          set -euo pipefail
+          export PGLIB_DIR="$PWD/pglib" NATIVE_DIR="$RUNNER_TEMP/native"
+          mkdir "$NATIVE_DIR"
+          octave-cli --quiet "$CENSUS/native_read.m"
+          python "$CENSUS/census.py" "$PGLIB_DIR" "$NATIVE_DIR" census.json
+          python - <<'PY'
+          import base64, hashlib, pathlib, zlib
+          raw = pathlib.Path("census.json").read_bytes()
+          encoded = base64.b64encode(zlib.compress(raw, 9)).decode()
+          print("PGLIB_CENSUS_SHA", hashlib.sha256(raw).hexdigest())
+          for i in range(0, len(encoded), 2500):
+              print("PGLIB_CENSUS_CHUNK", i//2500, encoded[i:i+2500])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-order-census
+          path: census.json
