@@ -1,0 +1,95 @@
+{
+  "source_case": "case2848rte",
+  "native_engine": "MATPOWER 8.1",
+  "source_pin": "1a828c7af590714499284e36ee9c81273388c594",
+  "native_run_id": 51388420144,
+  "conditions": [
+    {
+      "widen_only_original_reference": false,
+      "tracked_buses": [
+        {
+          "source_bus": 19,
+          "initial_type": 2,
+          "final_type": 1,
+          "source_p_mw": 12,
+          "solved_p_mw": 10.728367963480272,
+          "unlimited_q_mvar": -0.7886006082388902,
+          "solved_q_mvar": 0.9000000000000001,
+          "input_qmax_mvar": 1,
+          "input_qmin_mvar": 0.9
+        },
+        {
+          "source_bus": 1759,
+          "initial_type": 3,
+          "final_type": 1,
+          "source_p_mw": 0,
+          "solved_p_mw": 6.698404117300472,
+          "unlimited_q_mvar": 2.258057591860718,
+          "solved_q_mvar": -1,
+          "input_qmax_mvar": 1,
+          "input_qmin_mvar": -1
+        },
+        {
+          "source_bus": 2578,
+          "initial_type": 2,
+          "final_type": 3,
+          "source_p_mw": 20.58,
+          "solved_p_mw": 20.52941725543567,
+          "unlimited_q_mvar": 5.773580486638048,
+          "solved_q_mvar": 6.8639756903945,
+          "input_qmax_mvar": 20,
+          "input_qmin_mvar": -26
+        }
+      ],
+      "new_refs_internal": [
+        21,
+        74
+      ],
+      "new_refs_source": [
+        19,
+        2578
+      ],
+      "initial_refs_source": [
+        1759
+      ],
+      "final_refs_source": [
+        2578
+      ]
+    },
+    {
+      "widen_only_original_reference": true,
+      "tracked_buses": [
+        {
+          "source_bus": 19,
+          "initial_type": 2,
+          "final_type": 1,
+          "source_p_mw": 12,
+          "solved_p_mw": 12,
+          "unlimited_q_mvar": -0.7886006082388902,
+          "solved_q_mvar": 0.9000000000000001,
+          "input_qmax_mvar": 1,
+          "input_qmin_mvar": 0.9
+        },
+        {
+          "source_bus": 1759,
+          "initial_type": 3,
+          "final_type": 3,
+          "source_p_mw": 0,
+          "solved_p_mw": 5.415640831579638,
+          "unlimited_q_mvar": 2.258057591860718,
+          "solved_q_mvar": -28.46295922019432,
+          "input_qmax_mvar": 10000000,
+          "input_qmin_mvar": -10000000
+        }
+      ],
+      "new_refs_internal": [],
+      "new_refs_source": [],
+      "initial_refs_source": [
+        1759
+      ],
+      "final_refs_source": [
+        1759
+      ]
+    }
+  ]
+}
