@@ -1,0 +1,48 @@
+name: Verify PowerIO terminal ownership patch
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/conformance/charging/powerio-*'
+      - .github/workflows/gridwork-powerio-ownership.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-rust-exporter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: eigenergy/powerio
+          ref: deaec0de574e1418d7ea8095fd72654ad1b85e11
+          path: upstream
+      - working-directory: upstream
+        name: Apply sidecar patch and run real writer regression
+        run: |
+          set -euo pipefail
+          git apply --check ../gridwork-acpf/conformance/charging/powerio-v0.12.5-terminal-ownership.patch
+          git apply ../gridwork-acpf/conformance/charging/powerio-v0.12.5-terminal-ownership.patch
+          cargo test --locked -p powerio-tx --lib writer_maps_parallel_transformer_charging_to_source_ends -- --nocapture | tee ../regression.log
+          grep -q '1 passed' ../regression.log
+          cargo test --locked -p powerio-core --lib element_map
+      - name: Verify actual sidecar and physical shunt exclusion
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          line=next(x for x in pathlib.Path('regression.log').read_text().splitlines() if x.startswith("POWERIO_PARALLEL_MAP="))
+          data=json.loads(line.split("=",1)[1])
+          refs=[(uid,side,int(row['key'])) for uid,b in data['branch'].items() for side,row in b['terminal_charging'].items()]
+          assert refs==[('tx-east','from',1),('tx-east','to',2),('tx-west','from',3),('tx-west','to',4)],refs
+          pathlib.Path('parallel-transformer-map.json').write_text(json.dumps(data,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: powerio-parallel-ownership
+          path: parallel-transformer-map.json
