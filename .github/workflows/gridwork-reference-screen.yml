@@ -8,6 +8,7 @@ on:
       - 'gridwork-acpf/research/diagnostic_extension/transfer/screen.py'
       - 'gridwork-acpf/research/diagnostic_extension/transfer/verify.py'
       - 'gridwork-acpf/research/diagnostic_extension/transfer/ledger.json'
+      - 'gridwork-acpf/research/diagnostic_extension/transfer/voltage-transfer.svg'
 permissions:
   contents: read
 jobs:
