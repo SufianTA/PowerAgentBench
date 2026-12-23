@@ -1,0 +1,335 @@
+{
+  "commit": "dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3",
+  "sources": [
+    {
+      "path": "pglib_opf_case10000_goc.m",
+      "sha": "e8641b3b90b47d2decf83106588d46646f27437b",
+      "size": 3421442
+    },
+    {
+      "path": "pglib_opf_case10192_epigrids.m",
+      "sha": "033bc957d44e9df0d56211752fdcad14aaa8c8d5",
+      "size": 3418261
+    },
+    {
+      "path": "pglib_opf_case10480_goc.m",
+      "sha": "3bd09517d5fc56a694d824ae3d561f4219128f14",
+      "size": 3788373
+    },
+    {
+      "path": "pglib_opf_case118_ieee.m",
+      "sha": "59f5b27205f8aff56339d9aa666460ce056e6482",
+      "size": 80336
+    },
+    {
+      "path": "pglib_opf_case1354_pegase.m",
+      "sha": "bc161ae7f798d7526f5af6e7a1805980c3754195",
+      "size": 666250
+    },
+    {
+      "path": "pglib_opf_case13659_pegase.m",
+      "sha": "bfda3fa540f47796faf74ef943ad3b3d0ca1e6a2",
+      "size": 7497750
+    },
+    {
+      "path": "pglib_opf_case14_ieee.m",
+      "sha": "2c8260fff0311c902c3d36dcabcbe861576fc97c",
+      "size": 13781
+    },
+    {
+      "path": "pglib_opf_case162_ieee_dtc.m",
+      "sha": "29b4355c7ed28451f9acf9cdcb57c2f3a29e4fa6",
+      "size": 104377
+    },
+    {
+      "path": "pglib_opf_case179_goc.m",
+      "sha": "36cec71c579f6dbf9a41b4891ad82889a3c722d5",
+      "size": 93754
+    },
+    {
+      "path": "pglib_opf_case1803_snem.m",
+      "sha": "411563965d440ba95685827689fbfc4cf8d55c76",
+      "size": 685645
+    },
+    {
+      "path": "pglib_opf_case1888_rte.m",
+      "sha": "52b04ec2ec4e39a203fe9977cbae0a0f91c14073",
+      "size": 971984
+    },
+    {
+      "path": "pglib_opf_case19402_goc.m",
+      "sha": "474f0a062412769017c0638e675259d6d4f830d5",
+      "size": 6891199
+    },
+    {
+      "path": "pglib_opf_case1951_rte.m",
+      "sha": "c2c06e6bb564137c606238320427e08f3005a5cf",
+      "size": 1022351
+    },
+    {
+      "path": "pglib_opf_case197_snem.m",
+      "sha": "0d8592047f1714d4434b0d881553556a2e604ee5",
+      "size": 76727
+    },
+    {
+      "path": "pglib_opf_case2000_goc.m",
+      "sha": "1a4d61f40fa893a056852f310fe3cbbe3c870e09",
+      "size": 781594
+    },
+    {
+      "path": "pglib_opf_case200_activ.m",
+      "sha": "cb84b512c731006f0c02dc6f9ecea1ccac0f2e1c",
+      "size": 89620
+    },
+    {
+      "path": "pglib_opf_case20758_epigrids.m",
+      "sha": "0f5d36440589786a0259cc8dc88826adc2258c5c",
+      "size": 7037291
+    },
+    {
+      "path": "pglib_opf_case2312_goc.m",
+      "sha": "c8293f17233803a8db5c8da14f58fc4ff8ec8852",
+      "size": 754879
+    },
+    {
+      "path": "pglib_opf_case2383wp_k.m",
+      "sha": "c6bb27c850a7a4a396e4f78279dce0a352015ee7",
+      "size": 716657
+    },
+    {
+      "path": "pglib_opf_case240_pserc.m",
+      "sha": "f559d922cd47ee6e08e28bdba33476fc8468101a",
+      "size": 194175
+    },
+    {
+      "path": "pglib_opf_case24464_goc.m",
+      "sha": "5a488d41289d0aa9777a63af2b3c571ee1f0e341",
+      "size": 8303302
+    },
+    {
+      "path": "pglib_opf_case24_ieee_rts.m",
+      "sha": "00b024c2e583b82452392514d2c22881c708ba7c",
+      "size": 16409
+    },
+    {
+      "path": "pglib_opf_case2736sp_k.m",
+      "sha": "99ba0f80159fcbb241eaad379f2f182e2b3b6623",
+      "size": 845595
+    },
+    {
+      "path": "pglib_opf_case2737sop_k.m",
+      "sha": "0ad1d94c97de43d96796412e33c286e59070e0d8",
+      "size": 841913
+    },
+    {
+      "path": "pglib_opf_case2742_goc.m",
+      "sha": "9f27f71abcec6ac60bcdc0a202000ee6acd00cdc",
+      "size": 964116
+    },
+    {
+      "path": "pglib_opf_case2746wop_k.m",
+      "sha": "8825b832496dc7a10be4164bd0fa496078319ed3",
+      "size": 878394
+    },
+    {
+      "path": "pglib_opf_case2746wp_k.m",
+      "sha": "002bde7ed14b2cd629f6021f4e2507b7836abea5",
+      "size": 881254
+    },
+    {
+      "path": "pglib_opf_case2848_rte.m",
+      "sha": "fc1abe7232b6e38b4c6cdfbcb7cb280354575947",
+      "size": 1582640
+    },
+    {
+      "path": "pglib_opf_case2853_sdet.m",
+      "sha": "a3e8e0d1272f89f8a9f2f764e208f515e4628a3b",
+      "size": 1132551
+    },
+    {
+      "path": "pglib_opf_case2868_rte.m",
+      "sha": "dc0aa5c3893df2117c3d8b7cea6d8c0c81c033de",
+      "size": 1606558
+    },
+    {
+      "path": "pglib_opf_case2869_pegase.m",
+      "sha": "6816978b2f894d202ab4e15aec868f08362403cb",
+      "size": 1464409
+    },
+    {
+      "path": "pglib_opf_case30000_goc.m",
+      "sha": "749418a013aa7382702f99cf4308a14005ba20ac",
+      "size": 9558676
+    },
+    {
+      "path": "pglib_opf_case300_ieee.m",
+      "sha": "92d03963ed36dd4072915b1cdfabf5a7273b02cc",
+      "size": 154407
+    },
+    {
+      "path": "pglib_opf_case3012wp_k.m",
+      "sha": "854ffaa78062cc52ee8f2082fa38936936331e3a",
+      "size": 1138154
+    },
+    {
+      "path": "pglib_opf_case3022_goc.m",
+      "sha": "085b92b03e595a57e066e89ad311c00b7f36101e",
+      "size": 1006966
+    },
+    {
+      "path": "pglib_opf_case30_as.m",
+      "sha": "db5e2ad1f8cf8664b866a3270f6fa477c8a74d0e",
+      "size": 11091
+    },
+    {
+      "path": "pglib_opf_case30_ieee.m",
+      "sha": "d429394621c797fa3893d4e4b6d8efa220a4015a",
+      "size": 18119
+    },
+    {
+      "path": "pglib_opf_case3120sp_k.m",
+      "sha": "05fdb65175c0fdcfbfa9678585e55662eac09348",
+      "size": 1053633
+    },
+    {
+      "path": "pglib_opf_case3375wp_k.m",
+      "sha": "95455970a32b94395870c1255fbc6c2f4e0080c2",
+      "size": 1417738
+    },
+    {
+      "path": "pglib_opf_case3970_goc.m",
+      "sha": "be8210204e1e5d5a3b3a8b9e9e7a9ad307069634",
+      "size": 1392785
+    },
+    {
+      "path": "pglib_opf_case39_epri.m",
+      "sha": "82b0d2d73484786fc5be659059427fc82bd0a5ea",
+      "size": 18778
+    },
+    {
+      "path": "pglib_opf_case3_lmbd.m",
+      "sha": "b52e7555cac2692ce31e0578cdca813a4c780ef8",
+      "size": 4895
+    },
+    {
+      "path": "pglib_opf_case4020_goc.m",
+      "sha": "6647d8b740886426994fdf80257744feb5ec7710",
+      "size": 1449293
+    },
+    {
+      "path": "pglib_opf_case4601_goc.m",
+      "sha": "907866e3ffa00c2c101268c214a05c655e190485",
+      "size": 1580046
+    },
+    {
+      "path": "pglib_opf_case4619_goc.m",
+      "sha": "d3232bbd68588c4f1c84c7c7d9e98a8ca5101951",
+      "size": 1664072
+    },
+    {
+      "path": "pglib_opf_case4661_sdet.m",
+      "sha": "f8ff4a6af87dbf19f23b7cb44fec6aead1fa2636",
+      "size": 1712370
+    },
+    {
+      "path": "pglib_opf_case4837_goc.m",
+      "sha": "bcc63b55ae006f8d31bfb4f13af88cbb6106984b",
+      "size": 1633728
+    },
+    {
+      "path": "pglib_opf_case4917_goc.m",
+      "sha": "cc33627756a35ed2b63259c8294087e52895bdd7",
+      "size": 1719501
+    },
+    {
+      "path": "pglib_opf_case500_goc.m",
+      "sha": "8bea65f5bd56c92ccf3032f1c14c838f75a83204",
+      "size": 212013
+    },
+    {
+      "path": "pglib_opf_case5658_epigrids.m",
+      "sha": "8668ea9158166d4aafc5d4cc1dfbdd87370dc80b",
+      "size": 1925825
+    },
+    {
+      "path": "pglib_opf_case57_ieee.m",
+      "sha": "d8b0c9e8b45265e57f52b7ab96880ad3a874cde5",
+      "size": 41818
+    },
+    {
+      "path": "pglib_opf_case588_sdet.m",
+      "sha": "4bd36e4097c7f4716d6e88416b62a6a206f8ca0e",
+      "size": 211970
+    },
+    {
+      "path": "pglib_opf_case5_pjm.m",
+      "sha": "6f84496ed619a2803243e4b55b4b28dbe0ec755d",
+      "size": 5218
+    },
+    {
+      "path": "pglib_opf_case60_c.m",
+      "sha": "af0ea6aeed7eeeaecd7c56c7219c6d45f1700278",
+      "size": 25314
+    },
+    {
+      "path": "pglib_opf_case6468_rte.m",
+      "sha": "43242f30a493d73d47135debf198f5c51494b2e6",
+      "size": 3987665
+    },
+    {
+      "path": "pglib_opf_case6470_rte.m",
+      "sha": "35c7fdd26cdcb3f340963b1d38afe970fdf96766",
+      "size": 3965939
+    },
+    {
+      "path": "pglib_opf_case6495_rte.m",
+      "sha": "5e90a96b09c7817fd04d79879ed81581112a4405",
+      "size": 3976815
+    },
+    {
+      "path": "pglib_opf_case6515_rte.m",
+      "sha": "796739a4ad478ee5cb450a2a979208373c561c14",
+      "size": 3986797
+    },
+    {
+      "path": "pglib_opf_case7336_epigrids.m",
+      "sha": "b60dfe9121a7bcef8c7056bb2ceba35d6913df1b",
+      "size": 2508865
+    },
+    {
+      "path": "pglib_opf_case73_ieee_rts.m",
+      "sha": "5cec51f6e89c36b2f2de7949c8fb6702ce4fc275",
+      "size": 46180
+    },
+    {
+      "path": "pglib_opf_case78484_epigrids.m",
+      "sha": "ff7302f9c9fb60e4a66fb42150171529930e5278",
+      "size": 26775306
+    },
+    {
+      "path": "pglib_opf_case793_goc.m",
+      "sha": "2cb23ee95688438816a70421bf052ae39bd26754",
+      "size": 272375
+    },
+    {
+      "path": "pglib_opf_case8387_pegase.m",
+      "sha": "d2c0113b19bb2ae8691f2e6f67123af6c9739d87",
+      "size": 3305177
+    },
+    {
+      "path": "pglib_opf_case89_pegase.m",
+      "sha": "e2ab4c36c5f1033ff5bf5842f31f0860751f115d",
+      "size": 62984
+    },
+    {
+      "path": "pglib_opf_case9241_pegase.m",
+      "sha": "061df83cb2fde3e28bf53d7cf1b662b748cc11e3",
+      "size": 4984129
+    },
+    {
+      "path": "pglib_opf_case9591_goc.m",
+      "sha": "b774ee941b91872bb5a4a6ec7214d0c17ccd6e62",
+      "size": 3218642
+    }
+  ]
+}
