@@ -1,0 +1,390 @@
+{
+  "repair": "c713b8196995238f1b4d701a84daa15c2115e1b0",
+  "run_url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51278236845",
+  "control_edge_count": 27,
+  "fold_count": 9,
+  "control_edge_rows_different_from_baseline": [],
+  "fold_rows_different_from_baseline": [],
+  "control_edge_rows": [
+    {
+      "id": "upper_at_low_voltage",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "expected_distance_pu": 0,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "02814654952db4a1c164e2ea4e978c01c6a4a32a1844404049a38e2b63d6c7e1"
+    },
+    {
+      "id": "lower_at_high_voltage",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "expected_distance_pu": 0,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "692e2ec483ef06a1e408b69b9c2fcf57eb0d25bb7464ccf23c4336b3cb50dc49"
+    },
+    {
+      "id": "wrong_side_balanced",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "expected_distance_pu": 0.015625,
+      "reported_distance_pu": 0.015625,
+      "issues": [],
+      "payload_sha256": "552422bab673f6bd2f16d584208f97e0cf9a23283951cc5d37116cd3653803da"
+    },
+    {
+      "id": "zero_width_above",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "expected_distance_pu": 0,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "7809f0962a19aa93af3f900480eaf70ebb190c01eecef56f3c8cde9973ee43da"
+    },
+    {
+      "id": "zero_width_below",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "expected_distance_pu": 0,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "9067e0a02dd0c0ccd4bdda9b053a288ea98ca5d8d178057d53d252e50d5d8952"
+    },
+    {
+      "id": "unlimited_upper_no_max_mode",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "expected_distance_pu": 0.015625,
+      "reported_distance_pu": 0.015625,
+      "issues": [],
+      "payload_sha256": "890fcafc7b1975cf3e2cbfddfcf00a3799bcbd8744d342f5ffa36d197e46bb46"
+    },
+    {
+      "id": "unlimited_upper_lower_mode",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "expected_distance_pu": 0,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "9029b7f859f7aaa25806d42272f21ee7f60347799bf59d8596001c6f0f28d205"
+    },
+    {
+      "id": "unlimited_lower_no_min_mode",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "expected_distance_pu": 0.015625,
+      "reported_distance_pu": 0.015625,
+      "issues": [],
+      "payload_sha256": "5b7cebde9830ac51b26d67ddfe0f235fae81ed226fdecc44b7cb3878f656bdd3"
+    },
+    {
+      "id": "all_unbounded_target",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "expected_distance_pu": 0,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "57ce5ae1d2a1c49e7ea3e9c844f51ec1e781b690f177d1e657917b1e5a4ef948"
+    },
+    {
+      "id": "tolerance_equality",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "expected_distance_pu": 0.000003814697265625,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "e10efb64d3cc3416f2c88d68f4940b1582324f9cbcb7ece5c6001fbb4b286b7e"
+    },
+    {
+      "id": "tolerance_one_step_outside",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "expected_distance_pu": 0.00000476837158203125,
+      "reported_distance_pu": 0.00000476837158203125,
+      "issues": [],
+      "payload_sha256": "4a80aa5dc067dc9ab00c9b50bfa98123756b43db48965d98ee18aade95ad495e"
+    },
+    {
+      "id": "same_mvar_100",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "expected_distance_pu": 0.0000015,
+      "reported_distance_pu": 0.0000014999999999965041,
+      "issues": [],
+      "payload_sha256": "2d1fdfa80b392b1656147b9679db64c87c1ed43fcac5d896a29f51145bc7d98a"
+    },
+    {
+      "id": "same_mvar_200",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "expected_distance_pu": 7.5e-7,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "009b7e5827ff49fbc951da0efde40d28ddad010d6d6a3b79aaa7dba35bd21380"
+    },
+    {
+      "id": "same_mvar_200_adjusted_tol",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "expected_distance_pu": 7.5e-7,
+      "reported_distance_pu": 7.499999999982521e-7,
+      "issues": [],
+      "payload_sha256": "d0f6cd71ea60d8141851e81d841a11e59813456943435c981ae0c3f4713b4de5"
+    },
+    {
+      "id": "offline_unit_ignored",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "expected_distance_pu": 0,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "9601ba348d2930384da7f2f28cc67c4da50611eea398a4bf27dd396ec0d486a0"
+    },
+    {
+      "id": "online_incompatible_targets",
+      "expected": "indeterminate",
+      "observed": "indeterminate",
+      "status": 422,
+      "expected_distance_pu": null,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "3f97e6bea23a26d656b19959942618f10ad17326822a11a7f87dc156771ff296"
+    },
+    {
+      "id": "islands_two_refs",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "expected_distance_pu": 0,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "4ce99feb49a6f369fb3ae848ac1e51d4548ff3ecd01de063672fbab4fb4d63bb"
+    },
+    {
+      "id": "island_reference_wrap",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "expected_distance_pu": 0,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "f35fc918a1f4d992f88a4119074494b40ee6723b6f3cdc788055404d1cf8686e"
+    },
+    {
+      "id": "island_reference_shift",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "expected_distance_pu": null,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "fb97f15532b5811e9f60573b2a466538db5b8e5b85cd8ea636fb0524306d3552"
+    },
+    {
+      "id": "islands_missing_ref",
+      "expected": "indeterminate",
+      "observed": "indeterminate",
+      "status": 422,
+      "expected_distance_pu": null,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "ab7108c05bcad8b92121c9701abb64ef344b3ee5ecab0e51748ce95d236fd1b1"
+    },
+    {
+      "id": "closed_tie_two_refs",
+      "expected": "indeterminate",
+      "observed": "indeterminate",
+      "status": 422,
+      "expected_distance_pu": null,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "418a8046fb4f7b932e96881ce9a97089acd11539c50d0b883845778d9629f945"
+    },
+    {
+      "id": "offline_bus_null_pair",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "expected_distance_pu": 0,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "6b7277d420191936a8351bfcc78d9df95d0c293bc4af7ec64714b76219b4e6ba"
+    },
+    {
+      "id": "offline_bus_phantom_output",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "expected_distance_pu": null,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "13be71533d4aec8c2d3b0635d940909e12377a0596f4df0c3dbfeb497df7dcce"
+    },
+    {
+      "id": "offline_bus_half_null",
+      "expected": "indeterminate",
+      "observed": "indeterminate",
+      "status": 422,
+      "expected_distance_pu": null,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "eae35586f65c4e12f26bc7ee8026bf62f5044aa1f4406258d6632bb8049f81ec"
+    },
+    {
+      "id": "pq_bus_phantom_output",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "expected_distance_pu": null,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "968cc1bd29ccd5fce0def07ef740b4f72c239a529f3dcf6873a778f3f03bca41"
+    },
+    {
+      "id": "nonboolean_converged",
+      "expected": "indeterminate",
+      "observed": "indeterminate",
+      "status": 422,
+      "expected_distance_pu": null,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "c20a79150333c914ba407ea9401d9bd920d4be25e0a58e4c8567dc0a41353737"
+    },
+    {
+      "id": "reversed_bounds",
+      "expected": "indeterminate",
+      "observed": "indeterminate",
+      "status": 422,
+      "expected_distance_pu": null,
+      "reported_distance_pu": null,
+      "issues": [],
+      "payload_sha256": "89165e7e4de689255fbe2b5d60eff187c6c928ba6a511a8f8d09cfe28d438d31"
+    }
+  ],
+  "fold_rows": [
+    {
+      "id": "normal_lower",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "payload_sha256": "1041b6f67e5569a850e8d4cb66a838af7502b9b78707bef7812c51ddc2fb0856",
+      "source_discriminant_exact": "1/4",
+      "unique_exact_states": 2,
+      "cartesian_voltage_error_pu": 0,
+      "q_balance_mismatch_pu": 0,
+      "matches": true
+    },
+    {
+      "id": "normal_upper",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "payload_sha256": "9f658acd1372ad5ab6e169bd19f83193f821cd6eadb3733a7ad3484d78435e07",
+      "source_discriminant_exact": "1/4",
+      "unique_exact_states": 2,
+      "cartesian_voltage_error_pu": 0,
+      "q_balance_mismatch_pu": 0,
+      "matches": true
+    },
+    {
+      "id": "normal_midpoint",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "payload_sha256": "4910a032b6bb737332cfa189d44f0ce4b9f1474df16f39e8f6a9b2d1defd4e3a",
+      "source_discriminant_exact": "1/4",
+      "unique_exact_states": 2,
+      "cartesian_voltage_error_pu": 0.25,
+      "q_balance_mismatch_pu": 0.25,
+      "matches": true
+    },
+    {
+      "id": "fold_exact",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "payload_sha256": "a7001723129370a315c1886ae9b516ff3d77db527f4f5f2a0e42a046cca8be0a",
+      "source_discriminant_exact": "0",
+      "unique_exact_states": 1,
+      "cartesian_voltage_error_pu": 0,
+      "q_balance_mismatch_pu": 0,
+      "matches": true
+    },
+    {
+      "id": "fold_loose",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "payload_sha256": "eb4f21b0b1730435086c8c86ecd1f55d623e34f3f60a7bc0ed5227d4d60e1b88",
+      "source_discriminant_exact": "0",
+      "unique_exact_states": 1,
+      "cartesian_voltage_error_pu": 0.000244140625,
+      "q_balance_mismatch_pu": 2.384185791015625e-7,
+      "matches": true
+    },
+    {
+      "id": "fold_tight",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "payload_sha256": "1b33fbc35646a0a8595f574df601dc8de435fdcce2cff97143d82691b0c57d3c",
+      "source_discriminant_exact": "0",
+      "unique_exact_states": 1,
+      "cartesian_voltage_error_pu": 0.000244140625,
+      "q_balance_mismatch_pu": 2.384185791015625e-7,
+      "matches": true
+    },
+    {
+      "id": "beyond_loose",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "payload_sha256": "a5e7d6f8ea635aaed97b7592a77c5613f545d880d725ecb2fd2761a808c3c483",
+      "source_discriminant_exact": "-1/2097152",
+      "unique_exact_states": 0,
+      "cartesian_voltage_error_pu": null,
+      "q_balance_mismatch_pu": 4.76837158203125e-7,
+      "matches": true
+    },
+    {
+      "id": "beyond_tight",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "payload_sha256": "a72d1618d453290064ee69c69d82291f84d8afbd15a9d22167788c357547ba8b",
+      "source_discriminant_exact": "-1/2097152",
+      "unique_exact_states": 0,
+      "cartesian_voltage_error_pu": null,
+      "q_balance_mismatch_pu": 4.76837158203125e-7,
+      "matches": true
+    },
+    {
+      "id": "beyond_farther",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "payload_sha256": "60a268b4e58436bc5a2f502dd85afab947843e2e761ba8ed053e631fc7998287",
+      "source_discriminant_exact": "-1/131072",
+      "unique_exact_states": 0,
+      "cartesian_voltage_error_pu": null,
+      "q_balance_mismatch_pu": 0.00000762939453125,
+      "matches": true
+    }
+  ]
+}
