@@ -1,0 +1,715 @@
+{
+  "source_sha256": "fe8f15a2391e2c92138b712d146b04c038f0727e8e9220e1c6065507ea12a22c",
+  "opf_status": {
+    "objective": 189764.08209445802,
+    "solver": "MATPOWER 8.1 MIPS AC OPF",
+    "success": true
+  },
+  "checks": {
+    "passes": true,
+    "maxima": {
+      "bus_balance_p_pu": 5.017072179924753e-10,
+      "bus_balance_q_pu": 2.6842347722322303e-09,
+      "voltage_bound_pu": 0.0,
+      "gen_p_bound_pu": 0.0,
+      "gen_q_bound_pu": 0.0,
+      "offline_gen_pq_pu": 0.0,
+      "terminal_equation_pu": 2.8386182293616003e-14,
+      "branch_mva_excess_pu": 0.0,
+      "branch_angle_excess_deg": 0.0
+    },
+    "margins": {
+      "min_online_p_margin_mw": 0.0,
+      "min_online_q_margin_mvar": 4.065999570457279e-05,
+      "min_voltage_margin_pu": 3.3251434938819102e-09,
+      "min_branch_rating_margin_mva": 11.937483473690378
+    },
+    "counts": {
+      "online_generators": 99,
+      "rated_branches": 120,
+      "angle_bounded_branches": 120
+    }
+  },
+  "attempts": [
+    {
+      "arm": "matpower",
+      "limits": 0,
+      "reverse": 0,
+      "status": "assessed",
+      "active_reference_bus": 113,
+      "reference_pq": [
+        [
+          69.00001611342168,
+          36.65458586671291
+        ],
+        [
+          69.000015922121,
+          36.65458586671291
+        ],
+        [
+          69.000015922121,
+          36.65458586671291
+        ]
+      ]
+    },
+    {
+      "arm": "direct",
+      "limits": 0,
+      "reverse": 0,
+      "status": "assessed",
+      "active_reference_bus": 113,
+      "reference_q_stages": [],
+      "reference_pq": [
+        [
+          69.00001592240744,
+          36.65458587950662
+        ],
+        [
+          69.000015922121,
+          36.654585875537755
+        ],
+        [
+          69.000015922121,
+          36.654585875537755
+        ]
+      ]
+    },
+    {
+      "arm": "parallel",
+      "limits": 0,
+      "reverse": 0,
+      "status": "assessed",
+      "active_reference_bus": 113,
+      "reference_q_stages": [],
+      "reference_pq": [
+        [
+          69.00001592240758,
+          36.65458587686069
+        ],
+        [
+          69.000015922121,
+          36.65458587686069
+        ],
+        [
+          69.000015922121,
+          36.65458587686069
+        ]
+      ]
+    },
+    {
+      "arm": "matpower",
+      "limits": 1,
+      "reverse": 0,
+      "status": "assessed",
+      "active_reference_bus": 113,
+      "reference_pq": [
+        [
+          69.00001611342168,
+          36.65458586671291
+        ],
+        [
+          69.000015922121,
+          36.65458586671291
+        ],
+        [
+          69.000015922121,
+          36.65458586671291
+        ]
+      ]
+    },
+    {
+      "arm": "direct",
+      "limits": 1,
+      "reverse": 0,
+      "status": "assessed",
+      "active_reference_bus": 113,
+      "reference_q_stages": [],
+      "reference_pq": [
+        [
+          69.00001592240744,
+          36.65458587950662
+        ],
+        [
+          69.000015922121,
+          36.654585875537755
+        ],
+        [
+          69.000015922121,
+          36.654585875537755
+        ]
+      ]
+    },
+    {
+      "arm": "parallel",
+      "limits": 1,
+      "reverse": 0,
+      "status": "assessed",
+      "active_reference_bus": 113,
+      "reference_q_stages": [
+        109.96375763058208
+      ],
+      "reference_pq": [
+        [
+          69.00001592240758,
+          36.65458587686069
+        ],
+        [
+          69.000015922121,
+          36.65458587686069
+        ],
+        [
+          69.000015922121,
+          36.65458587686069
+        ]
+      ]
+    },
+    {
+      "arm": "matpower",
+      "limits": 0,
+      "reverse": 1,
+      "status": "assessed",
+      "active_reference_bus": 113,
+      "reference_pq": [
+        [
+          69.00001611342168,
+          36.65458586671291
+        ],
+        [
+          69.000015922121,
+          36.65458586671291
+        ],
+        [
+          69.000015922121,
+          36.65458586671291
+        ]
+      ]
+    },
+    {
+      "arm": "direct",
+      "limits": 0,
+      "reverse": 1,
+      "status": "assessed",
+      "active_reference_bus": 113,
+      "reference_q_stages": [],
+      "reference_pq": [
+        [
+          69.00001592240744,
+          36.65458587950656
+        ],
+        [
+          69.000015922121,
+          36.654585875537755
+        ],
+        [
+          69.000015922121,
+          36.654585875537755
+        ]
+      ]
+    },
+    {
+      "arm": "parallel",
+      "limits": 0,
+      "reverse": 1,
+      "status": "assessed",
+      "active_reference_bus": 113,
+      "reference_q_stages": [],
+      "reference_pq": [
+        [
+          69.00001592240758,
+          36.65458587686069
+        ],
+        [
+          69.000015922121,
+          36.65458587686069
+        ],
+        [
+          69.000015922121,
+          36.65458587686069
+        ]
+      ]
+    },
+    {
+      "arm": "matpower",
+      "limits": 1,
+      "reverse": 1,
+      "status": "assessed",
+      "active_reference_bus": 113,
+      "reference_pq": [
+        [
+          69.00001611342168,
+          36.65458586671291
+        ],
+        [
+          69.000015922121,
+          36.65458586671291
+        ],
+        [
+          69.000015922121,
+          36.65458586671291
+        ]
+      ]
+    },
+    {
+      "arm": "direct",
+      "limits": 1,
+      "reverse": 1,
+      "status": "assessed",
+      "active_reference_bus": 113,
+      "reference_q_stages": [],
+      "reference_pq": [
+        [
+          69.00001592240744,
+          36.65458587950656
+        ],
+        [
+          69.000015922121,
+          36.654585875537755
+        ],
+        [
+          69.000015922121,
+          36.654585875537755
+        ]
+      ]
+    },
+    {
+      "arm": "parallel",
+      "limits": 1,
+      "reverse": 1,
+      "status": "assessed",
+      "active_reference_bus": 113,
+      "reference_q_stages": [
+        109.96375763058208
+      ],
+      "reference_pq": [
+        [
+          69.00001592240758,
+          36.65458587686069
+        ],
+        [
+          69.000015922121,
+          36.65458587686069
+        ],
+        [
+          69.000015922121,
+          36.65458587686069
+        ]
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "kind": "vs_acopf",
+      "arm": "matpower",
+      "limits": 0,
+      "reverse": 0,
+      "status": "assessed",
+      "max_vm_pu": 7.685185821060259e-12,
+      "max_angle_deg": 1.3983935787109658e-08,
+      "max_terminal_pu": 9.35596062845434e-10,
+      "max_bus_gen_pq_pu": 2.9870157902678328e-09,
+      "max_unit_p_pu": 1.9130068551476145e-09,
+      "max_unit_q_pu": 0.033421233802195506,
+      "electrical_agreement": true,
+      "unit_agreement": false
+    },
+    {
+      "kind": "order",
+      "arm": "matpower",
+      "limits": 0,
+      "status": "assessed",
+      "max_vm_pu": 0.0,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 0.0,
+      "max_bus_gen_pq_pu": 6.661338147750939e-18,
+      "max_unit_p_pu": 0.0,
+      "max_unit_q_pu": 3.3306690738754695e-18,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "vs_acopf",
+      "arm": "direct",
+      "limits": 0,
+      "reverse": 0,
+      "status": "assessed",
+      "max_vm_pu": 2.220446049250313e-16,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 2.8386182293616003e-14,
+      "max_bus_gen_pq_pu": 2.6842302247587214e-09,
+      "max_unit_p_pu": 2.8644819849432678e-12,
+      "max_unit_q_pu": 2.6842302247587214e-09,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "vs_matpower_pf",
+      "arm": "direct",
+      "limits": 0,
+      "reverse": 0,
+      "status": "assessed",
+      "max_vm_pu": 7.684963776455334e-12,
+      "max_angle_deg": 1.3983935787109658e-08,
+      "max_terminal_pu": 9.355957786283397e-10,
+      "max_bus_gen_pq_pu": 1.910142373162671e-09,
+      "max_unit_p_pu": 1.910142373162671e-09,
+      "max_unit_q_pu": 0.033421233802195506,
+      "electrical_agreement": true,
+      "unit_agreement": false
+    },
+    {
+      "kind": "order",
+      "arm": "direct",
+      "limits": 0,
+      "status": "assessed",
+      "max_vm_pu": 0.0,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 0.0,
+      "max_bus_gen_pq_pu": 2.2737367544323206e-15,
+      "max_unit_p_pu": 0.0,
+      "max_unit_q_pu": 1.0708227637934442e-11,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "vs_acopf",
+      "arm": "parallel",
+      "limits": 0,
+      "reverse": 0,
+      "status": "assessed",
+      "max_vm_pu": 2.220446049250313e-16,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 2.8386182293616003e-14,
+      "max_bus_gen_pq_pu": 2.6842310063557306e-09,
+      "max_unit_p_pu": 2.865903070414788e-12,
+      "max_unit_q_pu": 0.03342123383438565,
+      "electrical_agreement": true,
+      "unit_agreement": false
+    },
+    {
+      "kind": "vs_matpower_pf",
+      "arm": "parallel",
+      "limits": 0,
+      "reverse": 0,
+      "status": "assessed",
+      "max_vm_pu": 7.684963776455334e-12,
+      "max_angle_deg": 1.3983935787109658e-08,
+      "max_terminal_pu": 9.355957786283397e-10,
+      "max_bus_gen_pq_pu": 1.9101409520771995e-09,
+      "max_unit_p_pu": 1.9101409520771995e-09,
+      "max_unit_q_pu": 1.8761411979539844e-10,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "order",
+      "arm": "parallel",
+      "limits": 0,
+      "status": "assessed",
+      "max_vm_pu": 0.0,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 0.0,
+      "max_bus_gen_pq_pu": 0.0,
+      "max_unit_p_pu": 0.0,
+      "max_unit_q_pu": 0.0,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "vs_acopf",
+      "arm": "matpower",
+      "limits": 1,
+      "reverse": 0,
+      "status": "assessed",
+      "max_vm_pu": 7.685185821060259e-12,
+      "max_angle_deg": 1.3983935787109658e-08,
+      "max_terminal_pu": 9.35596062845434e-10,
+      "max_bus_gen_pq_pu": 2.9870157902678328e-09,
+      "max_unit_p_pu": 1.9130068551476145e-09,
+      "max_unit_q_pu": 0.033421233802195506,
+      "electrical_agreement": true,
+      "unit_agreement": false
+    },
+    {
+      "kind": "order",
+      "arm": "matpower",
+      "limits": 1,
+      "status": "assessed",
+      "max_vm_pu": 0.0,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 0.0,
+      "max_bus_gen_pq_pu": 6.661338147750939e-18,
+      "max_unit_p_pu": 0.0,
+      "max_unit_q_pu": 3.3306690738754695e-18,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "vs_acopf",
+      "arm": "direct",
+      "limits": 1,
+      "reverse": 0,
+      "status": "assessed",
+      "max_vm_pu": 2.220446049250313e-16,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 2.8386182293616003e-14,
+      "max_bus_gen_pq_pu": 2.6842302247587214e-09,
+      "max_unit_p_pu": 2.8644819849432678e-12,
+      "max_unit_q_pu": 2.6842302247587214e-09,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "vs_matpower_pf",
+      "arm": "direct",
+      "limits": 1,
+      "reverse": 0,
+      "status": "assessed",
+      "max_vm_pu": 7.684963776455334e-12,
+      "max_angle_deg": 1.3983935787109658e-08,
+      "max_terminal_pu": 9.355957786283397e-10,
+      "max_bus_gen_pq_pu": 1.910142373162671e-09,
+      "max_unit_p_pu": 1.910142373162671e-09,
+      "max_unit_q_pu": 0.033421233802195506,
+      "electrical_agreement": true,
+      "unit_agreement": false
+    },
+    {
+      "kind": "order",
+      "arm": "direct",
+      "limits": 1,
+      "status": "assessed",
+      "max_vm_pu": 0.0,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 0.0,
+      "max_bus_gen_pq_pu": 2.2737367544323206e-15,
+      "max_unit_p_pu": 0.0,
+      "max_unit_q_pu": 1.0708227637934442e-11,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "vs_acopf",
+      "arm": "parallel",
+      "limits": 1,
+      "reverse": 0,
+      "status": "assessed",
+      "max_vm_pu": 2.220446049250313e-16,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 2.8386182293616003e-14,
+      "max_bus_gen_pq_pu": 2.6842310063557306e-09,
+      "max_unit_p_pu": 2.865903070414788e-12,
+      "max_unit_q_pu": 0.03342123383438565,
+      "electrical_agreement": true,
+      "unit_agreement": false
+    },
+    {
+      "kind": "vs_matpower_pf",
+      "arm": "parallel",
+      "limits": 1,
+      "reverse": 0,
+      "status": "assessed",
+      "max_vm_pu": 7.684963776455334e-12,
+      "max_angle_deg": 1.3983935787109658e-08,
+      "max_terminal_pu": 9.355957786283397e-10,
+      "max_bus_gen_pq_pu": 1.9101409520771995e-09,
+      "max_unit_p_pu": 1.9101409520771995e-09,
+      "max_unit_q_pu": 1.8761411979539844e-10,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "order",
+      "arm": "parallel",
+      "limits": 1,
+      "status": "assessed",
+      "max_vm_pu": 0.0,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 0.0,
+      "max_bus_gen_pq_pu": 0.0,
+      "max_unit_p_pu": 0.0,
+      "max_unit_q_pu": 0.0,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "vs_acopf",
+      "arm": "matpower",
+      "limits": 0,
+      "reverse": 1,
+      "status": "assessed",
+      "max_vm_pu": 7.685185821060259e-12,
+      "max_angle_deg": 1.3983935787109658e-08,
+      "max_terminal_pu": 9.35596062845434e-10,
+      "max_bus_gen_pq_pu": 2.9870157902678328e-09,
+      "max_unit_p_pu": 1.9130068551476145e-09,
+      "max_unit_q_pu": 0.033421233802195506,
+      "electrical_agreement": true,
+      "unit_agreement": false
+    },
+    {
+      "kind": "vs_acopf",
+      "arm": "direct",
+      "limits": 0,
+      "reverse": 1,
+      "status": "assessed",
+      "max_vm_pu": 2.220446049250313e-16,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 2.8386182293616003e-14,
+      "max_bus_gen_pq_pu": 2.6842302247587214e-09,
+      "max_unit_p_pu": 2.8644819849432678e-12,
+      "max_unit_q_pu": 2.6842302247587214e-09,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "vs_matpower_pf",
+      "arm": "direct",
+      "limits": 0,
+      "reverse": 1,
+      "status": "assessed",
+      "max_vm_pu": 7.684963776455334e-12,
+      "max_angle_deg": 1.3983935787109658e-08,
+      "max_terminal_pu": 9.355957786283397e-10,
+      "max_bus_gen_pq_pu": 1.910142373162671e-09,
+      "max_unit_p_pu": 1.910142373162671e-09,
+      "max_unit_q_pu": 0.033421233802195506,
+      "electrical_agreement": true,
+      "unit_agreement": false
+    },
+    {
+      "kind": "vs_acopf",
+      "arm": "parallel",
+      "limits": 0,
+      "reverse": 1,
+      "status": "assessed",
+      "max_vm_pu": 2.220446049250313e-16,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 2.8386182293616003e-14,
+      "max_bus_gen_pq_pu": 2.6842310063557306e-09,
+      "max_unit_p_pu": 2.865903070414788e-12,
+      "max_unit_q_pu": 0.03342123383438565,
+      "electrical_agreement": true,
+      "unit_agreement": false
+    },
+    {
+      "kind": "vs_matpower_pf",
+      "arm": "parallel",
+      "limits": 0,
+      "reverse": 1,
+      "status": "assessed",
+      "max_vm_pu": 7.684963776455334e-12,
+      "max_angle_deg": 1.3983935787109658e-08,
+      "max_terminal_pu": 9.355957786283397e-10,
+      "max_bus_gen_pq_pu": 1.9101409520771995e-09,
+      "max_unit_p_pu": 1.9101409520771995e-09,
+      "max_unit_q_pu": 1.8761411979539844e-10,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "vs_acopf",
+      "arm": "matpower",
+      "limits": 1,
+      "reverse": 1,
+      "status": "assessed",
+      "max_vm_pu": 7.685185821060259e-12,
+      "max_angle_deg": 1.3983935787109658e-08,
+      "max_terminal_pu": 9.35596062845434e-10,
+      "max_bus_gen_pq_pu": 2.9870157902678328e-09,
+      "max_unit_p_pu": 1.9130068551476145e-09,
+      "max_unit_q_pu": 0.033421233802195506,
+      "electrical_agreement": true,
+      "unit_agreement": false
+    },
+    {
+      "kind": "vs_acopf",
+      "arm": "direct",
+      "limits": 1,
+      "reverse": 1,
+      "status": "assessed",
+      "max_vm_pu": 2.220446049250313e-16,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 2.8386182293616003e-14,
+      "max_bus_gen_pq_pu": 2.6842302247587214e-09,
+      "max_unit_p_pu": 2.8644819849432678e-12,
+      "max_unit_q_pu": 2.6842302247587214e-09,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    },
+    {
+      "kind": "vs_matpower_pf",
+      "arm": "direct",
+      "limits": 1,
+      "reverse": 1,
+      "status": "assessed",
+      "max_vm_pu": 7.684963776455334e-12,
+      "max_angle_deg": 1.3983935787109658e-08,
+      "max_terminal_pu": 9.355957786283397e-10,
+      "max_bus_gen_pq_pu": 1.910142373162671e-09,
+      "max_unit_p_pu": 1.910142373162671e-09,
+      "max_unit_q_pu": 0.033421233802195506,
+      "electrical_agreement": true,
+      "unit_agreement": false
+    },
+    {
+      "kind": "vs_acopf",
+      "arm": "parallel",
+      "limits": 1,
+      "reverse": 1,
+      "status": "assessed",
+      "max_vm_pu": 2.220446049250313e-16,
+      "max_angle_deg": 0.0,
+      "max_terminal_pu": 2.8386182293616003e-14,
+      "max_bus_gen_pq_pu": 2.6842310063557306e-09,
+      "max_unit_p_pu": 2.865903070414788e-12,
+      "max_unit_q_pu": 0.03342123383438565,
+      "electrical_agreement": true,
+      "unit_agreement": false
+    },
+    {
+      "kind": "vs_matpower_pf",
+      "arm": "parallel",
+      "limits": 1,
+      "reverse": 1,
+      "status": "assessed",
+      "max_vm_pu": 7.684963776455334e-12,
+      "max_angle_deg": 1.3983935787109658e-08,
+      "max_terminal_pu": 9.355957786283397e-10,
+      "max_bus_gen_pq_pu": 1.9101409520771995e-09,
+      "max_unit_p_pu": 1.9101409520771995e-09,
+      "max_unit_q_pu": 1.8761411979539844e-10,
+      "electrical_agreement": true,
+      "unit_agreement": true
+    }
+  ],
+  "redispatch": {
+    "original_total_pg_mw": 6661.5,
+    "opf_total_pg_mw": 8684.460884846369,
+    "sum_absolute_pg_change_mw": 3192.1588519478205,
+    "max_absolute_pg_change_mw": 149.99999988793235,
+    "reference_bus": 113,
+    "source_ref_rows": [
+      12,
+      13,
+      14
+    ],
+    "opf_ref_pq": [
+      [
+        69.000015922121,
+        36.654585875537755
+      ],
+      [
+        69.000015922121,
+        36.654585875537755
+      ],
+      [
+        69.000015922121,
+        36.654585875537755
+      ]
+    ],
+    "derived_input_hashes": {
+      "rts73_redispatched.m": "40151bd64b6616cb99ac9b1279102f5bb7bbd47761c98af63bdc8e5f610cabdd",
+      "rts73_redispatched_reverse.m": "49743ce270cde92cc444c7511102f3d70ee38b60277bdc2310013c03d6e695b0"
+    }
+  }
+}

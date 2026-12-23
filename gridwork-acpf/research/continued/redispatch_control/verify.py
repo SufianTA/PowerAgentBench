@@ -74,7 +74,11 @@ def summarize(d):
 
 
 if __name__=="__main__":
+    from verify_case_archive import verify_case_archive
+
     here=Path(__file__).resolve().parent
     d=json.loads(gzip.decompress((here/"evidence.json.gz").read_bytes()))
     assert summarize(d)==json.loads((here/"endpoints.json").read_bytes())
-    print("Recomputed AC-OPF witness checks, eligibility and all available downstream contrasts.")
+    if d["derived_input_hashes"]:
+        verify_case_archive(here, d)
+    print("Recomputed AC-OPF feasibility, PF contrasts, and verified the archived literal input matrices and attribution.")
