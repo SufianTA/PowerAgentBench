@@ -1,0 +1,121 @@
+[
+  {
+    "path": "pglib_opf_case2312_goc.m",
+    "buses": 2312,
+    "family": "goc",
+    "blob": "c8293f17233803a8db5c8da14f58fc4ff8ec8852",
+    "selected": true
+  },
+  {
+    "path": "pglib_opf_case2383wp_k.m",
+    "buses": 2383,
+    "family": "k",
+    "blob": "c6bb27c850a7a4a396e4f78279dce0a352015ee7",
+    "selected": true
+  },
+  {
+    "path": "pglib_opf_case2736sp_k.m",
+    "buses": 2736,
+    "family": "k",
+    "blob": "99ba0f80159fcbb241eaad379f2f182e2b3b6623",
+    "selected": false
+  },
+  {
+    "path": "pglib_opf_case2737sop_k.m",
+    "buses": 2737,
+    "family": "k",
+    "blob": "0ad1d94c97de43d96796412e33c286e59070e0d8",
+    "selected": false
+  },
+  {
+    "path": "pglib_opf_case2742_goc.m",
+    "buses": 2742,
+    "family": "goc",
+    "blob": "9f27f71abcec6ac60bcdc0a202000ee6acd00cdc",
+    "selected": false
+  },
+  {
+    "path": "pglib_opf_case2746wop_k.m",
+    "buses": 2746,
+    "family": "k",
+    "blob": "8825b832496dc7a10be4164bd0fa496078319ed3",
+    "selected": false
+  },
+  {
+    "path": "pglib_opf_case2746wp_k.m",
+    "buses": 2746,
+    "family": "k",
+    "blob": "002bde7ed14b2cd629f6021f4e2507b7836abea5",
+    "selected": false
+  },
+  {
+    "path": "pglib_opf_case2848_rte.m",
+    "buses": 2848,
+    "family": "rte",
+    "blob": "fc1abe7232b6e38b4c6cdfbcb7cb280354575947",
+    "selected": true
+  },
+  {
+    "path": "pglib_opf_case2853_sdet.m",
+    "buses": 2853,
+    "family": "sdet",
+    "blob": "a3e8e0d1272f89f8a9f2f764e208f515e4628a3b",
+    "selected": true
+  },
+  {
+    "path": "pglib_opf_case2868_rte.m",
+    "buses": 2868,
+    "family": "rte",
+    "blob": "dc0aa5c3893df2117c3d8b7cea6d8c0c81c033de",
+    "selected": false
+  },
+  {
+    "path": "pglib_opf_case2869_pegase.m",
+    "buses": 2869,
+    "family": "pegase",
+    "blob": "6816978b2f894d202ab4e15aec868f08362403cb",
+    "selected": true
+  },
+  {
+    "path": "pglib_opf_case3012wp_k.m",
+    "buses": 3012,
+    "family": "k",
+    "blob": "854ffaa78062cc52ee8f2082fa38936936331e3a",
+    "selected": false
+  },
+  {
+    "path": "pglib_opf_case3022_goc.m",
+    "buses": 3022,
+    "family": "goc",
+    "blob": "085b92b03e595a57e066e89ad311c00b7f36101e",
+    "selected": false
+  },
+  {
+    "path": "pglib_opf_case3120sp_k.m",
+    "buses": 3120,
+    "family": "k",
+    "blob": "05fdb65175c0fdcfbfa9678585e55662eac09348",
+    "selected": false
+  },
+  {
+    "path": "pglib_opf_case3375wp_k.m",
+    "buses": 3375,
+    "family": "k",
+    "blob": "95455970a32b94395870c1255fbc6c2f4e0080c2",
+    "selected": false
+  },
+  {
+    "path": "pglib_opf_case3970_goc.m",
+    "buses": 3970,
+    "family": "goc",
+    "blob": "be8210204e1e5d5a3b3a8b9e9e7a9ad307069634",
+    "selected": false
+  },
+  {
+    "path": "pglib_opf_case4020_goc.m",
+    "buses": 4020,
+    "family": "goc",
+    "blob": "6647d8b740886426994fdf80257744feb5ec7710",
+    "selected": false
+  }
+]
