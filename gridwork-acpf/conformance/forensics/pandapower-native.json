@@ -1,0 +1,1139 @@
+{
+  "schema": "gridwork-pandapower-fixture-v1",
+  "fixture_sha256": "87eb1cb876b69f97da439ec456cc080bdf49d2b996dc5a30145c9a5739d22d83",
+  "converter": "pandapower.converter.pypower.from_ppc",
+  "native_solver": "pandapower.runpp(nr)",
+  "converter_module_sha256": "0aa83ad90b3726e97d1f6a6fcc7c8a6a0078e12288467615475e7ac8e05be263",
+  "versions": {
+    "pandapower": "3.3.2",
+    "numpy": "2.5.5",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3"
+  },
+  "f_hz": 60,
+  "solver_tolerance_mva": 1e-9,
+  "runs": [
+    {
+      "source_taps": [
+        0,
+        1
+      ],
+      "bus_base_kv": [
+        230,
+        230
+      ],
+      "converged": true,
+      "native_bus": {
+        "1": {
+          "vm_pu": 1.03,
+          "va_degree": 29.999999999999993,
+          "p_mw": -121.91614815822243,
+          "q_mvar": -29.093991312234817
+        },
+        "2": {
+          "vm_pu": 0.9900000000000859,
+          "va_degree": 24.00000000000298,
+          "p_mw": 120.74170709290499,
+          "q_mvar": 39.49269852784506
+        }
+      },
+      "native_branch": [
+        {
+          "source_row": 0,
+          "tap": 0,
+          "element_type": "line",
+          "element": 0,
+          "native_parameters": {
+            "length_km": 1,
+            "c_nf_per_km": 601.7200116895854
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911121,
+            "q_from_mvar": 14.546995656117408,
+            "p_to_mw": -60.370853546424975,
+            "q_to_mvar": -19.746349263883147
+          }
+        },
+        {
+          "source_row": 1,
+          "tap": 1,
+          "element_type": "line",
+          "element": 1,
+          "native_parameters": {
+            "length_km": 1,
+            "c_nf_per_km": 601.7200116895854
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911121,
+            "q_from_mvar": 14.546995656117408,
+            "p_to_mw": -60.370853546424975,
+            "q_to_mvar": -19.746349263883147
+          }
+        }
+      ],
+      "native_ext_grid": [
+        {
+          "bus": 1,
+          "p_mw": 121.91614815822243,
+          "q_mvar": 29.093991312234817
+        }
+      ],
+      "normalized_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.9900000000000859
+        ],
+        "va_deg": [
+          29.999999999999993,
+          24.00000000000298
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815822243,
+            29.093991312234817
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.95807407911121,
+            14.546995656117408
+          ],
+          [
+            60.95807407911121,
+            14.546995656117408
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.370853546424975,
+            -19.746349263883147
+          ],
+          [
+            -60.370853546424975,
+            -19.746349263883147
+          ]
+        ]
+      },
+      "analytic_grade": {
+        "passed": true,
+        "failed_metrics": [],
+        "worst": {
+          "vm_pu": {
+            "error": 8.593126210598712e-14,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 2.9807267765136203e-12,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 4.972555700533121e-13,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 9.945111401066242e-13,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "source_taps": [
+        1,
+        0
+      ],
+      "bus_base_kv": [
+        230,
+        230
+      ],
+      "converged": true,
+      "native_bus": {
+        "1": {
+          "vm_pu": 1.03,
+          "va_degree": 29.999999999999993,
+          "p_mw": -121.91614815822243,
+          "q_mvar": -29.093991312234817
+        },
+        "2": {
+          "vm_pu": 0.9900000000000859,
+          "va_degree": 24.00000000000298,
+          "p_mw": 120.74170709290499,
+          "q_mvar": 39.49269852784506
+        }
+      },
+      "native_branch": [
+        {
+          "source_row": 0,
+          "tap": 1,
+          "element_type": "line",
+          "element": 0,
+          "native_parameters": {
+            "length_km": 1,
+            "c_nf_per_km": 601.7200116895854
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911121,
+            "q_from_mvar": 14.546995656117408,
+            "p_to_mw": -60.370853546424975,
+            "q_to_mvar": -19.746349263883147
+          }
+        },
+        {
+          "source_row": 1,
+          "tap": 0,
+          "element_type": "line",
+          "element": 1,
+          "native_parameters": {
+            "length_km": 1,
+            "c_nf_per_km": 601.7200116895854
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911121,
+            "q_from_mvar": 14.546995656117408,
+            "p_to_mw": -60.370853546424975,
+            "q_to_mvar": -19.746349263883147
+          }
+        }
+      ],
+      "native_ext_grid": [
+        {
+          "bus": 1,
+          "p_mw": 121.91614815822243,
+          "q_mvar": 29.093991312234817
+        }
+      ],
+      "normalized_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.9900000000000859
+        ],
+        "va_deg": [
+          29.999999999999993,
+          24.00000000000298
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815822243,
+            29.093991312234817
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.95807407911121,
+            14.546995656117408
+          ],
+          [
+            60.95807407911121,
+            14.546995656117408
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.370853546424975,
+            -19.746349263883147
+          ],
+          [
+            -60.370853546424975,
+            -19.746349263883147
+          ]
+        ]
+      },
+      "analytic_grade": {
+        "passed": true,
+        "failed_metrics": [],
+        "worst": {
+          "vm_pu": {
+            "error": 8.593126210598712e-14,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 2.9807267765136203e-12,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 4.972555700533121e-13,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 9.945111401066242e-13,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "source_taps": [
+        0,
+        0
+      ],
+      "bus_base_kv": [
+        230,
+        230
+      ],
+      "converged": true,
+      "native_bus": {
+        "1": {
+          "vm_pu": 1.03,
+          "va_degree": 29.999999999999993,
+          "p_mw": -121.91614815822243,
+          "q_mvar": -29.093991312234817
+        },
+        "2": {
+          "vm_pu": 0.9900000000000859,
+          "va_degree": 24.00000000000298,
+          "p_mw": 120.74170709290499,
+          "q_mvar": 39.49269852784506
+        }
+      },
+      "native_branch": [
+        {
+          "source_row": 0,
+          "tap": 0,
+          "element_type": "line",
+          "element": 0,
+          "native_parameters": {
+            "length_km": 1,
+            "c_nf_per_km": 601.7200116895854
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911121,
+            "q_from_mvar": 14.546995656117408,
+            "p_to_mw": -60.370853546424975,
+            "q_to_mvar": -19.746349263883147
+          }
+        },
+        {
+          "source_row": 1,
+          "tap": 0,
+          "element_type": "line",
+          "element": 1,
+          "native_parameters": {
+            "length_km": 1,
+            "c_nf_per_km": 601.7200116895854
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911121,
+            "q_from_mvar": 14.546995656117408,
+            "p_to_mw": -60.370853546424975,
+            "q_to_mvar": -19.746349263883147
+          }
+        }
+      ],
+      "native_ext_grid": [
+        {
+          "bus": 1,
+          "p_mw": 121.91614815822243,
+          "q_mvar": 29.093991312234817
+        }
+      ],
+      "normalized_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.9900000000000859
+        ],
+        "va_deg": [
+          29.999999999999993,
+          24.00000000000298
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815822243,
+            29.093991312234817
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.95807407911121,
+            14.546995656117408
+          ],
+          [
+            60.95807407911121,
+            14.546995656117408
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.370853546424975,
+            -19.746349263883147
+          ],
+          [
+            -60.370853546424975,
+            -19.746349263883147
+          ]
+        ]
+      },
+      "analytic_grade": {
+        "passed": true,
+        "failed_metrics": [],
+        "worst": {
+          "vm_pu": {
+            "error": 8.593126210598712e-14,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 2.9807267765136203e-12,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 4.972555700533121e-13,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 9.945111401066242e-13,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "source_taps": [
+        1,
+        1
+      ],
+      "bus_base_kv": [
+        230,
+        230
+      ],
+      "converged": true,
+      "native_bus": {
+        "1": {
+          "vm_pu": 1.03,
+          "va_degree": 29.999999999999993,
+          "p_mw": -121.91614815822243,
+          "q_mvar": -29.093991312234817
+        },
+        "2": {
+          "vm_pu": 0.9900000000000859,
+          "va_degree": 24.00000000000298,
+          "p_mw": 120.74170709290499,
+          "q_mvar": 39.49269852784506
+        }
+      },
+      "native_branch": [
+        {
+          "source_row": 0,
+          "tap": 1,
+          "element_type": "line",
+          "element": 0,
+          "native_parameters": {
+            "length_km": 1,
+            "c_nf_per_km": 601.7200116895854
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911121,
+            "q_from_mvar": 14.546995656117408,
+            "p_to_mw": -60.370853546424975,
+            "q_to_mvar": -19.746349263883147
+          }
+        },
+        {
+          "source_row": 1,
+          "tap": 1,
+          "element_type": "line",
+          "element": 1,
+          "native_parameters": {
+            "length_km": 1,
+            "c_nf_per_km": 601.7200116895854
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911121,
+            "q_from_mvar": 14.546995656117408,
+            "p_to_mw": -60.370853546424975,
+            "q_to_mvar": -19.746349263883147
+          }
+        }
+      ],
+      "native_ext_grid": [
+        {
+          "bus": 1,
+          "p_mw": 121.91614815822243,
+          "q_mvar": 29.093991312234817
+        }
+      ],
+      "normalized_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.9900000000000859
+        ],
+        "va_deg": [
+          29.999999999999993,
+          24.00000000000298
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815822243,
+            29.093991312234817
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.95807407911121,
+            14.546995656117408
+          ],
+          [
+            60.95807407911121,
+            14.546995656117408
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.370853546424975,
+            -19.746349263883147
+          ],
+          [
+            -60.370853546424975,
+            -19.746349263883147
+          ]
+        ]
+      },
+      "analytic_grade": {
+        "passed": true,
+        "failed_metrics": [],
+        "worst": {
+          "vm_pu": {
+            "error": 8.593126210598712e-14,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 2.9807267765136203e-12,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 4.972555700533121e-13,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 9.945111401066242e-13,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "source_taps": [
+        0,
+        1
+      ],
+      "bus_base_kv": [
+        230,
+        138
+      ],
+      "converged": true,
+      "native_bus": {
+        "1": {
+          "vm_pu": 1.03,
+          "va_degree": 29.999999999999993,
+          "p_mw": -121.91614815822246,
+          "q_mvar": -29.093991312234618
+        },
+        "2": {
+          "vm_pu": 0.9900000000000864,
+          "va_degree": 24.000000000002977,
+          "p_mw": 120.74170709290499,
+          "q_mvar": 39.49269852784506
+        }
+      },
+      "native_branch": [
+        {
+          "source_row": 0,
+          "tap": 0,
+          "element_type": "impedance",
+          "element": 0,
+          "native_parameters": {
+            "bf_pu": 0.04,
+            "bt_pu": 0.04,
+            "sn_mva": 150
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911123,
+            "q_from_mvar": 14.546995656117309,
+            "p_to_mw": -60.370853546424996,
+            "q_to_mvar": -19.746349263883054
+          }
+        },
+        {
+          "source_row": 1,
+          "tap": 1,
+          "element_type": "impedance",
+          "element": 1,
+          "native_parameters": {
+            "bf_pu": 0.04,
+            "bt_pu": 0.04,
+            "sn_mva": 150
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911123,
+            "q_from_mvar": 14.546995656117309,
+            "p_to_mw": -60.370853546424996,
+            "q_to_mvar": -19.746349263883054
+          }
+        }
+      ],
+      "native_ext_grid": [
+        {
+          "bus": 1,
+          "p_mw": 121.91614815822246,
+          "q_mvar": 29.093991312234618
+        }
+      ],
+      "normalized_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.9900000000000864
+        ],
+        "va_deg": [
+          29.999999999999993,
+          24.000000000002977
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815822246,
+            29.093991312234618
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.95807407911123,
+            14.546995656117309
+          ],
+          [
+            60.95807407911123,
+            14.546995656117309
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.370853546424996,
+            -19.746349263883054
+          ],
+          [
+            -60.370853546424996,
+            -19.746349263883054
+          ]
+        ]
+      },
+      "analytic_grade": {
+        "passed": true,
+        "failed_metrics": [],
+        "worst": {
+          "vm_pu": {
+            "error": 8.637535131583718e-14,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 2.9771740628348198e-12,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 4.982503298833763e-13,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 9.965006597667525e-13,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "source_taps": [
+        1,
+        0
+      ],
+      "bus_base_kv": [
+        230,
+        138
+      ],
+      "converged": true,
+      "native_bus": {
+        "1": {
+          "vm_pu": 1.03,
+          "va_degree": 29.999999999999993,
+          "p_mw": -121.91614815822246,
+          "q_mvar": -29.093991312234618
+        },
+        "2": {
+          "vm_pu": 0.9900000000000864,
+          "va_degree": 24.000000000002977,
+          "p_mw": 120.74170709290499,
+          "q_mvar": 39.49269852784506
+        }
+      },
+      "native_branch": [
+        {
+          "source_row": 0,
+          "tap": 1,
+          "element_type": "impedance",
+          "element": 0,
+          "native_parameters": {
+            "bf_pu": 0.04,
+            "bt_pu": 0.04,
+            "sn_mva": 150
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911123,
+            "q_from_mvar": 14.546995656117309,
+            "p_to_mw": -60.370853546424996,
+            "q_to_mvar": -19.746349263883054
+          }
+        },
+        {
+          "source_row": 1,
+          "tap": 0,
+          "element_type": "impedance",
+          "element": 1,
+          "native_parameters": {
+            "bf_pu": 0.04,
+            "bt_pu": 0.04,
+            "sn_mva": 150
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911123,
+            "q_from_mvar": 14.546995656117309,
+            "p_to_mw": -60.370853546424996,
+            "q_to_mvar": -19.746349263883054
+          }
+        }
+      ],
+      "native_ext_grid": [
+        {
+          "bus": 1,
+          "p_mw": 121.91614815822246,
+          "q_mvar": 29.093991312234618
+        }
+      ],
+      "normalized_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.9900000000000864
+        ],
+        "va_deg": [
+          29.999999999999993,
+          24.000000000002977
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815822246,
+            29.093991312234618
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.95807407911123,
+            14.546995656117309
+          ],
+          [
+            60.95807407911123,
+            14.546995656117309
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.370853546424996,
+            -19.746349263883054
+          ],
+          [
+            -60.370853546424996,
+            -19.746349263883054
+          ]
+        ]
+      },
+      "analytic_grade": {
+        "passed": true,
+        "failed_metrics": [],
+        "worst": {
+          "vm_pu": {
+            "error": 8.637535131583718e-14,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 2.9771740628348198e-12,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 4.982503298833763e-13,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 9.965006597667525e-13,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "source_taps": [
+        0,
+        0
+      ],
+      "bus_base_kv": [
+        230,
+        138
+      ],
+      "converged": true,
+      "native_bus": {
+        "1": {
+          "vm_pu": 1.03,
+          "va_degree": 29.999999999999993,
+          "p_mw": -121.91614815822246,
+          "q_mvar": -29.093991312234618
+        },
+        "2": {
+          "vm_pu": 0.9900000000000864,
+          "va_degree": 24.000000000002977,
+          "p_mw": 120.74170709290499,
+          "q_mvar": 39.49269852784506
+        }
+      },
+      "native_branch": [
+        {
+          "source_row": 0,
+          "tap": 0,
+          "element_type": "impedance",
+          "element": 0,
+          "native_parameters": {
+            "bf_pu": 0.04,
+            "bt_pu": 0.04,
+            "sn_mva": 150
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911123,
+            "q_from_mvar": 14.546995656117309,
+            "p_to_mw": -60.370853546424996,
+            "q_to_mvar": -19.746349263883054
+          }
+        },
+        {
+          "source_row": 1,
+          "tap": 0,
+          "element_type": "impedance",
+          "element": 1,
+          "native_parameters": {
+            "bf_pu": 0.04,
+            "bt_pu": 0.04,
+            "sn_mva": 150
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911123,
+            "q_from_mvar": 14.546995656117309,
+            "p_to_mw": -60.370853546424996,
+            "q_to_mvar": -19.746349263883054
+          }
+        }
+      ],
+      "native_ext_grid": [
+        {
+          "bus": 1,
+          "p_mw": 121.91614815822246,
+          "q_mvar": 29.093991312234618
+        }
+      ],
+      "normalized_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.9900000000000864
+        ],
+        "va_deg": [
+          29.999999999999993,
+          24.000000000002977
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815822246,
+            29.093991312234618
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.95807407911123,
+            14.546995656117309
+          ],
+          [
+            60.95807407911123,
+            14.546995656117309
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.370853546424996,
+            -19.746349263883054
+          ],
+          [
+            -60.370853546424996,
+            -19.746349263883054
+          ]
+        ]
+      },
+      "analytic_grade": {
+        "passed": true,
+        "failed_metrics": [],
+        "worst": {
+          "vm_pu": {
+            "error": 8.637535131583718e-14,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 2.9771740628348198e-12,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 4.982503298833763e-13,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 9.965006597667525e-13,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "source_taps": [
+        1,
+        1
+      ],
+      "bus_base_kv": [
+        230,
+        138
+      ],
+      "converged": true,
+      "native_bus": {
+        "1": {
+          "vm_pu": 1.03,
+          "va_degree": 29.999999999999993,
+          "p_mw": -121.91614815822246,
+          "q_mvar": -29.093991312234618
+        },
+        "2": {
+          "vm_pu": 0.9900000000000864,
+          "va_degree": 24.000000000002977,
+          "p_mw": 120.74170709290499,
+          "q_mvar": 39.49269852784506
+        }
+      },
+      "native_branch": [
+        {
+          "source_row": 0,
+          "tap": 1,
+          "element_type": "impedance",
+          "element": 0,
+          "native_parameters": {
+            "bf_pu": 0.04,
+            "bt_pu": 0.04,
+            "sn_mva": 150
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911123,
+            "q_from_mvar": 14.546995656117309,
+            "p_to_mw": -60.370853546424996,
+            "q_to_mvar": -19.746349263883054
+          }
+        },
+        {
+          "source_row": 1,
+          "tap": 1,
+          "element_type": "impedance",
+          "element": 1,
+          "native_parameters": {
+            "bf_pu": 0.04,
+            "bt_pu": 0.04,
+            "sn_mva": 150
+          },
+          "native_result": {
+            "p_from_mw": 60.95807407911123,
+            "q_from_mvar": 14.546995656117309,
+            "p_to_mw": -60.370853546424996,
+            "q_to_mvar": -19.746349263883054
+          }
+        }
+      ],
+      "native_ext_grid": [
+        {
+          "bus": 1,
+          "p_mw": 121.91614815822246,
+          "q_mvar": 29.093991312234618
+        }
+      ],
+      "normalized_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.9900000000000864
+        ],
+        "va_deg": [
+          29.999999999999993,
+          24.000000000002977
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815822246,
+            29.093991312234618
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.95807407911123,
+            14.546995656117309
+          ],
+          [
+            60.95807407911123,
+            14.546995656117309
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.370853546424996,
+            -19.746349263883054
+          ],
+          [
+            -60.370853546424996,
+            -19.746349263883054
+          ]
+        ]
+      },
+      "analytic_grade": {
+        "passed": true,
+        "failed_metrics": [],
+        "worst": {
+          "vm_pu": {
+            "error": 8.637535131583718e-14,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 2.9771740628348198e-12,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 4.982503298833763e-13,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 9.965006597667525e-13,
+            "at": 1
+          }
+        }
+      }
+    }
+  ],
+  "evidence_run": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51264147061",
+  "evaluated_code": "3b49b47e6ae01a51989d6752cabc9720b20ee559"
+}
