@@ -18,8 +18,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pyarrow==19.0.1
       - run: python arena/diagnostics/inventory.py
+      - run: python arena/diagnostics/diagnose.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: public-release-evidence
-          path: gridwork-acpf/public-inventory.json
+          path: |
+            gridwork-acpf/public-inventory.json
+            gridwork-acpf/public-diagnostics.json
