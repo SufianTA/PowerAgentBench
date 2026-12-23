@@ -22,10 +22,13 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy==2.2.6 scipy==1.15.3 PYPOWER==5.1.19 powerio==0.12.5
       - run: python -m unittest discover -v
-      - run: python -m unittest -v system.test_server regulation_audit.test_check
+      - run: python -m unittest -v system.test_server
+      - run: python -m unittest discover -s regulation_audit -p test_check.py -v
       - name: Inspect native PowerIO input round-trip
+        if: ${{ !cancelled() }}
         run: python research/adapter_revision_trial/entrypoints/powerio_probe.py
       - name: Test packaged CLI with active and offline converter declarations
+        if: ${{ !cancelled() }}
         run: |
           docker build -t gridwork-dc-scope .
           python - <<'PY'
