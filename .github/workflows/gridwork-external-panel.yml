@@ -5,6 +5,7 @@ on:
     paths:
       - 'gridwork-acpf/research/generalization/external/run.py'
       - 'gridwork-acpf/research/generalization/external/native.m'
+      - 'gridwork-acpf/research/generalization/external/profiles.py'
       - '.github/workflows/gridwork-external-panel.yml'
   workflow_dispatch:
 permissions:
@@ -53,6 +54,9 @@ jobs:
           export PRODUCT="$PWD/release/gridwork-acpf" MATPOWER_ROOT="$PWD/mp81" PGLIB_ROOT="$PWD/pglib"
           export TRIAL_OUT="$PWD/measurements" PANEL_FILE="$PWD/measurements/panel.txt"
           python gridwork-acpf/research/generalization/external/run.py
+          if [ -f gridwork-acpf/research/generalization/external/profiles.py ]; then
+            python gridwork-acpf/research/generalization/external/profiles.py
+          fi
       - name: Emit compact permanent-ledger transport
         run: |
           python - <<'PY'
@@ -62,6 +66,11 @@ jobs:
           print("PANEL_LEDGER_SHA256", hashlib.sha256(raw).hexdigest())
           for i in range(0, len(enc), 2500):
               print("PANEL_LEDGER_CHUNK", i // 2500, enc[i:i+2500])
+          profiles = pathlib.Path("measurements/profiles.json").read_bytes()
+          enc = base64.b64encode(zlib.compress(profiles, level=9)).decode()
+          print("PANEL_PROFILES_SHA256", hashlib.sha256(profiles).hexdigest())
+          for i in range(0, len(enc), 2500):
+              print("PANEL_PROFILES_CHUNK", i // 2500, enc[i:i+2500])
           PY
       - uses: actions/upload-artifact@v4
         if: always()
@@ -69,6 +78,7 @@ jobs:
           name: external-pglib-ledger-and-observations
           path: |
             measurements/ledger.json
+            measurements/profiles.json
             measurements/*-observations.json
             measurements/*.log
             measurements/*-outcome.json
