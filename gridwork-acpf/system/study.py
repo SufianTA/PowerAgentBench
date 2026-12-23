@@ -15,8 +15,8 @@ LOADING_TOLERANCE_PCT = 1e-6
 
 def normalize_request(request):
     """Validate a sweep. Multipliers scale both PD and QD at every bus."""
-    if not isinstance(request, dict) or set(request) != {"loads", "profiles"}:
-        raise ValueError("Request requires exactly loads and profiles")
+    if not isinstance(request, dict) or not {"loads", "profiles"} <= set(request) <= {"loads","profiles","intervention"}:
+        raise ValueError("Request requires loads and profiles with an optional intervention")
     loads, profiles = request["loads"], request["profiles"]
     if not isinstance(loads, (list, tuple)) or not 1 <= len(loads) <= MAX_LOAD_POINTS:
         raise ValueError(f"Expected 1 to {MAX_LOAD_POINTS} load multipliers")
@@ -29,7 +29,19 @@ def normalize_request(request):
         raise ValueError("Expected one or two profiles")
     if any(p not in ("basic", "qlim") for p in profiles) or len(set(profiles)) != len(profiles):
         raise ValueError("Expected distinct basic or qlim profiles")
-    return {"loads": [float(v) for v in loads], "profiles": list(profiles)}
+    settings = {"loads": [float(v) for v in loads], "profiles": list(profiles)}
+    change = request.get("intervention")
+    if change is not None:
+        if not isinstance(change, dict) or set(change) != {"bus", "shunt_mvar"}:
+            raise ValueError("An intervention requires exactly bus and shunt_mvar")
+        bus, shunt = change["bus"], change["shunt_mvar"]
+        if (isinstance(bus, bool) or not isinstance(bus, Real) or not math.isfinite(bus)
+                or bus != int(bus) or abs(bus) >= 2**53):
+            raise ValueError("Intervention bus must be a numeric integer identifier")
+        if isinstance(shunt, bool) or not isinstance(shunt, Real) or not math.isfinite(shunt):
+            raise ValueError("Nominal shunt MVAr must be a finite number")
+        settings["intervention"] = {"bus": int(bus), "shunt_mvar": float(shunt)}
+    return settings
 
 
 def _json_ready(value):
@@ -167,15 +179,7 @@ def _crossing(runs, profile):
     return None
 
 
-def run_study(case, request):
-    """Evaluate every requested point independently from the supplied case start.
-
-    First crossing means the lowest sampled load with a verified violation.
-    Failed runs remain inconclusive. Negative demand scales with positive demand.
-    A zero RATE_A designates an unrated branch and excludes it from thermal checks.
-    """
-    settings = normalize_request(request)
-    case, digest = _read_case(case)
+def _sweep(case, settings):
     runs = []
     for load in settings["loads"]:
         # Preserve generation dispatch, shunt admittance, bus type, ratings,
@@ -188,8 +192,65 @@ def run_study(case, request):
         scaled = {**case, "bus": buses}
         for profile in settings["profiles"]:
             runs.append(_run(scaled, load, profile))
-    return {"schema": "gridwork-study-v1", "case_sha256": digest, "request": settings,
-            "runs": runs, "first_crossing": {p:_crossing(runs,p) for p in settings["profiles"]},
-            "tolerances": {"voltage_margin_pu": VOLTAGE_MARGIN_TOLERANCE_PU,
-                           "loading_pct": LOADING_TOLERANCE_PCT, "solve_pu": 1e-8,
-                           "audit_pu": 1e-6}}
+    return runs
+
+
+def _change_shunt(case, change):
+    matches = [i for i, row in enumerate(case["bus"]) if int(row[0]) == change["bus"]]
+    if len(matches) != 1 or int(case["bus"][matches[0]][1]) == 4:
+        raise ValueError("Intervention requires a unique energized bus")
+    index = matches[0]
+    buses = case["bus"].copy()
+    buses[index] = buses[index].copy()
+    buses[index][5] = float(buses[index][5]) + change["shunt_mvar"]
+    if not math.isfinite(buses[index][5]):
+        raise ValueError("Combined shunt susceptance exceeds the numeric range")
+    changed = {**case, "bus": buses}
+    return changed
+
+
+def _compare(a, b):
+    row = {"load_multiplier": a["load_multiplier"], "profile": a["profile"],
+           "baseline_status": a["status"], "intervention_status": b["status"],
+           "comparable": False, "outcome": "unverified", "delta_min_voltage_pu": None,
+           "delta_max_loading_pct": None, "delta_voltage_violations": None, "delta_overloads": None}
+    if a["status"] != "verified" or b["status"] != "verified":
+        return row
+    flags = (a["engineering_status"] == "limits_exceeded", b["engineering_status"] == "limits_exceeded")
+    labels = {(False, False): "within_limits", (True, False): "cleared",
+              (True, True): "persisted", (False, True): "introduced"}
+    row.update(comparable=True, outcome=labels[flags],
+               delta_min_voltage_pu=b["voltage"]["min_pu"] - a["voltage"]["min_pu"],
+               delta_voltage_violations=b["voltage"]["violation_count"] - a["voltage"]["violation_count"],
+               delta_overloads=b["thermal"]["overload_count"] - a["thermal"]["overload_count"])
+    before, after = a["thermal"]["max_loading_pct"], b["thermal"]["max_loading_pct"]
+    if before is not None and after is not None:
+        row["delta_max_loading_pct"] = after - before
+    return row
+
+
+def run_study(case, request):
+    """Evaluate each load independently from the same case start and dispatch.
+
+    First crossing means the lowest sampled load with a verified violation.
+    A zero RATE_A excludes the branch from thermal checks. The optional shunt
+    adds signed MVAr to MATPOWER BS at 1 pu. Actual MVAr scales with Vm squared.
+    Positive adds capacitive injection. Delta metrics are intervention minus
+    baseline. A failed or unaudited member of a pair makes its deltas unknown.
+    """
+    settings = normalize_request(request)
+    case, digest = _read_case(case)
+    change = settings.get("intervention")
+    changed_case = _change_shunt(case, change) if change is not None else None
+    runs = _sweep(case, settings)
+    output = {"schema": "gridwork-study-v1", "case_sha256": digest, "request": settings,
+              "runs": runs, "first_crossing": {p:_crossing(runs,p) for p in settings["profiles"]},
+              "tolerances": {"voltage_margin_pu": VOLTAGE_MARGIN_TOLERANCE_PU,
+                             "loading_pct": LOADING_TOLERANCE_PCT, "solve_pu": 1e-8,
+                             "audit_pu": 1e-6}}
+    if changed_case is not None:
+        changed_runs = _sweep(changed_case, settings)
+        output["intervention"] = {**change, "runs": changed_runs,
+                                 "first_crossing": {p:_crossing(changed_runs,p) for p in settings["profiles"]},
+                                 "comparison": [_compare(a, b) for a, b in zip(runs, changed_runs)]}
+    return output
