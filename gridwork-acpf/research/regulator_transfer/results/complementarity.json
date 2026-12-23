@@ -1,0 +1,762 @@
+[
+ {
+  "case": "case24_ieee_rts",
+  "load": 0.8,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 50,
+  "max_residual_pu": 3.9968028886505635e-14,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 2.5721647034515627e-14,
+    "terminal_power_pu": 1.744382416291046e-14,
+    "p_balance_pu": 2.899014361901209e-14,
+    "q_balance_pu": 2.4211743721025415e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 0.0
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 1.1297629498585593e-12
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 1.1297629498585593e-12
+  }
+ },
+ {
+  "case": "case24_ieee_rts",
+  "load": 0.8,
+  "q_width": 0.5,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 104,
+  "max_residual_pu": 5.3512749786932545e-14,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 4.121147867408581e-14,
+    "terminal_power_pu": 1.0480505352461478e-14,
+    "p_balance_pu": 5.2011728257639336e-14,
+    "q_balance_pu": 3.1867841698840496e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 1.1795009413617663e-14
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 0.00541855714190409
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 1.1102230246251565e-15
+  }
+ },
+ {
+  "case": "case24_ieee_rts",
+  "load": 1.0,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 50,
+  "max_residual_pu": 1.4099832412739488e-14,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 3.659295089164516e-14,
+    "terminal_power_pu": 1.7053025658242404e-14,
+    "p_balance_pu": 1.5916157281026246e-14,
+    "q_balance_pu": 8.384404281969182e-15,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 0.0
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 2.1046497877819093e-12
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 2.1046497877819093e-12
+  }
+ },
+ {
+  "case": "case24_ieee_rts",
+  "load": 1.0,
+  "q_width": 0.5,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 62,
+  "max_residual_pu": 3.697919839174807e-14,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 4.0607517348689725e-14,
+    "terminal_power_pu": 1.2292389328649733e-14,
+    "p_balance_pu": 2.0463630789890885e-14,
+    "q_balance_pu": 3.4461322684364856e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 6.323830348264892e-15
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 8.337454569407043e-05
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 1.84297022087776e-14
+  }
+ },
+ {
+  "case": "case24_ieee_rts",
+  "load": 1.15,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 50,
+  "max_residual_pu": 3.101809061605141e-14,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 4.5474735088646414e-14,
+    "terminal_power_pu": 1.3002932064409834e-14,
+    "p_balance_pu": 1.0516032489249483e-14,
+    "q_balance_pu": 3.229416734029655e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 0.0
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 2.0162094216402693e-11
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 2.0162094216402693e-11
+  }
+ },
+ {
+  "case": "case24_ieee_rts",
+  "load": 1.15,
+  "q_width": 0.5,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 54,
+  "max_residual_pu": 1.741384814124558e-13,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 2.9700686354772186e-14,
+    "terminal_power_pu": 1.0622613899613499e-14,
+    "p_balance_pu": 5.31485966348555e-14,
+    "q_balance_pu": 1.8278711877428576e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 1.7639223415244487e-13
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 7.549516567451064e-15
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 7.549516567451064e-15
+  }
+ },
+ {
+  "case": "case24_ieee_rts",
+  "load": 1.3,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 50,
+  "max_residual_pu": 1.4749199257141672e-14,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 3.097966327914037e-14,
+    "terminal_power_pu": 2.4726887204451486e-14,
+    "p_balance_pu": 1.4210854715202004e-14,
+    "q_balance_pu": 1.3997691894473973e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 0.0
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 8.881784197001252e-16
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 8.881784197001252e-16
+  }
+ },
+ {
+  "case": "case24_ieee_rts",
+  "load": 1.3,
+  "q_width": 0.5,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 56,
+  "max_residual_pu": 2.7667867996683526e-11,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 4.007461029686965e-14,
+    "terminal_power_pu": 1.0729195309977513e-14,
+    "p_balance_pu": 2.76685341304983e-11,
+    "q_balance_pu": 6.657927542619291e-12,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 4.700950739788823e-12
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 7.103206911551752e-13
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 7.103206911551752e-13
+  }
+ },
+ {
+  "case": "case57",
+  "load": 0.8,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 120,
+  "max_residual_pu": 9.897652142321078e-12,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 1.6910917111090384e-14,
+    "terminal_power_pu": 5.355715870791755e-15,
+    "p_balance_pu": 9.893454944176484e-12,
+    "q_balance_pu": 1.0194223243331634e-12,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 7.196767626282963e-12
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 2.7333690866271354e-13
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 2.7333690866271354e-13
+  }
+ },
+ {
+  "case": "case57",
+  "load": 0.8,
+  "q_width": 0.5,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 127,
+  "max_residual_pu": 2.6060810641461085e-14,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 8.710809851208978e-15,
+    "terminal_power_pu": 7.318590178329032e-15,
+    "p_balance_pu": 1.396216475768597e-14,
+    "q_balance_pu": 1.1759482276829658e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 1.1333156635373598e-14
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 0.008272416193165766
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 5.551115123125783e-15
+  }
+ },
+ {
+  "case": "case57",
+  "load": 1.0,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 116,
+  "max_residual_pu": 2.0747292772682613e-14,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 1.1721734693992403e-14,
+    "terminal_power_pu": 8.482103908136197e-15,
+    "p_balance_pu": 4.7251091928046665e-15,
+    "q_balance_pu": 1.3162804179955856e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 0.0
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 8.237854842718662e-13
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 8.237854842718662e-13
+  }
+ },
+ {
+  "case": "case57",
+  "load": 1.0,
+  "q_width": 0.5,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 955,
+  "max_residual_pu": 1.784683512084939e-14,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 9.201528428093297e-15,
+    "terminal_power_pu": 4.991562718714704e-15,
+    "p_balance_pu": 5.009326287108706e-15,
+    "q_balance_pu": 1.5134560271690133e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 1.0622613899613499e-14
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 0.0005605233090558714
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 1.2212453270876722e-15
+  }
+ },
+ {
+  "case": "case57",
+  "load": 1.15,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 120,
+  "max_residual_pu": 1.0150769114147806e-11,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 9.841016890277388e-15,
+    "terminal_power_pu": 4.352074256530614e-15,
+    "p_balance_pu": 1.0150529305974487e-11,
+    "q_balance_pu": 2.482574146256411e-12,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 5.153850679562311e-12
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 3.9623859748871837e-13
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 3.9623859748871837e-13
+  }
+ },
+ {
+  "case": "case57",
+  "load": 1.15,
+  "q_width": 0.5,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 241,
+  "max_residual_pu": 1.277589145587399e-13,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 8.668621376273222e-15,
+    "terminal_power_pu": 2.877698079828406e-15,
+    "p_balance_pu": 1.0800249583553523e-14,
+    "q_balance_pu": 1.7212897773788426e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 1.234568003383174e-13
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 2.2315482794965646e-14
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 2.2315482794965646e-14
+  }
+ },
+ {
+  "case": "case57",
+  "load": 1.3,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 235,
+  "max_residual_pu": 9.681144774731365e-14,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 1.1581846592889632e-14,
+    "terminal_power_pu": 7.44293515708705e-15,
+    "p_balance_pu": 1.7834622667578513e-14,
+    "q_balance_pu": 8.890665981198253e-15,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 9.904965736495796e-14
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 8.659739592076221e-15
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 8.659739592076221e-15
+  }
+ },
+ {
+  "case": "case57",
+  "load": 1.3,
+  "q_width": 0.5,
+  "state": "unresolved",
+  "root_status": 4,
+  "nfev": 1048,
+  "max_residual_pu": 0.005544443788500608
+ },
+ {
+  "case": "case60nordic",
+  "load": 0.8,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 122,
+  "max_residual_pu": 1.8030021919912542e-13,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 1.3642420526593923e-14,
+    "terminal_power_pu": 3.609557097661309e-14,
+    "p_balance_pu": 1.0913936421275138e-13,
+    "q_balance_pu": 1.8474111129762605e-13,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 0.0
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 8.282263763703668e-14
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 8.282263763703668e-14
+  }
+ },
+ {
+  "case": "case60nordic",
+  "load": 0.8,
+  "q_width": 0.5,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 125,
+  "max_residual_pu": 1.8750703941476972e-13,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 7.16227077646181e-14,
+    "terminal_power_pu": 7.16227077646181e-14,
+    "p_balance_pu": 5.684341886080802e-14,
+    "q_balance_pu": 9.203304784932698e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 9.663381206337363e-15
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 3.205657961302677e-12
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 3.205657961302677e-12
+  }
+ },
+ {
+  "case": "case60nordic",
+  "load": 1.0,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 122,
+  "max_residual_pu": 1.1060655849591797e-13,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 5.1159076974727215e-14,
+    "terminal_power_pu": 5.2295945351943376e-14,
+    "p_balance_pu": 1.1254996934439987e-13,
+    "q_balance_pu": 7.332801033044234e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 0.0
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 2.220446049250313e-15
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 2.220446049250313e-15
+  }
+ },
+ {
+  "case": "case60nordic",
+  "load": 1.0,
+  "q_width": 0.5,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 122,
+  "max_residual_pu": 1.1060655849591797e-13,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 5.1159076974727215e-14,
+    "terminal_power_pu": 5.2295945351943376e-14,
+    "p_balance_pu": 1.1254996934439987e-13,
+    "q_balance_pu": 7.332801033044234e-14,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 0.0
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 2.220446049250313e-15
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 2.220446049250313e-15
+  }
+ },
+ {
+  "case": "case60nordic",
+  "load": 1.15,
+  "q_width": 1.0,
+  "state": "basic_failed",
+  "detail": "line_search_stalled"
+ },
+ {
+  "case": "case60nordic",
+  "load": 1.15,
+  "q_width": 0.5,
+  "state": "basic_failed",
+  "detail": "line_search_stalled"
+ },
+ {
+  "case": "case60nordic",
+  "load": 1.3,
+  "q_width": 1.0,
+  "state": "basic_failed",
+  "detail": "line_search_stalled"
+ },
+ {
+  "case": "case60nordic",
+  "load": 1.3,
+  "q_width": 0.5,
+  "state": "basic_failed",
+  "detail": "line_search_stalled"
+ },
+ {
+  "case": "case89pegase",
+  "load": 0.8,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 184,
+  "max_residual_pu": 5.969316707599148e-11,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 1.7269652374807266e-12,
+    "terminal_power_pu": 7.031331072937519e-13,
+    "p_balance_pu": 5.96418203713256e-11,
+    "q_balance_pu": 1.8462120721096654e-12,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 7.369100885057379e-12
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 8.637535131583718e-14
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 8.637535131583718e-14
+  }
+ },
+ {
+  "case": "case89pegase",
+  "load": 0.8,
+  "q_width": 0.5,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 363,
+  "max_residual_pu": 7.39536706236204e-12,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 2.853539626812562e-13,
+    "terminal_power_pu": 1.0388134796812664e-12,
+    "p_balance_pu": 7.400185464412346e-12,
+    "q_balance_pu": 3.128599601609494e-12,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 9.843992287983383e-13
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 0.0007055237228452693
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 3.219646771412954e-14
+  }
+ },
+ {
+  "case": "case89pegase",
+  "load": 1.0,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 180,
+  "max_residual_pu": 1.788610554866787e-12,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 4.389111296632109e-13,
+    "terminal_power_pu": 8.355272029803018e-13,
+    "p_balance_pu": 5.059064278611914e-13,
+    "q_balance_pu": 1.930064996713554e-12,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 0.0
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 5.284661597215745e-14
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 5.284661597215745e-14
+  }
+ },
+ {
+  "case": "case89pegase",
+  "load": 1.0,
+  "q_width": 0.5,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 366,
+  "max_residual_pu": 3.837108408788481e-11,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 8.287592834221869e-13,
+    "terminal_power_pu": 8.824940778140445e-13,
+    "p_balance_pu": 3.837612894130871e-11,
+    "q_balance_pu": 4.7434500771714735e-12,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 6.433307220277129e-12
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 6.623590564913684e-12
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 6.623590564913684e-12
+  }
+ },
+ {
+  "case": "case89pegase",
+  "load": 1.15,
+  "q_width": 1.0,
+  "state": "audited_root",
+  "root_status": 1,
+  "nfev": 371,
+  "max_residual_pu": 2.7768898291924415e-12,
+  "audit": {
+   "passed": true,
+   "max_errors": {
+    "generation_pu": 7.822542613666883e-13,
+    "terminal_power_pu": 6.299671895249048e-13,
+    "p_balance_pu": 8.913048077374697e-13,
+    "q_balance_pu": 1.9445067778178783e-12,
+    "voltage_control_pu": 0.0,
+    "slack_angle_rad": 0.0,
+    "q_bound_pu": 2.488604877726175e-12
+   }
+  },
+  "freeze": {
+   "status": "converged",
+   "max_vm_difference_pu": 1.2423395645555502e-12
+  },
+  "release": {
+   "status": "converged",
+   "max_vm_difference_pu": 1.2423395645555502e-12
+  }
+ },
+ {
+  "case": "case89pegase",
+  "load": 1.15,
+  "q_width": 0.5,
+  "state": "unresolved",
+  "root_status": 4,
+  "nfev": 1272,
+  "max_residual_pu": 0.5590873632286435
+ },
+ {
+  "case": "case89pegase",
+  "load": 1.3,
+  "q_width": 1.0,
+  "state": "unresolved",
+  "root_status": 4,
+  "nfev": 1815,
+  "max_residual_pu": 0.3015106171017159
+ },
+ {
+  "case": "case89pegase",
+  "load": 1.3,
+  "q_width": 0.5,
+  "state": "unresolved",
+  "root_status": 4,
+  "nfev": 1440,
+  "max_residual_pu": 1.8615569763448807
+ }
+]
