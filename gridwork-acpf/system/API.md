@@ -34,7 +34,7 @@ The named Docker volume holds the database across container replacements. The se
 | GET /api/studies/{id} | Case, normalized request, state and numerical result |
 | GET /api/studies/{id}/download | JSON attachment containing the complete successful record |
 
-POST a JSON object with `case`, `request` and an optional `name`. It accepts a MATPOWER v2 case. The request includes 1–32 distinct load multipliers and one or both profiles, `basic` and `qlim`. The study engine validates the request. Each run scales active and reactive demand together. The API caps incoming JSON at 16 MiB, with up to 20,000 buses, 20,000 generators and 50,000 branches per case. The default combined queued and running limit is 16. A full queue returns HTTP 429 and a retry interval.
+POST a JSON object with `case`, `request` and an optional `name`. It accepts a MATPOWER v2 case. The request includes 1–32 distinct load multipliers and one or both profiles, `basic` and `qlim`. To compare a change against the unchanged grid, add an optional `intervention` object to `request`, for example `{"bus":2,"shunt_mvar":5.0}`. Positive nominal MVAr adds a capacitive shunt at an energized bus. The result includes baseline rows, intervention rows and matched comparisons. The study engine validates the request. Each run scales active and reactive demand together. The API caps incoming JSON at 16 MiB, with up to 20,000 buses, 20,000 generators and 50,000 branches per case. The default combined queued and running limit is 16. A full queue returns HTTP 429 and a retry interval.
 
 ```python
 from pathlib import Path
