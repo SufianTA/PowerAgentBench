@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/gridwork-source-native-holdout.yml'
       - 'gridwork-acpf/research/source_validation/native/panel.txt'
+      - 'gridwork-acpf/research/source_validation/native/source_panel.txt'
       - 'gridwork-acpf/research/source_validation/native/run_matpower.m'
       - 'gridwork-acpf/research/source_validation/native/run_panel.py'
   workflow_dispatch:
@@ -47,6 +48,18 @@ jobs:
           export TRIAL_OUT="$PWD/ledger" MATPOWER_ROOT="$PWD/mp81" PRODUCT="$PWD/product/gridwork-acpf" PANEL_FILE="$PWD/$trial/panel.txt"
           octave-cli --quiet "$trial/run_matpower.m"
           python "$trial/run_panel.py"
+          python "$trial/verify.py" "$TRIAL_OUT"
+      - name: Measure four registered source-initialized follow-up cells
+        run: |
+          trial=gridwork-acpf/research/source_validation/native
+          export TRIAL_OUT="$PWD/ledger/source_start" MATPOWER_ROOT="$PWD/mp81" PRODUCT="$PWD/product/gridwork-acpf"
+          export PANEL_FILE="$PWD/$trial/source_panel.txt" NATIVE_INITIALIZATION=source
+          mkdir -p "$TRIAL_OUT"
+          for name in $(cat "$PANEL_FILE"); do
+            cp "ledger/$name-source.mat" "ledger/$name-matpower.mat" "$TRIAL_OUT/"
+          done
+          python "$trial/run_panel.py"
+          python "$trial/verify.py" "$TRIAL_OUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -40,7 +40,8 @@ def require(condition, message):
 
 def verify(ledger):
     summary = read(ledger / "summary.json")
-    panel = Path(__file__).with_name("panel.txt").read_text().split()
+    panel_file = "source_panel.txt" if summary.get("pandapower_initialization") == "source" else "panel.txt"
+    panel = Path(__file__).with_name(panel_file).read_text().split()
     arms = ["matpower", "stock", "tap_only"]
     require(summary["panel"] == panel, "Panel order differs from registration")
     require([(r["case"], r["arm"]) for r in summary["rows"]] ==

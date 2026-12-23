@@ -27,6 +27,7 @@ ARMS = ("matpower", "stock", "tap_only")
 FIELDS = ("bus", "gen", "branch")
 ANCILLARY = {"areas", "gencost", "bus_name", "genfuel", "gentype"}
 TOL = 1e-6
+INITIALIZATION = os.getenv("NATIVE_INITIALIZATION", "flat")
 
 
 def sha(raw):
@@ -191,7 +192,15 @@ def measure(name, case, groups, arm, row, port):
         row["stage"] = "convert"
         net = from_ppc(ppc, f_hz=60, validate_conversion=False)
         row["stage"] = "solve"
-        pp.runpp(net, algorithm="nr", calculate_voltage_angles=True, init="flat", numba=False,
+        start = {"init": "flat"}
+        if INITIALIZATION == "source":
+            by_id = {int(b[0]): b for b in case["bus"]}
+            ordered = [by_id[int(i)] for i in net.bus.index]
+            start = {"init": "auto", "init_vm_pu": np.array([b[7] for b in ordered]),
+                     "init_va_degree": np.array([b[8] for b in ordered])}
+        elif INITIALIZATION != "flat":
+            raise ValueError(f"Unknown initialization mode: {INITIALIZATION}")
+        pp.runpp(net, algorithm="nr", calculate_voltage_angles=True, **start, numba=False,
                  lightsim2grid=False, enforce_q_lims=False, trafo_model="pi", max_iteration=50, tolerance_mva=1e-9)
         if not net.converged:
             raise ValueError("pandapower Newton did not converge")
@@ -228,7 +237,8 @@ def between(case, groups, first, second):
 
 
 def main():
-    summary = {"panel": PANEL, "rows": [], "cases": {}, "comparisons": {}, "environment": {
+    summary = {"panel": PANEL, "pandapower_initialization": INITIALIZATION,
+               "rows": [], "cases": {}, "comparisons": {}, "environment": {
         "python": platform.python_version(), "runner_commit": os.environ.get("GITHUB_SHA"),
         "product_commit": "2a7f85fbba56c276a89776dc578eb31207eef66e",
         "matpower_commit": "1a828c7af590714499284e36ee9c81273388c594",
