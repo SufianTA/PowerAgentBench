@@ -104,8 +104,11 @@ def _thermal(case, result):
             unrated += 1
             continue
         sf, st = math.hypot(*result["branch_from_mva"][i]), math.hypot(*result["branch_to_mva"][i])
+        loading = 100 * max(sf, st)/rate
+        if not math.isfinite(loading):
+            raise OverflowError("Thermal loading exceeds the numeric range")
         rated.append({"branch_index": i, "from_bus": f, "to_bus": t, "rate_mva": rate,
-                      "from_mva": sf, "to_mva": st, "loading_pct": 100 * max(sf, st)/rate,
+                      "from_mva": sf, "to_mva": st, "loading_pct": loading,
                       "limiting_end": "from" if sf >= st else "to"})
     rated.sort(key=lambda x: (-x["loading_pct"], x["branch_index"]))
     top = rated[0] if rated else {}
@@ -126,7 +129,11 @@ def _run(case, multiplier, profile):
         result = solve(case, tolerance=1e-8, max_iterations=50, enforce_q_limits=use_limits)
         row.update(solver_status=result["status"], converged=result["converged"],
                    iterations=result["iterations"], residual_inf_pu=result["residual_inf_pu"])
+        if row["residual_inf_pu"] is not None and not math.isfinite(row["residual_inf_pu"]):
+            row["residual_inf_pu"] = None
         if not result["converged"]:
+            if result["status"] == "invalid_case":
+                row["status"] = "input_error"
             row["error"] = result["message"]
             return row
         row["status"] = "audit_failed"
@@ -142,8 +149,8 @@ def _run(case, multiplier, profile):
                    engineering_status="limits_exceeded" if violated else "within_limits")
     except (ArithmeticError, ValueError, TypeError, KeyError, IndexError) as exc:
         row["error"] = str(exc)
-    if isinstance(row["residual_inf_pu"], float) and not math.isfinite(row["residual_inf_pu"]):
-        row["residual_inf_pu"] = None
+        if row["status"] == "audit_failed":
+            row["audit_passed"] = False
     return row
 
 
