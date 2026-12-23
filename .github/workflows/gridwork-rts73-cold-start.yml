@@ -1,0 +1,67 @@
+name: RTS-73 cold-initialization native replication
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/continued/redispatch_control/cold_start/*.py'
+      - 'gridwork-acpf/research/continued/redispatch_control/cold_start/*.m'
+      - '.github/workflows/gridwork-rts73-cold-start.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replicate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    env:
+      PANDA_REV: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+      MATPOWER_REV: 1a828c7af590714499284e36ee9c81273388c594
+      HERE: gridwork-acpf/research/continued/redispatch_control/cold_start
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+          path: pp-src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and bind numerical implementations
+        run: |
+          set -euo pipefail
+          test "$(git -C mp rev-parse HEAD)" = "$MATPOWER_REV"
+          test "$(git -C pp-src rev-parse HEAD)" = "$PANDA_REV"
+          git diff --exit-code 5fe1af263fef95208e78118e68f37811bacaa32f -- gridwork-acpf/research/continued/parallel_reference gridwork-acpf/research/continued/aggregate/equivalent.py gridwork-acpf/research/continued/transfer "$HERE/../PowerGrid_RTS73_Redispatch_Cases.zip" "$HERE/../evidence.json.gz"
+          python -m pip install ./pp-src PYPOWER==5.1.19
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave >/tmp/apt-octave.log
+          fi
+      - name: Observe native Newton starts and original-source AC endpoints
+        run: |
+          set -euo pipefail
+          export MATPOWER_DIR="$PWD/mp" STUDY_DIR="$PWD/cold-work"
+          mkdir "$STUDY_DIR"
+          python "$HERE/prepare.py"
+          octave-cli --quiet "$HERE/native.m"
+          python "$HERE/measure.py"
+          python "$HERE/endpoints.py" "$PWD"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: RTS73-cold-initialization
+          path: |
+            cold-work
+            cold_observations.json.gz
+            cold_endpoints.json
