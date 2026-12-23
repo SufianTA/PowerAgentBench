@@ -1,0 +1,49 @@
+name: Replay published PowerArena solver tables
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/arena/**'
+      - 'gridwork-acpf/solver.py'
+      - '.github/workflows/gridwork-arena-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: gridwork-acpf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pyarrow==19.0.1 numpy==2.2.6 scipy==1.15.3
+      - name: Inspect immutable evidence for this run
+        run: |
+          python - <<'PY'
+          import hashlib, io, urllib.request
+          from pyarrow import parquet
+          from pathlib import Path
+          import json
+          root = "https://powerarena.dev/files/case9.matpower.pf-basic-v1/"
+          for name in ("summary.json", "bus.parquet", "gen.parquet", "branch.parquet"):
+              data = urllib.request.urlopen(root + name, timeout=30).read()
+              print(name, hashlib.sha256(data).hexdigest())
+              if name.endswith(".parquet"):
+                  table = parquet.read_table(io.BytesIO(data))
+                  print(table.schema, table.slice(0, 12).to_pylist())
+              else:
+                  print(json.loads(data))
+          PY
+      - name: Compare by element identity
+        if: hashFiles('gridwork-acpf/arena/replay.py') != ''
+        run: python arena/replay.py
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('gridwork-acpf/arena-replay.json') != ''
+        with:
+          name: published-table-comparison
+          path: gridwork-acpf/arena-replay.json
