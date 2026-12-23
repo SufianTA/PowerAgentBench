@@ -1,0 +1,44 @@
+name: Stock MATPOWER 8.1 source coverage
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1, catalog-source-validation-v1]
+    paths:
+      - '.github/workflows/gridwork-source-catalog.yml'
+      - 'gridwork-acpf/research/source_validation/catalog/*.py'
+      - 'gridwork-acpf/research/source_validation/catalog/*.m'
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      STUDY: gridwork-acpf/research/source_validation/catalog
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: matpower-source
+          persist-credentials: false
+      - name: Install native evaluator
+        run: |
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > "$RUNNER_TEMP/octave-install.log"
+          fi
+      - name: Census and native comparison on original files
+        run: python "$STUDY/study.py" matpower-source catalog.json
+      - name: Test and measure the separate terminal-label candidate
+        run: |
+          python -m unittest discover -s "$STUDY" -p test_bus_names.py -v
+          python "$STUDY/explore.py" matpower-source catalog.json exploratory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matpower-8.1-source-catalog
+          path: |
+            catalog.json
+            exploratory.json
