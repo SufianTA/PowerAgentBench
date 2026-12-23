@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 
 from audit import evaluate
-from powerio_input import to_arrays
+from powerio_input import to_arrays, verify_source_dclines
 from regulation_audit.check import audit_state
 from solver import solve
 from system.study import run_study
@@ -61,6 +61,14 @@ class ConverterScope(unittest.TestCase):
             self.assertIsNone(row["audit_passed"])
             self.assertIn("Active MATPOWER dcline", row["error"])
         self.assertTrue(all(not r["comparable"] for r in report["intervention"]["comparison"]))
+
+    def test_native_declarations_require_emitted_converter_rows(self):
+        for rhs in (b"[];", b"[  ]\nmpc.gen = [];", b"[]"):
+            verify_source_dclines(b"% mpc.dcline = d;\nmpc.dcline = " + rhs, {})
+        for rhs in (b"other;", b"[1 2 1];", b"[] + extra;"):
+            with self.assertRaisesRegex(ValueError, "emitted no converter rows"):
+                verify_source_dclines(b"mpc.dcline = " + rhs, {})
+        verify_source_dclines(b"mpc.dcline = other;", {"dcline": [self.row]})
 
     def test_powerio_emitted_matrix_round_trip(self):
         prefix = "mpc.baseMVA = 100; mpc.bus = []; mpc.gen = []; mpc.branch = [];\n"
