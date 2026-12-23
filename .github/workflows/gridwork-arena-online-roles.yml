@@ -1,0 +1,59 @@
+name: Offline Arena-version PowerIO generator-role path
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/generalization/arena_path/trial.py'
+      - 'gridwork-acpf/research/generalization/arena_path/reference.m'
+      - 'gridwork-acpf/research/generalization/arena_path/fixtures/*.m'
+      - '.github/workflows/gridwork-arena-online-roles.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  powerio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install archived solver versions and offline reference runtime
+        run: |
+          set -euo pipefail
+          python -m pip install powerio==0.12.5 pandapower==3.5.6 numpy==2.2.6 scipy==1.15.3 pandas==2.3.3 > /tmp/arena-native-pip.log &
+          pip_pid=$!
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > /tmp/arena-native-octave.log
+          fi
+          wait "$pip_pid"
+      - name: Compare four literal files with MATPOWER
+        run: |
+          set -euo pipefail
+          export ARENA_TRIAL_OUT="$PWD/observations" MATPOWER_ROOT="$PWD/mp"
+          study=gridwork-acpf/research/generalization/arena_path
+          python "$study/trial.py" prepare
+          octave-cli --quiet "$study/reference.m"
+          python "$study/trial.py"
+          python - <<'PY'
+          import pathlib,zlib,base64,hashlib
+          raw=pathlib.Path("observations/arena-path.json").read_bytes()
+          print("ARENA_PATH_SHA",hashlib.sha256(raw).hexdigest())
+          print("ARENA_PATH_RESULT",base64.b64encode(zlib.compress(raw,9)).decode())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arena-path-literal-cases-and-measurements
+          path: |
+            observations/*.m
+            observations/arena-path.json
