@@ -1,0 +1,3 @@
+# PowerGrid adapter review 1.0.0
+
+This standalone package reviews two AC power-flow adapter outputs on supplied MATPOWER sources. It includes a real IEEE RTS-24 default-versus-corrected pandapower replay and a hand-calculable parallel-circuit regression. From the unzipped directory, run `cd gridwork-acpf` followed by `python adapter_review/replay_rts24.py rts24-review`. Python 3.10+ is the only runtime requirement. The replay preserves its inputs, physical witnesses, model/solver metadata and decisions. See `gridwork-acpf/adapter_review/README.md` for control-policy boundaries and the CI entry point.
