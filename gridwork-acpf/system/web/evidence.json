@@ -1,0 +1,1282 @@
+{
+  "reference": "Published MATPOWER results for the same case and control profile",
+  "run_url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51262484579",
+  "threshold": 0.0001,
+  "records": [
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "egret",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.egret.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "26b900f1fb661c4a82665f745598ce51685ba07c270bcb6a2a7c59f496c85f10"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "exago",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.exago.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "03e87577e189ea7e30adc43cdf908a2a0ca1571fdbc30269e3853183c8e94eaf"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "examodelspower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.examodelspower.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "8d18cedd8fbb403807ae0e01b03d3d030dc167f4999b802d0f99bc6e847f577b"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "helmpy",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.helmpy.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "cf3cc38ae1a71ba2d8b2036d2f7f360fd418e40a9bee94714c1e3613dcc16379"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-qlim-v1",
+      "solver": "helmpy",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.helmpy.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "703f0541edd3e6e0454d5258231c6aa32ce700ae0fa9628108bdd004de5f3c63"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "lightsim2grid",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.lightsim2grid.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "39ea00acd18b776608087e0a596c02e177a6a2486ba24bbf9e4c277323f461cc"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "matpower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.matpower.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "6d76f06fa3b456da89a4e65d5a3725bf272b1f5c36a2b327a5bd67da60590d2b"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-qlim-v1",
+      "solver": "matpower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.matpower.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "230da0b2731b8cf4ebe5e3ba69b73445b7e96e82e5e87ab6b1cfc63c22c00770"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "pandapower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.pandapower.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "3bbe465cf6dcdbbd25520e585ff44869b44aa2233d17ebc63a475c44360cb7ca"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-qlim-v1",
+      "solver": "pandapower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.pandapower.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "c13ee24efcfedd4a85efb64f3a1df8abb2987eadf3618abdca872fbf46ea39b4"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "powermodels-ipopt",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.powermodels-ipopt.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "97193c6400299a714c39357c0c7c37817282b307cea147a5347ff64eaba27d72"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "powermodels",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.powermodels.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "9a85ab94e481ce731bb1cb7ccfa036b2dc954ad0a09a5862f1db63b0c4305b47"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "powsybl",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.powsybl.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "4d4cc833a29bde24ec5846c567d34e2c1f7121054152065426cc473dba26097f"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-qlim-v1",
+      "solver": "powsybl",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.powsybl.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "df6de3abd6bc9e60bb78e685cf6938dfdcd7d663b4ca5bd0d105cc725b2cbd37"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "pypsa",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.pypsa.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "762f060801da13799b68b6b05c7c5bf496af6eedc93dd5fad7c5045ff57d81f7"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "sienna",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.sienna.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "3f6f64e76d5de7641fd29cca70fd8c8a2d862e66b68c37a56708b27ae3b9a77f"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-qlim-v1",
+      "solver": "sienna",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.sienna.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "896840fb1a5a14bce2d3f5e55d4abbe3a987a26e55680f6de43a8f8f1ea306a6"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "surge",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.surge.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "66245934d6b99d77cd0a2c94c0ebe5721141a6b5712232aeed8de6b339981766"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-qlim-v1",
+      "solver": "surge",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.surge.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "a7bf2e6bbdceeb5c416ac584259314823269c9bea6d8ca22f674eecd4ea44844"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "solver": "tellegen",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.tellegen.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "a49856878d40c531eff74bc563a2a28466ed4fc050db7aaa8edce0513562a396"
+    },
+    {
+      "case": "case9",
+      "profile": "pf-qlim-v1",
+      "solver": "tellegen",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case9.tellegen.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "1005a3c712c23e394dd0c93391f6c2f24e630abc4e9b1aedeaa336c30bdbfbc7"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "egret",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.egret.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "ff0c28fa3127f93d546753eb110abf0241c2c6f122551f9b2ae26d8c18703116"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "exago",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.exago.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "912d8090dc0a0afd53ceb6da6527a1c514c606f1b1366898060d22fce16a553c"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "examodelspower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.examodelspower.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "3ca340d20dd2fedea508136bd1c687e269e90300cbca02332c869feb98e2e859"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "helmpy",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.helmpy.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "b57f6f3d898dba9a514c36658d101a1929722c01b805169e662c5d62755e1b6d"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-qlim-v1",
+      "solver": "helmpy",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.helmpy.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "c9e25bfc31561966c6e4e727842bda30c622fa035c2305ec2513420ffce735fc"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "lightsim2grid",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.lightsim2grid.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "b1b86258b520ded7c239769c1c90d08d3b74ca3aefcf6d236933ff188884adaf"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "matpower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.matpower.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "19723002873d31ec545db1a3963a01d1f684b738ca29495fc0ac3275ecd40730"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-qlim-v1",
+      "solver": "matpower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.matpower.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "dd0e5d15ddb7394332760c878eff8a18add0dca04326a20be4bb5c85beb14cda"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "pandapower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.pandapower.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "c8cb48f988568100d7b2d956742246d518a801b7c431ba8dcdd62792eec8563c"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-qlim-v1",
+      "solver": "pandapower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.pandapower.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "93b5d0fca6508a86432f826f7e3db471c761557a0e37fd8ca7190f9efce2e706"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "powermodels-ipopt",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.powermodels-ipopt.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "06b5bd16b5b3b918bcf746dc15303a6d56b2562d3a95d155aa92d3c31de42d79"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "powermodels",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.powermodels.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "57bc182fe46a8e621cd53a455114cdecfb48d31a7360cd322c764d60bea7a317"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "powsybl",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.powsybl.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "01dda47f18b30f430131649d2cb977230d4f81f31614a0f246c896e402225a1e"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-qlim-v1",
+      "solver": "powsybl",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.powsybl.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "5c48dfee30a392ede5284202a48c63350cecaaa47ad7d422da1f58904eb6dcbe"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "pypsa",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.pypsa.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "9682e00cb42cf34f2a9b77229a56850ddc4d6b2001a3564d19fc6759ef1bd5a9"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "sienna",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.sienna.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "a5722b7bea69c3636321f39bae577bdea18acb73e32d5fe438c752e8c9c899cf"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-qlim-v1",
+      "solver": "sienna",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.sienna.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "77b884279f319e7b001a8726f08ab22287a655996c158256a2f8f1a4d1db5cbf"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "surge",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.surge.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "db6d7eacf2690daa5b9165bf21eec2d3fefec6af287d37b643c8e6ebf08f13fc"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-qlim-v1",
+      "solver": "surge",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.surge.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "1da784d94b1afcedf3e66c24f7fc6ffdd43e72a4a1473b9b6c5136a269813841"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "solver": "tellegen",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.tellegen.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "f388d2815ab6b9cfa5cc1ae5ec7b22cbbdb8c6fa6cbc03de24b733f303524182"
+    },
+    {
+      "case": "case14",
+      "profile": "pf-qlim-v1",
+      "solver": "tellegen",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case14.tellegen.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "2329d679857672fd151da7b50768df9b4d1b95c8d87e742c8a94e9c50c781529"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "egret",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.egret.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "b2a698cebceac445b03f7ccbce7161979f6c50e572512d18d2a4db485aeac3b6"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "exago",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.exago.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "7e0a8c1d99ac6632d29b7d542739cca7b3fc3ba964eec0d27c9b7ffa4cbcb8f5"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "examodelspower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.examodelspower.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "4c9f0bac5f4925428f54187453f2b8f96f7bb3e60f7eac9c9e4986ac2bdf71c5"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "helmpy",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.helmpy.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "ed5aacae86ee8431cfa6cc6386ad70cf5d9dbe8c46c4646fa4478b7797adac6a"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-qlim-v1",
+      "solver": "helmpy",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.helmpy.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "db0c90cf55541dd597b48c9bb67eefb10cf8322faddbe92f22ad1dcc81613f12"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "lightsim2grid",
+      "result": "field_difference",
+      "url": "https://powerarena.dev/files/case118.lightsim2grid.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {
+        "q_from_mvar": 2,
+        "q_to_mvar": 2
+      },
+      "peaks": {
+        "q_from_mvar": {
+          "max": 0.08253377076057618,
+          "example": "68-116"
+        },
+        "q_to_mvar": {
+          "max": 0.08282204999994207,
+          "example": "68-116"
+        }
+      },
+      "summary_sha256": "97c728b0eb2ad01168c443da2ca081a9371bfe54d81d27572c33467e0ef439dc"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "matpower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.matpower.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "d240b2e10129fcfb38b4f3f2d3ecb60932a81f8f06ae797d9e6829807693d322"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-qlim-v1",
+      "solver": "matpower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.matpower.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "328d56161f56c3242e31e7ddff16ee7dc34ee431c5ecdd0896e4a6d9df2361a3"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "pandapower",
+      "result": "field_difference",
+      "url": "https://powerarena.dev/files/case118.pandapower.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {
+        "q_from_mvar": 2,
+        "q_to_mvar": 2
+      },
+      "peaks": {
+        "q_from_mvar": {
+          "max": 0.08253377076057604,
+          "example": "68-116"
+        },
+        "q_to_mvar": {
+          "max": 0.082822049999942,
+          "example": "68-116"
+        }
+      },
+      "summary_sha256": "a97167aa244d36d5b76cef394ca53754813b2ffb6f6c72f76e5bfc92264da63f"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-qlim-v1",
+      "solver": "pandapower",
+      "result": "field_difference",
+      "url": "https://powerarena.dev/files/case118.pandapower.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {
+        "q_from_mvar": 2,
+        "q_to_mvar": 2
+      },
+      "peaks": {
+        "q_from_mvar": {
+          "max": 0.08253376242104714,
+          "example": "68-116"
+        },
+        "q_to_mvar": {
+          "max": 0.08282205000005022,
+          "example": "68-116"
+        }
+      },
+      "summary_sha256": "b9b198982309e820061c40e5892c63b58803c74000dbfbeec4617d8a5db156b8"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "powermodels-ipopt",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.powermodels-ipopt.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "5dd9571906858e2bfa254826312e38b9b3c5ec72403b12e01a03247a1242f577"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "powermodels",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.powermodels.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "17a142854971c91f90e6f53b9b091b5fb5755bcd8f6fa73031b15241d349b352"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "powsybl",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.powsybl.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "2912e069c3f1dd7bcc1e2f1df7482bad73973a2aa91ed9c9d54a1588cdc0431c"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-qlim-v1",
+      "solver": "powsybl",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.powsybl.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "c4d10548f0ea35090c3ff6102709ff47ccc74e60485c45da8d47e5b526215557"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "pypsa",
+      "result": "field_difference",
+      "url": "https://powerarena.dev/files/case118.pypsa.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {
+        "va_deg": 118
+      },
+      "peaks": {
+        "va_deg": {
+          "max": 0.5235987755982994,
+          "example": "89"
+        }
+      },
+      "summary_sha256": "3ea771e80a188b71cbf8b7191fdc4e0c5b523ad70098db636f612e4bbc151e6d"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "sienna",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.sienna.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "b41395921be9af455a8be49069c370823851407f24d08cf55da1f2249ede5881"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-qlim-v1",
+      "solver": "sienna",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.sienna.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "5c73b68a50da36fcab187e85465aaba83eba46f944282c9164a712ca5f530800"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "surge",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.surge.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "452f6072f3ec75f3be107c4e5097c3fed34cc874360e1426ee4ad2ba3d7ae0db"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-qlim-v1",
+      "solver": "surge",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.surge.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "f0f558da559aa79e7ab7d2c06cd421143c28c79120ae707908cd50f1fa9e80d2"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "solver": "tellegen",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.tellegen.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "6d8c20b20852e7cd7bf4bcd00f7f5384001e95d63424e8dd84c47ffba5d850e0"
+    },
+    {
+      "case": "case118",
+      "profile": "pf-qlim-v1",
+      "solver": "tellegen",
+      "result": "match",
+      "url": "https://powerarena.dev/files/case118.tellegen.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "28c3d75d9a0603d08ba921c193ae48cff420ed46ca42580b072f46fad35f5cdc"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "egret",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.egret.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 47,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "c608cb4cb1ef5722b0ac815948e11872f0bd9b4fa5226fb615acc6670b757241"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "exago",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.exago.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "999eec208aad555c0def841b4dc2b4b98f0af757e5208a1c5fabf6e44efac1b7"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "examodelspower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.examodelspower.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "2ba4edcc6bf58bc016e789e30e7128ac88d898e8f75d38ff5612f68792076392"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "helmpy",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.helmpy.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "cc6171446577adb5f25fc3ecf61f4669895c53c061a63ae6e22ba44e78fa0e1d"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-qlim-v1",
+      "solver": "helmpy",
+      "result": "field_difference",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.helmpy.pf-qlim-v1/summary.json",
+      "unit_p": 1,
+      "unit_q": 261,
+      "field_counts": {
+        "vm_pu": 1537,
+        "va_deg": 1979,
+        "p_mw": 1,
+        "q_mvar": 229,
+        "p_from_mw": 2270,
+        "q_from_mvar": 2700,
+        "p_to_mw": 2275,
+        "q_to_mvar": 2727
+      },
+      "peaks": {
+        "vm_pu": {
+          "max": 0.030760444030743184,
+          "example": "1070"
+        },
+        "va_deg": {
+          "max": 0.014659774698392736,
+          "example": "2059"
+        },
+        "p_mw": {
+          "max": 0.051786173849959594,
+          "example": "7098"
+        },
+        "q_mvar": {
+          "max": 0.7102512140654366,
+          "example": "7335"
+        },
+        "p_from_mw": {
+          "max": 0.08089529991301703,
+          "example": "2097-2096"
+        },
+        "q_from_mvar": {
+          "max": 1.2229862827738034,
+          "example": "7366-7002"
+        },
+        "p_to_mw": {
+          "max": 0.09006864241582434,
+          "example": "2127-2054"
+        },
+        "q_to_mvar": {
+          "max": 1.2227550808152463,
+          "example": "7366-7002"
+        }
+      },
+      "summary_sha256": "7abfb6c9a89aff74abee0f58dccaf314f23bb49c056a037b4a26686e40d8d99e"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "lightsim2grid",
+      "result": "field_difference",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.lightsim2grid.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {
+        "q_from_mvar": 1,
+        "q_to_mvar": 1
+      },
+      "peaks": {
+        "q_from_mvar": {
+          "max": 0.0008186770433108137,
+          "example": "7161-7292"
+        },
+        "q_to_mvar": {
+          "max": 0.0008118316272948256,
+          "example": "7161-7292"
+        }
+      },
+      "summary_sha256": "a6f1e41023715f819b846527c90da6a9b9d753dce17abd100a559930621a5954"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "matpower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.matpower.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "93d0cd2f724a72ea23611597651091ce6b86a38842e865c1ae8e816d01721ff4"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-qlim-v1",
+      "solver": "matpower",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.matpower.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "54c889fd0caf533a9c31b5a784415f7d42bb28d1ce1580c26614b3355e2b0712"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "pandapower",
+      "result": "field_difference",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.pandapower.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {
+        "q_from_mvar": 1,
+        "q_to_mvar": 1
+      },
+      "peaks": {
+        "q_from_mvar": {
+          "max": 0.0008186770433528068,
+          "example": "7161-7292"
+        },
+        "q_to_mvar": {
+          "max": 0.0008118316272532944,
+          "example": "7161-7292"
+        }
+      },
+      "summary_sha256": "bd465a22cc0069759778a67fef058869d1ce1032ec8a2030fdacc9f5ec6114de"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-qlim-v1",
+      "solver": "pandapower",
+      "result": "field_difference",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.pandapower.pf-qlim-v1/summary.json",
+      "unit_p": 1,
+      "unit_q": 261,
+      "field_counts": {
+        "vm_pu": 1537,
+        "va_deg": 1979,
+        "p_mw": 1,
+        "q_mvar": 229,
+        "p_from_mw": 2270,
+        "q_from_mvar": 2700,
+        "p_to_mw": 2275,
+        "q_to_mvar": 2727
+      },
+      "peaks": {
+        "vm_pu": {
+          "max": 0.03076044402812439,
+          "example": "1070"
+        },
+        "va_deg": {
+          "max": 0.014659774721931662,
+          "example": "2059"
+        },
+        "p_mw": {
+          "max": 0.05178617332268914,
+          "example": "7098"
+        },
+        "q_mvar": {
+          "max": 0.7102512141056946,
+          "example": "7335"
+        },
+        "p_from_mw": {
+          "max": 0.0808952999391522,
+          "example": "2097-2096"
+        },
+        "q_from_mvar": {
+          "max": 1.2229862827442455,
+          "example": "7366-7002"
+        },
+        "p_to_mw": {
+          "max": 0.0900686424841814,
+          "example": "2127-2054"
+        },
+        "q_to_mvar": {
+          "max": 1.2227550807851975,
+          "example": "7366-7002"
+        }
+      },
+      "summary_sha256": "0cb0890325a1baaaf566871c70dd2b31a310248581760fbc91705d743d493bb3"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "powermodels-ipopt",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.powermodels-ipopt.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 47,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "0a56f306e52bd07e344f835b3f9a9d547bc0608c676f9df604ff5b9c74f0e16b"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "powermodels",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.powermodels.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 49,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "b365a544cb4ad672710684ffe0c36a691ecd205423c762f669b5cea310a2bd0f"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "powsybl",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.powsybl.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "1b9d17405d81666749cbaca2b62e04c1aa271d937c21fb1acde518cc72bba2dc"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-qlim-v1",
+      "solver": "powsybl",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.powsybl.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "7c605fe0f696874a5cd47ba1ae867b8ac10714f1254362b1f9e4fceae93731ef"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "pypsa",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.pypsa.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 49,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "91372b62099818bdca0b184e4abc3c40315c67162288ebbd9179e971ab82d686"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "sienna",
+      "result": "field_difference",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.sienna.pf-basic-v1/summary.json",
+      "unit_p": 1,
+      "unit_q": 1,
+      "field_counts": {
+        "p_mw": 1,
+        "q_mvar": 1,
+        "p_from_mw": 1,
+        "q_from_mvar": 2,
+        "p_to_mw": 1,
+        "q_to_mvar": 2
+      },
+      "peaks": {
+        "p_mw": {
+          "max": 0.00015945253970357952,
+          "example": "7098"
+        },
+        "q_mvar": {
+          "max": 0.0001024030479470639,
+          "example": "7389"
+        },
+        "p_from_mw": {
+          "max": 0.0001588825881935918,
+          "example": "7098-7095"
+        },
+        "q_from_mvar": {
+          "max": 0.00015064824181536097,
+          "example": "7104-7002"
+        },
+        "p_to_mw": {
+          "max": 0.0001576985451379187,
+          "example": "7098-7095"
+        },
+        "q_to_mvar": {
+          "max": 0.00015095191505928084,
+          "example": "7104-7002"
+        }
+      },
+      "summary_sha256": "77769f84b7e5f4e5df852db7ddc3d094fcc09a0d2456958e7caf1a3c9fb054f0"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-qlim-v1",
+      "solver": "sienna",
+      "result": "field_difference",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.sienna.pf-qlim-v1/summary.json",
+      "unit_p": 1,
+      "unit_q": 261,
+      "field_counts": {
+        "vm_pu": 1537,
+        "va_deg": 1976,
+        "p_mw": 1,
+        "q_mvar": 229,
+        "p_from_mw": 2271,
+        "q_from_mvar": 2696,
+        "p_to_mw": 2275,
+        "q_to_mvar": 2725
+      },
+      "peaks": {
+        "vm_pu": {
+          "max": 0.0307615748376715,
+          "example": "1070"
+        },
+        "va_deg": {
+          "max": 0.014666581349730578,
+          "example": "2059"
+        },
+        "p_mw": {
+          "max": 0.0516300175528886,
+          "example": "7098"
+        },
+        "q_mvar": {
+          "max": 0.7102512141056943,
+          "example": "7335"
+        },
+        "p_from_mw": {
+          "max": 0.08089574976726283,
+          "example": "2097-2096"
+        },
+        "q_from_mvar": {
+          "max": 1.2229268381780949,
+          "example": "7366-7002"
+        },
+        "p_to_mw": {
+          "max": 0.09006921827449048,
+          "example": "2127-2054"
+        },
+        "q_to_mvar": {
+          "max": 1.2226958887560806,
+          "example": "7366-7002"
+        }
+      },
+      "summary_sha256": "35d49776433ee93c189fbacb1c0b232595de437b3edca18d4fbdbe90d53df2c5"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "surge",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.surge.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 0,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "61dd96ae47f43f808b750c66a3ebace41090d987c834c1171e6e42674af3fc85"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-qlim-v1",
+      "solver": "surge",
+      "result": "field_difference",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.surge.pf-qlim-v1/summary.json",
+      "unit_p": 1,
+      "unit_q": 261,
+      "field_counts": {
+        "vm_pu": 1537,
+        "va_deg": 1979,
+        "p_mw": 1,
+        "q_mvar": 229,
+        "p_from_mw": 2270,
+        "q_from_mvar": 2700,
+        "p_to_mw": 2275,
+        "q_to_mvar": 2727
+      },
+      "peaks": {
+        "vm_pu": {
+          "max": 0.030760444028122613,
+          "example": "1070"
+        },
+        "va_deg": {
+          "max": 0.014659774721804736,
+          "example": "2059"
+        },
+        "p_mw": {
+          "max": 0.05178617332536532,
+          "example": "7098"
+        },
+        "q_mvar": {
+          "max": 0.7102512141056954,
+          "example": "7335"
+        },
+        "p_from_mw": {
+          "max": 0.08089529993910446,
+          "example": "2097-2096"
+        },
+        "q_from_mvar": {
+          "max": 1.2229862827438414,
+          "example": "7366-7002"
+        },
+        "p_to_mw": {
+          "max": 0.09006864248417515,
+          "example": "2127-2054"
+        },
+        "q_to_mvar": {
+          "max": 1.222755080784718,
+          "example": "7366-7002"
+        }
+      },
+      "summary_sha256": "5e1e0af5023fae108d4aa79223cbcd653c52d221fb6202f55ee7ccc2af7af788"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "solver": "tellegen",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.tellegen.pf-basic-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 47,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "286a54ee4165a5d63432df4d80b750df37174da28b9c118a24a6995d414b9c3a"
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-qlim-v1",
+      "solver": "tellegen",
+      "result": "match",
+      "url": "https://powerarena.dev/files/ACTIVSg2000.tellegen.pf-qlim-v1/summary.json",
+      "unit_p": 0,
+      "unit_q": 47,
+      "field_counts": {},
+      "peaks": {},
+      "summary_sha256": "13d1cfc81c08e64cd89998e1d7784458c5ff7846cf85de8bdb164af6fd9e9ba1"
+    }
+  ]
+}
