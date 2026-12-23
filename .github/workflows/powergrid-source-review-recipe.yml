@@ -1,0 +1,25 @@
+name: Private export CI recipe
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/diagnostic_extension/integrate/**'
+      - '.github/workflows/powergrid-source-review-recipe.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Review generated exports with the released kit
+        working-directory: gridwork-acpf/research/diagnostic_extension
+        shell: bash
+        run: |
+          set -eu
+          curl --fail --silent --show-error --location \
+            'https://github.com/SufianTA/PowerAgentBench/releases/download/powergrid-diagnostic-research-v1.0.0/PowerArena_Source_Review.zip' \
+            --output "$RUNNER_TEMP/kit.zip"
+          python integrate/test_recipe.py "$RUNNER_TEMP/kit.zip" arena_bridge/example.py
