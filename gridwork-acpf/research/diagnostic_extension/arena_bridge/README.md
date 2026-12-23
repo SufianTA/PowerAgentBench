@@ -17,7 +17,11 @@ python make-example.py demo
 python review-export.py demo/results.zip demo/teaching.m
 ```
 
-In a source checkout, the equivalent entry point is `gridwork-acpf/research/diagnostic_extension/arena_bridge/bridge.py`. A fresh output path preserves previous receipts. Exit code 0 means every listed case passed the source checks, 2 means at least one was inconsistent, and 3 means at least one solver or the archive could not be graded. A mixed archive retains every available verdict. Numerical tolerance defaults to 1e-6 in per-unit/angle-normalized checks.
+In a source checkout, the equivalent entry point is `gridwork-acpf/research/diagnostic_extension/arena_bridge/bridge.py`. Omit `--output` to print the JSON to stdout. With `--output`, supply a new filename in an existing, writable directory. If the path already exists, the CLI preserves its contents and asks for a new filename on stderr. An output-path error returns exit code 1.
+
+Exit code 0 means every listed case passed the source checks, 2 means at least one was inconsistent, and 3 means at least one solver or the archive could not be graded. A mixed archive retains every available verdict. Numerical tolerance defaults to 1e-6 in per-unit/angle-normalized checks.
+
+The source checkout and its checked-in portable ZIP include the one-line output-path diagnostics. The tagged research release, browser trial and private CI recipe still use the original ZIP with SHA-256 `46ee57302bb9466caea05e6b2f20ab2ae2b5e6a5cf0a5651d0d307fddf1c5c8a`. In that release, requesting an existing output path preserves the file and prints a Python traceback. [Original research release](https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-diagnostic-research-v1.0.0)
 
 ## Binding and field semantics
 

@@ -112,6 +112,27 @@ class BridgeTests(unittest.TestCase):
             with ZipFile(self.z,"a") as z:z.writestr("manifest.json","{}")
         self.assertEqual(measure(self.z,self.m)["reason"],"Ambiguous duplicate ZIP member")
 
+    def test_cli_output_path_errors_preserve_existing_receipt(self):
+        write(self.z, bundle())
+        existing = self.d / "prior receipt.json"
+        sentinel = b"prior receipt\r\n\x00\xff"
+        existing.write_bytes(sentinel)
+        missing_parent = self.d / "missing" / "receipt.json"
+        for output, diagnostic in ((existing, "already exists"), (missing_parent, "cannot write receipt")):
+            with self.subTest(output=output):
+                result = subprocess.run(
+                    [sys.executable, str(Path(__file__).with_name("bridge.py")),
+                     str(self.z), str(self.m), "--output", str(output)],
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(result.stdout, "")
+                self.assertEqual(len(result.stderr.splitlines()), 1)
+                self.assertIn(f"--output {output}", result.stderr)
+                self.assertIn(diagnostic, result.stderr)
+        self.assertEqual(existing.read_bytes(), sentinel)
+        self.assertFalse(missing_parent.exists())
+
     def test_cli_exit_codes_and_content(self):
         def cli():
             p=subprocess.run([sys.executable,str(Path(__file__).with_name("bridge.py")),str(self.z),str(self.m)],

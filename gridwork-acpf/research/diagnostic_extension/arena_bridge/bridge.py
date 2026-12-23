@@ -201,13 +201,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive",type=Path)
     parser.add_argument("source",type=Path)
-    parser.add_argument("--output",type=Path)
+    parser.add_argument("--output", type=Path, help="write the receipt to a new file (default: stdout)")
     parser.add_argument("--tolerance",type=float,default=1e-6)
     args = parser.parse_args()
     receipt = measure(args.archive,args.source,args.tolerance)
     text = json.dumps(receipt,indent=2,sort_keys=True,allow_nan=False) + "\n"
     if args.output:
-        with args.output.open("x",encoding="utf-8") as f:f.write(text)
+        try:
+            with args.output.open("x", encoding="utf-8") as f:
+                f.write(text)
+        except FileExistsError:
+            print(f"--output {args.output}: already exists. Choose a new filename.", file=sys.stderr)
+            return 1
+        except OSError as exc:
+            print(f"--output {args.output}: cannot write receipt ({exc.strerror}).", file=sys.stderr)
+            return 1
     else:
         print(text,end="")
     verdicts = {s["source_review"]["decision"] for s in receipt["solvers"].values()}
