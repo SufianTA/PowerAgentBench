@@ -90,6 +90,40 @@ def running_server(database, *, blocked=False, max_pending=16):
 
 
 class ApiTests(unittest.TestCase):
+    def test_regulation_audit_handles_valid_wrong_direction_and_incomplete_states(self):
+        from solver import solve
+        case = {"baseMVA": 100,
+                "bus": [[10, 3, 0, 0, 0, 0, 1, 1, 0, 230, 1, 1.2, .8],
+                        [70, 2, 0, 0, 0, 0, 1, 1.05, 0, 230, 1, 1.2, .8]],
+                "gen": [[10, 0, 0, 1000, -1000, 1, 100, 1, 1000, -1000],
+                        [70, 0, 0, 100, -100, 1.05, 100, 1, 1000, -1000]],
+                "branch": [[10, 70, 0, .1, 0, 0, 0, 0, 0, 0, 1, -360, 360]]}
+        solution = solve(case, enforce_q_limits=True)
+        payload = {"case": case, "profile": "qlim", "solution": solution}
+        with tempfile.TemporaryDirectory() as tmp, running_server(Path(tmp)/"s.db") as port:
+            route = "/api/regulation-audit"
+            def post(item):
+                status, response, _ = request(port, "POST", route, item)
+                return status, response
+            code, report = post(payload)
+            self.assertEqual((code, report["decision"], report["pv_checked"]), (200, "accepted", 1))
+            self.assertEqual(len(report["request_sha256"]), 64)
+            case["gen"][1][3] = 52.5
+            case["gen"][1][5] = 1.0
+            code, report = post(payload)
+            self.assertEqual((code, report["decision"], report["pv_violations"]), (200, "inconsistent", 1))
+            self.assertEqual(report["failing_checks"], ["local_pv_control"])
+            self.assertEqual(report["witnesses"][0]["bus"], 70)
+            self.assertAlmostEqual(report["witnesses"][0]["control_distance_linf_pu"], .05)
+            self.assertNotIn("pv_checks", report)
+            limited = post({**payload, "witness_limit": 0})[1]
+            self.assertEqual((limited["witnesses"], limited["witnesses_omitted"]), ([], 1))
+            code, report = post({**payload, "solution": {**solution, "bus_ids": [10, 10]}})
+            self.assertEqual((code, report["decision"]), (422, "indeterminate"))
+            self.assertEqual(post({**payload, "witness_limit": 101})[0], 400)
+            self.assertEqual(post({**payload, "tolerance": 0})[0], 400)
+            self.assertEqual(request(port, "GET", "/api/studies")[1]["studies"], [])
+
     def test_real_sweep_download_restart_and_static_web(self):
         with tempfile.TemporaryDirectory() as tmp:
             db = Path(tmp)/"studies.sqlite"

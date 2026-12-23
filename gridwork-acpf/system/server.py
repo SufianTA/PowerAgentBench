@@ -2,6 +2,7 @@
 import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
+import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
@@ -16,6 +17,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from regulation_audit.check import audit_state, finite
 from system.study import normalize_request, run_study
 
 MAX_BODY = 16 * 1024 * 1024
@@ -36,10 +38,7 @@ class QueueFull(Exception):
     pass
 
 
-def validate_job(payload):
-    if not isinstance(payload, dict) or set(payload) - {"name", "case", "request"}:
-        raise ValueError("expected an object with case, request and optional name")
-    case = payload.get("case")
+def validate_case(case):
     if not isinstance(case, dict) or "baseMVA" not in case:
         raise ValueError("case must contain baseMVA and MATPOWER bus, gen and branch matrices")
     for field, max_rows in MAX_ROWS.items():
@@ -48,12 +47,51 @@ def validate_job(payload):
             raise ValueError(f"{field} must be a matrix with at most {max_rows} rows")
     if not case["bus"]:
         raise ValueError("case must contain at least one bus")
+
+
+def validate_job(payload):
+    if not isinstance(payload, dict) or set(payload) - {"name", "case", "request"}:
+        raise ValueError("expected an object with case, request and optional name")
+    case = payload.get("case")
+    validate_case(case)
     request = normalize_request(payload.get("request"))
     name = payload.get("name", "Untitled study")
     if not isinstance(name, str) or not 1 <= len(name.strip()) <= 120:
         raise ValueError("name must contain 1 to 120 characters")
     # Strict JSON also rejects a floating overflow such as 1e999.
     return name.strip(), encode(case), encode(request)
+
+
+def regulation_audit(payload):
+    allowed = {"case", "solution", "profile", "tolerance", "witness_limit"}
+    if not isinstance(payload, dict) or set(payload) - allowed:
+        raise ValueError("expected case, solution, profile and optional tolerance and witness_limit")
+    case = payload.get("case")
+    validate_case(case)
+    solution = payload.get("solution")
+    if not isinstance(solution, dict) or "solution" in solution:
+        raise ValueError("solution must be a raw candidate state, unwrap any solver receipt first")
+    profile = payload.get("profile")
+    if profile not in ("basic", "qlim"):
+        raise ValueError("explicit basic or qlim profile required")
+    tolerance = finite(payload.get("tolerance", 1e-6))
+    if tolerance <= 0:
+        raise ValueError("tolerance must be positive")
+    limit = payload.get("witness_limit", 20)
+    if type(limit) is not int or not 0 <= limit <= 100:
+        raise ValueError("witness_limit must be an integer from 0 to 100")
+    report = audit_state(case, solution, profile, tolerance)
+    report.pop("pv_checks", None)
+    witnesses = report.get("witnesses", [])
+    for witness in witnesses[:limit]:
+        rows = witness["source_generator_rows_1based"]
+        witness["online_generator_count"] = len(rows)
+        witness["source_generator_rows_1based"] = rows[:20]
+    report["witnesses"] = witnesses[:limit]
+    report["witnesses_omitted"] = max(0, len(witnesses) - limit)
+    if "reason" in report:
+        report["reason"] = report["reason"][:500]
+    return report
 
 
 def acquire_store(path):
@@ -261,7 +299,8 @@ class Handler(BaseHTTPRequestHandler):
         if ((origin is not None and origin.lower() != "http://" + host)
                 or self.headers.get("Sec-Fetch-Site", "").lower() == "cross-site"):
             return self.reply(403, {"error": "cross-origin request refused"})
-        if urlsplit(self.path).path != "/api/studies":
+        path = urlsplit(self.path).path
+        if path not in ("/api/studies", "/api/regulation-audit"):
             return self.reply(404, {"error": "unknown API route"})
         if self.headers.get_content_type() != "application/json":
             return self.reply(415, {"error": "application/json required"})
@@ -278,6 +317,10 @@ class Handler(BaseHTTPRequestHandler):
             if len(data) != size:
                 raise ValueError("incomplete request")
             payload = json.loads(data.decode("utf-8"))
+            if path == "/api/regulation-audit":
+                report = regulation_audit(payload)
+                report["request_sha256"] = hashlib.sha256(data).hexdigest()
+                return self.reply(422 if report["decision"] == "indeterminate" else 200, report)
             row = self.server.store.submit(payload)
         except (ValueError, TypeError, OverflowError, RecursionError) as exc:
             return self.reply(400, {"error": str(exc)[:500]})

@@ -4,6 +4,7 @@ on:
     branches: [gridwork-acpf-solver-v1]
     paths:
       - 'gridwork-acpf/system/**'
+      - 'gridwork-acpf/regulation_audit/check.py'
       - 'gridwork-acpf/audit.py'
       - 'gridwork-acpf/solver.py'
       - '.github/workflows/gridwork-study-api.yml'
@@ -39,6 +40,14 @@ jobs:
           import time
           from urllib.request import Request, urlopen
           base = "http://127.0.0.1:8765"
+          from solver import solve
+          case = json.loads(Path("two_bus.json").read_text())
+          candidate = {"case":case, "solution":solve(case,enforce_q_limits=True), "profile":"qlim"}
+          with urlopen(Request(base+"/api/regulation-audit", data=json.dumps(candidate).encode(),
+                               headers={"Content-Type":"application/json"})) as r:
+              report = json.load(r)
+              assert r.status == 200 and report["decision"] == "accepted", report
+              print("Container independently audited candidate:", report["decision"], report["max_residuals"])
           job = {"case": json.loads(Path("two_bus.json").read_text()),
                  "request": {"loads": [0.9, 1.0, 1.1], "profiles": ["basic", "qlim"]},
                  "name": "Container smoke"}

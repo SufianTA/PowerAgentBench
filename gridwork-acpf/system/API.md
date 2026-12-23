@@ -29,6 +29,7 @@ The named Docker volume holds the database across container replacements. The se
 | Request | Response |
 | --- | --- |
 | GET /api/health | Worker availability and queue capacity |
+| POST /api/regulation-audit | Immediate decision on an externally supplied AC state and ranked PV-bus witnesses |
 | POST /api/studies | HTTP 202 with a study ID and Location |
 | GET /api/studies | The newest 100 study summaries |
 | GET /api/studies/{id} | Case, normalized request, state and numerical result |
@@ -57,3 +58,24 @@ print(base + "/api/studies/" + study["id"])
 The sequence is `queued`, `running`, then `succeeded` or `error`. A successful job completed the requested experiment. Inspect each numerical run's convergence, audit and operating constraints before interpreting it. Download returns HTTP 409 until a successful result is available. A job can take multiple attempts after a process interruption.
 
 Run `python -m unittest -v system.test_server` to exercise the actual HTTP entry point and a terminated worker against an on-disk SQLite database.
+
+## Verify one solver result
+
+`POST /api/regulation-audit` runs the [independent local-PV state checker](../regulation_audit/README.md) synchronously. Submit JSON containing the original MATPOWER `case`, an explicit `profile` (`qlim` or `basic`), and the raw `solution` with bus IDs, phasors, generation and source-oriented terminal powers. Optional `tolerance` defaults to 1e−6. Optional `witness_limit` defaults to 20, accepts 0–100, and controls how many failing buses are returned. Each bus includes up to 20 source generator row IDs and its full online generator count. Use the CLI for all rows.
+
+```python
+from pathlib import Path
+import json
+from urllib.request import Request, urlopen
+
+case = json.loads(Path("two_bus.json").read_bytes())
+candidate = json.loads(Path("candidate.json").read_bytes())
+payload = {"case": case, "profile": candidate["profile"], "solution": candidate["solution"]}
+request = Request("http://127.0.0.1:8765/api/regulation-audit",
+                  data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
+with urlopen(request) as response:
+    report = json.load(response)
+print(report["decision"], report["witnesses"])
+```
+
+Create the example candidate with `python run.py two_bus.json --profile qlim > candidate.json`. HTTP 200 means the assessment completed. Check `decision` for `accepted` or `inconsistent`. HTTP 422 means the candidate could not be assessed and includes an `indeterminate` decision and reason. Malformed request envelopes use HTTP 400. Body, case size, host and origin restrictions match the study endpoint. The server returns the exact request-body SHA-256 and does not enqueue or retain the candidate. Bus-voltage and reactive-power figures have independent units as described in the checker contract.
