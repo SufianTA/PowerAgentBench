@@ -6,6 +6,8 @@
 
 **Principal result.** Full source physics classified 24/24 internally concealed inputs correctly, compared with 19/24 after removing terminal reports, 10/24 from paired voltage magnitudes and 9/24 from convergence. It located the planted error on 7/8 numerical failures. A separate six-network study ran 24 native solves. All converged, 20 were admitted by the common source auditor, and four abstentions came from one source ambiguity. On the French 2,848-bus case, widening only the original reference generator’s reactive limits reduced the voltage difference from 8.35e-4 to 2.82e-9 pu. The native trace showed reference-bus switches from 1759 through 19 to 2578. Widening the original reference limit eliminated both switches. The registered hypothesis predicting a difference in convergence or admission between the engines failed.
 
+The [subsequent diagnostic extension](../diagnostic_extension/README.md) tests field localization on two new concealed panels, repeats the regulator intervention at nearby demand levels and implements the prospectively specified operator study as downloadable software. The original first-pass measurements below remain available for comparison.
+
 ## What was delivered
 
 | Assignment | Execution and evidence |
