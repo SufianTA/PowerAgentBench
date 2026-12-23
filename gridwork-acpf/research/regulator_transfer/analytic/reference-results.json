@@ -1,0 +1,85 @@
+{
+  "run_url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51270534146",
+  "commit": "b39721102c6942394a606c501f0038b9ef8ab66e",
+  "cases": [
+    {
+      "h": 10,
+      "d": 10,
+      "a": 0.1,
+      "c": 4,
+      "b": 0.25,
+      "a_regulates": false,
+      "gridwork_limited_buses": [
+        2,
+        3
+      ],
+      "guarded_screen_buses": [],
+      "tangent_delta_vm_a": -0.002222222222222223,
+      "frozen_delta_vm_a": -0.002332704143660158,
+      "pypower_frozen_vm_error": 0,
+      "pypower_admissible_vm_error": 0,
+      "gridwork_vm_error": 1.5498713423767185e-13,
+      "gridwork_tangent_vm_error": 4.336808689942018e-19
+    },
+    {
+      "h": 10,
+      "d": 10,
+      "a": 0.1,
+      "c": 20,
+      "b": 0.25,
+      "a_regulates": true,
+      "gridwork_limited_buses": [
+        3
+      ],
+      "guarded_screen_buses": [
+        2
+      ],
+      "tangent_delta_vm_a": 0.004,
+      "frozen_delta_vm_a": 0.003916024719760713,
+      "pypower_frozen_vm_error": 2.220446049250313e-16,
+      "pypower_admissible_vm_error": 0,
+      "gridwork_vm_error": 0,
+      "gridwork_tangent_vm_error": 8.673617379884035e-19
+    },
+    {
+      "h": 10,
+      "d": 10,
+      "a": 0.1,
+      "c": 4,
+      "b": 0.354375,
+      "a_regulates": false,
+      "gridwork_limited_buses": [
+        2,
+        3
+      ],
+      "guarded_screen_buses": [],
+      "tangent_delta_vm_a": 0.00009722222222222139,
+      "frozen_delta_vm_a": -0.00009314850091401983,
+      "pypower_frozen_vm_error": 1.6697754290362354e-13,
+      "pypower_admissible_vm_error": 1.6697754290362354e-13,
+      "gridwork_vm_error": 2.958744360626042e-12,
+      "gridwork_tangent_vm_error": 3.469446951953614e-18
+    },
+    {
+      "h": 10,
+      "d": 10,
+      "a": 0.1,
+      "c": 4,
+      "b": 0.357,
+      "a_regulates": false,
+      "gridwork_limited_buses": [
+        2,
+        3
+      ],
+      "guarded_screen_buses": [
+        2
+      ],
+      "tangent_delta_vm_a": 0.00015555555555555445,
+      "frozen_delta_vm_a": -0.00003725250532260471,
+      "pypower_frozen_vm_error": 1.7674750552032492e-13,
+      "pypower_admissible_vm_error": 1.7674750552032492e-13,
+      "gridwork_vm_error": 3.142153204294118e-12,
+      "gridwork_tangent_vm_error": 3.469446951953614e-18
+    }
+  ]
+}

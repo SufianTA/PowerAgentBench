@@ -54,6 +54,6 @@ python -m pip install numpy==2.2.6 scipy==1.15.3 PYPOWER==5.1.19
 python reference.py
 ```
 
-The [workflow](../../../../.github/workflows/gridwork-analytic-release.yml) reproduces the numerical check and exports the full 405-row evidence, the matched input pair and the third-party voltage comparison. The [small receipt](receipt.json) contains the scored counts and largest discrepancies.
+The [workflow](../../../../.github/workflows/gridwork-analytic-release.yml) reproduces the numerical check and exports the full 405-row evidence, the matched input pair and the third-party voltage comparison. The [small receipt](receipt.json) contains the scored counts and largest discrepancies. The [cross-engine receipt](reference-results.json) includes the actual production predictions and [verified run](https://github.com/SufianTA/PowerAgentBench/actions/runs/51270534146). The [two example networks](fixtures) can also be used directly.
 
 The underlying PV/PQ switching problem and its Q-V complementarity conditions are established. Zeng and colleagues document incorrect converged solutions and load margins under logical switching, and Pirnia and colleagues formulate voltage recovery as a complementarity problem. This worked family is a verification instrument for case-level screening and comparison. [Zeng et al. (2023)](https://doi.org/10.1016/j.ijepes.2022.108905) � [Pirnia et al. (2013)](https://doi.org/10.1049/iet-gtd.2012.0592)
