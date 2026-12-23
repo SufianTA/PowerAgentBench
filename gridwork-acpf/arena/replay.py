@@ -39,6 +39,19 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def normalize_bus_types(case):
+    """Restate PV and PQ exactly as in the PowerArena methodology."""
+    online = {int(g[0]) for g in case["gen"] if g[7] > 0}
+    changes = []
+    for b in case["bus"]:
+        n, original = int(b[0]), int(b[1])
+        kind = (2 if n in online else 1) if original in (1, 2) else original
+        if kind != original:
+            changes.append({"bus": n, "from": original, "to": kind})
+            b[1] = kind
+    return changes
+
+
 def read_case(name):
     stem, expected = CASES[name]
     url = f"https://raw.githubusercontent.com/MATPOWER/matpower/8.0/data/{stem}.m"
@@ -50,14 +63,7 @@ def read_case(name):
     for key in ("bus", "gen", "branch"):
         chunk = re.search(rf"mpc\.{key}\s*=\s*\[(.*?)\]", source, re.S)[1]
         case[key] = [[float(x) for x in row.split()] for row in chunk.split(";") if row.strip()]
-    online = {int(g[0]) for g in case["gen"] if g[7] > 0}
-    changes = []
-    for b in case["bus"]:
-        n, original = int(b[0]), int(b[1])
-        kind = (2 if n in online else 1) if original in (1, 2) else original
-        if kind != original:
-            changes.append({"bus": n, "from": original, "to": kind})
-            b[1] = kind
+    changes = normalize_bus_types(case)
     if len(changes) != (93 if name == "ACTIVSg2000" else 0):
         raise ValueError("Normalized bus count disagrees with the publisher")
     return case, {"url": url, "sha256": expected, "bus_types_restated": len(changes),
@@ -103,9 +109,13 @@ def fetch_bundle(root, name, profile):
     return summary, rows, schemas, hashes
 
 
-def project(case, result, audit, layouts):
-    """Join by stable identifiers; refuse ambiguous parallel circuits or generator allocations."""
-    idx = {int(n): i for i,n in enumerate(result["bus_ids"])}
+def project(name, case, result, audit):
+    """Construct output from source identities and the candidate's solved state alone."""
+    from identity import branch_ids, generator_ids
+
+    idx = {int(n): i for i, n in enumerate(result["bus_ids"])}
+    branch_labels = branch_ids(name, case["branch"])
+    gen_labels = generator_ids(case)
     rows = {"bus": {}, "gen": {}, "branch": {}}
     mapping = {"bus": {}, "gen": {}, "branch": {}}
     for bus in case["bus"]:
@@ -115,47 +125,34 @@ def project(case, result, audit, layouts):
         i = idx[n]
         rows["bus"][str(n)] = dict(bus=str(n), vm_pu=result["vm_pu"][i], va_deg=result["va_deg"][i])
         mapping["bus"][str(n)] = n
-    generators = defaultdict(list)
-    for ident in layouts["gen"]:
-        match = re.fullmatch(r"bus-(\d+)(?:-\d+)?", ident)
-        if not match:
-            raise ValueError(f"Unrecognized published generator ID {ident}")
-        generators[int(match.group(1))].append(ident)
-    for gen in audit["generation_by_bus"]:
-        n = int(gen["bus"])
-        if len(generators[n]) != 1:
-            continue
-        label = generators[n][0]
-        rows["gen"][label] = dict(gen=label, p_mw=gen["pg_mw"], q_mvar=gen["qg_mvar"])
-        mapping["gen"][label] = n
-    circuits = defaultdict(list)
     for i, line in enumerate(case["branch"]):
-        if line[10] > 0:
-            circuits[(int(line[0]), int(line[1]))].append(i)
-    for (f, t), indices in circuits.items():
-        possibilities = (f"{f}-{t}", f"{t}-{f}")
-        if len(indices) != 1 or (t,f) in circuits:
-            # If the physical parallel rows are equal, their electrical results are
-            # exchangeable. Unequal circuits require a canonical source-ID bridge.
-            if (t, f) in circuits or any(case["branch"][i] != case["branch"][indices[0]] for i in indices):
-                continue
-            for ordinal, i in enumerate(indices, 1):
-                k = possibilities[0] + (f"-{ordinal}" if ordinal > 1 else "")
-                if k in layouts["branch"]:
-                    vals = [*result["branch_from_mva"][i], *result["branch_to_mva"][i]]
-                    rows["branch"][k] = {"branch": k, **dict(zip(COLUMNS["branch"], vals))}
-                    mapping["branch"][k] = {"matpower_row_1_based": i+1, "exchangeable": True}
+        if line[10] <= 0:
             continue
-        present = [k for k in possibilities if k in layouts["branch"]]
-        if len(present) != 1:
-            continue
-        key, i = present[0], indices[0]
-        sf, st = result["branch_from_mva"][i], result["branch_to_mva"][i]
-        reverse = key == possibilities[1]
-        values = [*st, *sf] if reverse else [*sf, *st]
-        rows["branch"][key] = {"branch": key, **dict(zip(COLUMNS["branch"], values))}
-        mapping["branch"][key] = {"matpower_row_1_based": i+1, "reverse": reverse}
+        key = branch_labels[i]
+        powers = [*result["branch_from_mva"][i], *result["branch_to_mva"][i]]
+        rows["branch"][key] = {"branch": key, **dict(zip(COLUMNS["branch"], powers))}
+        mapping["branch"][key] = {"matpower_row_1_based": i + 1,
+                                  "from": int(line[0]), "to": int(line[1])}
+    from generator_allocation import allocate_generators
+    allocation = allocate_generators(case, result)
+    for i, g in enumerate(case["gen"]):
+        if g[7] > 0:
+            label = gen_labels[i]
+            rows["gen"][label] = dict(gen=label, p_mw=allocation["pg_mw"][i], q_mvar=allocation["qg_mvar"][i])
+            mapping["gen"][label] = {"bus": int(g[0]), "matpower_row_1_based": i + 1}
     return rows, mapping
+
+
+
+def by_bus(rows, gen_map):
+    """Aggregate only after confirming complete, unique generator identity coverage."""
+    if set(rows) != set(gen_map):
+        raise ValueError(f"Generator membership mismatch: {len(rows)} table vs {len(gen_map)} source")
+    groups = defaultdict(list)
+    for ident, values in rows.items():
+        groups[str(gen_map[ident]["bus"])].append(values)
+    return {bus: {"gen": bus, **{col: math.fsum(g[col] for g in values) for col in COLUMNS["gen"]}}
+            for bus, values in groups.items()}
 
 
 def compare(expected, actual, base):
@@ -196,7 +193,9 @@ def export(directory, case, result, audit, rows, mapping, schemas, run_id, sourc
                "reported_mismatch_pu": result["residual_inf_pu"], "reported_mismatch_norm": "inf",
                "losses_mw": losses, "slack_p_mw": slack["pg_mw"], "slack_q_mvar": slack["qg_mvar"]}
     (directory/"summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False))
-    (directory/"mapping.json").write_text(json.dumps({"source": source, "id_mapping": mapping}, indent=2))
+    (directory/"mapping.json").write_text(json.dumps({"source": source, "id_mapping": mapping,
+        "unit_reporting_policy": "MATPOWER PF allocation convention", "modeled_dispatch": True,
+        "generation_by_bus": audit["generation_by_bus"]}, indent=2))
     for key in COLUMNS:
         table = pa.Table.from_pylist(list(rows[key].values()), schema=schemas[key])
         pq.write_table(table, directory / (key+".parquet"))
@@ -230,8 +229,17 @@ def main():
                 summary, ref, schemas, hashes = fetch_bundle(root, name, profile)
                 record.update(reference_run=summary["run_id"], reference_sha256=hashes)
                 if audit.get("passed"):
-                    rows, ids = project(case, result, audit, ref)
-                    coverage, errors = compare(ref, rows, case["baseMVA"])
+                    rows, ids = project(name, case, result, audit)
+                    unit_coverage, unit_errors = compare(ref, rows, case["baseMVA"])
+                    reference_gen = by_bus(ref["gen"], ids["gen"])
+                    # Compare reconstructed bus totals, independently of any unit allocation.
+                    solved_gen = {str(g["bus"]): {"p_mw": g["pg_mw"], "q_mvar": g["qg_mvar"]}
+                                  for g in audit["generation_by_bus"]}
+                    coverage, errors = compare({**ref, "gen": reference_gen}, {**rows, "gen": solved_gen},
+                                               case["baseMVA"])
+                    record["generator_unit_comparison"] = {c: unit_errors[c] for c in COLUMNS["gen"]}
+                    record["generator_unit_counts"] = unit_coverage["gen"]
+                    record["generator_score"] = "summed by bus"
                     complete = all(c["missing_count"] == c["extra_count"] == 0 for c in coverage.values())
                     record.update(coverage=coverage, max_errors=errors, complete_id_join=complete)
                     record["matched"] = complete and all(v["max"] is not None and v["max"] <= 1e-4
@@ -241,8 +249,8 @@ def main():
                         export(Path("arena-bundles")/run_id, case,result,audit,rows,ids,schemas,run_id,source)
                 print(json.dumps({k:v for k,v in record.items() if k != "source"}, allow_nan=False), flush=True)
     Path("arena-replay.json").write_text(json.dumps(records, indent=2, allow_nan=False))
-    if any(not x["matched"] for x in records if x["case"] == "case9"):
-        raise SystemExit("The case9 reference did not match on every requested quantity")
+    if any(not x["matched"] for x in records):
+        raise SystemExit("At least one requested profile differs from its published output")
 
 
 if __name__ == "__main__":
