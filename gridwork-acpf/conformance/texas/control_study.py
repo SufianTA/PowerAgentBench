@@ -23,6 +23,7 @@ from solver import solve
 CASE = "ACTIVSg2000"
 ENGINES = ("matpower", "helmpy", "pandapower", "sienna", "surge")
 TOL = 1e-4
+CONTROL_TOL = 1e-6
 
 
 def peak(x):
@@ -104,22 +105,22 @@ class Network:
                      "scheduled_p_nonref_pu":peak((st["gen"].real-self.gen_sum(self.g[:,1]))[~self.ref])/self.base,
                      "scheduled_q_pq_pu":peak((st["gen"].imag-self.gen_sum(self.g[:,2]))[self.b[:,1]==1])/self.base}
         return st, {"url":url, "file_sha256":hashes, "residuals":residuals,
-                    "controls":self.controls(st), "published_summary":summary}
+                    "controls":self.controls(st), "conservative_controls":self.controls(st,TOL), "published_summary":summary}
 
-    def controls(self, st):
+    def controls(self, st, tol=CONTROL_TOL):
         q = st["gen"].imag
         dv = st["vm"] - self.target
         failures, states = [], {}
         for i in np.flatnonzero(self.pv):
-            gap = self.base*TOL
+            gap = self.base*tol
             lo,hi = self.lo[i],self.hi[i]
             low,high = abs(q[i]-lo) <= gap, abs(q[i]-hi) <= gap
             reason = None
             if q[i] < lo-gap or q[i] > hi+gap:
                 reason = "outside_Q_range"
-            elif dv[i] > TOL and not low:
+            elif dv[i] > tol and not low:
                 reason = "above_voltage_target_without_Qmin"
-            elif dv[i] < -TOL and not high:
+            elif dv[i] < -tol and not high:
                 reason = "below_voltage_target_without_Qmax"
             state = "fixed" if low and high else ("Qmax" if high else "Qmin" if low else "interior")
             states[str(self.ids[i])] = state
@@ -140,6 +141,10 @@ def compare(a, b, base):
     vm = np.abs(a["vm"]-b["vm"])
     terminal = [np.maximum(np.abs((a[k]-b[k]).real), np.abs((a[k]-b[k]).imag))/base for k in ("sf","st")]
     return {"buses_outside_tol":int(np.count_nonzero((vm>TOL)|(angle>TOL))),
+            "magnitude_outside_tol":int(np.count_nonzero(vm>TOL)),
+            "angle_outside_tol":int(np.count_nonzero(angle>TOL)),
+            "from_terminals_outside_tol":int(np.count_nonzero(terminal[0]>TOL)),
+            "to_terminals_outside_tol":int(np.count_nonzero(terminal[1]>TOL)),
             "terminals_outside_tol":sum(int(np.count_nonzero(t>TOL)) for t in terminal),
             "max_vm_pu":peak(vm),"max_angle_rad":peak(angle),"max_terminal_pq_pu":max(map(peak, terminal))}
 
@@ -150,33 +155,52 @@ def solved(network, result):
     return network.reconstruct(np.array(result["vm_pu"]),np.array(result["va_deg"]))
 
 
-def irreversible(network):
-    """Forward experiment: start from unconstrained AC; fix every violated PV once."""
-    case = deepcopy(network.case)
-    rounds = []
-    for _ in range(len(case["bus"])):
-        result = solve(case, enforce_q_limits=False,tolerance=1e-9,max_iterations=50)
-        state = solved(network,result)
-        q = state["gen"].imag
-        changes = []
+def controlled_switch(network, allow_release, initial=None):
+    """Hold the solver, Q bounds, slack, tolerances and switching order fixed.
+
+    If initial is set, restore the locked bus set and voltage seed from the
+    forward experiment; this permits a direct causal reversal.
+    """
+    seed = None if initial is None else initial[0]
+    active = {} if initial is None else initial[1].copy()
+    history = []
+    visited = set()
+    for _ in range(len(network.ids)):
+        mask = tuple(sorted(active.items()))
+        if mask in visited:
+            raise RuntimeError("Control mask cycled")
+        visited.add(mask)
+        case = deepcopy(network.case)
         for i, bus in enumerate(case["bus"]):
-            bus[7], bus[8] = result["vm_pu"][i],result["va_deg"][i]
-            if int(bus[1]) != 2:
-                continue
-            if not (q[i] < network.lo[i]-1e-7 or q[i] > network.hi[i]+1e-7):
-                continue
-            limit = network.lo[i] if q[i] < network.lo[i] else network.hi[i]
-            units = np.flatnonzero((network.gen_bus == i) & network.online)
-            # Only the net specified Q enters the now-PQ bus equation.
-            for j in units:
-                case["gen"][j][2] = 0.
-            case["gen"][units[0]][2] = float(limit)
-            bus[1] = 1
-            changes.append(int(bus[0]))
-        if not changes:
-            return state,rounds
-        rounds.append(changes)
-    raise RuntimeError("irreversible clamp did not finish")
+            if seed is not None:
+                bus[7], bus[8] = float(seed["vm"][i]), float(seed["va"][i])
+            if i in active:
+                # Only the SUM of these online Q injections enters this PQ equation.
+                units = np.flatnonzero((network.gen_bus == i) & network.online)
+                for j in units:
+                    case["gen"][j][2] = 0.
+                case["gen"][units[0]][2] = network.hi[i] if active[i] == "hi" else network.lo[i]
+                bus[1] = 1
+        state = solved(network,solve(case,enforce_q_limits=False,tolerance=1e-9,max_iterations=50))
+        q = state["gen"].imag
+        changed = active.copy()
+        clamped, released = [], []
+        tol = 1e-9
+        for i in np.flatnonzero(network.pv):
+            if i not in active:
+                if q[i] < network.lo[i]-network.base*tol or q[i] > network.hi[i]+network.base*tol:
+                    changed[i] = "lo" if q[i] < network.lo[i] else "hi"
+                    clamped.append(int(network.ids[i]))
+            elif allow_release and network.hi[i]-network.lo[i] > network.base*tol:
+                dv = state["vm"][i] - network.target[i]
+                if (active[i] == "hi" and dv > tol) or (active[i] == "lo" and dv < -tol):
+                    del changed[i]
+                    released.append(int(network.ids[i]))
+        if not clamped and not released:
+            return state, active, history
+        history.append({"clamped":clamped, "released":released})
+        active, seed = changed, state
+    raise RuntimeError("Control experiment did not finish")
 
 
 def warm_release(network, state):
@@ -201,7 +225,9 @@ def main():
     qlimited = {k:observed[k+".pf-qlim-v1"] for k in ENGINES}
     diff = lambda first, second: compare(first,second,network.base)
     reversible = solved(network,solve(case,enforce_q_limits=True,tolerance=1e-9,max_iterations=50))
-    frozen, rounds = irreversible(network)
+    frozen, frozen_mask, frozen_rounds = controlled_switch(network,False)
+    released, _, released_rounds = controlled_switch(network,True)
+    repaired, _, repair_rounds = controlled_switch(network,True,(frozen,frozen_mask))
     pairs = {a+" vs "+b: diff(qlimited[a],qlimited[b]) for a,b in itertools.combinations(ENGINES,2)}
     hypotheses = {}
     for name,state in qlimited.items():
@@ -213,16 +239,24 @@ def main():
                             "published_vs_irreversible":diff(state,frozen),
                             "warm_start_reversible_vs_matpower":diff(recovered,qlimited["matpower"])}
     report = {"case":CASE,"base_mva":network.base,"source":source,
-              "methodology":"https://powerarena.dev/methodology/","comparison_threshold":TOL,
+              "methodology":"https://powerarena.dev/about/","comparison_threshold":TOL,
+              "control_threshold":CONTROL_TOL,
               "mixed_vset_groups":{str(k):sorted(v) for k,v in network.target_spread.items() if len(v)>1},
-              "datasets":data,"published_pairs":pairs,"clamp_rounds":rounds,
+              "datasets":data,"published_pairs":pairs,
+              "switch_experiment":{"frozen_rounds":frozen_rounds,"release_rounds":released_rounds,
+                                   "repair_from_frozen_rounds":repair_rounds,
+                                   "released_vs_matpower":diff(released,qlimited["matpower"]),
+                                   "repaired_vs_matpower":diff(repaired,qlimited["matpower"]),
+                                   "frozen_vs_helmpy":diff(frozen,qlimited["helmpy"])},
               "counterfactual_controls":{"reversible":network.controls(reversible),"irreversible":network.controls(frozen)},
               "hypotheses":hypotheses}
     args.out.write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
     for key,value in data.items():
         print("DATA",key,json.dumps({"residuals":value["residuals"],"counts":value["controls"]["pv_state_counts"],
               "failures":value["controls"]["pv_control_failures"],"slack":value["controls"]["slack"]}))
-    print("CLAMP_ROUNDS",json.dumps(rounds))
+    print("SWITCH",json.dumps(report["switch_experiment"]))
+    print("FILE_DIGESTS",json.dumps({key:value["file_sha256"] for key,value in data.items()}))
+    print("CONSERVATIVE",json.dumps({key:value["conservative_controls"]["pv_control_failures"] for key,value in data.items() if key.endswith("pf-qlim-v1")}))
     print("PAIRS",json.dumps(pairs))
     print("HYPOTHESES",json.dumps(hypotheses))
     print("MIXED_SETPOINTS",json.dumps(report["mixed_vset_groups"]))
