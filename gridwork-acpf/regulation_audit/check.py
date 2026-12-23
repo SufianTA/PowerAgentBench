@@ -50,7 +50,7 @@ def component_references(buses, branches):
             raise ValueError("Each energized component requires exactly one fixed slack")
 
 
-def inputs(case, result, tol):
+def inputs(case, result, tol, check_terminal_reports=True):
     base = finite(case["baseMVA"])
     if base <= 0 or finite(tol) <= 0:
         raise ValueError("Positive system base and tolerance required")
@@ -102,11 +102,12 @@ def inputs(case, result, tol):
             finite(va)
         elif (vm is None) != (va is None):
             raise ValueError(f"Incomplete isolated-bus voltage on bus {n}")
-    for key in ("branch_from_mva", "branch_to_mva"):
+    terminal_fields = ("branch_from_mva", "branch_to_mva") if check_terminal_reports else ()
+    for key in terminal_fields:
         ordered[key] = result[key]
         if len(ordered[key]) != len(case["branch"]):
             raise ValueError(f"Incomplete {key}")
-    for key in ("branch_from_mva", "branch_to_mva", "generation_by_bus_mva"):
+    for key in (*terminal_fields, "generation_by_bus_mva"):
         for pair in ordered[key]:
             if len(pair) != 2:
                 raise ValueError(f"Expected P and Q in {key}")
@@ -153,17 +154,19 @@ def regulator(n, group, vm, q, reported, base, tol, profile):
             "control_distance_linf_pu": distance, "passes": distance <= tol}
 
 
-def audit_state(case, result, profile="qlim", tolerance=1e-6):
+def audit_state(case, result, profile="qlim", tolerance=1e-6, *,
+                check_terminal_reports=True, observe=None):
     report = {"schema": "local-pv-audit/v1", "decision": "indeterminate", "profile": profile}
     try:
         if profile not in ("basic", "qlim"):
             raise ValueError("Expected basic or qlim control profile")
         if result.get("converged") is not True:
             raise ValueError("Converged state required")
-        base, buses, groups, ordered = inputs(case, result, tolerance)
+        base, buses, groups, ordered = inputs(case, result, tolerance, check_terminal_reports)
         # Core audit reconstructs complex terminal currents in source orientation.
         # Its aggregate control verdict is replaced here by independent per-PV witnesses.
-        audit = evaluate(case, ordered, enforce_q_limits=False, tolerance=tolerance)
+        audit = evaluate(case, ordered, enforce_q_limits=False, tolerance=tolerance,
+                         check_terminal_reports=check_terminal_reports, observe=observe)
         errors = audit["max_errors"]
         q = {r["bus"]: r["qg_mvar"] for r in audit["generation_by_bus"]}
         pv, unowned = [], 0.0
@@ -172,17 +175,25 @@ def audit_state(case, result, profile="qlim", tolerance=1e-6):
             pg, qg = ordered["generation_by_bus_mva"][i]
             if not groups[n]:
                 unowned = max(unowned, abs(pg)/base, abs(qg)/base)
+                if observe is not None:
+                    observe(f"bus:{n}", "unowned_Pg", "MW", 0.0, pg, base)
+                    observe(f"bus:{n}", "unowned_Qg", "MVAr", 0.0, qg, base)
             if b[1] == 2:
                 pv.append(regulator(n, groups[n], ordered["vm_pu"][i], q[n], qg,
                                     base, tolerance, profile))
             if b[1] == 3:
                 slack_vm_error = max(slack_vm_error, abs(ordered["vm_pu"][i] - groups[n][0][1][5]))
+                if observe is not None:
+                    observe(f"bus:{n}", "slack_voltage", "pu", groups[n][0][1][5],
+                            ordered["vm_pu"][i], 1.0)
         witnesses = [r for r in pv if not r["passes"]]
         axes = {"scheduled_injections_pu": max(errors["p_balance_pu"], errors["q_balance_pu"]),
                 "reported_generation_pu": max(errors["generation_pu"], unowned),
                 "reported_terminal_powers_pu": errors["terminal_power_pu"],
                 "slack_voltage_pu": slack_vm_error, "slack_angle_rad": errors["slack_angle_rad"]}
         failing = [name for name, error in axes.items() if error > tolerance]
+        if not check_terminal_reports:
+            del axes["reported_terminal_powers_pu"]
         if witnesses:
             failing.append("local_pv_control")
         pv.sort(key=lambda r: (-r["control_distance_linf_pu"], r["bus"]))
