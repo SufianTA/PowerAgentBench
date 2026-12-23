@@ -54,10 +54,11 @@ for reversed=[0,1]
                 rec.units=units;
                 rec.all_generator_columns={'source_row','representation_row','bus','pg_mw','qg_mvar','qmax_mvar','qmin_mvar','vg_pu','status'};
                 rec.all_generators=[source_rows (1:size(r.gen,1))' r.gen(:,[1 2 3 4 5 6 8])];
+                r=struct('bus',r.bus,'branch',r.branch,'gen',r.gen);
                 save('-mat7-binary',fullfile(folder,sprintf('%d-%d-native-result.mat',reversed,enforce)),'r','source_rows');
             end
         catch err
-            rec.reason=err.message;
+            rec=struct('status','unavailable','stage','solve_or_archive','reason',err.message);
         end
         fid=fopen(fullfile(folder,sprintf('%d-%d-native.json',reversed,enforce)),'w');
         fprintf(fid,'%s\n',jsonencode(rec)); fclose(fid);

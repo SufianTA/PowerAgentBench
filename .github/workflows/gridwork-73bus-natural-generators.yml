@@ -63,6 +63,15 @@ jobs:
           export PGLIB_DIR="$PWD/pglib" MATPOWER_DIR="$PWD/mp" STUDY_DIR="$PWD/cases-out"
           mkdir "$STUDY_DIR"
           octave-cli --quiet "$HERE/natural_native.m"
+          python - <<'PY'
+          import pathlib,json
+          from scipy.io import loadmat
+          for receipt in pathlib.Path("cases-out").glob("*-native.json"):
+              r=json.loads(receipt.read_bytes())
+              if r["status"]=="assessed":
+                  saved=loadmat(receipt.with_name(receipt.name.replace("-native.json","-native-result.mat")),simplify_cells=True)["r"]
+                  assert set(saved)=={"bus","branch","gen"} and len(saved["gen"])==len(r["all_generators"])
+          PY
           python "$HERE/natural.py" "$STUDY_DIR" numeric
           python - <<'PY'
           import base64,lzma,pathlib
