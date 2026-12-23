@@ -1,0 +1,2344 @@
+{
+  "predictions": {
+    "P1_French_nominal_reproduction": {
+      "nominal": true
+    },
+    "P2_French_exact_mechanism_outside_nominal": {
+      "98": true,
+      "102": true
+    },
+    "P3_all_basic_pairs_converge_and_agree": {
+      "case2848rte_98": true,
+      "case2848rte_100": true,
+      "case2848rte_102": true,
+      "case89pegase_98": true,
+      "case89pegase_100": true,
+      "case89pegase_102": true
+    },
+    "P4_PEGASE_null_transfer": {
+      "98": true,
+      "100": true,
+      "102": true
+    }
+  },
+  "voltage_threshold_pu": 0.0001,
+  "terminal_component_threshold_pu": 0.001,
+  "strata": [
+    {
+      "metadata": {
+        "case": "case2848rte",
+        "load_percent": 98,
+        "base_mva": 100,
+        "buses": 2848,
+        "generators": 548,
+        "branches": 3776,
+        "source_file_sha256": "42cb38c0a62e5e8b8bdedbb0a23b1f8cf5dcce17b748f7978f310d8a8a467142",
+        "prior_name_mentions_at_engine_pin": [],
+        "matpower": "1a828c7af590714499284e36ee9c81273388c594",
+        "powergrid": "571a76e99246320b1a9867d1fe520ca9ec88a4eb",
+        "harness_commit": "010635688b48d4e23fe8536578d07929c643e26b",
+        "python": "3.12.16",
+        "octave": "GNU Octave, version 8.4.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      },
+      "cells": [
+        {
+          "case": "case2848rte",
+          "profile": "basic",
+          "engine": "matpower",
+          "source_case_sha256": "926b98f9947d185c5521e939bad39c3d2a89e3f817b89e35c2686a481d6c57c9",
+          "seconds": 0.3862,
+          "exit_code": 0,
+          "iterations": 3,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "2324b78095f13f5ce452d34cd7d5691f22441f8e254bd54e567be6bc09d11fbc",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "basic",
+          "load_percent": 98,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": -1058.027335049439,
+            "qg_mvar": 39.983798560656474,
+            "pg_minus_schedule_mw": -1058.027335049439,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": 3
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 12,
+            "qg_mvar": -0.8266503614381603,
+            "pg_minus_schedule_mw": 0,
+            "vm_pu": 1.049,
+            "final_native_bus_type": 2
+          },
+          "state_sha256": "da5466374d465df63e93a2aa7dfcb8475d107addb5cf03106987ceb506540819",
+          "native_reference_trace": {
+            "initial": [
+              1759
+            ],
+            "switches": [],
+            "final": [
+              1759
+            ]
+          },
+          "native_transcript_sha256": "b428b64fbc067a98378a6615aa06fd05301cdeb593c201b52812e36ee7b44ae1"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "basic",
+          "engine": "powergrid",
+          "source_case_sha256": "926b98f9947d185c5521e939bad39c3d2a89e3f817b89e35c2686a481d6c57c9",
+          "seconds": 0.3055,
+          "exit_code": 0,
+          "iterations": 3,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "230cdf1609b1e05a8d6d40eee5da8e2091b49b510067390a3c60f75f9e34223d",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "basic",
+          "load_percent": 98,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": -1058.0273350499037,
+            "qg_mvar": 39.98379855955425,
+            "pg_minus_schedule_mw": -1058.0273350499037,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": null
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 11.999999999998783,
+            "qg_mvar": -0.826650361449261,
+            "pg_minus_schedule_mw": -1.2168044349891716e-12,
+            "vm_pu": 1.0489999999999997,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "96228c2a59c0fdb47fd909d28ea04058998c853cc18674ac4424fc7dfe7dc75e"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "qlim",
+          "engine": "matpower",
+          "source_case_sha256": "926b98f9947d185c5521e939bad39c3d2a89e3f817b89e35c2686a481d6c57c9",
+          "seconds": 7.9307,
+          "exit_code": 0,
+          "iterations": 187,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "81307ae733fe3a6df641c9cd1dfbb58b61fd7f1b3bd9ef97a740481fb5510c51",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "original_qlim",
+          "load_percent": 98,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": -1059.4791371830854,
+            "qg_mvar": -1,
+            "pg_minus_schedule_mw": -1059.4791371830854,
+            "vm_pu": 1.0578567948352857,
+            "final_native_bus_type": 1
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 11.977708590356578,
+            "qg_mvar": 0.9000000000000001,
+            "pg_minus_schedule_mw": -0.022291409643422355,
+            "vm_pu": 1.0569286975600827,
+            "final_native_bus_type": 1
+          },
+          "state_sha256": "b8293911396ea5b1b42153eead393493e55ba20d50d53593987ffe99dbc30a44",
+          "native_reference_trace": {
+            "initial": [
+              1759
+            ],
+            "switches": [
+              19,
+              2578
+            ],
+            "final": [
+              2578
+            ]
+          },
+          "native_transcript_sha256": "4ef7733467733e3bee1ef08115b6b2b95ce4010beb58f4ec120304db4b622833"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "qlim",
+          "engine": "powergrid",
+          "source_case_sha256": "926b98f9947d185c5521e939bad39c3d2a89e3f817b89e35c2686a481d6c57c9",
+          "seconds": 0.4046,
+          "exit_code": 0,
+          "iterations": 12,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "08a0e852e58aeb61d860f5069c9c4917f3c7fe008c8c9a37cde5c01d63748e8e",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "original_qlim",
+          "load_percent": 98,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": -1059.5562073770454,
+            "qg_mvar": -3.4182860326092386,
+            "pg_minus_schedule_mw": -1059.5562073770454,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": null
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 11.999999999997717,
+            "qg_mvar": 0.8999999999951281,
+            "pg_minus_schedule_mw": -2.282618538629322e-12,
+            "vm_pu": 1.0569418162267885,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "dab2b746958d6b4fa2deec431133819733ed2b8dd28dc86aaa1e0443080d591d"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "qlim",
+          "engine": "matpower",
+          "source_case_sha256": "7cacbb35e101de688a892345e361986705f33eb716910a446e1d26d6eaf3344a",
+          "seconds": 7.8538,
+          "exit_code": 0,
+          "iterations": 185,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "ba36d52f29e085a19c175640dc42ff0a9c9d65881e32a78fca8c486e2c77a912",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "widened_qlim",
+          "load_percent": 98,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [
+            548
+          ],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": -1059.5562073771941,
+            "qg_mvar": -3.418286032094167,
+            "pg_minus_schedule_mw": -1059.5562073771941,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": 3
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 12,
+            "qg_mvar": 0.9000000000000001,
+            "pg_minus_schedule_mw": 0,
+            "vm_pu": 1.056941816226767,
+            "final_native_bus_type": 1
+          },
+          "state_sha256": "6cb5b4572b4592efdf593d92c59f252577ef0f6bc6574c81978dca99a5e4fed3",
+          "native_reference_trace": {
+            "initial": [
+              1759
+            ],
+            "switches": [],
+            "final": [
+              1759
+            ]
+          },
+          "native_transcript_sha256": "c8d81aedc3c4e1a6ad69e828c4a107040bede6d2f571293b5cb29eb34fd4bda7"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "qlim",
+          "engine": "powergrid",
+          "source_case_sha256": "7cacbb35e101de688a892345e361986705f33eb716910a446e1d26d6eaf3344a",
+          "seconds": 0.4005,
+          "exit_code": 0,
+          "iterations": 12,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "56a1b7d377313526e712c14d955f2facbb00b5a68c737e363996c6c2f26b0df2",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "widened_qlim",
+          "load_percent": 98,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [
+            548
+          ],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": -1059.5562073770454,
+            "qg_mvar": -3.4182860326092386,
+            "pg_minus_schedule_mw": -1059.5562073770454,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": null
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 11.999999999997717,
+            "qg_mvar": 0.8999999999951281,
+            "pg_minus_schedule_mw": -2.282618538629322e-12,
+            "vm_pu": 1.0569418162267885,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "34630cf432611e23b74f0d30ad8f42e90fb591857d7ab5614f5df45c4f9df7da"
+        }
+      ],
+      "pairs": [
+        {
+          "case": "case2848rte",
+          "load_percent": 98,
+          "treatment": "basic",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "indeterminate",
+            "indeterminate"
+          ],
+          "max_vm_pu": 1.9451107391432743e-13,
+          "bus": 1308,
+          "max_terminal_component_pu": 6.6347638494335114e-12,
+          "branch_row": 3746,
+          "branch_end": "from",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 7.256316639634846e-14,
+          "material": false
+        },
+        {
+          "case": "case2848rte",
+          "load_percent": 98,
+          "treatment": "original_qlim",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "indeterminate",
+            "indeterminate"
+          ],
+          "max_vm_pu": 0.00005679483528586715,
+          "bus": 1759,
+          "max_terminal_component_pu": 0.0024955044680847038,
+          "branch_row": 5,
+          "branch_end": "to",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 0.00004289754465914423,
+          "material": true
+        },
+        {
+          "case": "case2848rte",
+          "load_percent": 98,
+          "treatment": "widened_qlim",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "indeterminate",
+            "indeterminate"
+          ],
+          "max_vm_pu": 6.439293542825908e-13,
+          "bus": 424,
+          "max_terminal_component_pu": 9.348468665848487e-12,
+          "branch_row": 2418,
+          "branch_end": "to",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 9.544358374328509e-14,
+          "material": false
+        }
+      ],
+      "matpower_before_vs_after": {
+        "max_vm_pu": 0.00005679483528586715,
+        "bus": 1759,
+        "max_terminal_component_pu": 0.002495504467083691,
+        "branch_row": 5,
+        "branch_end": "to",
+        "component": "Q",
+        "max_relative_branch_angle_rad": 0.00004289754465957052,
+        "material": true
+      }
+    },
+    {
+      "metadata": {
+        "case": "case2848rte",
+        "load_percent": 100,
+        "base_mva": 100,
+        "buses": 2848,
+        "generators": 548,
+        "branches": 3776,
+        "source_file_sha256": "42cb38c0a62e5e8b8bdedbb0a23b1f8cf5dcce17b748f7978f310d8a8a467142",
+        "prior_name_mentions_at_engine_pin": [],
+        "matpower": "1a828c7af590714499284e36ee9c81273388c594",
+        "powergrid": "571a76e99246320b1a9867d1fe520ca9ec88a4eb",
+        "harness_commit": "d36e994ff4c64794a03c0a0ba48c5a18c6c057c9",
+        "python": "3.12.16",
+        "octave": "GNU Octave, version 8.4.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      },
+      "cells": [
+        {
+          "case": "case2848rte",
+          "profile": "basic",
+          "engine": "matpower",
+          "source_case_sha256": "287b1ea7eada6c766e866156d32f948b78b272462408f105c6da6a541365631a",
+          "seconds": 0.5053,
+          "exit_code": 0,
+          "iterations": 2,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "cc084cc9b9fa4cc5b1ab3e50b483d5eb7cce68ed39d5c3e10093990ca6734156",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "basic",
+          "load_percent": 100,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": 6.8128456222359635,
+            "qg_mvar": 2.258057591860718,
+            "pg_minus_schedule_mw": 6.8128456222359635,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": 3
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 12,
+            "qg_mvar": -0.7886006082388902,
+            "pg_minus_schedule_mw": 0,
+            "vm_pu": 1.049,
+            "final_native_bus_type": 2
+          },
+          "state_sha256": "e106abd4260e67e36ee965f2419cb83dba094656adf336efe32f010850e33443",
+          "native_reference_trace": {
+            "initial": [
+              1759
+            ],
+            "switches": [],
+            "final": [
+              1759
+            ]
+          },
+          "native_transcript_sha256": "d3f5f97d9a989c329c3d75dd9f9978bbf0ace930c6845bfa9e6bc3d89cd22fa2"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "basic",
+          "engine": "powergrid",
+          "source_case_sha256": "287b1ea7eada6c766e866156d32f948b78b272462408f105c6da6a541365631a",
+          "seconds": 0.4147,
+          "exit_code": 0,
+          "iterations": 3,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "4db35557e230e90c1c5ddd6ef80b785a682881b7c4e8bdac54574762cef7f157",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "basic",
+          "load_percent": 100,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": 6.812846052607294,
+            "qg_mvar": 2.2580576680979645,
+            "pg_minus_schedule_mw": 6.812846052607294,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": null
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 12.000000000001537,
+            "qg_mvar": -0.7886002328705604,
+            "pg_minus_schedule_mw": 1.5365486660812167e-12,
+            "vm_pu": 1.0490000000000002,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "f1e2d8697481735b28feb4942daad6f28864ef812ca5b344c48647bc8495ac49"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "qlim",
+          "engine": "matpower",
+          "source_case_sha256": "287b1ea7eada6c766e866156d32f948b78b272462408f105c6da6a541365631a",
+          "seconds": 9.4873,
+          "exit_code": 0,
+          "iterations": 184,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "271e8a36879f91877fb6ff6cae183f79808c044cc90e964af57d7ca1404ab8b3",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "original_qlim",
+          "load_percent": 100,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": 6.698404117300472,
+            "qg_mvar": -1,
+            "pg_minus_schedule_mw": 6.698404117300472,
+            "vm_pu": 1.0584362395081408,
+            "final_native_bus_type": 1
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 10.728367963480272,
+            "qg_mvar": 0.9000000000000001,
+            "pg_minus_schedule_mw": -1.271632036519728,
+            "vm_pu": 1.0561453667698102,
+            "final_native_bus_type": 1
+          },
+          "state_sha256": "f64e57161df3d06355bcb4a343c1603b8b8771cc7c84d1c744c082d6a1954af7",
+          "native_reference_trace": {
+            "initial": [
+              1759
+            ],
+            "switches": [
+              19,
+              2578
+            ],
+            "final": [
+              2578
+            ]
+          },
+          "native_transcript_sha256": "a00487f24673f3990706d3e97f21c4ab1bcda62b087144504978b41307a24ec9"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "qlim",
+          "engine": "powergrid",
+          "source_case_sha256": "287b1ea7eada6c766e866156d32f948b78b272462408f105c6da6a541365631a",
+          "seconds": 0.4988,
+          "exit_code": 0,
+          "iterations": 12,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "4c1995579b144ce89a6930a6a5aaa01ac5485ef976299ca6469eda12600b40ee",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "original_qlim",
+          "load_percent": 100,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": 5.415640956000035,
+            "qg_mvar": -28.462959210120594,
+            "pg_minus_schedule_mw": 5.415640956000035,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": null
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 12.000000000002098,
+            "qg_mvar": 0.9000000000075125,
+            "pg_minus_schedule_mw": 2.097877427331696e-12,
+            "vm_pu": 1.056980012369192,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "8fd371d1c10b9570d742a00cba104b74cac1b4ba8adc3752e0cab89dd893bac2"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "qlim",
+          "engine": "matpower",
+          "source_case_sha256": "f827ad324607a61013b83ccb1e6779f441f58d0f01bcabee0f7635bfcac66b68",
+          "seconds": 9.0808,
+          "exit_code": 0,
+          "iterations": 178,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "1e8b43ab715d758c3981ad0772e82466b1b73d1975748e5eab897de9b54ec322",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "widened_qlim",
+          "load_percent": 100,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [
+            548
+          ],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": 5.415640831579638,
+            "qg_mvar": -28.46295922019432,
+            "pg_minus_schedule_mw": 5.415640831579638,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": 3
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 12,
+            "qg_mvar": 0.9000000000000001,
+            "pg_minus_schedule_mw": 0,
+            "vm_pu": 1.0569800123704745,
+            "final_native_bus_type": 1
+          },
+          "state_sha256": "f075126d2efdb4c5284fa343163a2b125461e251734f4f67da3a85093983fc78",
+          "native_reference_trace": {
+            "initial": [
+              1759
+            ],
+            "switches": [],
+            "final": [
+              1759
+            ]
+          },
+          "native_transcript_sha256": "f68a7254927e48955876f7a3503c94ec213bd811e1f41badc2a034b43af65425"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "qlim",
+          "engine": "powergrid",
+          "source_case_sha256": "f827ad324607a61013b83ccb1e6779f441f58d0f01bcabee0f7635bfcac66b68",
+          "seconds": 0.5192,
+          "exit_code": 0,
+          "iterations": 12,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "c5738edfe991ba92f27a6e5476ab351294963bae4defe31201fa3d002ac13c80",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "widened_qlim",
+          "load_percent": 100,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [
+            548
+          ],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": 5.415640956000035,
+            "qg_mvar": -28.462959210120594,
+            "pg_minus_schedule_mw": 5.415640956000035,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": null
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 12.000000000002098,
+            "qg_mvar": 0.9000000000075125,
+            "pg_minus_schedule_mw": 2.097877427331696e-12,
+            "vm_pu": 1.056980012369192,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "190079fef3a7609b4968b587f07f8fcac63fc6fcc3806573b34dd69a8cc80150"
+        }
+      ],
+      "pairs": [
+        {
+          "case": "case2848rte",
+          "load_percent": 100,
+          "treatment": "basic",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "indeterminate",
+            "indeterminate"
+          ],
+          "max_vm_pu": 1.944495675587632e-10,
+          "bus": 1533,
+          "max_terminal_component_pu": 5.576076684832287e-9,
+          "branch_row": 2721,
+          "branch_end": "to",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 5.508504810959012e-10,
+          "material": false
+        },
+        {
+          "case": "case2848rte",
+          "load_percent": 100,
+          "treatment": "original_qlim",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "indeterminate",
+            "indeterminate"
+          ],
+          "max_vm_pu": 0.0008346455993817337,
+          "bus": 19,
+          "max_terminal_component_pu": 0.027877939642773127,
+          "branch_row": 5,
+          "branch_end": "to",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 0.0015673637048025202,
+          "material": true
+        },
+        {
+          "case": "case2848rte",
+          "load_percent": 100,
+          "treatment": "widened_qlim",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "indeterminate",
+            "indeterminate"
+          ],
+          "max_vm_pu": 2.819737332515615e-9,
+          "bus": 499,
+          "max_terminal_component_pu": 6.38818690390508e-9,
+          "branch_row": 1156,
+          "branch_end": "to",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 6.18130100278364e-10,
+          "material": false
+        }
+      ],
+      "matpower_before_vs_after": {
+        "max_vm_pu": 0.0008346456006642633,
+        "bus": 19,
+        "max_terminal_component_pu": 0.02787793963582132,
+        "branch_row": 5,
+        "branch_end": "to",
+        "component": "Q",
+        "max_relative_branch_angle_rad": 0.0015673637048222693,
+        "material": true
+      }
+    },
+    {
+      "metadata": {
+        "case": "case2848rte",
+        "load_percent": 102,
+        "base_mva": 100,
+        "buses": 2848,
+        "generators": 548,
+        "branches": 3776,
+        "source_file_sha256": "42cb38c0a62e5e8b8bdedbb0a23b1f8cf5dcce17b748f7978f310d8a8a467142",
+        "prior_name_mentions_at_engine_pin": [],
+        "matpower": "1a828c7af590714499284e36ee9c81273388c594",
+        "powergrid": "571a76e99246320b1a9867d1fe520ca9ec88a4eb",
+        "harness_commit": "010635688b48d4e23fe8536578d07929c643e26b",
+        "python": "3.12.16",
+        "octave": "GNU Octave, version 8.4.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      },
+      "cells": [
+        {
+          "case": "case2848rte",
+          "profile": "basic",
+          "engine": "matpower",
+          "source_case_sha256": "47d0b54f86d1dc540a294c0a3428af09a32e39725e8b5d8388de8ee6f518b3bd",
+          "seconds": 0.4397,
+          "exit_code": 0,
+          "iterations": 3,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "e9882e5cc249b7dc1a9dffcc3df0c5a1a1dcf38a936ba97ece99c29900d68452",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "basic",
+          "load_percent": 102,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": 1088.5084729712314,
+            "qg_mvar": 14.51734133421579,
+            "pg_minus_schedule_mw": 1088.5084729712314,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": 3
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 12,
+            "qg_mvar": -0.7227114796525054,
+            "pg_minus_schedule_mw": 0,
+            "vm_pu": 1.049,
+            "final_native_bus_type": 2
+          },
+          "state_sha256": "2cd9121f9cdf8a24c6e3f353b7788a450b5dc7fe4e741835a811bcfbcf78216a",
+          "native_reference_trace": {
+            "initial": [
+              1759
+            ],
+            "switches": [],
+            "final": [
+              1759
+            ]
+          },
+          "native_transcript_sha256": "b428b64fbc067a98378a6615aa06fd05301cdeb593c201b52812e36ee7b44ae1"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "basic",
+          "engine": "powergrid",
+          "source_case_sha256": "47d0b54f86d1dc540a294c0a3428af09a32e39725e8b5d8388de8ee6f518b3bd",
+          "seconds": 0.3451,
+          "exit_code": 0,
+          "iterations": 3,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "66c2ba42ed49593d278f0e7bc98e15fe18e209428e88bb26b81da250efb6f6fe",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "basic",
+          "load_percent": 102,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": 1088.508472970252,
+            "qg_mvar": 14.517341332572439,
+            "pg_minus_schedule_mw": 1088.508472970252,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": null
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 12.000000000003158,
+            "qg_mvar": -0.7227114796353871,
+            "pg_minus_schedule_mw": 3.1583624604536453e-12,
+            "vm_pu": 1.0490000000000002,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "2c85f4321ae9acadd3b2b5d0531fffb031e447345f88115a1254794adaf48832"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "qlim",
+          "engine": "matpower",
+          "source_case_sha256": "47d0b54f86d1dc540a294c0a3428af09a32e39725e8b5d8388de8ee6f518b3bd",
+          "seconds": 8.032,
+          "exit_code": 0,
+          "iterations": 173,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "a2e186d58c9e712f4eaf9f7e78b109f3169ab043ea58d3dc0353e18595b3c4e3",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "original_qlim",
+          "load_percent": 102,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": 1087.4304346296715,
+            "qg_mvar": -1,
+            "pg_minus_schedule_mw": 1087.4304346296715,
+            "vm_pu": 1.057863441775189,
+            "final_native_bus_type": 1
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 11.899426461286566,
+            "qg_mvar": 0.9000000000000001,
+            "pg_minus_schedule_mw": -0.10057353871343366,
+            "vm_pu": 1.0568027084664986,
+            "final_native_bus_type": 1
+          },
+          "state_sha256": "8fec65cc37c3417a6c94963c1e80555ab41c0051c3a53ea15238512ec2d774d9",
+          "native_reference_trace": {
+            "initial": [
+              1759
+            ],
+            "switches": [
+              19,
+              2578
+            ],
+            "final": [
+              2578
+            ]
+          },
+          "native_transcript_sha256": "53c9136e280452364840b70a8b92ef50aa7fe6eeb2293d184f402ce19e2b7b62"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "qlim",
+          "engine": "powergrid",
+          "source_case_sha256": "47d0b54f86d1dc540a294c0a3428af09a32e39725e8b5d8388de8ee6f518b3bd",
+          "seconds": 0.464,
+          "exit_code": 0,
+          "iterations": 12,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "243e4635534a830cc04700b516f463263ffaafeaaa1384985280e03d0edddfb3",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "original_qlim",
+          "load_percent": 102,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": 1087.2893181517447,
+            "qg_mvar": -3.8041503816876414,
+            "pg_minus_schedule_mw": 1087.2893181517447,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": null
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 11.999999999994268,
+            "qg_mvar": 0.89999999998932,
+            "pg_minus_schedule_mw": -5.732303520744608e-12,
+            "vm_pu": 1.0568681390520842,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "6e52839552dcea35b913825d4d6e04206c2abc56bb0592feb43d0036eee24702"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "qlim",
+          "engine": "matpower",
+          "source_case_sha256": "fb113277d1a065d8238d89016a707af982f4de928b0be8fdb904c3b3a8fa5b7c",
+          "seconds": 7.9173,
+          "exit_code": 0,
+          "iterations": 171,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "0f4e9e8ab1e146fa9b4394697df9b25c6cf7686f10a611661316d03abfd071d2",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "widened_qlim",
+          "load_percent": 102,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [
+            548
+          ],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": 1087.2893179893967,
+            "qg_mvar": -3.8041504014705545,
+            "pg_minus_schedule_mw": 1087.2893179893967,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": 3
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 12,
+            "qg_mvar": 0.9000000000000001,
+            "pg_minus_schedule_mw": 0,
+            "vm_pu": 1.056868139053779,
+            "final_native_bus_type": 1
+          },
+          "state_sha256": "2d0142921caf2bf27353c08c5104346835b8d19cfe298df800c70c2c86bbb77d",
+          "native_reference_trace": {
+            "initial": [
+              1759
+            ],
+            "switches": [],
+            "final": [
+              1759
+            ]
+          },
+          "native_transcript_sha256": "9d18a6ca593e1d828ddc5374bf8f9af5669b834d047eea46abda423a974cf504"
+        },
+        {
+          "case": "case2848rte",
+          "profile": "qlim",
+          "engine": "powergrid",
+          "source_case_sha256": "fb113277d1a065d8238d89016a707af982f4de928b0be8fdb904c3b3a8fa5b7c",
+          "seconds": 0.4525,
+          "exit_code": 0,
+          "iterations": 12,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 422,
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "http_reason": "Regulated bus 172 has no online generator",
+          "http_request_sha256": "1bd07c80b92ee5a483d16acf1bfc5fab14f84217c1db3141ccce8dcf3ae57a35",
+          "pv_checked": null,
+          "pv_violations": null,
+          "max_residuals": null,
+          "treatment": "widened_qlim",
+          "load_percent": 102,
+          "source_reference": 1759,
+          "changed_q_rows_1based": [
+            548
+          ],
+          "reference_output": {
+            "source_bus": 1759,
+            "source_pg_mw": 0,
+            "pg_mw": 1087.2893181517447,
+            "qg_mvar": -3.8041503816876414,
+            "pg_minus_schedule_mw": 1087.2893181517447,
+            "vm_pu": 1.0577999999999999,
+            "final_native_bus_type": null
+          },
+          "bus19": {
+            "source_bus": 19,
+            "source_pg_mw": 12,
+            "pg_mw": 11.999999999994268,
+            "qg_mvar": 0.89999999998932,
+            "pg_minus_schedule_mw": -5.732303520744608e-12,
+            "vm_pu": 1.0568681390520842,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "381248d14c6ab56e82c4d52d1154050453d08adc3e71d2f2dc206e3988cc1935"
+        }
+      ],
+      "pairs": [
+        {
+          "case": "case2848rte",
+          "load_percent": 102,
+          "treatment": "basic",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "indeterminate",
+            "indeterminate"
+          ],
+          "max_vm_pu": 3.503863865716994e-13,
+          "bus": 424,
+          "max_terminal_component_pu": 7.90734588917985e-12,
+          "branch_row": 2749,
+          "branch_end": "from",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 6.12624724628005e-14,
+          "material": false
+        },
+        {
+          "case": "case2848rte",
+          "load_percent": 102,
+          "treatment": "original_qlim",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "indeterminate",
+            "indeterminate"
+          ],
+          "max_vm_pu": 0.00006543058558561299,
+          "bus": 19,
+          "max_terminal_component_pu": 0.002761448621914511,
+          "branch_row": 5,
+          "branch_end": "to",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 0.00012390883809262765,
+          "material": true
+        },
+        {
+          "case": "case2848rte",
+          "load_percent": 102,
+          "treatment": "widened_qlim",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "indeterminate",
+            "indeterminate"
+          ],
+          "max_vm_pu": 3.6319269813844812e-9,
+          "bus": 499,
+          "max_terminal_component_pu": 8.22691708535217e-9,
+          "branch_row": 1156,
+          "branch_end": "to",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 7.833264344937666e-10,
+          "material": false
+        }
+      ],
+      "matpower_before_vs_after": {
+        "max_vm_pu": 0.00006543058728047946,
+        "bus": 19,
+        "max_terminal_component_pu": 0.0027614486115037805,
+        "branch_row": 5,
+        "branch_end": "to",
+        "component": "Q",
+        "max_relative_branch_angle_rad": 0.00012390883811795733,
+        "material": true
+      }
+    },
+    {
+      "metadata": {
+        "case": "case89pegase",
+        "load_percent": 98,
+        "base_mva": 100,
+        "buses": 89,
+        "generators": 12,
+        "branches": 210,
+        "source_file_sha256": "7eb25c591f04a08dcd99ab433451054eaafd8bb3d7999d9279a8ddb23d8ffe58",
+        "prior_name_mentions_at_engine_pin": [
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:.github/workflows/gridwork-regulator-secondary.yml",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/regulation_audit/service-holdout.json",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/PROTOCOL.md",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/REPRODUCE.md",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/experiment.py",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/independent.py",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/results/complementarity.json",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/results/holdout-score.json",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/results/holdout.csv",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/results/holdout.json"
+        ],
+        "matpower": "1a828c7af590714499284e36ee9c81273388c594",
+        "powergrid": "571a76e99246320b1a9867d1fe520ca9ec88a4eb",
+        "harness_commit": "010635688b48d4e23fe8536578d07929c643e26b",
+        "python": "3.12.16",
+        "octave": "GNU Octave, version 8.4.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      },
+      "cells": [
+        {
+          "case": "case89pegase",
+          "profile": "basic",
+          "engine": "matpower",
+          "source_case_sha256": "211959bcc3a412b6b48deab73bc801b4cfaddc238d91ba1362ec191e743d13eb",
+          "seconds": 0.4998,
+          "exit_code": 0,
+          "iterations": 5,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "3723d748c34ba7806f1ca60e9686d5da75b548e8d8dbb0dfedd1d3daa88cd440",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 4.842920588998822e-9,
+            "reported_generation_pu": 5.255230917100562e-11,
+            "reported_terminal_powers_pu": 1.6121504131660912e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "basic",
+          "load_percent": 98,
+          "source_reference": 913,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1131.9321523497977,
+            "qg_mvar": 685.0794135946965,
+            "pg_minus_schedule_mw": -117.46784765020243,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": 3
+          },
+          "state_sha256": "e0dd5487a99553a8eb40602624eef55cb1b261930f421a38fd93e0ec5e5aa308",
+          "native_reference_trace": {
+            "initial": [
+              913
+            ],
+            "switches": [],
+            "final": [
+              913
+            ]
+          },
+          "native_transcript_sha256": "4ace35cfce030ccf0d5ccff703a35fb333eb5a4833dda706967ec5882ca5b476"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "basic",
+          "engine": "powergrid",
+          "source_case_sha256": "211959bcc3a412b6b48deab73bc801b4cfaddc238d91ba1362ec191e743d13eb",
+          "seconds": 0.334,
+          "exit_code": 0,
+          "iterations": 6,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "4b680b22a002bfcfefe41cb6f517d0328e2c46f8886c7998eecbabef4ad4e869",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 3.1796432153896604e-12,
+            "reported_generation_pu": 2.467643867021252e-12,
+            "reported_terminal_powers_pu": 2.851407998605282e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "basic",
+          "load_percent": 98,
+          "source_reference": 913,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1131.9321523894837,
+            "qg_mvar": 685.0794135929852,
+            "pg_minus_schedule_mw": -117.4678476105164,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "ebf4239237aa3dd9bd8145e2c1d2a8dca36f58c0eeaa20d254ab37619abe51ce"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "qlim",
+          "engine": "matpower",
+          "source_case_sha256": "211959bcc3a412b6b48deab73bc801b4cfaddc238d91ba1362ec191e743d13eb",
+          "seconds": 0.5134,
+          "exit_code": 0,
+          "iterations": 5,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "346ad7c95d300463923ae3a6bb163ac7701a1bc340a28d4b6b8b2b81d2707b8a",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 4.842920588998822e-9,
+            "reported_generation_pu": 5.255230917100562e-11,
+            "reported_terminal_powers_pu": 1.6121504131660912e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "original_qlim",
+          "load_percent": 98,
+          "source_reference": 913,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1131.9321523497977,
+            "qg_mvar": 685.0794135946965,
+            "pg_minus_schedule_mw": -117.46784765020243,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": 3
+          },
+          "state_sha256": "e0dd5487a99553a8eb40602624eef55cb1b261930f421a38fd93e0ec5e5aa308",
+          "native_reference_trace": {
+            "initial": [
+              913
+            ],
+            "switches": [],
+            "final": [
+              913
+            ]
+          },
+          "native_transcript_sha256": "4ace35cfce030ccf0d5ccff703a35fb333eb5a4833dda706967ec5882ca5b476"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "qlim",
+          "engine": "powergrid",
+          "source_case_sha256": "211959bcc3a412b6b48deab73bc801b4cfaddc238d91ba1362ec191e743d13eb",
+          "seconds": 0.3482,
+          "exit_code": 0,
+          "iterations": 6,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "9600984f3e8dd687ad1217a97f12a82b2e706582e91404f58c801b6e1e1c1ea3",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 3.1796432153896604e-12,
+            "reported_generation_pu": 2.467643867021252e-12,
+            "reported_terminal_powers_pu": 2.851407998605282e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "original_qlim",
+          "load_percent": 98,
+          "source_reference": 913,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1131.9321523894837,
+            "qg_mvar": 685.0794135929852,
+            "pg_minus_schedule_mw": -117.4678476105164,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "ebf4239237aa3dd9bd8145e2c1d2a8dca36f58c0eeaa20d254ab37619abe51ce"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "qlim",
+          "engine": "matpower",
+          "source_case_sha256": "da0e82ac3e05584e7874cc6afb22e475e26efb42dbea0255131797bf4fb3553e",
+          "seconds": 0.5046,
+          "exit_code": 0,
+          "iterations": 5,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "e328f87b36c5e3fc61365531f7bd6237c58f3cd22d13371713582ec492fa3aed",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 4.842920588998822e-9,
+            "reported_generation_pu": 5.255230917100562e-11,
+            "reported_terminal_powers_pu": 1.6121504131660912e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "widened_qlim",
+          "load_percent": 98,
+          "source_reference": 913,
+          "changed_q_rows_1based": [
+            1
+          ],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1131.9321523497977,
+            "qg_mvar": 685.0794135946965,
+            "pg_minus_schedule_mw": -117.46784765020243,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": 3
+          },
+          "state_sha256": "e0dd5487a99553a8eb40602624eef55cb1b261930f421a38fd93e0ec5e5aa308",
+          "native_reference_trace": {
+            "initial": [
+              913
+            ],
+            "switches": [],
+            "final": [
+              913
+            ]
+          },
+          "native_transcript_sha256": "4ace35cfce030ccf0d5ccff703a35fb333eb5a4833dda706967ec5882ca5b476"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "qlim",
+          "engine": "powergrid",
+          "source_case_sha256": "da0e82ac3e05584e7874cc6afb22e475e26efb42dbea0255131797bf4fb3553e",
+          "seconds": 0.3631,
+          "exit_code": 0,
+          "iterations": 6,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "9291a6339caae30d7e3e65392dffad64e0057b18eb0facc24dd372d5ded500e2",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 3.1796432153896604e-12,
+            "reported_generation_pu": 2.467643867021252e-12,
+            "reported_terminal_powers_pu": 2.851407998605282e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "widened_qlim",
+          "load_percent": 98,
+          "source_reference": 913,
+          "changed_q_rows_1based": [
+            1
+          ],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1131.9321523894837,
+            "qg_mvar": 685.0794135929852,
+            "pg_minus_schedule_mw": -117.4678476105164,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "ebf4239237aa3dd9bd8145e2c1d2a8dca36f58c0eeaa20d254ab37619abe51ce"
+        }
+      ],
+      "pairs": [
+        {
+          "case": "case89pegase",
+          "load_percent": 98,
+          "treatment": "basic",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "accepted",
+            "accepted"
+          ],
+          "max_vm_pu": 1.2830247975159637e-10,
+          "bus": 8581,
+          "max_terminal_component_pu": 6.496917706044769e-9,
+          "branch_row": 95,
+          "branch_end": "from",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 2.1853123811989816e-11,
+          "material": false
+        },
+        {
+          "case": "case89pegase",
+          "load_percent": 98,
+          "treatment": "original_qlim",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "accepted",
+            "accepted"
+          ],
+          "max_vm_pu": 1.2830247975159637e-10,
+          "bus": 8581,
+          "max_terminal_component_pu": 6.496917706044769e-9,
+          "branch_row": 95,
+          "branch_end": "from",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 2.1853123811989816e-11,
+          "material": false
+        },
+        {
+          "case": "case89pegase",
+          "load_percent": 98,
+          "treatment": "widened_qlim",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "accepted",
+            "accepted"
+          ],
+          "max_vm_pu": 1.2830247975159637e-10,
+          "bus": 8581,
+          "max_terminal_component_pu": 6.496917706044769e-9,
+          "branch_row": 95,
+          "branch_end": "from",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 2.1853123811989816e-11,
+          "material": false
+        }
+      ],
+      "matpower_before_vs_after": {
+        "max_vm_pu": 0,
+        "bus": 89,
+        "max_terminal_component_pu": 0,
+        "branch_row": 1,
+        "branch_end": "from",
+        "component": "P",
+        "max_relative_branch_angle_rad": 0,
+        "material": false
+      }
+    },
+    {
+      "metadata": {
+        "case": "case89pegase",
+        "load_percent": 100,
+        "base_mva": 100,
+        "buses": 89,
+        "generators": 12,
+        "branches": 210,
+        "source_file_sha256": "7eb25c591f04a08dcd99ab433451054eaafd8bb3d7999d9279a8ddb23d8ffe58",
+        "prior_name_mentions_at_engine_pin": [
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:.github/workflows/gridwork-regulator-secondary.yml",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/regulation_audit/service-holdout.json",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/PROTOCOL.md",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/REPRODUCE.md",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/experiment.py",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/independent.py",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/results/complementarity.json",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/results/holdout-score.json",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/results/holdout.csv",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/results/holdout.json"
+        ],
+        "matpower": "1a828c7af590714499284e36ee9c81273388c594",
+        "powergrid": "571a76e99246320b1a9867d1fe520ca9ec88a4eb",
+        "harness_commit": "010635688b48d4e23fe8536578d07929c643e26b",
+        "python": "3.12.16",
+        "octave": "GNU Octave, version 8.4.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      },
+      "cells": [
+        {
+          "case": "case89pegase",
+          "profile": "basic",
+          "engine": "matpower",
+          "source_case_sha256": "8f6a2a7246a73ac04e098a57812a319cbcd3a83ab8c850aef02e1f7909eb8d95",
+          "seconds": 0.3462,
+          "exit_code": 0,
+          "iterations": 5,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "e01bee5236002252245dbae8994ae61a9f33317dda4bd562e58ceb3b41999d38",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 5.840149981395371e-9,
+            "reported_generation_pu": 6.446043698815629e-11,
+            "reported_terminal_powers_pu": 1.5223378113660146e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "basic",
+          "load_percent": 100,
+          "source_reference": 913,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1249.1023103595762,
+            "qg_mvar": 696.323675453137,
+            "pg_minus_schedule_mw": -0.2976896404238687,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": 3
+          },
+          "state_sha256": "f2f5657cc1f91d9314ce46c1e90a746c3c060d8674f90fa1a305d5d392f78115",
+          "native_reference_trace": {
+            "initial": [
+              913
+            ],
+            "switches": [],
+            "final": [
+              913
+            ]
+          },
+          "native_transcript_sha256": "4ace35cfce030ccf0d5ccff703a35fb333eb5a4833dda706967ec5882ca5b476"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "basic",
+          "engine": "powergrid",
+          "source_case_sha256": "8f6a2a7246a73ac04e098a57812a319cbcd3a83ab8c850aef02e1f7909eb8d95",
+          "seconds": 0.2201,
+          "exit_code": 0,
+          "iterations": 6,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "8a3aa1bc42711681fcb525c795e413ad947474eedc3f137cdc12873dee034b67",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 3.0265212558333587e-12,
+            "reported_generation_pu": 3.60046215064358e-12,
+            "reported_terminal_powers_pu": 2.4223822947533337e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "basic",
+          "load_percent": 100,
+          "source_reference": 913,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1249.1023104084902,
+            "qg_mvar": 696.3236754512295,
+            "pg_minus_schedule_mw": -0.2976895915098794,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "680ba1822c1a1ade255b659cbe66694007987368536477c558a880602d7e5de4"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "qlim",
+          "engine": "matpower",
+          "source_case_sha256": "8f6a2a7246a73ac04e098a57812a319cbcd3a83ab8c850aef02e1f7909eb8d95",
+          "seconds": 0.3427,
+          "exit_code": 0,
+          "iterations": 5,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "907f02b6a0b84099653a2eea03d096137d8fb32b6895c2307317836b39f30730",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 5.840149981395371e-9,
+            "reported_generation_pu": 6.446043698815629e-11,
+            "reported_terminal_powers_pu": 1.5223378113660146e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "original_qlim",
+          "load_percent": 100,
+          "source_reference": 913,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1249.1023103595762,
+            "qg_mvar": 696.323675453137,
+            "pg_minus_schedule_mw": -0.2976896404238687,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": 3
+          },
+          "state_sha256": "f2f5657cc1f91d9314ce46c1e90a746c3c060d8674f90fa1a305d5d392f78115",
+          "native_reference_trace": {
+            "initial": [
+              913
+            ],
+            "switches": [],
+            "final": [
+              913
+            ]
+          },
+          "native_transcript_sha256": "4ace35cfce030ccf0d5ccff703a35fb333eb5a4833dda706967ec5882ca5b476"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "qlim",
+          "engine": "powergrid",
+          "source_case_sha256": "8f6a2a7246a73ac04e098a57812a319cbcd3a83ab8c850aef02e1f7909eb8d95",
+          "seconds": 0.2116,
+          "exit_code": 0,
+          "iterations": 6,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "239d91ee0ba9ed3b525172d37a39b9976659fb7d92ac75dcd7013bc9beef72f4",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 3.0265212558333587e-12,
+            "reported_generation_pu": 3.60046215064358e-12,
+            "reported_terminal_powers_pu": 2.4223822947533337e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "original_qlim",
+          "load_percent": 100,
+          "source_reference": 913,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1249.1023104084902,
+            "qg_mvar": 696.3236754512295,
+            "pg_minus_schedule_mw": -0.2976895915098794,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "680ba1822c1a1ade255b659cbe66694007987368536477c558a880602d7e5de4"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "qlim",
+          "engine": "matpower",
+          "source_case_sha256": "79b4555819d29d5cfdeded1e922a90fb77353afff14cd74e116e1dc9fcd45ec5",
+          "seconds": 0.3371,
+          "exit_code": 0,
+          "iterations": 5,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "c104c6214a7b3718eab94e647425eac2343666c6e0b73044834af2f0d7dd870a",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 5.840149981395371e-9,
+            "reported_generation_pu": 6.446043698815629e-11,
+            "reported_terminal_powers_pu": 1.5223378113660146e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "widened_qlim",
+          "load_percent": 100,
+          "source_reference": 913,
+          "changed_q_rows_1based": [
+            1
+          ],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1249.1023103595762,
+            "qg_mvar": 696.323675453137,
+            "pg_minus_schedule_mw": -0.2976896404238687,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": 3
+          },
+          "state_sha256": "f2f5657cc1f91d9314ce46c1e90a746c3c060d8674f90fa1a305d5d392f78115",
+          "native_reference_trace": {
+            "initial": [
+              913
+            ],
+            "switches": [],
+            "final": [
+              913
+            ]
+          },
+          "native_transcript_sha256": "4ace35cfce030ccf0d5ccff703a35fb333eb5a4833dda706967ec5882ca5b476"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "qlim",
+          "engine": "powergrid",
+          "source_case_sha256": "79b4555819d29d5cfdeded1e922a90fb77353afff14cd74e116e1dc9fcd45ec5",
+          "seconds": 0.2123,
+          "exit_code": 0,
+          "iterations": 6,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "efcb824bb2a8447323f89268642f023589351ff05799efb01a1f7c71e39339ae",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 3.0265212558333587e-12,
+            "reported_generation_pu": 3.60046215064358e-12,
+            "reported_terminal_powers_pu": 2.4223822947533337e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "widened_qlim",
+          "load_percent": 100,
+          "source_reference": 913,
+          "changed_q_rows_1based": [
+            1
+          ],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1249.1023104084902,
+            "qg_mvar": 696.3236754512295,
+            "pg_minus_schedule_mw": -0.2976895915098794,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "680ba1822c1a1ade255b659cbe66694007987368536477c558a880602d7e5de4"
+        }
+      ],
+      "pairs": [
+        {
+          "case": "case89pegase",
+          "load_percent": 100,
+          "treatment": "basic",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "accepted",
+            "accepted"
+          ],
+          "max_vm_pu": 1.5585088775083022e-10,
+          "bus": 8581,
+          "max_terminal_component_pu": 7.897999125816569e-9,
+          "branch_row": 95,
+          "branch_end": "from",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 2.708570164089121e-11,
+          "material": false
+        },
+        {
+          "case": "case89pegase",
+          "load_percent": 100,
+          "treatment": "original_qlim",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "accepted",
+            "accepted"
+          ],
+          "max_vm_pu": 1.5585088775083022e-10,
+          "bus": 8581,
+          "max_terminal_component_pu": 7.897999125816569e-9,
+          "branch_row": 95,
+          "branch_end": "from",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 2.708570164089121e-11,
+          "material": false
+        },
+        {
+          "case": "case89pegase",
+          "load_percent": 100,
+          "treatment": "widened_qlim",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "accepted",
+            "accepted"
+          ],
+          "max_vm_pu": 1.5585088775083022e-10,
+          "bus": 8581,
+          "max_terminal_component_pu": 7.897999125816569e-9,
+          "branch_row": 95,
+          "branch_end": "from",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 2.708570164089121e-11,
+          "material": false
+        }
+      ],
+      "matpower_before_vs_after": {
+        "max_vm_pu": 0,
+        "bus": 89,
+        "max_terminal_component_pu": 0,
+        "branch_row": 1,
+        "branch_end": "from",
+        "component": "P",
+        "max_relative_branch_angle_rad": 0,
+        "material": false
+      }
+    },
+    {
+      "metadata": {
+        "case": "case89pegase",
+        "load_percent": 102,
+        "base_mva": 100,
+        "buses": 89,
+        "generators": 12,
+        "branches": 210,
+        "source_file_sha256": "7eb25c591f04a08dcd99ab433451054eaafd8bb3d7999d9279a8ddb23d8ffe58",
+        "prior_name_mentions_at_engine_pin": [
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:.github/workflows/gridwork-regulator-secondary.yml",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/regulation_audit/service-holdout.json",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/PROTOCOL.md",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/REPRODUCE.md",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/experiment.py",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/independent.py",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/results/complementarity.json",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/results/holdout-score.json",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/results/holdout.csv",
+          "571a76e99246320b1a9867d1fe520ca9ec88a4eb:gridwork-acpf/research/regulator_transfer/results/holdout.json"
+        ],
+        "matpower": "1a828c7af590714499284e36ee9c81273388c594",
+        "powergrid": "571a76e99246320b1a9867d1fe520ca9ec88a4eb",
+        "harness_commit": "010635688b48d4e23fe8536578d07929c643e26b",
+        "python": "3.12.16",
+        "octave": "GNU Octave, version 8.4.0",
+        "numpy": "2.2.6",
+        "scipy": "1.15.3"
+      },
+      "cells": [
+        {
+          "case": "case89pegase",
+          "profile": "basic",
+          "engine": "matpower",
+          "source_case_sha256": "0a650d133bbd0aaae9e83c8985e9548d0c2ffc80db2df18c328aee466e4911b9",
+          "seconds": 0.34,
+          "exit_code": 0,
+          "iterations": 5,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "75bd03c8779acd37487dd065012b57e05bb46fb763baa0e639e47eee234fa325",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 7.03646691135873e-9,
+            "reported_generation_pu": 7.912717592262197e-11,
+            "reported_terminal_powers_pu": 7.025857673426117e-13,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "basic",
+          "load_percent": 102,
+          "source_reference": 913,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1366.45164952917,
+            "qg_mvar": 708.4491969116057,
+            "pg_minus_schedule_mw": 117.05164952916994,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": 3
+          },
+          "state_sha256": "ae89749f06abb259d3a68a91faf5bb407b159cf6014e196b97edf07b95ce0ed2",
+          "native_reference_trace": {
+            "initial": [
+              913
+            ],
+            "switches": [],
+            "final": [
+              913
+            ]
+          },
+          "native_transcript_sha256": "4ace35cfce030ccf0d5ccff703a35fb333eb5a4833dda706967ec5882ca5b476"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "basic",
+          "engine": "powergrid",
+          "source_case_sha256": "0a650d133bbd0aaae9e83c8985e9548d0c2ffc80db2df18c328aee466e4911b9",
+          "seconds": 0.2128,
+          "exit_code": 0,
+          "iterations": 6,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "9de1999335eca852e1e7157e795cebea9a737223111a0185c353bc352d37e706",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 1.7856827128071018e-12,
+            "reported_generation_pu": 1.8857477808310886e-12,
+            "reported_terminal_powers_pu": 1.6049739315349143e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "basic",
+          "load_percent": 102,
+          "source_reference": 913,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1366.4516495894457,
+            "qg_mvar": 708.4491969096074,
+            "pg_minus_schedule_mw": 117.05164958944556,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "da6523c56395469b857a9f9b7160f96f220c9a8365a93ddc08966d5ede2945f3"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "qlim",
+          "engine": "matpower",
+          "source_case_sha256": "0a650d133bbd0aaae9e83c8985e9548d0c2ffc80db2df18c328aee466e4911b9",
+          "seconds": 0.3666,
+          "exit_code": 0,
+          "iterations": 7,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "5dd47f9f1f2e60b72bdab5af68cc9b8dc3f32f7c039be993367eb7fac3135fd1",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 2.3147350702856782e-12,
+            "reported_generation_pu": 1.283915196381713e-12,
+            "reported_terminal_powers_pu": 1.1252865306232707e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "original_qlim",
+          "load_percent": 102,
+          "source_reference": 913,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1366.453788682179,
+            "qg_mvar": 708.590594861204,
+            "pg_minus_schedule_mw": 117.05378868217895,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": 3
+          },
+          "state_sha256": "7299b6c248aa7354c8c3a889bf433302ce7dd5f96b6d5bb3c6b187c5402148ad",
+          "native_reference_trace": {
+            "initial": [
+              913
+            ],
+            "switches": [],
+            "final": [
+              913
+            ]
+          },
+          "native_transcript_sha256": "bb3ce4e2e0a2cb2cbd819798dac189300ff5ab6fda8994d098f2ece7d1604b3f"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "qlim",
+          "engine": "powergrid",
+          "source_case_sha256": "0a650d133bbd0aaae9e83c8985e9548d0c2ffc80db2df18c328aee466e4911b9",
+          "seconds": 0.2127,
+          "exit_code": 0,
+          "iterations": 8,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "47c7dbc17c92c5c4c4e7bcb385424b80bc2d6908a5efae533d4bda486fb0a88f",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 1.8451373762218282e-12,
+            "reported_generation_pu": 1.4597656416981408e-12,
+            "reported_terminal_powers_pu": 1.1945289202230925e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "original_qlim",
+          "load_percent": 102,
+          "source_reference": 913,
+          "changed_q_rows_1based": [],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1366.4537886820892,
+            "qg_mvar": 708.5905948611571,
+            "pg_minus_schedule_mw": 117.05378868208913,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "d8f936bce484d35db74359e63ce1533e190d246439d6b879be335e360322ae09"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "qlim",
+          "engine": "matpower",
+          "source_case_sha256": "80b4d3e5cc2fcaf96ac2f494b9d670f10c28d9aebbe79596309c98c67409ccc2",
+          "seconds": 0.3674,
+          "exit_code": 0,
+          "iterations": 7,
+          "native_status": null,
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "85b938e1519b88863881e6694d811c90a75499af222b6a32d77a472b8e719e42",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 2.3147350702856782e-12,
+            "reported_generation_pu": 1.283915196381713e-12,
+            "reported_terminal_powers_pu": 1.1252865306232707e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "widened_qlim",
+          "load_percent": 102,
+          "source_reference": 913,
+          "changed_q_rows_1based": [
+            1
+          ],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1366.453788682179,
+            "qg_mvar": 708.590594861204,
+            "pg_minus_schedule_mw": 117.05378868217895,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": 3
+          },
+          "state_sha256": "7299b6c248aa7354c8c3a889bf433302ce7dd5f96b6d5bb3c6b187c5402148ad",
+          "native_reference_trace": {
+            "initial": [
+              913
+            ],
+            "switches": [],
+            "final": [
+              913
+            ]
+          },
+          "native_transcript_sha256": "bb3ce4e2e0a2cb2cbd819798dac189300ff5ab6fda8994d098f2ece7d1604b3f"
+        },
+        {
+          "case": "case89pegase",
+          "profile": "qlim",
+          "engine": "powergrid",
+          "source_case_sha256": "80b4d3e5cc2fcaf96ac2f494b9d670f10c28d9aebbe79596309c98c67409ccc2",
+          "seconds": 0.2125,
+          "exit_code": 0,
+          "iterations": 8,
+          "native_status": "converged",
+          "reason": null,
+          "status": "converged",
+          "http": 200,
+          "decision": "accepted",
+          "failing_checks": [],
+          "http_reason": null,
+          "http_request_sha256": "138dcf71d9a943226622b347518d185b6d1ba63385e2c644dbc171b95599a231",
+          "pv_checked": 11,
+          "pv_violations": 0,
+          "max_residuals": {
+            "scheduled_injections_pu": 1.8451373762218282e-12,
+            "reported_generation_pu": 1.4597656416981408e-12,
+            "reported_terminal_powers_pu": 1.1945289202230925e-12,
+            "slack_voltage_pu": 0,
+            "slack_angle_rad": 0
+          },
+          "treatment": "widened_qlim",
+          "load_percent": 102,
+          "source_reference": 913,
+          "changed_q_rows_1based": [
+            1
+          ],
+          "reference_output": {
+            "source_bus": 913,
+            "source_pg_mw": 1249.4,
+            "pg_mw": 1366.4537886820892,
+            "qg_mvar": 708.5905948611571,
+            "pg_minus_schedule_mw": 117.05378868208913,
+            "vm_pu": 1.030951,
+            "final_native_bus_type": null
+          },
+          "state_sha256": "d8f936bce484d35db74359e63ce1533e190d246439d6b879be335e360322ae09"
+        }
+      ],
+      "pairs": [
+        {
+          "case": "case89pegase",
+          "load_percent": 102,
+          "treatment": "basic",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "accepted",
+            "accepted"
+          ],
+          "max_vm_pu": 1.8937851287148533e-10,
+          "bus": 8581,
+          "max_terminal_component_pu": 9.606137894024869e-9,
+          "branch_row": 95,
+          "branch_end": "from",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 3.357571031905691e-11,
+          "material": false
+        },
+        {
+          "case": "case89pegase",
+          "load_percent": 102,
+          "treatment": "original_qlim",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "accepted",
+            "accepted"
+          ],
+          "max_vm_pu": 4.551914400963142e-14,
+          "bus": 5776,
+          "max_terminal_component_pu": 2.849596114629094e-12,
+          "branch_row": 99,
+          "branch_end": "from",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 6.9757369960172635e-15,
+          "material": false
+        },
+        {
+          "case": "case89pegase",
+          "load_percent": 102,
+          "treatment": "widened_qlim",
+          "statuses": [
+            "converged",
+            "converged"
+          ],
+          "decisions": [
+            "accepted",
+            "accepted"
+          ],
+          "max_vm_pu": 4.551914400963142e-14,
+          "bus": 5776,
+          "max_terminal_component_pu": 2.849596114629094e-12,
+          "branch_row": 99,
+          "branch_end": "from",
+          "component": "Q",
+          "max_relative_branch_angle_rad": 6.9757369960172635e-15,
+          "material": false
+        }
+      ],
+      "matpower_before_vs_after": {
+        "max_vm_pu": 0,
+        "bus": 89,
+        "max_terminal_component_pu": 0,
+        "branch_row": 1,
+        "branch_end": "from",
+        "component": "P",
+        "max_relative_branch_angle_rad": 0,
+        "material": false
+      }
+    }
+  ]
+}
