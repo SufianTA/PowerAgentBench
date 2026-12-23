@@ -1,0 +1,39 @@
+# A constant angle offset and missing terminal charging in published AC power-flow tables
+
+PowerArena's December 21 demo release identifies harness revision `745ce61` and PowerIO 0.12.5. These diagnostics explain six output comparisons in the independent [public-release audit](https://github.com/SufianTA/PowerAgentBench/actions/runs/51262484579). The original same-profile comparison against the published MATPOWER tables is retained in each record. The diagnostics do not change a submitted result or the platform's scores.
+
+## PyPSA on IEEE 118
+
+The MATPOWER 8.0 source assigns 30 degrees to slack bus 69. Its published MATPOWER result reports 30 degrees and the basic-profile PyPSA result reports zero. All 118 bus angles differ by approximately −30 degrees. Subtracting the signed offset measured at the designated slack leaves a maximum bus angle difference of 3.89e−15 radians. Independently, all 186 branch angle drops agree within 1.67e−15 radians. Perturbing a single non-slack bus by 0.002 radians still produces a failure after alignment.
+
+A reporter could show both the original slack-angle convention check and a comparison of relative angles. The two checks answer different questions.
+
+## Terminal reactive powers on two networks
+
+The LightSim2Grid and pandapower basic-profile tables on IEEE 118 disagree with MATPOWER at two circuits, 68–116 and 86–87. The pandapower reactive-limits profile has the same pattern. On ACTIVSg2000 the basic-profile tables of both engines disagree at one circuit, 7161–7292. In every run, the deviating set is exactly the energized branches carrying both explicitly encoded unity tap and nonzero charging susceptance in the pinned MATPOWER input.
+
+For each end we reconstructed series current from the published run's own voltage phasors. For a circuit with total charging susceptance B, the standard pi-model charging contribution to sending reactive power is −B |Vf/tap|²/2 and to receiving reactive power is −B |Vt|²/2, in per unit. We tested seven choices of terminal charging allocation. Only omitting the charging at both ends reproduces the affected reported Q values within the comparison threshold of 1e−4 pu. The maximum series-only residual across the affected terminals is 3.18e−14 pu. All remaining branch terminal Q values fit the full pi model within 4.45e−13 pu.
+
+| Physical check | IEEE 118 | ACTIVSg2000 |
+| --- | ---: | ---: |
+| Maximum absolute Q balance residual from the published tables | 0.08282205 pu | 0.000818678 pu |
+| Buses above 1e−4 pu | 4 | 2 |
+| Largest residual after accounting for the predicted charging, across the audited runs | 1.53e−12 pu | 1.03e−9 pu |
+| Buses still above 1e−4 pu | 0 | 0 |
+
+The ACTIVSg2000 input has four parallel circuits between buses 7161 and 7292. All four have the same series resistance, reactance, total charging and effective unity tap. The circuit with raw TAP=1 shows series-only terminal Q. The three circuits with raw TAP=0, MATPOWER's unity sentinel, show full pi-model Q. One rating also differs, but ratings never enter these fixed-control power flow or terminal-current equations. Applying the same extra charging to MATPOWER's already-balanced tables creates the predicted imbalance, providing a negative control.
+
+These results identify what the published terminal values contain. Inspecting the specific adapter's export and conversion paths would be necessary to identify the software instruction that produced the difference. The data support a maintainer regression fixture containing electrically equivalent zero and explicit-unity tap encodings, with a charged branch at each encoding. The fixture should grade complex terminal powers and independently check nodal closure.
+
+## Reproduce
+
+From `gridwork-acpf` with Python 3.12 and network access:
+
+```sh
+python -m pip install numpy==2.2.6 scipy==1.15.3 pyarrow==19.0.1
+python conformance/forensics/diagnose.py --pins conformance/forensics/publisher-pins.json --output forensics-results.json
+```
+
+Thirty-six SHA-256 digests identify the four original files in each of nine publisher bundles (six comparison runs and three matched MATPOWER references). Input case hashes are validated before parsing. Any change in the downloaded release bytes stops the analysis. The case manifests, both terminal values, competing model residuals, raw verdicts, network-wide control results and independent generator-to-branch Q balances are retained in `results.json`.
+
+[PowerArena method](https://powerarena.dev/about/) · [IEEE 118 input](https://github.com/MATPOWER/matpower/blob/8.0/data/case118.m) · [ACTIVSg2000 input](https://github.com/MATPOWER/matpower/blob/8.0/data/case_ACTIVSg2000.m) · [Verified nodal closure run](https://github.com/SufianTA/PowerAgentBench/actions/runs/51263238118)
