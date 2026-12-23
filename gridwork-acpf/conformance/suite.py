@@ -103,17 +103,32 @@ def fault_controls(baseline, case):
     return out
 
 
-def run_suite():
+def fixture_case(case):
+    return {k:np.asarray(case[k]).tolist() for k in ("baseMVA","bus","gen","branch")}
+
+
+def emit(path, payload):
+    path.write_text(json.dumps(payload,separators=(",",":"),allow_nan=False)+"\n")
+
+
+def run_suite(fixtures=None):
     outcomes, negatives, sources = [], [], {}
     for fn in (case9,case14,case118):
         name = fn.__name__
         case = fn()
-        payload = {k:np.asarray(case[k]).tolist() for k in ("baseMVA","bus","gen","branch")}
+        payload = fixture_case(case)
+        if fixtures is not None:
+            folder = fixtures/name
+            folder.mkdir(parents=True, exist_ok=True)
+            emit(folder/"base.json",payload)
         sources[name] = hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(",",":")).encode()).hexdigest()
         for engine in ("gridwork","pypower"):
             reference = run_engine(engine,case)
             for mode in TRANSFORMS:
                 changed, mapping = variant(case,mode)
+                if fixtures is not None and engine == 'gridwork':
+                    emit(folder/f'{mode}.json', fixture_case(changed))
+                    emit(folder/f'{mode}.map.json',mapping)
                 result = compare(reference,run_engine(engine,changed),mapping,case["baseMVA"])
                 outcomes.append({"case":name,"engine":engine,"transform":mode,**result})
             if name == "case9":
@@ -126,8 +141,9 @@ def run_suite():
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--out",type=Path,default=Path("conformance_results.json"))
+    args.add_argument('--fixtures',type=Path,help='Export equivalent input cases and identity maps')
     parsed = args.parse_args()
-    result = run_suite()
+    result = run_suite(parsed.fixtures)
     parsed.out.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     good = sum(row["passed"] for row in result["outcomes"])
     caught = sum(row["detected"] for row in result["negative_controls"])
