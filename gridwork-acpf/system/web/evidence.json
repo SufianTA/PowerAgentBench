@@ -1278,5 +1278,11 @@
       "peaks": {},
       "summary_sha256": "13d1cfc81c08e64cd89998e1d7784458c5ff7846cf85de8bdb164af6fd9e9ba1"
     }
-  ]
+  ],
+  "source_sha256": {
+    "case9": "ee50fc7bf9f6019c0f3a3bc94d20978cc667b08f695dc725d00dbd998b358623",
+    "case14": "2ffc4e1b734ae6c5e92dbe68b4e36010ed695a4bbcc4d065c74c4fbc39fcf3c1",
+    "case118": "bc2e6f22b4b9e776572885ee4b50e4f4ab2ee0c5577e9126e86d906f14c4b5f7",
+    "ACTIVSg2000": "8d00618de8fd10bf35a599f59d2deebfecd0d86e28fcff73219ad7c4ebab860b"
+  }
 }
