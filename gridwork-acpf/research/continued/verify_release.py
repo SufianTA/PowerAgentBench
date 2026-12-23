@@ -27,6 +27,7 @@ def main():
             raise ValueError(f"two-bus comparison changed in {arm} limits={mode}")
     execute("identity/verify.py")
     execute("transfer/verify.py")
+    execute("natural_pv/verify.py")
     execute("census/natural/verify.py")
     execute("census/natural/verify_projection.py")
     counts=json.loads(execute("boundaries/sweep.py","verify","boundaries/native.json",capture=True))["counts"]

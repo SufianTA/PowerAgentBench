@@ -1,0 +1,21 @@
+name: Recompute reactive capability research receipts
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/continued/verify_release.py'
+      - 'gridwork-acpf/research/continued/**/native.json'
+      - 'gridwork-acpf/research/continued/**/*.xz'
+      - 'gridwork-acpf/research/continued/**/projection.json'
+      - '.github/workflows/gridwork-capability-receipts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python gridwork-acpf/research/continued/verify_release.py
