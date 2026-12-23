@@ -17,26 +17,29 @@ jobs:
           from bs4 import BeautifulSoup as BS
           from concurrent.futures import ThreadPoolExecutor
           pages=['about/','cases/case118/','cases/ACTIVSg2000/']+['solvers/'+s+'/' for s in ('lightsim2grid','pandapower','pypsa','sienna','helmpy','surge','tellegen','matpower','powsybl','egret','powermodels','powermodels-ipopt')]
-          rx=re.compile(r'charg|shunt|allocat|split|offset|shift|radian|30[.0]*°|30.degree|angle reference|regulat|reactive limits|clamp|122 Mvar|fixed.?Q|68-116|voltage control|power.balance|convention|equivalent|same.*bus|per.unit|terminal|one bus|multi.gen|aggregate|summed',re.I)
+          targets={
+             'generator-count':r'\b(?:47|48|49)\b[\s\w.,-]{0,35}(?:generators?|rows?|units?)|(?:generators?|rows?|units?)[\s\w.,-]{0,35}\b(?:47|48|49)\b',
+             'arithmetic':r'\b(?:negative control|negative controls|counterfactual|counterfactuals|gauge alignment|gauge-aligned|reallocation|compensating|bookkeeping|residual signature|out.of.sample)\b',
+             'duplicates':r'(?:one|several|same|multiple|each|by)\s+(?:bus|generator|capability|unit)|\bsplit\b|\bshares?\b',
+             'charge-sign':r'(?:b/2|b_shunt_from|b_shunt_to|primary_shunt|magnetizing)',
+             'q-switch':r'wrong side|over-converts|switch.back|switch it back|switches a bus back|does not return|163 switched| PV again',
+             'platform':r'email|adapter review|submission|conversion checks in progress|converter.*check'
+          }
+          patterns={k:re.compile(p,re.I) for k,p in targets.items()}
           def read(page):
-              data=urllib.request.urlopen('https://powerarena.dev/'+page,timeout=25).read()
-              soup=BS(data,'html.parser')
-              print('PAGE',page,hashlib.sha256(data).hexdigest())
-              for h in soup.select('h2,h3,summary'):
-                  t=h.get_text(' ',strip=True)
-                  if t not in ['Details','as run'] and (page=='about/' or page.startswith('solvers/')): print('SECTION',page,h.get('id') or (h.parent.get('id') if h.parent else ''),t[:70])
-              for tag in soup.select('p,dd,li,td,aside,div'):
-                  if tag.find(['p','dd','li','td','aside','div','table','details','section','ul','h2','h3']):continue
-                  t=' '.join(tag.stripped_strings)
-                  if not (m:=rx.search(t)) or len(t)<15:continue
-                  if t.startswith(('Every public','All entrants appear','Indicative.','Every problem is','PowerArena compares','MATPOWER cites','Check active power at PV','No tap','PowerArena is an open','Tolerances and','Each run','Source, licence and')):continue
-                  anchor=tag.find_parent(id=True)
-                  # Short context around each distinct diagnostic statement.
-                  snippet=t[max(0,m.start()-72):m.end()+145]
-                  print('NOTE',page,anchor.get('id') if anchor else '',snippet)
-              for sc in soup.select('script[src]'):print('SCRIPT',page,sc.get('src'))
-              for a in soup.select('a[href]'):
-                  href=a['href']
-                  if 'report' in href and 'github.com' not in href:print('PUBLIC',page,href)
+              soup=BS(urllib.request.urlopen('https://powerarena.dev/'+page,timeout=25).read(),'html.parser')
+              doc=' '.join(' '.join(soup.stripped_strings).split())
+              outputs=[]
+              for key,pattern in patterns.items():
+                  matches=list(pattern.finditer(doc))
+                  outputs.append('COUNT '+page+' '+key+' '+str(len(matches)))
+                  if key in ('duplicates','charge-sign','platform'):
+                      if not page.startswith('solvers/') and key!='platform':continue
+                      if key=='platform' and page!='about/':continue
+                      matches=matches[:5]
+                  for m in matches[:8]:
+                      snippet=doc[m.start()-75:m.end()+75]
+                      outputs.append('HIT '+page+' '+key+' '+snippet)
+              print('\n'.join(outputs))
           with ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(read,pages))
           PY
