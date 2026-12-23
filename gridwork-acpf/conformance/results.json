@@ -1,0 +1,1082 @@
+{
+  "schema": "gridwork-ac-conformance-v1",
+  "profile": "fixed_controls_Q_unconstrained",
+  "source_sha256": {
+    "case9": "af56eca37372ad386233f7baab8ee6dcb470b24a25bda8c09457a0b564e1e695",
+    "case14": "43202adf77435b21c0fd9e23b4b490f973b0f2d0315302fc665acfa30aa66c6d",
+    "case118": "58aa5098b5b72d71d50718a492593bbcd4b617f8091cbf8da95db9b5efbe5913"
+  },
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "PYPOWER": "5.1.19"
+  },
+  "absolute_tolerances": {
+    "vm_pu": 1e-7,
+    "angle_deg": 0.00001,
+    "branch_terminal_pu": 0.000001,
+    "generation_pu": 0.000001
+  },
+  "outcomes": [
+    {
+      "case": "case9",
+      "engine": "gridwork",
+      "transform": "bus_identity",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 4.440892098500626e-16,
+          "at": 9
+        },
+        "angle_deg": {
+          "error": 5.662137425588298e-15,
+          "at": 7
+        },
+        "branch_terminal_pu": {
+          "error": 7.105427357601002e-15,
+          "at": {
+            "source_row": 6,
+            "target_rows": [
+              6
+            ],
+            "terminal": "branch_to_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 7.105427357601002e-15,
+          "at": 2
+        }
+      }
+    },
+    {
+      "case": "case9",
+      "engine": "gridwork",
+      "transform": "branch_order",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 0,
+          "at": 1
+        },
+        "angle_deg": {
+          "error": 0,
+          "at": 1
+        },
+        "branch_terminal_pu": {
+          "error": 0,
+          "at": {
+            "source_row": 0,
+            "target_rows": [
+              0
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 0,
+          "at": 1
+        }
+      }
+    },
+    {
+      "case": "case9",
+      "engine": "gridwork",
+      "transform": "angle_reference",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 8.881784197001252e-16,
+          "at": 9
+        },
+        "angle_deg": {
+          "error": 1.0658141036401503e-14,
+          "at": 8
+        },
+        "branch_terminal_pu": {
+          "error": 8.464340339742193e-15,
+          "at": {
+            "source_row": 3,
+            "target_rows": [
+              3
+            ],
+            "terminal": "branch_to_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 9.644982575193238e-15,
+          "at": 6
+        }
+      }
+    },
+    {
+      "case": "case9",
+      "engine": "gridwork",
+      "transform": "parallel_split",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 0,
+          "at": 1
+        },
+        "angle_deg": {
+          "error": 0,
+          "at": 1
+        },
+        "branch_terminal_pu": {
+          "error": 0,
+          "at": {
+            "source_row": 0,
+            "target_rows": [
+              0,
+              9
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 0,
+          "at": 1
+        }
+      }
+    },
+    {
+      "case": "case9",
+      "engine": "pypower",
+      "transform": "bus_identity",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 1.1102230246251565e-16,
+          "at": 2
+        },
+        "angle_deg": {
+          "error": 1.2434497875801753e-14,
+          "at": 2
+        },
+        "branch_terminal_pu": {
+          "error": 3.3750779948604757e-15,
+          "at": {
+            "source_row": 5,
+            "target_rows": [
+              5
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 0,
+          "at": 1
+        }
+      }
+    },
+    {
+      "case": "case9",
+      "engine": "pypower",
+      "transform": "branch_order",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 0,
+          "at": 1
+        },
+        "angle_deg": {
+          "error": 0,
+          "at": 1
+        },
+        "branch_terminal_pu": {
+          "error": 0,
+          "at": {
+            "source_row": 0,
+            "target_rows": [
+              0
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 0,
+          "at": 1
+        }
+      }
+    },
+    {
+      "case": "case9",
+      "engine": "pypower",
+      "transform": "angle_reference",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 6.661338147750939e-16,
+          "at": 8
+        },
+        "angle_deg": {
+          "error": 3.907985046680551e-14,
+          "at": 6
+        },
+        "branch_terminal_pu": {
+          "error": 7.176481631177012e-15,
+          "at": {
+            "source_row": 4,
+            "target_rows": [
+              4
+            ],
+            "terminal": "branch_to_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 0,
+          "at": 1
+        }
+      }
+    },
+    {
+      "case": "case9",
+      "engine": "pypower",
+      "transform": "parallel_split",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 0,
+          "at": 1
+        },
+        "angle_deg": {
+          "error": 0,
+          "at": 1
+        },
+        "branch_terminal_pu": {
+          "error": 0,
+          "at": {
+            "source_row": 0,
+            "target_rows": [
+              0,
+              9
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 0,
+          "at": 1
+        }
+      }
+    },
+    {
+      "case": "case14",
+      "engine": "gridwork",
+      "transform": "bus_identity",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 2.220446049250313e-16,
+          "at": 6
+        },
+        "angle_deg": {
+          "error": 1.9539925233402755e-14,
+          "at": 10
+        },
+        "branch_terminal_pu": {
+          "error": 3.943512183468556e-15,
+          "at": {
+            "source_row": 0,
+            "target_rows": [
+              0
+            ],
+            "terminal": "branch_to_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 3.552713678800501e-15,
+          "at": 6
+        }
+      }
+    },
+    {
+      "case": "case14",
+      "engine": "gridwork",
+      "transform": "branch_order",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 8.881784197001252e-16,
+          "at": 9
+        },
+        "angle_deg": {
+          "error": 1.7763568394002505e-14,
+          "at": 3
+        },
+        "branch_terminal_pu": {
+          "error": 3.9790393202565614e-15,
+          "at": {
+            "source_row": 13,
+            "target_rows": [
+              12
+            ],
+            "terminal": "branch_to_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 1.3002932064409834e-14,
+          "at": 2
+        }
+      }
+    },
+    {
+      "case": "case14",
+      "engine": "gridwork",
+      "transform": "angle_reference",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 4.440892098500626e-16,
+          "at": 6
+        },
+        "angle_deg": {
+          "error": 1.7763568394002505e-14,
+          "at": 9
+        },
+        "branch_terminal_pu": {
+          "error": 4.0323300254385686e-15,
+          "at": {
+            "source_row": 6,
+            "target_rows": [
+              6
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 8.544276397515204e-15,
+          "at": 6
+        }
+      }
+    },
+    {
+      "case": "case14",
+      "engine": "gridwork",
+      "transform": "parallel_split",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 1.1102230246251565e-15,
+          "at": 9
+        },
+        "angle_deg": {
+          "error": 1.0658141036401503e-14,
+          "at": 3
+        },
+        "branch_terminal_pu": {
+          "error": 5.933031843596836e-15,
+          "at": {
+            "source_row": 13,
+            "target_rows": [
+              13
+            ],
+            "terminal": "branch_to_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 1.2079226507921703e-14,
+          "at": 2
+        }
+      }
+    },
+    {
+      "case": "case14",
+      "engine": "pypower",
+      "transform": "bus_identity",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 1.3322676295501878e-15,
+          "at": 9
+        },
+        "angle_deg": {
+          "error": 1.4210854715202004e-14,
+          "at": 14
+        },
+        "branch_terminal_pu": {
+          "error": 7.833733661755105e-15,
+          "at": {
+            "source_row": 14,
+            "target_rows": [
+              14
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 4.583000645652646e-15,
+          "at": 6
+        }
+      }
+    },
+    {
+      "case": "case14",
+      "engine": "pypower",
+      "transform": "branch_order",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 1.3322676295501878e-15,
+          "at": 9
+        },
+        "angle_deg": {
+          "error": 3.197442310920451e-14,
+          "at": 12
+        },
+        "branch_terminal_pu": {
+          "error": 5.657696533489798e-15,
+          "at": {
+            "source_row": 14,
+            "target_rows": [
+              19
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 7.602807272633072e-15,
+          "at": 6
+        }
+      }
+    },
+    {
+      "case": "case14",
+      "engine": "pypower",
+      "transform": "angle_reference",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 1.3322676295501878e-15,
+          "at": 9
+        },
+        "angle_deg": {
+          "error": 2.1316282072803006e-14,
+          "at": 12
+        },
+        "branch_terminal_pu": {
+          "error": 7.860379014346108e-15,
+          "at": {
+            "source_row": 14,
+            "target_rows": [
+              14
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 3.907985046680551e-15,
+          "at": 1
+        }
+      }
+    },
+    {
+      "case": "case14",
+      "engine": "pypower",
+      "transform": "parallel_split",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 6.661338147750939e-16,
+          "at": 9
+        },
+        "angle_deg": {
+          "error": 1.5987211554602254e-14,
+          "at": 4
+        },
+        "branch_terminal_pu": {
+          "error": 3.9168668308775524e-15,
+          "at": {
+            "source_row": 14,
+            "target_rows": [
+              14
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 3.836930773104541e-15,
+          "at": 6
+        }
+      }
+    },
+    {
+      "case": "case118",
+      "engine": "gridwork",
+      "transform": "bus_identity",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 1.3322676295501878e-15,
+          "at": 114
+        },
+        "angle_deg": {
+          "error": 2.7355895326763857e-13,
+          "at": 87
+        },
+        "branch_terminal_pu": {
+          "error": 1.1525003174028824e-13,
+          "at": {
+            "source_row": 182,
+            "target_rows": [
+              182
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 1.7172014116545177e-13,
+          "at": 68
+        }
+      }
+    },
+    {
+      "case": "case118",
+      "engine": "gridwork",
+      "transform": "branch_order",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 6.661338147750939e-16,
+          "at": 22
+        },
+        "angle_deg": {
+          "error": 1.4210854715202004e-13,
+          "at": 53
+        },
+        "branch_terminal_pu": {
+          "error": 6.409095476556103e-14,
+          "at": {
+            "source_row": 182,
+            "target_rows": [
+              4
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 6.409095476556103e-14,
+          "at": 116
+        }
+      }
+    },
+    {
+      "case": "case118",
+      "engine": "gridwork",
+      "transform": "angle_reference",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 1.2212453270876722e-15,
+          "at": 114
+        },
+        "angle_deg": {
+          "error": 1.7408297026122455e-13,
+          "at": 4
+        },
+        "branch_terminal_pu": {
+          "error": 6.45883346805931e-14,
+          "at": {
+            "source_row": 182,
+            "target_rows": [
+              182
+            ],
+            "terminal": "branch_to_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 9.134391007289226e-14,
+          "at": 68
+        }
+      }
+    },
+    {
+      "case": "case118",
+      "engine": "gridwork",
+      "transform": "parallel_split",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 1.5543122344752192e-15,
+          "at": 114
+        },
+        "angle_deg": {
+          "error": 1.4921397450962104e-13,
+          "at": 114
+        },
+        "branch_terminal_pu": {
+          "error": 3.652189661806915e-14,
+          "at": {
+            "source_row": 182,
+            "target_rows": [
+              182
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 6.661338147750939e-14,
+          "at": 56
+        }
+      }
+    },
+    {
+      "case": "case118",
+      "engine": "pypower",
+      "transform": "bus_identity",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 8.881784197001252e-16,
+          "at": 21
+        },
+        "angle_deg": {
+          "error": 3.907985046680551e-13,
+          "at": 3
+        },
+        "branch_terminal_pu": {
+          "error": 6.835421118012163e-14,
+          "at": {
+            "source_row": 49,
+            "target_rows": [
+              49
+            ],
+            "terminal": "branch_to_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 9.535483513900544e-14,
+          "at": 77
+        }
+      }
+    },
+    {
+      "case": "case118",
+      "engine": "pypower",
+      "transform": "branch_order",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 8.881784197001252e-16,
+          "at": 114
+        },
+        "angle_deg": {
+          "error": 1.2079226507921703e-13,
+          "at": 1
+        },
+        "branch_terminal_pu": {
+          "error": 1.2732925824820997e-13,
+          "at": {
+            "source_row": 182,
+            "target_rows": [
+              4
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 1.1368683772161603e-13,
+          "at": 116
+        }
+      }
+    },
+    {
+      "case": "case118",
+      "engine": "pypower",
+      "transform": "angle_reference",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 8.881784197001252e-16,
+          "at": 114
+        },
+        "angle_deg": {
+          "error": 3.268496584496461e-13,
+          "at": 10
+        },
+        "branch_terminal_pu": {
+          "error": 6.810552122260561e-14,
+          "at": {
+            "source_row": 103,
+            "target_rows": [
+              103
+            ],
+            "terminal": "branch_from_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 9.350742402602919e-14,
+          "at": 77
+        }
+      }
+    },
+    {
+      "case": "case118",
+      "engine": "pypower",
+      "transform": "parallel_split",
+      "passed": true,
+      "failed_metrics": [],
+      "worst": {
+        "vm_pu": {
+          "error": 5.551115123125783e-16,
+          "at": 18
+        },
+        "angle_deg": {
+          "error": 3.1796787425264483e-13,
+          "at": 115
+        },
+        "branch_terminal_pu": {
+          "error": 5.613287612504792e-14,
+          "at": {
+            "source_row": 49,
+            "target_rows": [
+              49
+            ],
+            "terminal": "branch_to_mva"
+          }
+        },
+        "generation_pu": {
+          "error": 8.789413641352439e-14,
+          "at": 77
+        }
+      }
+    }
+  ],
+  "negative_controls": [
+    {
+      "engine": "gridwork",
+      "fault": "branch_receiving_q",
+      "expected": "branch_terminal_pu",
+      "detected": true,
+      "grade": {
+        "passed": false,
+        "failed_metrics": [
+          "branch_terminal_pu"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 0,
+            "at": 1
+          },
+          "angle_deg": {
+            "error": 0,
+            "at": 1
+          },
+          "branch_terminal_pu": {
+            "error": 0.0010000000000000141,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_to_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 0,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "engine": "gridwork",
+      "fault": "bus_generation_p",
+      "expected": "generation_pu",
+      "detected": true,
+      "grade": {
+        "passed": false,
+        "failed_metrics": [
+          "generation_pu"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 0,
+            "at": 1
+          },
+          "angle_deg": {
+            "error": 0,
+            "at": 1
+          },
+          "branch_terminal_pu": {
+            "error": 0,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 0.0009999999999999432,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "engine": "gridwork",
+      "fault": "bus_angle",
+      "expected": "angle_deg",
+      "detected": true,
+      "grade": {
+        "passed": false,
+        "failed_metrics": [
+          "angle_deg"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 0,
+            "at": 1
+          },
+          "angle_deg": {
+            "error": 0.02,
+            "at": 1
+          },
+          "branch_terminal_pu": {
+            "error": 0,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 0,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "engine": "gridwork",
+      "fault": "voltage_magnitude",
+      "expected": "vm_pu",
+      "detected": true,
+      "grade": {
+        "passed": false,
+        "failed_metrics": [
+          "vm_pu"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 0.0009999999999998899,
+            "at": 1
+          },
+          "angle_deg": {
+            "error": 0,
+            "at": 1
+          },
+          "branch_terminal_pu": {
+            "error": 0,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 0,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "engine": "gridwork",
+      "fault": "duplicate_branch_row",
+      "expected": "invalid_evidence",
+      "detected": true,
+      "grade": {
+        "passed": false,
+        "reason": "invalid_evidence",
+        "error": "Circuit mapping is incomplete or duplicates a terminal"
+      }
+    },
+    {
+      "engine": "pypower",
+      "fault": "branch_receiving_q",
+      "expected": "branch_terminal_pu",
+      "detected": true,
+      "grade": {
+        "passed": false,
+        "failed_metrics": [
+          "branch_terminal_pu"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 0,
+            "at": 1
+          },
+          "angle_deg": {
+            "error": 0,
+            "at": 1
+          },
+          "branch_terminal_pu": {
+            "error": 0.0010000000000000141,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_to_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 0,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "engine": "pypower",
+      "fault": "bus_generation_p",
+      "expected": "generation_pu",
+      "detected": true,
+      "grade": {
+        "passed": false,
+        "failed_metrics": [
+          "generation_pu"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 0,
+            "at": 1
+          },
+          "angle_deg": {
+            "error": 0,
+            "at": 1
+          },
+          "branch_terminal_pu": {
+            "error": 0,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 0.0009999999999999432,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "engine": "pypower",
+      "fault": "bus_angle",
+      "expected": "angle_deg",
+      "detected": true,
+      "grade": {
+        "passed": false,
+        "failed_metrics": [
+          "angle_deg"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 0,
+            "at": 1
+          },
+          "angle_deg": {
+            "error": 0.02,
+            "at": 1
+          },
+          "branch_terminal_pu": {
+            "error": 0,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 0,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "engine": "pypower",
+      "fault": "voltage_magnitude",
+      "expected": "vm_pu",
+      "detected": true,
+      "grade": {
+        "passed": false,
+        "failed_metrics": [
+          "vm_pu"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 0.0009999999999998899,
+            "at": 1
+          },
+          "angle_deg": {
+            "error": 0,
+            "at": 1
+          },
+          "branch_terminal_pu": {
+            "error": 0,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 0,
+            "at": 1
+          }
+        }
+      }
+    },
+    {
+      "engine": "pypower",
+      "fault": "duplicate_branch_row",
+      "expected": "invalid_evidence",
+      "detected": true,
+      "grade": {
+        "passed": false,
+        "reason": "invalid_evidence",
+        "error": "Circuit mapping is incomplete or duplicates a terminal"
+      }
+    }
+  ],
+  "evidence_run": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51262390639",
+  "commit": "044d3e5c3d4684de905c54c7d807c55842212c7e"
+}
