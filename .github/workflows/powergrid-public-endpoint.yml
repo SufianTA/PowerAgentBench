@@ -2,7 +2,9 @@ name: Verify public PowerGrid try-it link
 on:
   push:
     branches: [gridwork-acpf-solver-v1]
-    paths: ['.github/workflows/powergrid-public-endpoint.yml']
+    paths:
+      - '.github/workflows/powergrid-public-endpoint.yml'
+      - 'gridwork-acpf/research/diagnostic_extension/try/check_browser.py'
   workflow_dispatch:
 permissions:
   contents: read
