@@ -7,7 +7,6 @@ import math
 from pathlib import Path
 import re
 import sys
-import powerio
 
 
 def to_arrays(text):
@@ -29,21 +28,31 @@ def to_arrays(text):
 
 
 def convert(path, is_ir=False):
+    import powerio
+
     if importlib.metadata.version("powerio") != "0.12.5":
         raise ValueError("This bridge targets PowerIO 0.12.5")
-    module = powerio.deserialize(path.read_bytes()) if is_ir else powerio.parse(str(path))
+    source = path.read_bytes()
+    module = powerio.deserialize(source) if is_ir else powerio.parse(str(path))
     if not isinstance(module.value, powerio.BalancedNetwork):
         raise ValueError("Expected a balanced network module")
     # Emit normalized literal matrices, even when the input .m file has executable expressions.
     snapshot = powerio.serialize(module)
     restored = powerio.deserialize(snapshot.artifacts[0].data)
     out = powerio.emit(restored, "matpower")
+    case = to_arrays(out.text)
+    if not is_ir and path.suffix.lower() == ".m" and not case.get("dcline"):
+        # An IR conversion cannot recreate lost converter rows or their remapped endpoints.
+        plain = re.sub(rb"%[^\r\n]*", b"", source)
+        declarations = re.finditer(rb"\bmpc\.dcline\s*=\s*", plain)
+        if any(not re.match(rb"\[\s*\]\s*;", plain[decl.end():]) for decl in declarations):
+            raise ValueError("Source declares MATPOWER dcline but PowerIO emitted no converter rows")
     diagnostics = []
     for stage, notes in (("input", module.diagnostics), ("serialize", snapshot.diagnostics),
                          ("restore", restored.diagnostics), ("emit", out.diagnostics)):
         for d in powerio.diagnostic_records(notes):
             diagnostics.append({"stage": stage, **d})
-    return to_arrays(out.text), {"source_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+    return case, {"source_sha256": hashlib.sha256(source).hexdigest(),
                                  "powerio": "0.12.5", "id_map": out.id_map, "diagnostics": diagnostics}
 
 
