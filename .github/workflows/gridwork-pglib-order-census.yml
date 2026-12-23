@@ -8,13 +8,14 @@ on:
       - 'gridwork-acpf/research/continued/census/width_screen.py'
       - 'gridwork-acpf/research/continued/census/natural/study.py'
       - 'gridwork-acpf/research/continued/census/natural/reference.m'
+      - 'gridwork-acpf/research/continued/census/natural/projection.py'
       - '.github/workflows/gridwork-pglib-order-census.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   census:
-    if: github.event.head_commit.message != 'Measure held-out original files against native power flow'
+    if: github.event.head_commit.message != 'Measure held-out original files against native power flow' && github.event.head_commit.message != 'Diagnose two rejected source branch service comparisons'
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -137,3 +138,78 @@ jobs:
           path: |
             ${{ runner.temp }}/natural/*.json
             ${{ runner.temp }}/natural/*.npz
+  projection:
+    permissions:
+      contents: read
+      actions: read
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Diagnose two rejected source branch service comparisons'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: power-grid-lib/pglib-opf
+          ref: dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3
+          path: pglib
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+          path: upstream
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned native checkout and independent reference
+        run: |
+          set -euo pipefail
+          python -m pip install -e ./upstream PYPOWER==5.1.19 >/tmp/pp-install.log &
+          pip_pid=$!
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave >/tmp/octave-install.log
+          fi
+          wait "$pip_pid"
+      - name: Measure both original sources and synthetic status controls on four importer builds
+        run: |
+          set -euo pipefail
+          export STUDY_OUT="$RUNNER_TEMP/projected" PGLIB_DIR="$PWD/pglib" MATPOWER_ROOT="$PWD/mp81"
+          export PROJECTOR_DIR="$PWD/gridwork-acpf/research/adapter_revision_trial/upstream"
+          mkdir "$STUDY_OUT"
+          suite="$PWD/gridwork-acpf/research/continued/census/natural"
+          gen_patch="$PWD/gridwork-acpf/research/generalization/roles/online-representative.patch"
+          service_patch="$suite/branch-status.patch"
+          for source in pglib_opf_case2736sp_k pglib_opf_case7336_epigrids; do
+            CASE_NAME="$source" octave-cli --quiet "$suite/reference.m"
+          done
+          python "$suite/projection.py" stock
+          git -C upstream apply "$gen_patch"
+          python "$suite/projection.py" generator
+          git -C upstream apply --reverse "$gen_patch"
+          git -C upstream apply "$service_patch"
+          python "$suite/projection.py" branch
+          git -C upstream apply "$gen_patch"
+          python "$suite/projection.py" both
+          python - <<'PY'
+          import json,os,pathlib
+          out=pathlib.Path(os.environ["STUDY_OUT"])
+          rows=[json.loads((out/("service-"+arm+".json")).read_bytes()) for arm in ("stock","generator","branch","both")]
+          (out/"projection.json").write_text(json.dumps({"runner":os.environ["GITHUB_SHA"],"arms":rows},indent=2,allow_nan=False)+"\n")
+          for row in rows:
+              for n,v in row["public"].items():
+                  print(row["arm"],n,v["status"],v.get("mismatch_counts"),v.get("voltage_pu"),v.get("terminal_pu"))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: branch-service-diagnosis
+          path: ${{ runner.temp }}/projected/*.json

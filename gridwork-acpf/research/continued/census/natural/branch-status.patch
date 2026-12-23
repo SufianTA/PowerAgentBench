@@ -1,0 +1,17 @@
+diff --git a/pandapower/converter/pypower/from_ppc.py b/pandapower/converter/pypower/from_ppc.py
+--- a/pandapower/converter/pypower/from_ppc.py
++++ b/pandapower/converter/pypower/from_ppc.py
+@@ -384,5 +384,6 @@
+             tap_side=tap_side,
+             tap_neutral=0,
++            in_service=ppc["branch"][is_trafo, BR_STATUS].astype(bool),
+             tap_changer_type=tap_changer_type,
+             min_angle_degree=min_angle_trafo,
+             max_angle_degree=max_angle_trafo,
+@@ -426,5 +427,6 @@
+             bt_pu=bf_pu + b_asym_pu,
+             sn_mva=sn_mva,
++            in_service=ppc["branch"][is_impedance, BR_STATUS].astype(bool),
+             min_angle_degree=min_angle[is_impedance],
+             max_angle_degree=max_angle[is_impedance],
+         )
