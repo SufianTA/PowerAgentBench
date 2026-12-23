@@ -58,7 +58,7 @@ def build(out):
     license_bytes=(REPO/"LICENSE").read_bytes()
     files={"LICENSE":license_bytes}
     listed=subprocess.check_output(["git","ls-files","-z","--",str(HERE.relative_to(REPO))],cwd=REPO)
-    suffixes={".py",".m",".md",".json",".csv",".txt",".xz",".patch",".diff"}
+    suffixes={".py",".m",".md",".json",".csv",".txt",".xz",".gz",".npz",".mat",".patch",".diff"}
     for raw in listed.split(b"\0"):
         if raw:
             path=REPO/raw.decode("utf-8")
