@@ -140,6 +140,9 @@ def verify(case, candidate, ref):
 def benchmark_case(solve, name, kind, case, supplied_start, repeats):
     options = ppoption(PF_ALG=1, PF_TOL=1e-9, PF_MAX_IT=50, ENFORCE_Q_LIMS=0, OUT_ALL=0, VERBOSE=0)
     row = {"case": name, "scenario": kind, "buses": len(case["bus"]), "branches": len(case["branch"])}
+    initialization = "case" if kind == "as_supplied" else "dc"
+    row["candidate_initialization"] = initialization
+    row["reference_initialization"] = "case"
     times = {"candidate": [], "reference": []}
     outputs = {}
     for i in range(repeats):
@@ -147,7 +150,8 @@ def benchmark_case(solve, name, kind, case, supplied_start, repeats):
             fixture = deepcopy(case)
             start = time.perf_counter()
             if engine == "candidate":
-                outputs[engine] = solve(fixture, tolerance=1e-9, max_iterations=50, enforce_q_limits=False)
+                outputs[engine] = solve(fixture, tolerance=1e-9, max_iterations=50,
+                                        enforce_q_limits=False, initialization=initialization)
             else:
                 outputs[engine] = runpf(fixture, options)
             times[engine].append((time.perf_counter()-start)*1000.)
@@ -191,6 +195,9 @@ def main():
     solver = importlib.import_module(args.solver_module)
     result = {
         "reference": "PYPOWER runpf Newton polar, fixed voltage controls",
+        "initialization_protocol": ("Both engines receive the same input arrays. The candidate requests a DC "
+                                    "angle seed on flat cases. PYPOWER uses the supplied bus state. Rows named "
+                                    "same_start denote the same input scenario, not identical first AC iterates."),
         "solver_module": args.solver_module, "started_utc": datetime.now(timezone.utc).isoformat(),
         "solver_source_sha256": hashlib.sha256(Path(solver.__file__).read_bytes()).hexdigest(),
         "platform": platform.platform(), "cpu": platform.processor(), "python": platform.python_version(),
