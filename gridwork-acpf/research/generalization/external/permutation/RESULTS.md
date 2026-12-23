@@ -14,4 +14,14 @@ A counterexample requires MATPOWER to preserve the original voltages and termina
 
 Parentheses give maximum absolute voltage-magnitude and branch-terminal component changes, respectively, in pu. A failed or missing original reference ends that network's registered pair. The ledger retains each variant, the online source row, converted device roles, numerical endpoints and cross-engine differences.
 
+## Agreement with the native reference
+
+| Case | Stock, original | Stock, offline copy | Patched, original | Patched, offline copy |
+|---|---:|---:|---:|---:|
+| pglib_opf_case2312_goc.m | 1.13867 | 1.13867 | 3.4708e-12 | 3.28598e-12 |
+| pglib_opf_case2383wp_k.m | 5.96881e-12 | 0.14946 | 5.96881e-12 | 5.96881e-12 |
+| pglib_opf_case2869_pegase.m | 3.12461e-12 | 1.01997 | 3.12461e-12 | 3.12461e-12 |
+
+Entries are maximum absolute terminal-power component differences from MATPOWER in pu. On each observed network, the duplicate became an inactive regulating generator in stock and an inactive fixed-injection device after the patch. The original online row correspondingly became a fixed-injection device in stock and retained voltage control after the patch.
+
 [Preregistration](https://github.com/SufianTA/PowerAgentBench/commit/afd4d0aa5abcb7fdb43c5abc5c909233ab83a5da) · [Frozen cohort](cohort.json) · [Run](https://github.com/SufianTA/PowerAgentBench/actions/runs/51433955907) · [Measured ledger](permutation.json)

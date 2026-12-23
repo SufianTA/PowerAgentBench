@@ -62,7 +62,7 @@ for r in cases:
     for a in ARMS[1:]:
         for v in VR:
             pair = r['versus_matpower'][a][v]
-            cells.append(f\"{pair['max_terminal_pu']:.6g}\" if pair else 'Unavailable')
+            cells.append(f"{pair['max_terminal_pu']:.6g}" if pair else "Unavailable")
     lines.append('| ' + ' | '.join([r['path'], *cells]) + ' |')
 lines += ["", "Entries are maximum absolute terminal-power component differences from MATPOWER in pu. "
           "On each observed network, the duplicate became an inactive regulating generator in stock and an inactive fixed-injection device after the patch. "
