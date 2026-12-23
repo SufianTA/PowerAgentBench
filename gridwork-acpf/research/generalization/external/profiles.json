@@ -1,0 +1,872 @@
+{
+  "scope": "post-outcome descriptive source and native role profiles",
+  "first_run_sha256": "754f9f61cfb0cfd7dd5b2ee9e1cce7c1292cdfb59b440adb07a3530032acac03",
+  "scientific_replay_equal": true,
+  "scientific_bitwise_values_equal": true,
+  "cases": [
+    {
+      "case": "pglib_opf_case3_lmbd",
+      "ref_sources": [
+        {
+          "bus": 1,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case5_pjm",
+      "ref_sources": [
+        {
+          "bus": 4,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case14_ieee",
+      "ref_sources": [
+        {
+          "bus": 1,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case24_ieee_rts",
+      "ref_sources": [
+        {
+          "bus": 13,
+          "generators": 3,
+          "online": 3
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case30_as",
+      "ref_sources": [
+        {
+          "bus": 1,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [
+        22,
+        23,
+        27
+      ],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [
+        5,
+        8,
+        11
+      ],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case30_ieee",
+      "ref_sources": [
+        {
+          "bus": 1,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case39_epri",
+      "ref_sources": [
+        {
+          "bus": 31,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case57_ieee",
+      "ref_sources": [
+        {
+          "bus": 1,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case60_c",
+      "ref_sources": [
+        {
+          "bus": 52,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case73_ieee_rts",
+      "ref_sources": [
+        {
+          "bus": 113,
+          "generators": 3,
+          "online": 3
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case89_pegase",
+      "ref_sources": [
+        {
+          "bus": 913,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case118_ieee",
+      "ref_sources": [
+        {
+          "bus": 69,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case162_ieee_dtc",
+      "ref_sources": [
+        {
+          "bus": 108,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case179_goc",
+      "ref_sources": [
+        {
+          "bus": 77,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case197_snem",
+      "ref_sources": [
+        {
+          "bus": 2136,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": [],
+      "candidate_audit": {
+        "decision": "accepted",
+        "failing_checks": [],
+        "max_residuals": {
+          "scheduled_injections_pu": 2.629381157248645e-12,
+          "reported_generation_pu": 7.048583938740194e-14,
+          "reported_terminal_powers_pu": 3.836930773104541e-14,
+          "slack_voltage_pu": 0.0,
+          "slack_angle_rad": 0.0
+        }
+      },
+      "native_roles_at_flagged_buses": [],
+      "matpower_regulated_bus_voltage_deviations": [],
+      "candidate_regulated_bus_voltage_deviations": []
+    },
+    {
+      "case": "pglib_opf_case200_activ",
+      "ref_sources": [
+        {
+          "bus": 189,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [
+        78,
+        79,
+        92,
+        161,
+        164,
+        165,
+        166,
+        168,
+        169,
+        196,
+        197
+      ],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case240_pserc",
+      "ref_sources": [
+        {
+          "bus": 3933,
+          "generators": 6,
+          "online": 6
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case300_ieee",
+      "ref_sources": [
+        {
+          "bus": 7049,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case500_goc",
+      "ref_sources": [
+        {
+          "bus": 311,
+          "generators": 1,
+          "online": 0
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [
+        306,
+        347,
+        359,
+        382,
+        384,
+        421,
+        453,
+        475
+      ],
+      "octave_errors": [
+        "error: ij(_,1): out of bound 0 (dimensions are 1x0)"
+      ]
+    },
+    {
+      "case": "pglib_opf_case588_sdet",
+      "ref_sources": [
+        {
+          "bus": 547,
+          "generators": 3,
+          "online": 3
+        }
+      ],
+      "pv_buses_without_online_gen": [
+        3,
+        9,
+        20,
+        68,
+        74,
+        85,
+        132,
+        135,
+        142,
+        144,
+        157,
+        159,
+        160,
+        167,
+        168,
+        180,
+        206,
+        237,
+        248,
+        280,
+        309,
+        315,
+        352,
+        353,
+        355,
+        356,
+        359,
+        364,
+        369,
+        371,
+        375,
+        382,
+        388,
+        398,
+        400,
+        401,
+        407,
+        441,
+        445,
+        457,
+        458,
+        480,
+        483
+      ],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [
+        184,
+        186,
+        365,
+        455,
+        545
+      ],
+      "octave_errors": [],
+      "candidate_audit": {
+        "decision": "indeterminate",
+        "reason": "Regulated bus 3 has no online generator"
+      },
+      "native_roles_at_flagged_buses": [
+        {
+          "bus": 184,
+          "members": [
+            {
+              "source_row": 62,
+              "online": false,
+              "vg": 1.0,
+              "converted_kind": "gen",
+              "converted_online": false
+            },
+            {
+              "source_row": 63,
+              "online": false,
+              "vg": 1.0,
+              "converted_kind": "sgen",
+              "converted_online": false
+            },
+            {
+              "source_row": 64,
+              "online": true,
+              "vg": 1.0,
+              "converted_kind": "sgen",
+              "converted_online": true
+            }
+          ],
+          "matpower_vm": 1.0,
+          "candidate_vm": 1.000279478525532,
+          "abs_vm_difference": 0.00027947852553200647
+        },
+        {
+          "bus": 186,
+          "members": [
+            {
+              "source_row": 66,
+              "online": false,
+              "vg": 1.0,
+              "converted_kind": "gen",
+              "converted_online": false
+            },
+            {
+              "source_row": 67,
+              "online": true,
+              "vg": 1.0,
+              "converted_kind": "sgen",
+              "converted_online": true
+            }
+          ],
+          "matpower_vm": 1.0,
+          "candidate_vm": 1.0000321156965206,
+          "abs_vm_difference": 3.2115696520618187e-05
+        },
+        {
+          "bus": 365,
+          "members": [
+            {
+              "source_row": 109,
+              "online": false,
+              "vg": 1.0,
+              "converted_kind": "gen",
+              "converted_online": false
+            },
+            {
+              "source_row": 110,
+              "online": true,
+              "vg": 1.0,
+              "converted_kind": "sgen",
+              "converted_online": true
+            }
+          ],
+          "matpower_vm": 1.0,
+          "candidate_vm": 1.1228049680283734,
+          "abs_vm_difference": 0.12280496802837337
+        },
+        {
+          "bus": 455,
+          "members": [
+            {
+              "source_row": 138,
+              "online": false,
+              "vg": 1.0,
+              "converted_kind": "gen",
+              "converted_online": false
+            },
+            {
+              "source_row": 139,
+              "online": false,
+              "vg": 1.0,
+              "converted_kind": "sgen",
+              "converted_online": false
+            },
+            {
+              "source_row": 140,
+              "online": true,
+              "vg": 1.0,
+              "converted_kind": "sgen",
+              "converted_online": true
+            },
+            {
+              "source_row": 141,
+              "online": true,
+              "vg": 1.0,
+              "converted_kind": "sgen",
+              "converted_online": true
+            }
+          ],
+          "matpower_vm": 1.0,
+          "candidate_vm": 0.9939766236202733,
+          "abs_vm_difference": 0.006023376379726719
+        },
+        {
+          "bus": 545,
+          "members": [
+            {
+              "source_row": 151,
+              "online": false,
+              "vg": 1.0,
+              "converted_kind": "gen",
+              "converted_online": false
+            },
+            {
+              "source_row": 152,
+              "online": false,
+              "vg": 1.0,
+              "converted_kind": "sgen",
+              "converted_online": false
+            },
+            {
+              "source_row": 153,
+              "online": true,
+              "vg": 1.0,
+              "converted_kind": "sgen",
+              "converted_online": true
+            }
+          ],
+          "matpower_vm": 1.0,
+          "candidate_vm": 1.0233428533278326,
+          "abs_vm_difference": 0.02334285332783259
+        }
+      ],
+      "matpower_regulated_bus_voltage_deviations": [],
+      "candidate_regulated_bus_voltage_deviations": [
+        {
+          "bus": 184,
+          "abs_setpoint_error_pu": 0.00027947852553200647
+        },
+        {
+          "bus": 186,
+          "abs_setpoint_error_pu": 3.2115696520618187e-05
+        },
+        {
+          "bus": 365,
+          "abs_setpoint_error_pu": 0.12280496802837337
+        },
+        {
+          "bus": 455,
+          "abs_setpoint_error_pu": 0.006023376379726719
+        },
+        {
+          "bus": 545,
+          "abs_setpoint_error_pu": 0.02334285332783259
+        }
+      ]
+    },
+    {
+      "case": "pglib_opf_case793_goc",
+      "ref_sources": [
+        {
+          "bus": 223,
+          "generators": 3,
+          "online": 3
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [
+        151,
+        224,
+        236,
+        579
+      ],
+      "octave_errors": [],
+      "candidate_audit": {
+        "decision": "inconsistent",
+        "failing_checks": [
+          "local_pv_control"
+        ],
+        "max_residuals": {
+          "scheduled_injections_pu": 7.725316208961886e-10,
+          "reported_generation_pu": 9.442302228990229e-10,
+          "reported_terminal_powers_pu": 1.3748646665590059e-12,
+          "slack_voltage_pu": 0.0,
+          "slack_angle_rad": 0.0
+        }
+      },
+      "native_roles_at_flagged_buses": [
+        {
+          "bus": 151,
+          "members": [
+            {
+              "source_row": 40,
+              "online": false,
+              "vg": 0.995,
+              "converted_kind": "gen",
+              "converted_online": false
+            },
+            {
+              "source_row": 41,
+              "online": true,
+              "vg": 0.995,
+              "converted_kind": "sgen",
+              "converted_online": true
+            },
+            {
+              "source_row": 42,
+              "online": true,
+              "vg": 0.995,
+              "converted_kind": "sgen",
+              "converted_online": true
+            }
+          ],
+          "matpower_vm": 0.9950000000000001,
+          "candidate_vm": 0.9637226369842976,
+          "abs_vm_difference": 0.0312773630157025
+        },
+        {
+          "bus": 224,
+          "members": [
+            {
+              "source_row": 57,
+              "online": false,
+              "vg": 0.995,
+              "converted_kind": "gen",
+              "converted_online": false
+            },
+            {
+              "source_row": 58,
+              "online": true,
+              "vg": 0.995,
+              "converted_kind": "sgen",
+              "converted_online": true
+            },
+            {
+              "source_row": 59,
+              "online": true,
+              "vg": 0.995,
+              "converted_kind": "sgen",
+              "converted_online": true
+            }
+          ],
+          "matpower_vm": 0.995,
+          "candidate_vm": 0.9945408385380867,
+          "abs_vm_difference": 0.0004591614619132711
+        },
+        {
+          "bus": 236,
+          "members": [
+            {
+              "source_row": 61,
+              "online": false,
+              "vg": 0.995,
+              "converted_kind": "gen",
+              "converted_online": false
+            },
+            {
+              "source_row": 62,
+              "online": true,
+              "vg": 0.995,
+              "converted_kind": "sgen",
+              "converted_online": true
+            }
+          ],
+          "matpower_vm": 0.995,
+          "candidate_vm": 0.9611467133994754,
+          "abs_vm_difference": 0.03385328660052456
+        },
+        {
+          "bus": 579,
+          "members": [
+            {
+              "source_row": 150,
+              "online": false,
+              "vg": 0.995,
+              "converted_kind": "gen",
+              "converted_online": false
+            },
+            {
+              "source_row": 151,
+              "online": false,
+              "vg": 0.995,
+              "converted_kind": "sgen",
+              "converted_online": false
+            },
+            {
+              "source_row": 152,
+              "online": true,
+              "vg": 0.995,
+              "converted_kind": "sgen",
+              "converted_online": true
+            }
+          ],
+          "matpower_vm": 0.995,
+          "candidate_vm": 0.9948901526387626,
+          "abs_vm_difference": 0.00010984736123742511
+        }
+      ],
+      "matpower_regulated_bus_voltage_deviations": [],
+      "candidate_regulated_bus_voltage_deviations": [
+        {
+          "bus": 151,
+          "abs_setpoint_error_pu": 0.031277363015702386
+        },
+        {
+          "bus": 224,
+          "abs_setpoint_error_pu": 0.0004591614619132711
+        },
+        {
+          "bus": 236,
+          "abs_setpoint_error_pu": 0.03385328660052456
+        },
+        {
+          "bus": 579,
+          "abs_setpoint_error_pu": 0.00010984736123742511
+        }
+      ]
+    },
+    {
+      "case": "pglib_opf_case1354_pegase",
+      "ref_sources": [
+        {
+          "bus": 4231,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case1803_snem",
+      "ref_sources": [
+        {
+          "bus": 3,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": []
+    },
+    {
+      "case": "pglib_opf_case1888_rte",
+      "ref_sources": [
+        {
+          "bus": 1320,
+          "generators": 0,
+          "online": 0
+        }
+      ],
+      "pv_buses_without_online_gen": [
+        58,
+        1689,
+        1724,
+        1776
+      ],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [
+        858,
+        448,
+        885,
+        876,
+        1118,
+        82,
+        1005,
+        14
+      ],
+      "offline_first_online_later_regulated": [
+        817,
+        973
+      ],
+      "octave_errors": [
+        "error: ij(_,1): out of bound 0 (dimensions are 1x0)"
+      ]
+    },
+    {
+      "case": "pglib_opf_case1951_rte",
+      "ref_sources": [
+        {
+          "bus": 1320,
+          "generators": 0,
+          "online": 0
+        }
+      ],
+      "pv_buses_without_online_gen": [
+        241,
+        355,
+        396,
+        707,
+        1871,
+        1872,
+        2045,
+        2081,
+        1900,
+        2017,
+        1927,
+        1945,
+        1946,
+        1756,
+        1982,
+        1983,
+        1984,
+        1985,
+        1771,
+        1988
+      ],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [
+        858,
+        448,
+        885,
+        876,
+        1118,
+        82,
+        1005,
+        14
+      ],
+      "offline_first_online_later_regulated": [],
+      "octave_errors": [
+        "error: ij(_,1): out of bound 0 (dimensions are 1x0)"
+      ]
+    },
+    {
+      "case": "pglib_opf_case2000_goc",
+      "ref_sources": [
+        {
+          "bus": 551,
+          "generators": 1,
+          "online": 1
+        }
+      ],
+      "pv_buses_without_online_gen": [],
+      "regulated_buses_with_conflicting_online_vg": [],
+      "pq_buses_with_online_gen": [],
+      "offline_first_online_later_regulated": [
+        1300,
+        1332,
+        1407,
+        1423,
+        1880,
+        1893,
+        1908,
+        1917,
+        1919,
+        1931,
+        1933,
+        1934
+      ],
+      "octave_errors": []
+    }
+  ]
+}

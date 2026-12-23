@@ -1,0 +1,2030 @@
+{
+  "schema": 1,
+  "runner_commit": "cd7fb482898ee280d320e6afc71cfafe90de9b83",
+  "freeze_commit": "c28a96f13683f73173babe59dbac9a2453530831",
+  "release_commit": "1ad34a6ae964f07a59622c236cedb815aff6a2f2",
+  "pglib_commit": "dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3",
+  "matpower_commit": "1a828c7af590714499284e36ee9c81273388c594",
+  "prior_models_fingerprinted": 56,
+  "python": "3.12.16",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "PYPOWER": "5.1.19",
+    "pandapower": "3.5.6"
+  },
+  "octave": "GNU Octave, version 8.4.0",
+  "cases": [
+    {
+      "case": "pglib_opf_case3_lmbd",
+      "buses": 3,
+      "blob": "b52e7555cac2692ce31e0578cdca813a4c780ef8",
+      "stratum": "external",
+      "lineage": "lmbd",
+      "provenance": "published three-bus SDP example",
+      "source_sha256": "168f73f389aa8abd7707fae04d26ee2046ef3622e8ea2f6661a89d815e9c637d",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "07f14fb522d613bb1f8174a069548cd41e524d5b0f5962b5c25cd19acfe7733c",
+      "previous_topology_matches": [],
+      "branches": 3,
+      "generators": 3,
+      "targeted_rows": 0,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "ValueError: MATPOWER Newton did not converge",
+          "wall_seconds": 1.818
+        },
+        "stock": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.572
+        },
+        "candidate": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "reason": "ValueError: LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.066
+        }
+      },
+      "comparisons": {
+        "stock": null,
+        "candidate": null
+      }
+    },
+    {
+      "case": "pglib_opf_case5_pjm",
+      "buses": 5,
+      "blob": "6f84496ed619a2803243e4b55b4b28dbe0ec755d",
+      "stratum": "known_or_related",
+      "lineage": "benchmark_5",
+      "provenance": "case5",
+      "source_sha256": "cadf7501a15c2d508820493cef6acc85757274197e74c40bcec4fc4ecf619e6f",
+      "source_status": "loaded",
+      "source_fields": [
+        "areas",
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "1ec398c158068c1c917395a896c00c76de473b758d93a5c0184469ca4a6b174a",
+      "previous_topology_matches": [
+        "case5.m"
+      ],
+      "branches": 6,
+      "generators": 5,
+      "targeted_rows": 0,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 1.4210854715202004e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 4,
+            "side": "to",
+            "bus": 3,
+            "component": "Q"
+          },
+          "wall_seconds": 1.369
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 1.4210854715202004e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 4,
+            "side": "to",
+            "bus": 3,
+            "component": "Q"
+          },
+          "wall_seconds": 1.271
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 1.4210854715202004e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 4,
+            "side": "to",
+            "bus": 3,
+            "component": "Q"
+          },
+          "wall_seconds": 1.418
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 2.220446049250313e-16,
+          "max_terminal_pu": 2.8492763703980016e-14,
+          "pass": true
+        },
+        "candidate": {
+          "max_vm_pu": 2.220446049250313e-16,
+          "max_terminal_pu": 2.8492763703980016e-14,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case14_ieee",
+      "buses": 14,
+      "blob": "2c8260fff0311c902c3d36dcabcbe861576fc97c",
+      "stratum": "known_or_related",
+      "lineage": "benchmark_14",
+      "provenance": "case14",
+      "source_sha256": "bd5c568621de65e4b0922317010868bc7fa94173807faa10ea8fdbbe77c28106",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "d30034484d2a5f050cce8f5d131e289d5d8b3b30d48d819fe58fbca157072660",
+      "previous_topology_matches": [
+        "case14.m"
+      ],
+      "branches": 20,
+      "generators": 5,
+      "targeted_rows": 3,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 3.348432642269472e-15,
+          "source_pass": true,
+          "worst": {
+            "row": 16,
+            "side": "from",
+            "bus": 9,
+            "component": "Q"
+          },
+          "wall_seconds": 1.568
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 9.237055564881303e-16,
+          "source_pass": true,
+          "worst": {
+            "row": 6,
+            "side": "from",
+            "bus": 3,
+            "component": "Q"
+          },
+          "wall_seconds": 1.418
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 9.237055564881303e-16,
+          "source_pass": true,
+          "worst": {
+            "row": 6,
+            "side": "from",
+            "bus": 3,
+            "component": "Q"
+          },
+          "wall_seconds": 1.217
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 4.440892098500626e-16,
+          "max_terminal_pu": 3.0908609005564358e-15,
+          "pass": true
+        },
+        "candidate": {
+          "max_vm_pu": 4.440892098500626e-16,
+          "max_terminal_pu": 3.0908609005564358e-15,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case24_ieee_rts",
+      "buses": 24,
+      "blob": "00b024c2e583b82452392514d2c22881c708ba7c",
+      "stratum": "known_or_related",
+      "lineage": "rts",
+      "provenance": "case24_ieee_rts",
+      "source_sha256": "5d4fc2d4a1a282f700c51747e592f5a5ac15fa6d5eadb7df7ae937bbe3063374",
+      "source_status": "loaded",
+      "source_fields": [
+        "areas",
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "6cbf5860ced0ebf0aefba79006aeb02b2150c619984a63afed87e72838d8c358",
+      "previous_topology_matches": [
+        "case24_ieee_rts.m"
+      ],
+      "branches": 38,
+      "generators": 33,
+      "targeted_rows": 5,
+      "reversed_rows": 5,
+      "charged_rows": 0,
+      "affected_rows": 5,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 7.389644451905042e-15,
+          "source_pass": true,
+          "worst": {
+            "row": 29,
+            "side": "from",
+            "bus": 16,
+            "component": "Q"
+          },
+          "wall_seconds": 1.217
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "inconsistent",
+          "audit_failing": [
+            "scheduled_injections_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "max_source_pu": 0.65421989804664,
+          "source_pass": false,
+          "worst": {
+            "row": 14,
+            "side": "to",
+            "bus": 11,
+            "component": "Q"
+          },
+          "wall_seconds": 1.369
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 7.176481631177012e-15,
+          "source_pass": true,
+          "worst": {
+            "row": 24,
+            "side": "to",
+            "bus": 16,
+            "component": "Q"
+          },
+          "wall_seconds": 1.667
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 0.03810149146932085,
+          "max_terminal_pu": 0.22451342519963816,
+          "pass": false
+        },
+        "candidate": {
+          "max_vm_pu": 4.440892098500626e-16,
+          "max_terminal_pu": 2.8776980798284056e-14,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case30_as",
+      "buses": 30,
+      "blob": "db5e2ad1f8cf8664b866a3270f6fa477c8a74d0e",
+      "stratum": "known_or_related",
+      "lineage": "thirty",
+      "provenance": "case30",
+      "source_sha256": "46dc01a6e4528eafe417e32f2e548d7d1585e0d6de566a62544f43a481e5e9c3",
+      "source_status": "loaded",
+      "source_fields": [
+        "areas",
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "ca4ce9a723cd51270d04fe0d5ccc0cfb6e14f9c08d2464073e815b8c0c5a2811",
+      "previous_topology_matches": [
+        "case30.m",
+        "case30Q.m",
+        "case30pwl.m",
+        "case_ieee30.m"
+      ],
+      "branches": 41,
+      "generators": 6,
+      "targeted_rows": 0,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "max_source_pu": 6.217248937900877e-15,
+          "source_pass": true,
+          "worst": {
+            "row": 29,
+            "side": "to",
+            "bus": 22,
+            "component": "Q"
+          },
+          "wall_seconds": 1.318
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "max_source_pu": 1.4512835377900046e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 29,
+            "side": "to",
+            "bus": 22,
+            "component": "Q"
+          },
+          "wall_seconds": 1.567
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "max_source_pu": 1.4512835377900046e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 29,
+            "side": "to",
+            "bus": 22,
+            "component": "Q"
+          },
+          "wall_seconds": 1.166
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 3.9968028886505635e-15,
+          "max_terminal_pu": 1.0658141036401503e-14,
+          "pass": true
+        },
+        "candidate": {
+          "max_vm_pu": 3.9968028886505635e-15,
+          "max_terminal_pu": 1.0658141036401503e-14,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case30_ieee",
+      "buses": 30,
+      "blob": "d429394621c797fa3893d4e4b6d8efa220a4015a",
+      "stratum": "known_or_related",
+      "lineage": "thirty",
+      "provenance": "case_ieee30",
+      "source_sha256": "cae3290639d989731d32428aacf30c0b918bc91db73bc54791f3aa62d3f76c70",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "ca4ce9a723cd51270d04fe0d5ccc0cfb6e14f9c08d2464073e815b8c0c5a2811",
+      "previous_topology_matches": [
+        "case30.m",
+        "case30Q.m",
+        "case30pwl.m",
+        "case_ieee30.m"
+      ],
+      "branches": 41,
+      "generators": 6,
+      "targeted_rows": 4,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 3.0109248427834246e-15,
+          "source_pass": true,
+          "worst": {
+            "row": 24,
+            "side": "to",
+            "bus": 20,
+            "component": "P"
+          },
+          "wall_seconds": 1.717
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 6.679101716144941e-15,
+          "source_pass": true,
+          "worst": {
+            "row": 7,
+            "side": "to",
+            "bus": 6,
+            "component": "Q"
+          },
+          "wall_seconds": 1.217
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 6.679101716144941e-15,
+          "source_pass": true,
+          "worst": {
+            "row": 7,
+            "side": "to",
+            "bus": 6,
+            "component": "Q"
+          },
+          "wall_seconds": 1.318
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 1.4432899320127035e-15,
+          "max_terminal_pu": 8.455458555545192e-15,
+          "pass": true
+        },
+        "candidate": {
+          "max_vm_pu": 1.4432899320127035e-15,
+          "max_terminal_pu": 8.455458555545192e-15,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case39_epri",
+      "buses": 39,
+      "blob": "82b0d2d73484786fc5be659059427fc82bd0a5ea",
+      "stratum": "known_or_related",
+      "lineage": "benchmark_39",
+      "provenance": "case39",
+      "source_sha256": "83a1a6ec49c9a0533b51e928f6bd95b93aea745a620e5123bedcd88f716c286b",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "14d8d9828b9fed7ecb23fcceaa6ef5b2a91f2f28d6258b5969e29c9db1aa2ad0",
+      "previous_topology_matches": [
+        "case39.m"
+      ],
+      "branches": 46,
+      "generators": 10,
+      "targeted_rows": 11,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "ValueError: MATPOWER Newton did not converge",
+          "wall_seconds": 1.718
+        },
+        "stock": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.318
+        },
+        "candidate": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "reason": "ValueError: LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.319
+        }
+      },
+      "comparisons": {
+        "stock": null,
+        "candidate": null
+      }
+    },
+    {
+      "case": "pglib_opf_case57_ieee",
+      "buses": 57,
+      "blob": "d8b0c9e8b45265e57f52b7ab96880ad3a874cde5",
+      "stratum": "known_or_related",
+      "lineage": "benchmark_57",
+      "provenance": "case57",
+      "source_sha256": "aa3b48f7cbaade2afd69cb3790ef72be981db8494dcef9277bee460f754bdb22",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "5014f806346923b164967bf9c2def7fbd05aff833bf1cea409897b95f0ca3260",
+      "previous_topology_matches": [
+        "case57.m"
+      ],
+      "branches": 80,
+      "generators": 7,
+      "targeted_rows": 15,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 3.658184866139891e-15,
+          "source_pass": true,
+          "worst": {
+            "row": 37,
+            "side": "from",
+            "bus": 24,
+            "component": "Q"
+          },
+          "wall_seconds": 1.216
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 4.334310688136611e-15,
+          "source_pass": true,
+          "worst": {
+            "row": 61,
+            "side": "from",
+            "bus": 47,
+            "component": "P"
+          },
+          "wall_seconds": 1.618
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 4.334310688136611e-15,
+          "source_pass": true,
+          "worst": {
+            "row": 61,
+            "side": "from",
+            "bus": 47,
+            "component": "P"
+          },
+          "wall_seconds": 1.667
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 1.7763568394002505e-15,
+          "max_terminal_pu": 2.2399859744837157e-14,
+          "pass": true
+        },
+        "candidate": {
+          "max_vm_pu": 1.7763568394002505e-15,
+          "max_terminal_pu": 2.2399859744837157e-14,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case60_c",
+      "buses": 60,
+      "blob": "af0ea6aeed7eeeaecd7c56c7219c6d45f1700278",
+      "stratum": "known_or_related",
+      "lineage": "nordic",
+      "provenance": "CIGRE Nordic family; case60nordic",
+      "source_sha256": "037a3b165bb75c336fd98f61562a3a80f925f74c5390545a19fbcb591f658d94",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "8fdb8345da8647215b8b698680fcd96e8b763efcd97982d11a9978ea10f8e4dc",
+      "previous_topology_matches": [
+        "case60nordic.m"
+      ],
+      "branches": 88,
+      "generators": 23,
+      "targeted_rows": 4,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 3.524291969370097e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 81,
+            "side": "to",
+            "bus": 1,
+            "component": "Q"
+          },
+          "wall_seconds": 1.416
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 4.831690603168681e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 80,
+            "side": "from",
+            "bus": 13,
+            "component": "Q"
+          },
+          "wall_seconds": 1.217
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 4.831690603168681e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 80,
+            "side": "from",
+            "bus": 13,
+            "component": "Q"
+          },
+          "wall_seconds": 1.316
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 1.1102230246251565e-15,
+          "max_terminal_pu": 8.86757334228605e-14,
+          "pass": true
+        },
+        "candidate": {
+          "max_vm_pu": 1.1102230246251565e-15,
+          "max_terminal_pu": 8.86757334228605e-14,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case73_ieee_rts",
+      "buses": 73,
+      "blob": "5cec51f6e89c36b2f2de7949c8fb6702ce4fc275",
+      "stratum": "known_or_related",
+      "lineage": "rts",
+      "provenance": "RTS-96 replicates RTS-79",
+      "source_sha256": "fe8f15a2391e2c92138b712d146b04c038f0727e8e9220e1c6065507ea12a22c",
+      "source_status": "loaded",
+      "source_fields": [
+        "areas",
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "c9242286b6f7b84a9aff649d7016052884bdd6b42ff21f45f1ea317a27207a85",
+      "previous_topology_matches": [
+        "case_RTS_GMLC.m"
+      ],
+      "branches": 120,
+      "generators": 99,
+      "targeted_rows": 15,
+      "reversed_rows": 15,
+      "charged_rows": 0,
+      "affected_rows": 15,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 2.1156409957256983e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 70,
+            "side": "from",
+            "bus": 216,
+            "component": "Q"
+          },
+          "wall_seconds": 1.367
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "inconsistent",
+          "audit_failing": [
+            "scheduled_injections_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "max_source_pu": 0.6652855387745187,
+          "source_pass": false,
+          "worst": {
+            "row": 55,
+            "side": "to",
+            "bus": 211,
+            "component": "Q"
+          },
+          "wall_seconds": 1.668
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 1.431743612556602e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 80,
+            "side": "from",
+            "bus": 301,
+            "component": "Q"
+          },
+          "wall_seconds": 1.619
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 0.035447160016173096,
+          "max_terminal_pu": 0.2037166159333353,
+          "pass": false
+        },
+        "candidate": {
+          "max_vm_pu": 5.551115123125783e-16,
+          "max_terminal_pu": 4.092726157978177e-14,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case89_pegase",
+      "buses": 89,
+      "blob": "e2ab4c36c5f1033ff5bf5842f31f0860751f115d",
+      "stratum": "known_or_related",
+      "lineage": "pegase",
+      "provenance": "case89pegase",
+      "source_sha256": "0c2ca484db566e587df8565141dbbf053c275e9246968391cc2f560fb4e995ca",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "aafef9bde881341f28e7a684480304916a5cddf94ac68bd99380f9d0e14bcb0a",
+      "previous_topology_matches": [
+        "case89pegase.m"
+      ],
+      "branches": 210,
+      "generators": 12,
+      "targeted_rows": 35,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 8.965628239820945e-13,
+          "source_pass": true,
+          "worst": {
+            "row": 87,
+            "side": "to",
+            "bus": 3279,
+            "component": "Q"
+          },
+          "wall_seconds": 1.216
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 9.165401770871994e-13,
+          "source_pass": true,
+          "worst": {
+            "row": 49,
+            "side": "to",
+            "bus": 2870,
+            "component": "Q"
+          },
+          "wall_seconds": 1.266
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 9.165401770871994e-13,
+          "source_pass": true,
+          "worst": {
+            "row": 49,
+            "side": "to",
+            "bus": 2870,
+            "component": "Q"
+          },
+          "wall_seconds": 1.467
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 1.9539925233402755e-14,
+          "max_terminal_pu": 2.5360691324749497e-12,
+          "pass": true
+        },
+        "candidate": {
+          "max_vm_pu": 1.9539925233402755e-14,
+          "max_terminal_pu": 2.5360691324749497e-12,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case118_ieee",
+      "buses": 118,
+      "blob": "59f5b27205f8aff56339d9aa666460ce056e6482",
+      "stratum": "known_or_related",
+      "lineage": "benchmark_118",
+      "provenance": "case118",
+      "source_sha256": "b1af0833849040c04babc3700631cff0d9afa66b79c5d3e13ae79bdf516cec78",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "96b5c6c0e941f202dbf9a514cc7ff0ac3a449971b0a4c40522278c1c65a9358a",
+      "previous_topology_matches": [
+        "case118.m"
+      ],
+      "branches": 186,
+      "generators": 54,
+      "targeted_rows": 9,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 2.8137492336099967e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 3,
+            "side": "to",
+            "bus": 5,
+            "component": "P"
+          },
+          "wall_seconds": 1.768
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 1.9895196601282804e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 3,
+            "side": "to",
+            "bus": 5,
+            "component": "P"
+          },
+          "wall_seconds": 1.417
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 1.9895196601282804e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 3,
+            "side": "to",
+            "bus": 5,
+            "component": "P"
+          },
+          "wall_seconds": 1.368
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 8.881784197001252e-16,
+          "max_terminal_pu": 8.071765478234738e-14,
+          "pass": true
+        },
+        "candidate": {
+          "max_vm_pu": 8.881784197001252e-16,
+          "max_terminal_pu": 8.071765478234738e-14,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case162_ieee_dtc",
+      "buses": 162,
+      "blob": "29b4355c7ed28451f9acf9cdcb57c2f3a29e4fa6",
+      "stratum": "external",
+      "lineage": "ieee_dtc",
+      "provenance": "17-generator dynamic test case",
+      "source_sha256": "2671de68c1fed8177bedaa3b5425c2588e0958d68bbede94a3f235788aab3052",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "0c1cfaaaa81815fe1b59bf3dc317d3ba463bb4f08c8a3ac1216a518bb4513592",
+      "previous_topology_matches": [],
+      "branches": 284,
+      "generators": 12,
+      "targeted_rows": 31,
+      "reversed_rows": 18,
+      "charged_rows": 4,
+      "affected_rows": 18,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "ValueError: MATPOWER Newton did not converge",
+          "wall_seconds": 1.669
+        },
+        "stock": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.519
+        },
+        "candidate": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "reason": "ValueError: LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.721
+        }
+      },
+      "comparisons": {
+        "stock": null,
+        "candidate": null
+      }
+    },
+    {
+      "case": "pglib_opf_case179_goc",
+      "buses": 179,
+      "blob": "36cec71c579f6dbf9a41b4891ad82889a3c722d5",
+      "stratum": "external",
+      "lineage": "western_us",
+      "provenance": "WECC-derived GOC 179",
+      "source_sha256": "c65eb2650de2849675778bccdfb15b48bc7fb5156207d10411746560a5da8a13",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "de59def1a7a4c43867af3d506143c720e5ec0f6a16cc556a504012321e0c6ded",
+      "previous_topology_matches": [],
+      "branches": 263,
+      "generators": 29,
+      "targeted_rows": 46,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "ValueError: MATPOWER Newton did not converge",
+          "wall_seconds": 1.769
+        },
+        "stock": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.518
+        },
+        "candidate": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "reason": "ValueError: LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.42
+        }
+      },
+      "comparisons": {
+        "stock": null,
+        "candidate": null
+      }
+    },
+    {
+      "case": "pglib_opf_case197_snem",
+      "buses": 197,
+      "blob": "0d8592047f1714d4434b0d881553556a2e604ee5",
+      "stratum": "external",
+      "lineage": "snem",
+      "provenance": "Tasmania",
+      "source_sha256": "599c83008f4736553b973060d030f1f1b3f40bcc093497a1639a2c84e6a5bfee",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "f74def0852f31f9a9b173e477bcd29036e3b546b3d02f277788b5f58e140a94e",
+      "previous_topology_matches": [],
+      "branches": 286,
+      "generators": 35,
+      "targeted_rows": 122,
+      "reversed_rows": 6,
+      "charged_rows": 122,
+      "affected_rows": 122,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 1.6413537196058315e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 15,
+            "side": "to",
+            "bus": 2165,
+            "component": "P"
+          },
+          "wall_seconds": 1.216
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "inconsistent",
+          "audit_failing": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "max_source_pu": 1.4351737891784324,
+          "source_pass": false,
+          "worst": {
+            "row": 227,
+            "side": "to",
+            "bus": 2249,
+            "component": "Q"
+          },
+          "wall_seconds": 1.617
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 2.984279490192421e-14,
+          "source_pass": true,
+          "worst": {
+            "row": 89,
+            "side": "to",
+            "bus": 2243,
+            "component": "Q"
+          },
+          "wall_seconds": 1.767
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 0.12661288110473934,
+          "max_terminal_pu": 1.2294194920815977,
+          "pass": false
+        },
+        "candidate": {
+          "max_vm_pu": 7.993605777301127e-15,
+          "max_terminal_pu": 1.0370371228418663e-13,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case200_activ",
+      "buses": 200,
+      "blob": "cb84b512c731006f0c02dc6f9ecea1ccac0f2e1c",
+      "stratum": "known_or_related",
+      "lineage": "activ",
+      "provenance": "case_ACTIVSg200",
+      "source_sha256": "676e6f54a3b6726b199b531e7758ad8bf75ba2b076ea3fee86dc3f5cf5846f6b",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "2e78dd190393fb74900244991ff381e86c1c46ca99842cf6ac224ae7e1b3ad26",
+      "previous_topology_matches": [
+        "case_ACTIVSg200.m"
+      ],
+      "branches": 245,
+      "generators": 49,
+      "targeted_rows": 0,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "max_source_pu": 1.0794920513035323e-13,
+          "source_pass": true,
+          "worst": {
+            "row": 55,
+            "side": "to",
+            "bus": 36,
+            "component": "Q"
+          },
+          "wall_seconds": 1.869
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "max_source_pu": 1.1503353825048636e-13,
+          "source_pass": true,
+          "worst": {
+            "row": 21,
+            "side": "to",
+            "bus": 11,
+            "component": "Q"
+          },
+          "wall_seconds": 1.567
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "max_source_pu": 1.1503353825048636e-13,
+          "source_pass": true,
+          "worst": {
+            "row": 21,
+            "side": "to",
+            "bus": 11,
+            "component": "Q"
+          },
+          "wall_seconds": 1.218
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 1.5765166949677223e-14,
+          "max_terminal_pu": 1.722755271771348e-13,
+          "pass": true
+        },
+        "candidate": {
+          "max_vm_pu": 1.5765166949677223e-14,
+          "max_terminal_pu": 1.722755271771348e-13,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case240_pserc",
+      "buses": 240,
+      "blob": "f559d922cd47ee6e08e28bdba33476fc8468101a",
+      "stratum": "external",
+      "lineage": "western_us",
+      "provenance": "PSERC reduced WECC",
+      "source_sha256": "57ea179d628ea6e94d9c78a62d842c01165afd515c09dca1c2fa2f2f3360f4cf",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "d6b2c6790086c7aa1d952fb08c14b5d76c52e2776f993e57438a56a72ae1f80f",
+      "previous_topology_matches": [],
+      "branches": 448,
+      "generators": 143,
+      "targeted_rows": 0,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "ValueError: MATPOWER Newton did not converge",
+          "wall_seconds": 1.417
+        },
+        "stock": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.769
+        },
+        "candidate": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "reason": "ValueError: LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.769
+        }
+      },
+      "comparisons": {
+        "stock": null,
+        "candidate": null
+      }
+    },
+    {
+      "case": "pglib_opf_case300_ieee",
+      "buses": 300,
+      "blob": "92d03963ed36dd4072915b1cdfabf5a7273b02cc",
+      "stratum": "known_or_related",
+      "lineage": "benchmark_300",
+      "provenance": "case300",
+      "source_sha256": "7ecf056d5942135765200ad7ae8791c28f0d35fb1dc888ba2c32dfc950f3c2f5",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "2950710f991d9028826b06f44479d79f6f5506b2d43c6fb8d18a9a91aef30aef",
+      "previous_topology_matches": [
+        "case300.m"
+      ],
+      "branches": 411,
+      "generators": 69,
+      "targeted_rows": 63,
+      "reversed_rows": 16,
+      "charged_rows": 4,
+      "affected_rows": 18,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "ValueError: MATPOWER Newton did not converge",
+          "wall_seconds": 1.717
+        },
+        "stock": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.569
+        },
+        "candidate": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "reason": "ValueError: LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.318
+        }
+      },
+      "comparisons": {
+        "stock": null,
+        "candidate": null
+      }
+    },
+    {
+      "case": "pglib_opf_case500_goc",
+      "buses": 500,
+      "blob": "8bea65f5bd56c92ccf3032f1c14c838f75a83204",
+      "stratum": "known_or_related",
+      "lineage": "activ",
+      "provenance": "GOC Birchfield synthetic 500; possible ACTIVSg500 relative",
+      "source_sha256": "36c298d571605019ef16c17dd74680adca1386d91ed47d69a0d909aebc90a1b6",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "3ac039a8350af6398959dfcff0ec9648bd4fa935949f091f3de4b05fa33498e3",
+      "previous_topology_matches": [],
+      "branches": 733,
+      "generators": 224,
+      "targeted_rows": 104,
+      "reversed_rows": 50,
+      "charged_rows": 0,
+      "affected_rows": 50,
+      "offline_branches": 5,
+      "arms": {
+        "matpower": {
+          "status": "unavailable",
+          "native_converged": null,
+          "stage": "solve",
+          "reason": "CalledProcessError: Command '['octave-cli', '--quiet', '/home/runner/work/PowerAgentBench/PowerAgentBench/gridwork-acpf/research/generalization/external/native.m']' returned non-zero exit status 1.",
+          "wall_seconds": 1.77
+        },
+        "stock": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "UserWarning: No reference bus is available. Either add an ext_grid or a gen with slack=True",
+          "wall_seconds": 1.169
+        },
+        "candidate": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "reason": "ValueError: UserWarning: No reference bus is available. Either add an ext_grid or a gen with slack=True",
+          "wall_seconds": 1.417
+        }
+      },
+      "comparisons": {
+        "stock": null,
+        "candidate": null
+      }
+    },
+    {
+      "case": "pglib_opf_case588_sdet",
+      "buses": 588,
+      "blob": "4bd36e4097c7f4716d6e88416b62a6a206f8ca0e",
+      "stratum": "external",
+      "lineage": "sdet",
+      "provenance": "SDET generator",
+      "source_sha256": "6bb56e78edbb351a6959e8b90acccb99ba671471f33406722a92c0d0d069d6ff",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "09356e56250405510e6a007a0d81c03eab12b851484f20cc199dcabcaf8b88cb",
+      "previous_topology_matches": [],
+      "branches": 686,
+      "generators": 167,
+      "targeted_rows": 86,
+      "reversed_rows": 53,
+      "charged_rows": 0,
+      "affected_rows": 53,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "max_source_pu": 6.340368230439708e-12,
+          "source_pass": true,
+          "worst": {
+            "row": 27,
+            "side": "to",
+            "bus": 14,
+            "component": "P"
+          },
+          "wall_seconds": 1.768
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "max_source_pu": 32.79034548639084,
+          "source_pass": false,
+          "worst": {
+            "row": 96,
+            "side": "to",
+            "bus": 71,
+            "component": "Q"
+          },
+          "wall_seconds": 1.367
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "max_source_pu": 2.5797675107241957e-12,
+          "source_pass": true,
+          "worst": {
+            "row": 27,
+            "side": "from",
+            "bus": 13,
+            "component": "Q"
+          },
+          "wall_seconds": 1.718
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 0.17247921754097573,
+          "max_terminal_pu": 5.248994746896699,
+          "pass": false
+        },
+        "candidate": {
+          "max_vm_pu": 0.12280496802837337,
+          "max_terminal_pu": 1.3313048075606793,
+          "pass": false
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case793_goc",
+      "buses": 793,
+      "blob": "2cb23ee95688438816a70421bf052ae39bd26754",
+      "stratum": "external",
+      "lineage": "sdet",
+      "provenance": "SDET generator in GOC Challenge 1",
+      "source_sha256": "bd4eee7cdbc22f5ea1fdb2b5756a46c0d2b2e871a19df8b6169008435025992f",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "a7ee813ec7094ace13980d22d58c1aa09430174ead5a518ce61dc0fd50cd6609",
+      "previous_topology_matches": [],
+      "branches": 913,
+      "generators": 214,
+      "targeted_rows": 64,
+      "reversed_rows": 42,
+      "charged_rows": 5,
+      "affected_rows": 42,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 1.7260504137084353e-12,
+          "source_pass": true,
+          "worst": {
+            "row": 610,
+            "side": "to",
+            "bus": 640,
+            "component": "Q"
+          },
+          "wall_seconds": 1.822
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "inconsistent",
+          "audit_failing": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu",
+            "local_pv_control"
+          ],
+          "max_source_pu": 8.151275612653444,
+          "source_pass": false,
+          "worst": {
+            "row": 906,
+            "side": "to",
+            "bus": 636,
+            "component": "Q"
+          },
+          "wall_seconds": 1.469
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "inconsistent",
+          "audit_failing": [
+            "local_pv_control"
+          ],
+          "max_source_pu": 9.938361245076522e-13,
+          "source_pass": true,
+          "worst": {
+            "row": 603,
+            "side": "from",
+            "bus": 634,
+            "component": "Q"
+          },
+          "wall_seconds": 1.72
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 0.03804226474144656,
+          "max_terminal_pu": 1.4969153792658698,
+          "pass": false
+        },
+        "candidate": {
+          "max_vm_pu": 0.03385328660052456,
+          "max_terminal_pu": 2.2838681209331844,
+          "pass": false
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case1354_pegase",
+      "buses": 1354,
+      "blob": "bc161ae7f798d7526f5af6e7a1805980c3754195",
+      "stratum": "known_or_related",
+      "lineage": "pegase",
+      "provenance": "case1354pegase",
+      "source_sha256": "cd6d27dff4a56684f1e4f82cfa346b36d84c4e90733228aa88331cd550e17652",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "812824d17160a7386cf073ce2d5e8f27c0d384c1ff2e28345b26763629767d5e",
+      "previous_topology_matches": [
+        "case1354pegase.m"
+      ],
+      "branches": 1991,
+      "generators": 260,
+      "targeted_rows": 240,
+      "reversed_rows": 0,
+      "charged_rows": 0,
+      "affected_rows": 0,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 5.215383680479136e-13,
+          "source_pass": true,
+          "worst": {
+            "row": 113,
+            "side": "from",
+            "bus": 8683,
+            "component": "P"
+          },
+          "wall_seconds": 1.317
+        },
+        "stock": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 9.393108513222614e-13,
+          "source_pass": true,
+          "worst": {
+            "row": 1359,
+            "side": "to",
+            "bus": 6570,
+            "component": "Q"
+          },
+          "wall_seconds": 2.069
+        },
+        "candidate": {
+          "status": "assessed",
+          "native_converged": true,
+          "stage": "source_check",
+          "audit": "accepted",
+          "audit_failing": [],
+          "max_source_pu": 9.393108513222614e-13,
+          "source_pass": true,
+          "worst": {
+            "row": 1359,
+            "side": "to",
+            "bus": 6570,
+            "component": "Q"
+          },
+          "wall_seconds": 2.118
+        }
+      },
+      "comparisons": {
+        "stock": {
+          "max_vm_pu": 3.108624468950438e-14,
+          "max_terminal_pu": 2.271107746310008e-12,
+          "pass": true
+        },
+        "candidate": {
+          "max_vm_pu": 3.108624468950438e-14,
+          "max_terminal_pu": 2.271107746310008e-12,
+          "pass": true
+        }
+      }
+    },
+    {
+      "case": "pglib_opf_case1803_snem",
+      "buses": 1803,
+      "blob": "411563965d440ba95685827689fbfc4cf8d55c76",
+      "stratum": "external",
+      "lineage": "snem",
+      "provenance": "mainland Australia",
+      "source_sha256": "10bc2bbb3d0634642a2ebb998bf4aed3b11e23b6a1ad131935a8f997c18d5eac",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "607d463960124bda921c1895611098a4f28031a6552b5ac1afad88567451fa8f",
+      "previous_topology_matches": [],
+      "branches": 2795,
+      "generators": 230,
+      "targeted_rows": 1021,
+      "reversed_rows": 132,
+      "charged_rows": 992,
+      "affected_rows": 1018,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "ValueError: MATPOWER Newton did not converge",
+          "wall_seconds": 2.018
+        },
+        "stock": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 2.02
+        },
+        "candidate": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "reason": "ValueError: LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 6.53
+        }
+      },
+      "comparisons": {
+        "stock": null,
+        "candidate": null
+      }
+    },
+    {
+      "case": "pglib_opf_case1888_rte",
+      "buses": 1888,
+      "blob": "52b04ec2ec4e39a203fe9977cbae0a0f91c14073",
+      "stratum": "known_or_related",
+      "lineage": "rte",
+      "provenance": "case1888rte",
+      "source_sha256": "f4bc237298ed7c2e9291070f3c3a0983319565c12b801114a1e29641d0b5bff0",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "7c4963893e1a4b23605d6e5affc16f6a422c1daa4c3eb87ecc1ca6c0860472a4",
+      "previous_topology_matches": [
+        "case1888rte.m"
+      ],
+      "branches": 2531,
+      "generators": 297,
+      "targeted_rows": 409,
+      "reversed_rows": 166,
+      "charged_rows": 2,
+      "affected_rows": 168,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "unavailable",
+          "native_converged": null,
+          "stage": "solve",
+          "reason": "CalledProcessError: Command '['octave-cli', '--quiet', '/home/runner/work/PowerAgentBench/PowerAgentBench/gridwork-acpf/research/generalization/external/native.m']' returned non-zero exit status 1.",
+          "wall_seconds": 2.52
+        },
+        "stock": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "UserWarning: No reference bus is available. Either add an ext_grid or a gen with slack=True",
+          "wall_seconds": 1.117
+        },
+        "candidate": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "reason": "ValueError: UserWarning: No reference bus is available. Either add an ext_grid or a gen with slack=True",
+          "wall_seconds": 1.718
+        }
+      },
+      "comparisons": {
+        "stock": null,
+        "candidate": null
+      }
+    },
+    {
+      "case": "pglib_opf_case1951_rte",
+      "buses": 1951,
+      "blob": "c2c06e6bb564137c606238320427e08f3005a5cf",
+      "stratum": "known_or_related",
+      "lineage": "rte",
+      "provenance": "case1951rte",
+      "source_sha256": "a8f85eee92219d87816e464f0e8259103ef41ee06f9c8b91f75707418c10e07d",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "470c433bacf6a2ee0f5f71a4187f1f6b781248ad683cd20ed095f70c6e9abfa5",
+      "previous_topology_matches": [
+        "case1951rte.m"
+      ],
+      "branches": 2596,
+      "generators": 391,
+      "targeted_rows": 490,
+      "reversed_rows": 158,
+      "charged_rows": 2,
+      "affected_rows": 160,
+      "offline_branches": 0,
+      "arms": {
+        "matpower": {
+          "status": "unavailable",
+          "native_converged": null,
+          "stage": "solve",
+          "reason": "CalledProcessError: Command '['octave-cli', '--quiet', '/home/runner/work/PowerAgentBench/PowerAgentBench/gridwork-acpf/research/generalization/external/native.m']' returned non-zero exit status 1.",
+          "wall_seconds": 1.819
+        },
+        "stock": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "UserWarning: No reference bus is available. Either add an ext_grid or a gen with slack=True",
+          "wall_seconds": 1.267
+        },
+        "candidate": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "reason": "ValueError: UserWarning: No reference bus is available. Either add an ext_grid or a gen with slack=True",
+          "wall_seconds": 1.367
+        }
+      },
+      "comparisons": {
+        "stock": null,
+        "candidate": null
+      }
+    },
+    {
+      "case": "pglib_opf_case2000_goc",
+      "buses": 2000,
+      "blob": "1a4d61f40fa893a056852f310fe3cbbe3c870e09",
+      "stratum": "known_or_related",
+      "lineage": "activ",
+      "provenance": "GOC Birchfield synthetic 2000; possible ACTIVSg2000 relative",
+      "source_sha256": "af6cec27709da1f952c330e92b4eb07e0bc1673d3dc0c2e70c7d6c96a38cca6b",
+      "source_status": "loaded",
+      "source_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "topology_sha256": "60a4629fa5fe4a8266c74412c33c57e7db7be0d637eb27c1e00ba3920473eabe",
+      "previous_topology_matches": [],
+      "branches": 3639,
+      "generators": 384,
+      "targeted_rows": 561,
+      "reversed_rows": 462,
+      "charged_rows": 0,
+      "affected_rows": 462,
+      "offline_branches": 6,
+      "arms": {
+        "matpower": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "ValueError: MATPOWER Newton did not converge",
+          "wall_seconds": 2.72
+        },
+        "stock": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "reason": "LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 2.021
+        },
+        "candidate": {
+          "status": "unavailable",
+          "native_converged": false,
+          "stage": "solve",
+          "audit": "indeterminate",
+          "audit_failing": [],
+          "reason": "ValueError: LoadflowNotConverged: Power Flow nr did not converge after 50 iterations!",
+          "wall_seconds": 1.718
+        }
+      },
+      "comparisons": {
+        "stock": null,
+        "candidate": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "schema": 1,
+  "runner": "ba477e8af9dcb06fcb99eca38e3845a2fe08fc61",
+  "preregistration": "afd4d0aa5abcb7fdb43c5abc5c909233ab83a5da",
+  "selection": "209e6f193fb7a882c13cb42f9a77aeacd1802cab",
+  "cases": [
+    {
+      "path": "pglib_opf_case2312_goc.m",
+      "buses": 2312,
+      "family": "goc",
+      "blob": "c8293f17233803a8db5c8da14f58fc4ff8ec8852",
+      "selected": true,
+      "source_sha256": "78fb54258f8912692997c3c7925437aeaf4d11451fd33a03249e384bd55fc5aa",
+      "selected_bus": 24,
+      "inserted_gen_row_1based": 6,
+      "online_vg": 1.0,
+      "online_pg": 45.3265,
+      "original_generator_count": 444,
+      "branches": 3013,
+      "matpower": {
+        "original": {
+          "status": "assessed"
+        },
+        "duplicate": {
+          "status": "assessed"
+        }
+      },
+      "stock": {
+        "original": {
+          "status": "assessed",
+          "stage": "complete",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "version": "4.0.0",
+          "roles": [
+            {
+              "source_row": 6,
+              "source_online": true,
+              "kind": "gen",
+              "native_online": true
+            }
+          ]
+        },
+        "duplicate": {
+          "status": "assessed",
+          "stage": "complete",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "version": "4.0.0",
+          "roles": [
+            {
+              "source_row": 6,
+              "source_online": false,
+              "kind": "gen",
+              "native_online": false
+            },
+            {
+              "source_row": 7,
+              "source_online": true,
+              "kind": "sgen",
+              "native_online": true
+            }
+          ]
+        }
+      },
+      "patched": {
+        "original": {
+          "status": "assessed",
+          "stage": "complete",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "version": "4.0.0",
+          "roles": [
+            {
+              "source_row": 6,
+              "source_online": true,
+              "kind": "gen",
+              "native_online": true
+            }
+          ]
+        },
+        "duplicate": {
+          "status": "assessed",
+          "stage": "complete",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "version": "4.0.0",
+          "roles": [
+            {
+              "source_row": 6,
+              "source_online": false,
+              "kind": "sgen",
+              "native_online": false
+            },
+            {
+              "source_row": 7,
+              "source_online": true,
+              "kind": "gen",
+              "native_online": true
+            }
+          ]
+        }
+      },
+      "invariance": {
+        "matpower": {
+          "max_vm_pu": 0.0,
+          "max_terminal_pu": 0.0,
+          "pass": true
+        },
+        "stock": {
+          "max_vm_pu": 0.0007033697716952725,
+          "max_terminal_pu": 0.015936115974914303,
+          "pass": false
+        },
+        "patched": {
+          "max_vm_pu": 5.040412531798211e-14,
+          "max_terminal_pu": 3.236633183689719e-12,
+          "pass": true
+        }
+      },
+      "versus_matpower": {
+        "stock": {
+          "original": {
+            "max_vm_pu": 0.029545790168759578,
+            "max_terminal_pu": 1.1386654727845351,
+            "pass": false
+          },
+          "duplicate": {
+            "max_vm_pu": 0.029545803130629822,
+            "max_terminal_pu": 1.1386657546213859,
+            "pass": false
+          }
+        },
+        "patched": {
+          "original": {
+            "max_vm_pu": 8.693046282814976e-14,
+            "max_terminal_pu": 3.470800036264876e-12,
+            "pass": true
+          },
+          "duplicate": {
+            "max_vm_pu": 1.0613732115416497e-13,
+            "max_terminal_pu": 3.285982597134307e-12,
+            "pass": true
+          }
+        }
+      }
+    },
+    {
+      "path": "pglib_opf_case2383wp_k.m",
+      "buses": 2383,
+      "family": "k",
+      "blob": "c6bb27c850a7a4a396e4f78279dce0a352015ee7",
+      "selected": true,
+      "source_sha256": "b3721a381ed2dc29616ed7318a07b0ebd3d5914205f222aa8c6a05c99f9ff70e",
+      "selected_bus": 10,
+      "inserted_gen_row_1based": 1,
+      "online_vg": 1.03,
+      "online_pg": 235.0,
+      "original_generator_count": 327,
+      "branches": 2896,
+      "matpower": {
+        "original": {
+          "status": "assessed"
+        },
+        "duplicate": {
+          "status": "assessed"
+        }
+      },
+      "stock": {
+        "original": {
+          "status": "assessed",
+          "stage": "complete",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "version": "4.0.0",
+          "roles": [
+            {
+              "source_row": 1,
+              "source_online": true,
+              "kind": "gen",
+              "native_online": true
+            }
+          ]
+        },
+        "duplicate": {
+          "status": "assessed",
+          "stage": "complete",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "version": "4.0.0",
+          "roles": [
+            {
+              "source_row": 1,
+              "source_online": false,
+              "kind": "gen",
+              "native_online": false
+            },
+            {
+              "source_row": 2,
+              "source_online": true,
+              "kind": "sgen",
+              "native_online": true
+            }
+          ]
+        }
+      },
+      "patched": {
+        "original": {
+          "status": "assessed",
+          "stage": "complete",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "version": "4.0.0",
+          "roles": [
+            {
+              "source_row": 1,
+              "source_online": true,
+              "kind": "gen",
+              "native_online": true
+            }
+          ]
+        },
+        "duplicate": {
+          "status": "assessed",
+          "stage": "complete",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "version": "4.0.0",
+          "roles": [
+            {
+              "source_row": 1,
+              "source_online": false,
+              "kind": "sgen",
+              "native_online": false
+            },
+            {
+              "source_row": 2,
+              "source_online": true,
+              "kind": "gen",
+              "native_online": true
+            }
+          ]
+        }
+      },
+      "invariance": {
+        "matpower": {
+          "max_vm_pu": 0.0,
+          "max_terminal_pu": 0.0,
+          "pass": true
+        },
+        "stock": {
+          "max_vm_pu": 0.00985723180070841,
+          "max_terminal_pu": 0.14945995498161244,
+          "pass": false
+        },
+        "patched": {
+          "max_vm_pu": 0.0,
+          "max_terminal_pu": 0.0,
+          "pass": true
+        }
+      },
+      "versus_matpower": {
+        "stock": {
+          "original": {
+            "max_vm_pu": 1.5232259897857148e-13,
+            "max_terminal_pu": 5.968808780565382e-12,
+            "pass": true
+          },
+          "duplicate": {
+            "max_vm_pu": 0.009857231800708632,
+            "max_terminal_pu": 0.14945995498161788,
+            "pass": false
+          }
+        },
+        "patched": {
+          "original": {
+            "max_vm_pu": 1.5232259897857148e-13,
+            "max_terminal_pu": 5.968808780565382e-12,
+            "pass": true
+          },
+          "duplicate": {
+            "max_vm_pu": 1.5232259897857148e-13,
+            "max_terminal_pu": 5.968808780565382e-12,
+            "pass": true
+          }
+        }
+      }
+    },
+    {
+      "path": "pglib_opf_case2848_rte.m",
+      "buses": 2848,
+      "family": "rte",
+      "blob": "fc1abe7232b6e38b4c6cdfbcb7cb280354575947",
+      "selected": true,
+      "source_sha256": "9d1ec26a6aef3e47bc23707a6c81db8d0528ff6ad90068b2f92df3d6e76ef591",
+      "matpower": {
+        "original": {
+          "status": "unavailable",
+          "reason": "ij(_,1): out of bound 0 (dimensions are 1x0)"
+        },
+        "duplicate": {
+          "status": "skipped",
+          "reason": "Unobserved original reference"
+        }
+      },
+      "stock": {
+        "original": {
+          "status": "skipped",
+          "reason": "Unobserved original reference"
+        },
+        "duplicate": {
+          "status": "skipped",
+          "reason": "Unobserved original reference"
+        }
+      },
+      "patched": {
+        "original": {
+          "status": "skipped",
+          "reason": "Unobserved original reference"
+        },
+        "duplicate": {
+          "status": "skipped",
+          "reason": "Unobserved original reference"
+        }
+      },
+      "invariance": {
+        "matpower": null,
+        "stock": null,
+        "patched": null
+      },
+      "versus_matpower": {
+        "stock": {
+          "original": null,
+          "duplicate": null
+        },
+        "patched": {
+          "original": null,
+          "duplicate": null
+        }
+      }
+    },
+    {
+      "path": "pglib_opf_case2853_sdet.m",
+      "buses": 2853,
+      "family": "sdet",
+      "blob": "a3e8e0d1272f89f8a9f2f764e208f515e4628a3b",
+      "selected": true,
+      "source_sha256": "5f4300939c61dd0bf412bee77318e86b64d4a685b0222e4654fcab97bb82db30",
+      "matpower": {
+        "original": {
+          "status": "unavailable",
+          "reason": "Newton did not converge in 50 iterations"
+        },
+        "duplicate": {
+          "status": "skipped",
+          "reason": "Unobserved original reference"
+        }
+      },
+      "stock": {
+        "original": {
+          "status": "skipped",
+          "reason": "Unobserved original reference"
+        },
+        "duplicate": {
+          "status": "skipped",
+          "reason": "Unobserved original reference"
+        }
+      },
+      "patched": {
+        "original": {
+          "status": "skipped",
+          "reason": "Unobserved original reference"
+        },
+        "duplicate": {
+          "status": "skipped",
+          "reason": "Unobserved original reference"
+        }
+      },
+      "invariance": {
+        "matpower": null,
+        "stock": null,
+        "patched": null
+      },
+      "versus_matpower": {
+        "stock": {
+          "original": null,
+          "duplicate": null
+        },
+        "patched": {
+          "original": null,
+          "duplicate": null
+        }
+      }
+    },
+    {
+      "path": "pglib_opf_case2869_pegase.m",
+      "buses": 2869,
+      "family": "pegase",
+      "blob": "6816978b2f894d202ab4e15aec868f08362403cb",
+      "selected": true,
+      "source_sha256": "6c8e80fba6fc2fa78d65fce64cf4801425b01a0aa093661caf581b6551d4a7ac",
+      "selected_bus": 32,
+      "inserted_gen_row_1based": 1,
+      "online_vg": 1.0,
+      "online_pg": 8.1,
+      "original_generator_count": 510,
+      "branches": 4582,
+      "matpower": {
+        "original": {
+          "status": "assessed"
+        },
+        "duplicate": {
+          "status": "assessed"
+        }
+      },
+      "stock": {
+        "original": {
+          "status": "assessed",
+          "stage": "complete",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "version": "4.0.0",
+          "roles": [
+            {
+              "source_row": 1,
+              "source_online": true,
+              "kind": "gen",
+              "native_online": true
+            }
+          ]
+        },
+        "duplicate": {
+          "status": "assessed",
+          "stage": "complete",
+          "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+          "version": "4.0.0",
+          "roles": [
+            {
+              "source_row": 1,
+              "source_online": false,
+              "kind": "gen",
+              "native_online": false
+            },
+            {
+              "source_row": 2,
+              "source_online": true,
+              "kind": "sgen",
+              "native_online": true
+            }
+          ]
+        }
+      },
+      "patched": {
+        "original": {
+          "status": "assessed",
+          "stage": "complete",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "version": "4.0.0",
+          "roles": [
+            {
+              "source_row": 1,
+              "source_online": true,
+              "kind": "gen",
+              "native_online": true
+            }
+          ]
+        },
+        "duplicate": {
+          "status": "assessed",
+          "stage": "complete",
+          "converter_sha256": "b79c08625e4e1f62dff41b805ec62a50af5a2d98e20c045a2abf40e293556f58",
+          "version": "4.0.0",
+          "roles": [
+            {
+              "source_row": 1,
+              "source_online": false,
+              "kind": "sgen",
+              "native_online": false
+            },
+            {
+              "source_row": 2,
+              "source_online": true,
+              "kind": "gen",
+              "native_online": true
+            }
+          ]
+        }
+      },
+      "invariance": {
+        "matpower": {
+          "max_vm_pu": 0.0,
+          "max_terminal_pu": 0.0,
+          "pass": true
+        },
+        "stock": {
+          "max_vm_pu": 0.018598863685373668,
+          "max_terminal_pu": 1.019965997565079,
+          "pass": false
+        },
+        "patched": {
+          "max_vm_pu": 0.0,
+          "max_terminal_pu": 0.0,
+          "pass": true
+        }
+      },
+      "versus_matpower": {
+        "stock": {
+          "original": {
+            "max_vm_pu": 8.1601392309949e-14,
+            "max_terminal_pu": 3.1246116805050406e-12,
+            "pass": true
+          },
+          "duplicate": {
+            "max_vm_pu": 0.018598863685373668,
+            "max_terminal_pu": 1.0199659975657556,
+            "pass": false
+          }
+        },
+        "patched": {
+          "original": {
+            "max_vm_pu": 8.1601392309949e-14,
+            "max_terminal_pu": 3.1246116805050406e-12,
+            "pass": true
+          },
+          "duplicate": {
+            "max_vm_pu": 8.1601392309949e-14,
+            "max_terminal_pu": 3.1246116805050406e-12,
+            "pass": true
+          }
+        }
+      }
+    }
+  ]
+}
