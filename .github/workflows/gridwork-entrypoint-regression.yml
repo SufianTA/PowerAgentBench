@@ -1,0 +1,44 @@
+name: Gridwork entry-point regression and container
+on:
+  push:
+    paths:
+      - '.github/workflows/gridwork-entrypoint-regression.yml'
+      - 'gridwork-acpf/research/adapter_revision_trial/entrypoints/powerio_probe.py'
+      - 'gridwork-acpf/test_dcline_scope.py'
+      - 'gridwork-acpf/powerio_input.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: gridwork-acpf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 PYPOWER==5.1.19 powerio==0.12.5
+      - run: python -m unittest discover -v
+      - run: python -m unittest -v system.test_server regulation_audit.test_check
+      - name: Inspect native PowerIO input round-trip
+        run: python research/adapter_revision_trial/entrypoints/powerio_probe.py
+      - name: Test packaged CLI with active and offline converter declarations
+        run: |
+          docker build -t gridwork-dc-scope .
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          for status in (0, 1):
+              case = json.loads(Path("two_bus.json").read_bytes())
+              case["dcline"] = [[1,2,status,5,5,0,0,1,1,0,10,-10,10,-10,10,0,0]]
+              run = subprocess.run(["docker","run","--rm","--network","none","--read-only","-i","gridwork-dc-scope"],
+                                   input=json.dumps(case).encode(), capture_output=True, timeout=30)
+              out = json.loads(run.stdout)
+              print(status, run.returncode, out["solution"]["status"])
+              assert run.returncode == 2*status
+              assert out["solution"]["converged"] == (status == 0)
+              assert out["audit"]["passed"] if status == 0 else out["audit"] is None
+          PY
