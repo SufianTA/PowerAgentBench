@@ -1,0 +1,196 @@
+{
+  "release_tag": "powergrid-reactive-capability-v1.2.0",
+  "assets": {
+    "PowerGrid_PV_Capability_Kit.zip": "68b3f50ec50eedbe52dba6cb6e414c92582218505c579adc4bda5c40f4472cab",
+    "PowerGrid_Capability_Evidence.zip": "b368b11f01807e9b4bff89c1853e38af3d0a470e3717a572e405d642435ed4b4"
+  },
+  "runner": "Linux",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "image_os": "ubuntu24",
+  "image_version": "20261129.29.1",
+  "workflow_run": "51453205511",
+  "harness_revision": "3084b3e01197d39eb88b23f914171e7506e9b71e",
+  "thresholds": {
+    "vm_pu": 1e-08,
+    "va_deg": 1e-06,
+    "branch_mw_mvar": 1e-05,
+    "source_p_mw": 1e-05,
+    "source_q_mvar": 1e-05
+  },
+  "commands": [
+    {
+      "command": "create-venv",
+      "exit_code": 0
+    },
+    {
+      "command": "install-pinned-pandapower",
+      "exit_code": 0
+    },
+    {
+      "command": "inspect-environment",
+      "exit_code": 0
+    },
+    {
+      "command": "run-distributed-tests",
+      "exit_code": 0
+    },
+    {
+      "command": "run-limited",
+      "exit_code": 0
+    },
+    {
+      "command": "run-basic",
+      "exit_code": 0
+    }
+  ],
+  "profiles": {
+    "q-limits": {
+      "source_sha256": "7aa18fc2605e7f662dad34ad87125654a1ceeeb56b8d356172b87608f3e5c1dc",
+      "native_literal_sha256": "b7bd69898923bb81519f8f0bf178037d1d0a53a1705bdcc04a46378704b9f742",
+      "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+      "equivalent_sha256": "87f10141c9898bed1f47806aab055604278b3ee1098431649167fcdbe434b48e",
+      "measured_gen_rows": [
+        {
+          "source_row_1based": 1,
+          "bus": 1,
+          "online": true,
+          "p_mw": 20.0,
+          "q_mvar": 4.286924942945323,
+          "origin": "native",
+          "native_input_row_1based": 1
+        },
+        {
+          "source_row_1based": 2,
+          "bus": 2,
+          "online": true,
+          "p_mw": 15.0,
+          "q_mvar": 5.0,
+          "origin": "scheduled P and range-allocated Q",
+          "native_input_row_1based": 2
+        },
+        {
+          "source_row_1based": 3,
+          "bus": 2,
+          "online": true,
+          "p_mw": 25.0,
+          "q_mvar": 40.0,
+          "origin": "scheduled P and range-allocated Q",
+          "native_input_row_1based": 2
+        }
+      ],
+      "bus_vm_pu": [
+        1.0,
+        1.0316407745153526
+      ],
+      "bus_va_deg": [
+        0.0,
+        5.562584150579375
+      ],
+      "branch_from_mw_mvar": [
+        -40.0,
+        -10.713075057054677
+      ],
+      "branch_to_mw_mvar": [
+        40.0,
+        14.999999999999893
+      ],
+      "mode": "upper_limit",
+      "max_abs_difference": {
+        "vm_pu": 0.0,
+        "va_deg": 0.0,
+        "branch_mw_mvar": 0.0,
+        "source_p_mw": 0.0,
+        "source_q_mvar": 8.881784197001252e-16
+      }
+    },
+    "basic": {
+      "source_sha256": "7aa18fc2605e7f662dad34ad87125654a1ceeeb56b8d356172b87608f3e5c1dc",
+      "native_literal_sha256": "b7bd69898923bb81519f8f0bf178037d1d0a53a1705bdcc04a46378704b9f742",
+      "converter_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+      "equivalent_sha256": "87f10141c9898bed1f47806aab055604278b3ee1098431649167fcdbe434b48e",
+      "measured_gen_rows": [
+        {
+          "source_row_1based": 1,
+          "bus": 1,
+          "online": true,
+          "p_mw": 20.000000000000007,
+          "q_mvar": 0.9275425725591013,
+          "origin": "native",
+          "native_input_row_1based": 1
+        },
+        {
+          "source_row_1based": 2,
+          "bus": 2,
+          "online": true,
+          "p_mw": 15.0,
+          "q_mvar": 5.396393619173191,
+          "origin": "scheduled P and range-allocated Q",
+          "native_input_row_1based": 2
+        },
+        {
+          "source_row_1based": 3,
+          "bus": 2,
+          "online": true,
+          "p_mw": 25.0,
+          "q_mvar": 43.171148953385526,
+          "origin": "scheduled P and range-allocated Q",
+          "native_input_row_1based": 2
+        }
+      ],
+      "bus_vm_pu": [
+        1.0,
+        1.0399999999999996
+      ],
+      "bus_va_deg": [
+        0.0,
+        5.517734373780506
+      ],
+      "branch_from_mw_mvar": [
+        -39.99999999999999,
+        -14.072457427440899
+      ],
+      "branch_to_mw_mvar": [
+        39.99999999999999,
+        18.567542572558736
+      ],
+      "mode": "at_target",
+      "max_abs_difference": {
+        "vm_pu": 4.440892098500626e-16,
+        "va_deg": 2.6645352591003757e-15,
+        "branch_mw_mvar": 1.9539925233402755e-13,
+        "source_p_mw": 7.105427357601002e-15,
+        "source_q_mvar": 1.9184653865522705e-13
+      }
+    }
+  },
+  "status": "passed",
+  "kit_members_sha256": {
+    "LICENSE": "ff9add31be2dffc9043cedd970a2deb95c14c28eccb9668ce6eafaa9ea48eb0b",
+    "README.md": "86367ec167c605ac49a2896ae0ac64fcbb4898bebf2ad255a4f3d0a7bf18ff8d",
+    "equivalent.py": "9eb0dcb5b16d062611efed4ebc30bc2a13ffffbbd8ba7602b01d9dba58716561",
+    "example.json": "af14153d914897b753fa9685509cd3449562942689630d8a28ef46dc89d412b0",
+    "gridwork_projection.py": "8eb89dfe6277ba122b814558b598c8c0fd4361d9cb17b4993d4124108cfcf9c6",
+    "pv_groups.py": "c3de038d861bdae929ae7e3f23c725a5b55f593d1928003c6710c964fb1ce73e",
+    "test_equivalent.py": "842450cdf4671f93edbf09a0ef268420161212399a668fb7e2cf0eca6c85c24b"
+  },
+  "matpower_revision": "1a828c7af590714499284e36ee9c81273388c594",
+  "matpower_original_run": "51448343936",
+  "source_matrices_verified": true,
+  "runtime": {
+    "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+    "machine": "x86_64",
+    "packages": {
+      "pip": "25.0.1",
+      "pandapower": "4.0.0",
+      "numpy": "2.4.6",
+      "scipy": "1.18.1",
+      "pandas": "3.0.6"
+    },
+    "vcs": {
+      "commit_id": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+      "requested_revision": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+      "vcs": "git"
+    }
+  },
+  "unit_tests": 5
+}
