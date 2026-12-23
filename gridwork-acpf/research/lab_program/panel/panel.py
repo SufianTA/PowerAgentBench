@@ -57,6 +57,10 @@ def source(snapshot):
     for g in case["gen"]:
         if g[3] == math.inf: g[3] = "+inf"
         if g[4] == -math.inf: g[4] = "-inf"
+        # Pmax/Pmin are retained for source fidelity; neither AC PF consumes
+        # those columns in its scheduled-injection equations.
+        if g[8] == math.inf: g[8] = "+inf"
+        if g[9] == -math.inf: g[9] = "-inf"
     return case
 
 def post(port, case, state, profile):
