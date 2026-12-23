@@ -57,7 +57,7 @@ jobs:
           from zipfile import ZipFile, ZIP_DEFLATED
           paths = sorted(p for p in Path('.').rglob('*') if p.is_file()
                          and not any(i in {'__pycache__','benchmark-inputs'} for i in p.parts)
-                         and p.suffix in {'.py','.json','.md','.txt','.yml'})
+                         and (p.name == 'Dockerfile' or p.suffix in {'.py','.json','.md','.txt','.yml'}))
           with ZipFile('Gridwork-ACPF.zip', 'w', ZIP_DEFLATED) as archive:
               for p in paths:
                   archive.write(p, 'Gridwork-ACPF/' + p.as_posix())
@@ -91,3 +91,21 @@ jobs:
             gridwork-acpf/conversion.json
             gridwork-acpf/case.json
             gridwork-acpf/solution.json
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and solve the analytic case with network disabled
+        working-directory: gridwork-acpf
+        run: |
+          docker build -t gridwork-acpf:review .
+          docker run --rm --network none --read-only -i gridwork-acpf:review < two_bus.json > container-result.json
+          python -c "import json; r=json.load(open('container-result.json')); assert r['audit']['passed'] and abs(r['solution']['vm_pu'][1]-0.98)<1e-8"
+          docker save gridwork-acpf:review | gzip -1 > Gridwork-ACPF-image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gridwork-ACPF-container
+          path: |
+            gridwork-acpf/Gridwork-ACPF-image.tar.gz
+            gridwork-acpf/container-result.json
