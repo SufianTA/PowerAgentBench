@@ -9,6 +9,20 @@ function link(url,title){let u;try{u=new URL(url);}catch{return create("span",ti
 function table(cols,rows){const t=create("table"),h=t.createTHead().insertRow(),b=t.createTBody();for(const c of cols){const col=create("th",c);col.scope="col";h.append(col);}for(const row of rows){const tr=b.insertRow();for(const v of row){const td=tr.insertCell();if(v instanceof Node)td.append(v);else td.textContent=v??"—";}}return t;}
 let data, visible=[], selected=null;
 function verdict(r){if(r.solver==="matpower")return create("span","Reference");return r.result==="match"?create("span","Within tolerance","pill"):r.result==="field_difference"?create("span","Field difference","pill warn"):create("span",String(r.result),"pill fail");}
+const reportsBase = "https://github.com/SufianTA/PowerAgentBench/tree/gridwork-acpf-solver-v1/gridwork-acpf/conformance/";
+function publishedExperiment(run) {
+  if (run.result !== "field_difference") return null;
+  if (run.case === "case118" && run.solver === "pypsa") {
+    return ["Voltage-angle reference", "Aligning slack bus 69 removes the 30° offset from all 118 buses. All 186 branch angle differences already agree within 1.67 × 10⁻¹⁵ radians.", "forensics"];
+  }
+  if (run.case === "ACTIVSg2000" && run.profile === "pf-qlim-v1") {
+    return ["Generator reactive limits", "Starting from the Texas solution with 195 fixed controls, permitting regulators to resume voltage control reduced the largest reconstructed terminal-power difference against MATPOWER from 1.223 pu to 6.92 × 10⁻¹³ pu. Sienna also exhibits a separate residual.", "texas"];
+  }
+  if (["lightsim2grid", "pandapower"].includes(run.solver)) {
+    return ["Transformer charging", "Reconstructing reactive power at both circuit ends accounts for the affected bus balances. A two-bus fixture reproduces the reporting convention through PowerIO 0.12.5 and pandapower 3.3.2. The experiment records the auxiliary shunts separately.", "forensics"];
+  }
+  return ["Remaining discrepancy", "The quantified source of this complete difference is still open. The Texas report records residuals for Sienna after checking the control-policy explanation.", "texas"];
+}
 function choose(r,scroll=false){
   selected=r;
   const detail=el("run-detail");detail.replaceChildren();
@@ -20,6 +34,11 @@ function choose(r,scroll=false){
   const rows=fields.map(k=>{const v=r.peaks[k],unit=k==="va_deg"?"rad":"pu";return [fieldNames[k]||k,prettyValue(v?.max)+" "+unit,v?.example??"—",r.field_counts?.[k]??0];});
   const wrap=create("div",undefined,"scroll");if(rows.length)wrap.append(table(["Quantity","Max difference","Element ID","Over limit"],rows));else wrap.append(create("p",r.solver==="matpower"?"This run supplies the MATPOWER reference for this grid and profile.":"All compared fields stayed within tolerance. The dataset records peak errors for fields that exceeded the threshold.","help"));detail.append(wrap);
   detail.append(create("h4","Individual generator rows"),create("p","Active-power differences: "+(r.unit_p??"—")+" · Reactive-power differences: "+(r.unit_q??"—")));
+  const experiment = publishedExperiment(r);
+  if (experiment) {
+    const [title, explanation, report] = experiment;
+    detail.append(create("h4", title), create("p", explanation), link(reportsBase + report, "December 21 release experiment ↗"));
+  }
   const links=create("div",undefined,"source-links");
   if(r.url)links.append(link(r.url.endsWith("/")?r.url+"summary.json":r.url,"Published run ↗"));
   links.append(link("https://powerarena.dev/cases/"+encodeURIComponent(r.case)+"/#"+encodeURIComponent(r.profile),"Case and references ↗"));detail.append(links);
