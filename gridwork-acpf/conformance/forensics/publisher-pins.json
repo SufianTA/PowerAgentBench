@@ -1,0 +1,56 @@
+{
+  "case118.pypsa.pf-basic-v1": {
+    "summary.json": "3ea771e80a188b71cbf8b7191fdc4e0c5b523ad70098db636f612e4bbc151e6d",
+    "bus.parquet": "7363861fe078b3a8b7f4ebbfc6e7a7f3116fa8b16ffb5cc65b77ae03fce7b8ec",
+    "gen.parquet": "1e43d470978d9c987f592a17e5cf56ddf8a6b596a76ab3ccf1897e58e4e7f0ab",
+    "branch.parquet": "75671b3c597e023aadd859ced17fc7584a02c92a79250844de31195e076830ce"
+  },
+  "case118.matpower.pf-basic-v1": {
+    "summary.json": "d240b2e10129fcfb38b4f3f2d3ecb60932a81f8f06ae797d9e6829807693d322",
+    "bus.parquet": "ca675beba04896dfa8aa2704be398c964ed8868263b6d6755804e65a6e729eb2",
+    "gen.parquet": "c6a9df2e7e3f94b48eccefd4e466103b3f9e88429e1581b6d7bf347dd84caf53",
+    "branch.parquet": "02f214e56ea868e71ad725a27050af61a8826381823b883c9abca52ecdf0aaa7"
+  },
+  "case118.lightsim2grid.pf-basic-v1": {
+    "summary.json": "97c728b0eb2ad01168c443da2ca081a9371bfe54d81d27572c33467e0ef439dc",
+    "bus.parquet": "16fb05c06ac3f2b0ee150f5dbf2363dcec575c65657580550078ad726aebc253",
+    "gen.parquet": "29a37e1a00ad37c43b3e766569c2104f5c694967eaab4fd771c358588a936a6c",
+    "branch.parquet": "6e5120a2b5f424e4ac99169f5f6d2fb706ea78123a8a07072d46d813e6c4c6a2"
+  },
+  "case118.pandapower.pf-basic-v1": {
+    "summary.json": "a97167aa244d36d5b76cef394ca53754813b2ffb6f6c72f76e5bfc92264da63f",
+    "bus.parquet": "5c4df63c6fe34bcb4f8ed0136ba58c607b4f8c74e103b21342a99f6680999f60",
+    "gen.parquet": "ff9a74ae943bda8ceb533fc1c96efbb4faf27c147b096cf3cd76acdf68dce21d",
+    "branch.parquet": "10d98caf2a9761e389f4e4fb3679419de1825cc6a25a095bc5c95cf3ae14e2ae"
+  },
+  "case118.pandapower.pf-qlim-v1": {
+    "summary.json": "b9b198982309e820061c40e5892c63b58803c74000dbfbeec4617d8a5db156b8",
+    "bus.parquet": "b86a893676af4d0c3bd5e156d8e932dff702470d47e13bcf5e0954d72a2848ea",
+    "gen.parquet": "7d34fc3ea9201c6d06218c0be21738f581a982483b921002fac5436ea2ed30a8",
+    "branch.parquet": "3ce6f14d8fe4df3eb72aaa42dcb7cb080d24e7907cec2567af73f91906712270"
+  },
+  "case118.matpower.pf-qlim-v1": {
+    "summary.json": "328d56161f56c3242e31e7ddff16ee7dc34ee431c5ecdd0896e4a6d9df2361a3",
+    "bus.parquet": "e75b15a8c9ff09f1075e4cafcc35fb0279a7a295a0d9fb25b71ae06ae4f77c3c",
+    "gen.parquet": "4640fec0ad1e530c9ecc2fb311d93333093f51f28c7268a654ba76c3d289cf2b",
+    "branch.parquet": "556399d98205295c09972f39748636926219e17cdbe72d0f06dad60d6d0bfdc4"
+  },
+  "ACTIVSg2000.lightsim2grid.pf-basic-v1": {
+    "summary.json": "a6f1e41023715f819b846527c90da6a9b9d753dce17abd100a559930621a5954",
+    "bus.parquet": "edde37dff4e1dda80ca8a68a61d43ccbf85495bad9e1808c8d84afce03c6bd20",
+    "gen.parquet": "3fc3d31bf2ed3d67d2c2c82d39fea7a27ff25adf8b4b058a24e7472a3960f115",
+    "branch.parquet": "a1403726e81233039839d9f6eb9ecc3dc9b63280d8338480dfadba3195d599e8"
+  },
+  "ACTIVSg2000.matpower.pf-basic-v1": {
+    "summary.json": "93d0cd2f724a72ea23611597651091ce6b86a38842e865c1ae8e816d01721ff4",
+    "bus.parquet": "595cc29085f373483d2ea201dabb2f897c104b58dcad3fee910e1053f05b2252",
+    "gen.parquet": "899d96c1c90aaeeeade8114015909fb9f3d10a4da165830a3ea3471fd6982506",
+    "branch.parquet": "38dcbdeb08f2c9a9dfda241adbaca6a7f007b16446fdef040039dace3e55d355"
+  },
+  "ACTIVSg2000.pandapower.pf-basic-v1": {
+    "summary.json": "bd465a22cc0069759778a67fef058869d1ce1032ec8a2030fdacc9f5ec6114de",
+    "bus.parquet": "d2068aa4ad3d17b58a7723d4bf11d857f6a888d6e94feda29d22dc143717e916",
+    "gen.parquet": "a8bc2eae4be60522f30dd192e264f55e48f145df466754ffc80e8158265035e2",
+    "branch.parquet": "a0f6e2d0907e907a168c204757340f35d891bd6162f929afb40ec4d7bcfc7e91"
+  }
+}
