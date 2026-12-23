@@ -1,0 +1,69 @@
+name: Native transformer and local PV controls
+on:
+  workflow_dispatch:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - '.github/workflows/gridwork-revision-pandapower-diagnostic.yml'
+      - 'gridwork-acpf/research/adapter_revision_trial/upstream/diagnose.py'
+      - 'gridwork-acpf/research/adapter_revision_trial/upstream/native_adapter.py'
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      DIR: gridwork-acpf/research/adapter_revision_trial/upstream
+      SYSTEM: baseline/gridwork-acpf
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: c713b8196995238f1b4d701a84daa15c2115e1b0
+          path: baseline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare two isolated native environments
+        run: |
+          mkdir receipts
+          git -C baseline rev-parse HEAD > receipts/system-commit.txt
+          git rev-parse HEAD > receipts/experiment-commit.txt
+          for RELEASE in 3.5.5 3.5.6; do
+            python -m venv "$RUNNER_TEMP/up-$RELEASE"
+            PY="$RUNNER_TEMP/up-$RELEASE/bin/python"
+            "$PY" -m pip install -q --report "receipts/pip-$RELEASE.json" "pandapower==$RELEASE" numpy==2.2.6 scipy==1.15.3 pandas==2.3.3 PYPOWER==5.1.19
+            "$PY" -m pip freeze > "receipts/freeze-$RELEASE.txt"
+          done
+      - name: Localize transformer errors, cross native controls and replay fixed HTTP service
+        run: |
+          "$RUNNER_TEMP/up-3.5.5/bin/python" "$SYSTEM/system/server.py" --database "$RUNNER_TEMP/audit.sqlite" --port 8765 > receipts/service.log 2>&1 &
+          SERVICE_PID=$!
+          trap 'kill "$SERVICE_PID" || true' EXIT
+          curl -sS --fail --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8765/api/health
+          for RELEASE in 3.5.5 3.5.6; do
+            "$RUNNER_TEMP/up-$RELEASE/bin/python" "$DIR/diagnose.py" "$DIR/native-receipts.zip" "$RELEASE" "receipts/$RELEASE.json"
+          done
+      - name: Preserve machine-readable numerical observations in the run log
+        if: always()
+        run: |
+          python - <<'PY'
+          import base64, io, json, zipfile
+          from pathlib import Path
+          buffer = io.BytesIO()
+          with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+              for path in sorted(Path("receipts").glob("*")):
+                  archive.write(path, path.name)
+          data = base64.b64encode(buffer.getvalue()).decode()
+          for start in range(0, len(data), 3000):
+              print("DIAGNOSTIC_ARCHIVE " + data[start:start + 3000])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pandapower-diagnostic-controls
+          path: receipts
+          retention-days: 90
