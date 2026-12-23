@@ -10,6 +10,8 @@ from scipy.sparse import bmat, coo_matrix, csr_matrix, diags
 from scipy.sparse.csgraph import connected_components
 from scipy.sparse.linalg import MatrixRankWarning, spsolve
 
+from audit import validate_dclines
+
 
 class CaseError(ValueError):
     """Input cannot be interpreted under the supported network model."""
@@ -178,6 +180,7 @@ def _solve(case, tol, max_iterations, enforce_limits, initialization):
     by_id = {k:i for i,k in enumerate(ids)}
     if len(by_id) != n or not np.isin(bus[:, 1], [1,2,3,4]).all():
         raise CaseError("invalid bus type or duplicate identifier")
+    validate_dclines(case, by_id)
     types = bus[:, 1].astype(int)
     live = types != 4
     f, t = _lookup(branch[:, 0], by_id), _lookup(branch[:, 1], by_id)
