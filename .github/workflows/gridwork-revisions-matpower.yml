@@ -1,0 +1,54 @@
+name: AC auditor MATPOWER 7.1 and 8.1 revision trial
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['gridwork-acpf/research/adapter_revision_trial/matpower/*.m','gridwork-acpf/research/adapter_revision_trial/matpower/*.py','.github/workflows/gridwork-revisions-matpower.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      SERVICE_REVISION: 2dc6b39608b7f18c47fadf83f1f0fa6696f9c941
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 2dc6b39608b7f18c47fadf83f1f0fa6696f9c941
+          path: auditor
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 67975794a660ea4cf5c7e59204a336c7c1fcbb30
+          path: mp71
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install pinned Python numerics and Octave
+        run: |
+          python -m pip install numpy==2.2.6 scipy==1.15.3
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > octave-install.log
+          fi
+      - name: Export the shared inputs, solve with both versions and grade HTTP receipts
+        run: |
+          mkdir trial-out
+          export TRIAL_OUT="$PWD/trial-out" AUDITOR_ROOT="$PWD/auditor/gridwork-acpf"
+          trial=gridwork-acpf/research/adapter_revision_trial/matpower
+          MATPOWER_ROOT="$PWD/mp81" TRIAL_MODE=snapshot octave-cli --quiet "$trial/run_native.m"
+          MATPOWER_ROOT="$PWD/mp71" TRIAL_VERSION=7.1 octave-cli --quiet "$trial/run_native.m"
+          MATPOWER_ROOT="$PWD/mp81" TRIAL_VERSION=8.1 octave-cli --quiet "$trial/run_native.m"
+          python "$trial/grade.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matpower-revision-results
+          path: trial-out/
