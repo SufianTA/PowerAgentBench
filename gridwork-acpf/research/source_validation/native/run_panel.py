@@ -38,6 +38,18 @@ def save(path, value):
     path.write_bytes(encoded(value) + b"\n")
 
 
+def json_observations(value, missing, path=""):
+    """Preserve unavailable native readings as JSON nulls with explicit paths."""
+    if isinstance(value, dict):
+        return {k: json_observations(v, missing, path + "/" + k) for k, v in value.items()}
+    if isinstance(value, list):
+        return [json_observations(v, missing, path + "/" + str(i)) for i, v in enumerate(value)]
+    if isinstance(value, float) and not np.isfinite(value):
+        missing.append({"path": path, "native_value": str(value)})
+        return None
+    return value
+
+
 def source_case(source):
     unknown = set(source) - {"version", "baseMVA", *FIELDS} - ANCILLARY
     if unknown:
@@ -207,6 +219,10 @@ def measure(name, case, groups, arm, row, port):
         row["stage"] = "project"
         preserve_native(net, stem)
         state, mapping = project(case, net)
+        missing = []
+        state = json_observations(state, missing)
+        row["missing_observations"] = missing
+        mapping = json_observations(mapping, [])
         save(OUT / (stem + "-mapping.json"), mapping)
         row["native_reversed_count"] = sum(m["source_buses"] != m["native_buses"] for m in mapping["branch"])
 
