@@ -1,0 +1,226 @@
+[
+  {
+    "name": "archive-manifest.json",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      16
+    ],
+    "external_attr": 2176188416,
+    "compression": 8,
+    "sha256": "1e816df76bf88183040b5901bfe64738e3c5bfd0c4fa50afbdb26c42e112d6b1"
+  },
+  {
+    "name": "archives/polish-control-states.zip",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      16
+    ],
+    "external_attr": 2176188416,
+    "compression": 0,
+    "sha256": "0900ce69f3cd7e1124c10088742a9413308f7000c8c3565b605194f0df138a84"
+  },
+  {
+    "name": "archives/replay-case2848rte-100.zip",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      14
+    ],
+    "external_attr": 2176188416,
+    "compression": 0,
+    "sha256": "06a6eb58d59c3985f9c992a2c6c6cdb2e57d2d97b5a14593ef874656b5289b66"
+  },
+  {
+    "name": "archives/states-case2746wop-100.zip",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      16
+    ],
+    "external_attr": 2176188416,
+    "compression": 0,
+    "sha256": "1f851abcf86501044ff0e9bc05d25e5aff1f10247197b12f2b0a6f983d05110b"
+  },
+  {
+    "name": "archives/states-case2746wop-102.zip",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      14
+    ],
+    "external_attr": 2176188416,
+    "compression": 0,
+    "sha256": "a61339dc4732102f39eab917bd2a8583eb80865da79b8119c0064ed15c2f7715"
+  },
+  {
+    "name": "archives/states-case2746wop-98.zip",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      16
+    ],
+    "external_attr": 2176188416,
+    "compression": 0,
+    "sha256": "6ba9bba62677f627e2f41a0e5e98bfa42307252a0d0cb0f6c891e04db3dc79b3"
+  },
+  {
+    "name": "archives/states-case2848rte-100.zip",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      14
+    ],
+    "external_attr": 2176188416,
+    "compression": 0,
+    "sha256": "f1900c0904185144b3d715b8a7fa7474a25e7d043ef95175cc51968722badaac"
+  },
+  {
+    "name": "archives/states-case2848rte-102.zip",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      14
+    ],
+    "external_attr": 2176188416,
+    "compression": 0,
+    "sha256": "24da6580e4b25ddcf91215414951b3fa146eaf70c1cb5d24e5cbd17552172dde"
+  },
+  {
+    "name": "archives/states-case2848rte-98.zip",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      14
+    ],
+    "external_attr": 2176188416,
+    "compression": 0,
+    "sha256": "03a2322d9b918ddca93f62dacd21f2cd9ea6232302eea9d881f040e09f297c82"
+  },
+  {
+    "name": "archives/states-case89pegase-100.zip",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      14
+    ],
+    "external_attr": 2176188416,
+    "compression": 0,
+    "sha256": "146002c9ddf569b2be3356848d6414dcd284139c6b69b10301c6ae3102b0dab3"
+  },
+  {
+    "name": "archives/states-case89pegase-102.zip",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      14
+    ],
+    "external_attr": 2176188416,
+    "compression": 0,
+    "sha256": "026bd6af4e80fcf7561de7d96fbf21d27042b0d47ed864594ac64013547a7ede"
+  },
+  {
+    "name": "archives/states-case89pegase-98.zip",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      14
+    ],
+    "external_attr": 2176188416,
+    "compression": 0,
+    "sha256": "affb3d0486b2ac7a67aefc6b526be130962d0460f33afc89aacb0b9ba7a3652a"
+  },
+  {
+    "name": "DATA_SOURCES.md",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      16
+    ],
+    "external_attr": 2176188416,
+    "compression": 8,
+    "sha256": "16a4837dfa153d5f4fce0a36e612984109cc8e40837464070b7946e634ac0972"
+  },
+  {
+    "name": "public-source/case2848rte.m",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      16
+    ],
+    "external_attr": 2176188416,
+    "compression": 8,
+    "sha256": "42cb38c0a62e5e8b8bdedbb0a23b1f8cf5dcce17b748f7978f310d8a8a467142"
+  },
+  {
+    "name": "public-source/case89pegase.m",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      16
+    ],
+    "external_attr": 2176188416,
+    "compression": 8,
+    "sha256": "7eb25c591f04a08dcd99ab433451054eaafd8bb3d7999d9279a8ddb23d8ffe58"
+  },
+  {
+    "name": "README.md",
+    "date_time": [
+      2026,
+      12,
+      23,
+      10,
+      56,
+      16
+    ],
+    "external_attr": 2176188416,
+    "compression": 8,
+    "sha256": "355d31d36d7e5a5871ba446402d519c4137b75622fe1d8432feb647c6e8f75b2"
+  }
+]
