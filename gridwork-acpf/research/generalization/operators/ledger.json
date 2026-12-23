@@ -1,0 +1,399 @@
+{
+  "archive_sha256": "719f514cd32a39bcf8c7421ca14e9aa57110c85f109ef30b93bde858d56d1c60",
+  "python": "3.12.16",
+  "versions": {
+    "pandapower": "3.5.6",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "PYPOWER": "5.1.19"
+  },
+  "panel": [
+    {
+      "case": "case39",
+      "arm": "stock",
+      "source_file_sha256": "257c6181eb7c7ccfa9b68fe6f77a26b5d4e1ec75fd3729d050751d5e753f628c",
+      "schema": "ac-operator-review/v1",
+      "source_sha256": "d6c0de0ba100f1a1f799d2af8f45168a4798ef0bfd5756da87d160ffd380e520",
+      "plan_sha256": "38a3656c70214fdd1f920fec4709c1502d2d421ba24d3088029b2d651d161e76",
+      "status": "within_tolerance",
+      "buses": 39,
+      "branches": 46,
+      "colors": 3,
+      "min_probe_separation": 1.7320508075688772,
+      "coefficient_threshold_pu": 1e-08,
+      "mismatched_rows": 0,
+      "peak_coefficient_error_pu": 5.728578676879116e-14,
+      "witness": {
+        "row": 10,
+        "from_bus": 5,
+        "to_bus": 6,
+        "coefficient": "ff",
+        "source": [
+          29.411764705882355,
+          -382.3312411764706
+        ],
+        "recovered": [
+          29.411764705882348,
+          -382.33124117647054
+        ],
+        "abs_delta_pu": 5.728578676879116e-14
+      },
+      "flat_probe_mismatched_rows": 0,
+      "flat_peak_current_error_pu": 1.4217791915866692e-14,
+      "aggregate_branch_nodal_error_pu": 1.1457157353758233e-13,
+      "third_probe_prediction_error_pu": 2.842170943040401e-14,
+      "voltage_bound_pu": 1.1,
+      "estimated_max_terminal_bound_mva": 1.3863160398047464e-11,
+      "scope": "linear fixed source-oriented branch current model only; numerical bound uses estimated coefficients",
+      "meter_count": 0,
+      "native_direct_vs_recovered_pu": 5.728578676879116e-14,
+      "native_direct_mismatched_rows": 0,
+      "separate_solved_run": {
+        "status": "converged",
+        "operator_vs_native_max_mva": 5.80388165185674e-12,
+        "source_vs_native_max_mva": 5.907358465547236e-12,
+        "max_vm_pu": 1.0635999999999999
+      }
+    },
+    {
+      "case": "case39",
+      "arm": "metered",
+      "source_file_sha256": "257c6181eb7c7ccfa9b68fe6f77a26b5d4e1ec75fd3729d050751d5e753f628c",
+      "schema": "ac-operator-review/v1",
+      "source_sha256": "d6c0de0ba100f1a1f799d2af8f45168a4798ef0bfd5756da87d160ffd380e520",
+      "plan_sha256": "38a3656c70214fdd1f920fec4709c1502d2d421ba24d3088029b2d651d161e76",
+      "status": "within_tolerance",
+      "buses": 39,
+      "branches": 46,
+      "colors": 3,
+      "min_probe_separation": 1.7320508075688772,
+      "coefficient_threshold_pu": 1e-08,
+      "mismatched_rows": 0,
+      "peak_coefficient_error_pu": 5.728578676879116e-14,
+      "witness": {
+        "row": 10,
+        "from_bus": 5,
+        "to_bus": 6,
+        "coefficient": "ff",
+        "source": [
+          29.411764705882355,
+          -382.3312411764706
+        ],
+        "recovered": [
+          29.411764705882348,
+          -382.33124117647054
+        ],
+        "abs_delta_pu": 5.728578676879116e-14
+      },
+      "flat_probe_mismatched_rows": 0,
+      "flat_peak_current_error_pu": 1.4217791915866692e-14,
+      "aggregate_branch_nodal_error_pu": 1.1457157353758233e-13,
+      "third_probe_prediction_error_pu": 2.842170943040401e-14,
+      "voltage_bound_pu": 1.1,
+      "estimated_max_terminal_bound_mva": 1.3863160398047464e-11,
+      "scope": "linear fixed source-oriented branch current model only; numerical bound uses estimated coefficients",
+      "meter_count": 0,
+      "native_direct_vs_recovered_pu": 5.728578676879116e-14,
+      "native_direct_mismatched_rows": 0,
+      "separate_solved_run": {
+        "status": "converged",
+        "operator_vs_native_max_mva": 5.80388165185674e-12,
+        "source_vs_native_max_mva": 5.907358465547236e-12,
+        "max_vm_pu": 1.0635999999999999
+      }
+    },
+    {
+      "case": "case300",
+      "arm": "stock",
+      "source_file_sha256": "e157246adcc9f8688326388600becde74cb2979d66304b1a9177ef15b92b2ce6",
+      "schema": "ac-operator-review/v1",
+      "source_sha256": "64934dbf477d7b14143d9da9c71c6b91aadf95b1591c7c9f22b9e2c6882f5c68",
+      "plan_sha256": "8f35da024b2d748986ab0f1920f4318ac6e67dc1ec91bb4b1c2d05e1627f809b",
+      "status": "different",
+      "buses": 300,
+      "branches": 411,
+      "colors": 4,
+      "min_probe_separation": 1.414213562373095,
+      "coefficient_threshold_pu": 1e-08,
+      "mismatched_rows": 16,
+      "peak_coefficient_error_pu": 12.124843955661646,
+      "witness": {
+        "row": 337,
+        "from_bus": 3,
+        "to_bus": 4,
+        "coefficient": "ff",
+        "source": [
+          0.0,
+          -212.12484395566167
+        ],
+        "recovered": [
+          1.4210854715202007e-14,
+          -200.00000000000003
+        ],
+        "abs_delta_pu": 12.124843955661646
+      },
+      "flat_probe_mismatched_rows": 16,
+      "flat_peak_current_error_pu": 12.124843955661703,
+      "aggregate_branch_nodal_error_pu": 12.124843955661731,
+      "third_probe_prediction_error_pu": 1.7053025658242404e-13,
+      "voltage_bound_pu": 1.1,
+      "estimated_max_terminal_bound_mva": 1467.1061186350667,
+      "scope": "linear fixed source-oriented branch current model only; numerical bound uses estimated coefficients",
+      "meter_count": 0,
+      "native_direct_vs_recovered_pu": 2.3437142008433856e-13,
+      "native_direct_mismatched_rows": 16,
+      "separate_solved_run": {
+        "status": "converged",
+        "operator_vs_native_max_mva": 5.119140435030354e-11,
+        "source_vs_native_max_mva": 1204.6617326269743,
+        "max_vm_pu": 1.0735
+      }
+    },
+    {
+      "case": "case300",
+      "arm": "metered",
+      "source_file_sha256": "e157246adcc9f8688326388600becde74cb2979d66304b1a9177ef15b92b2ce6",
+      "schema": "ac-operator-review/v1",
+      "source_sha256": "64934dbf477d7b14143d9da9c71c6b91aadf95b1591c7c9f22b9e2c6882f5c68",
+      "plan_sha256": "8f35da024b2d748986ab0f1920f4318ac6e67dc1ec91bb4b1c2d05e1627f809b",
+      "status": "within_tolerance",
+      "buses": 300,
+      "branches": 411,
+      "colors": 4,
+      "min_probe_separation": 1.414213562373095,
+      "coefficient_threshold_pu": 1e-08,
+      "mismatched_rows": 0,
+      "peak_coefficient_error_pu": 2.3437142008433856e-13,
+      "witness": {
+        "row": 317,
+        "from_bus": 231,
+        "to_bus": 237,
+        "coefficient": "tf",
+        "source": [
+          -270.2702702702703,
+          1621.6216216216217
+        ],
+        "recovered": [
+          -270.2702702702704,
+          1621.621621621622
+        ],
+        "abs_delta_pu": 2.3437142008433856e-13
+      },
+      "flat_probe_mismatched_rows": 0,
+      "flat_peak_current_error_pu": 2.842170943040401e-14,
+      "aggregate_branch_nodal_error_pu": 5.084229945850415e-13,
+      "third_probe_prediction_error_pu": 1.7053025658242404e-13,
+      "voltage_bound_pu": 1.1,
+      "estimated_max_terminal_bound_mva": 5.671788366040994e-11,
+      "scope": "linear fixed source-oriented branch current model only; numerical bound uses estimated coefficients",
+      "meter_count": 8,
+      "native_direct_vs_recovered_pu": 2.3437142008433856e-13,
+      "native_direct_mismatched_rows": 0,
+      "separate_solved_run": {
+        "status": "converged",
+        "operator_vs_native_max_mva": 4.8469048653823584e-11,
+        "source_vs_native_max_mva": 4.8469048653823584e-11,
+        "max_vm_pu": 1.0735
+      }
+    },
+    {
+      "case": "case1888rte",
+      "arm": "stock",
+      "source_file_sha256": "d789e7450062271a1b4946bcbe41c1db606c3a01d54438e62f42ff7e6a7552aa",
+      "schema": "ac-operator-review/v1",
+      "source_sha256": "3e61fa037c6021f10906af7e1f34c7212c161a9c44eb63ed67cad59cd69c9ca0",
+      "plan_sha256": "47c4d6636d5160e769c3f7d6ead03e869aad404b0b0c0bd3c2b5a5f4acbab61c",
+      "status": "different",
+      "buses": 1888,
+      "branches": 2531,
+      "colors": 4,
+      "min_probe_separation": 1.414213562373095,
+      "coefficient_threshold_pu": 1e-08,
+      "mismatched_rows": 168,
+      "peak_coefficient_error_pu": 7.660841531916484,
+      "witness": {
+        "row": 2191,
+        "from_bus": 1318,
+        "to_bus": 1320,
+        "coefficient": "tt",
+        "source": [
+          0.9557274644805379,
+          -67.77853763727123
+        ],
+        "recovered": [
+          1.0637402533258513,
+          -75.4386176769694
+        ],
+        "abs_delta_pu": 7.660841531916484
+      },
+      "flat_probe_mismatched_rows": 168,
+      "flat_peak_current_error_pu": 7.660841531916484,
+      "aggregate_branch_nodal_error_pu": 55.85742479815002,
+      "third_probe_prediction_error_pu": 3.637978807091713e-12,
+      "voltage_bound_pu": 1.1,
+      "estimated_max_terminal_bound_mva": 926.9618253618981,
+      "scope": "linear fixed source-oriented branch current model only; numerical bound uses estimated coefficients",
+      "meter_count": 0,
+      "native_direct_vs_recovered_pu": 2.7284841053187847e-12,
+      "native_direct_mismatched_rows": 168,
+      "separate_solved_run": {
+        "status": "nonconvergent"
+      }
+    },
+    {
+      "case": "case1888rte",
+      "arm": "metered",
+      "source_file_sha256": "d789e7450062271a1b4946bcbe41c1db606c3a01d54438e62f42ff7e6a7552aa",
+      "schema": "ac-operator-review/v1",
+      "source_sha256": "3e61fa037c6021f10906af7e1f34c7212c161a9c44eb63ed67cad59cd69c9ca0",
+      "plan_sha256": "47c4d6636d5160e769c3f7d6ead03e869aad404b0b0c0bd3c2b5a5f4acbab61c",
+      "status": "within_tolerance",
+      "buses": 1888,
+      "branches": 2531,
+      "colors": 4,
+      "min_probe_separation": 1.414213562373095,
+      "coefficient_threshold_pu": 1e-08,
+      "mismatched_rows": 0,
+      "peak_coefficient_error_pu": 2.7284841053187847e-12,
+      "witness": {
+        "row": 2500,
+        "from_bus": 766,
+        "to_bus": 1795,
+        "coefficient": "ff",
+        "source": [
+          1980.1980198019803,
+          -19801.979498019802
+        ],
+        "recovered": [
+          1980.198019801983,
+          -19801.979498019802
+        ],
+        "abs_delta_pu": 2.7284841053187847e-12
+      },
+      "flat_probe_mismatched_rows": 0,
+      "flat_peak_current_error_pu": 2.6203521364587025e-13,
+      "aggregate_branch_nodal_error_pu": 7.499885442698834e-12,
+      "third_probe_prediction_error_pu": 3.637978807091713e-12,
+      "voltage_bound_pu": 1.1,
+      "estimated_max_terminal_bound_mva": 6.602931534871461e-10,
+      "scope": "linear fixed source-oriented branch current model only; numerical bound uses estimated coefficients",
+      "meter_count": 4,
+      "native_direct_vs_recovered_pu": 2.7284841053187847e-12,
+      "native_direct_mismatched_rows": 0,
+      "separate_solved_run": {
+        "status": "converged",
+        "operator_vs_native_max_mva": 3.9141843304707273e-10,
+        "source_vs_native_max_mva": 3.9141843304707273e-10,
+        "max_vm_pu": 1.101102568579203
+      }
+    }
+  ],
+  "designed_controls": {
+    "identity": {
+      "schema": "ac-operator-review/v1",
+      "source_sha256": "6e66a3d30ec37ba9dade9f85dca82bd78d65c205b00a63d11c743e6839c51f14",
+      "plan_sha256": "0030ea1957bf90188a2b122889be2be84dfd4855f31c176ae9968e09a99d8b88",
+      "status": "within_tolerance",
+      "buses": 2,
+      "branches": 2,
+      "colors": 2,
+      "min_probe_separation": 2.0,
+      "coefficient_threshold_pu": 1e-08,
+      "mismatched_rows": 0,
+      "peak_coefficient_error_pu": 0.0,
+      "witness": {
+        "row": 1,
+        "from_bus": 17,
+        "to_bus": 42,
+        "coefficient": "ff",
+        "source": [
+          0.0,
+          -10.0
+        ],
+        "recovered": [
+          0.0,
+          -10.0
+        ],
+        "abs_delta_pu": 0.0
+      },
+      "flat_probe_mismatched_rows": 0,
+      "flat_peak_current_error_pu": 0.0,
+      "aggregate_branch_nodal_error_pu": 0.0,
+      "third_probe_prediction_error_pu": 0.0,
+      "voltage_bound_pu": 1.1,
+      "estimated_max_terminal_bound_mva": 0.0,
+      "scope": "linear fixed source-oriented branch current model only; numerical bound uses estimated coefficients"
+    },
+    "parallel_series_exchange": {
+      "schema": "ac-operator-review/v1",
+      "source_sha256": "6e66a3d30ec37ba9dade9f85dca82bd78d65c205b00a63d11c743e6839c51f14",
+      "plan_sha256": "0030ea1957bf90188a2b122889be2be84dfd4855f31c176ae9968e09a99d8b88",
+      "status": "different",
+      "buses": 2,
+      "branches": 2,
+      "colors": 2,
+      "min_probe_separation": 2.0,
+      "coefficient_threshold_pu": 1e-08,
+      "mismatched_rows": 2,
+      "peak_coefficient_error_pu": 5.0,
+      "witness": {
+        "row": 1,
+        "from_bus": 17,
+        "to_bus": 42,
+        "coefficient": "ff",
+        "source": [
+          0.0,
+          -10.0
+        ],
+        "recovered": [
+          0.0,
+          -5.0
+        ],
+        "abs_delta_pu": 5.0
+      },
+      "flat_probe_mismatched_rows": 0,
+      "flat_peak_current_error_pu": 0.0,
+      "aggregate_branch_nodal_error_pu": 0.0,
+      "third_probe_prediction_error_pu": 0.0,
+      "voltage_bound_pu": 1.1,
+      "estimated_max_terminal_bound_mva": 1210.0000000000002,
+      "scope": "linear fixed source-oriented branch current model only; numerical bound uses estimated coefficients"
+    },
+    "voltage_dependent": {
+      "schema": "ac-operator-review/v1",
+      "source_sha256": "6e66a3d30ec37ba9dade9f85dca82bd78d65c205b00a63d11c743e6839c51f14",
+      "plan_sha256": "0030ea1957bf90188a2b122889be2be84dfd4855f31c176ae9968e09a99d8b88",
+      "status": "outside_linear_model",
+      "buses": 2,
+      "branches": 2,
+      "colors": 2,
+      "min_probe_separation": 2.0,
+      "coefficient_threshold_pu": 1e-08,
+      "mismatched_rows": 0,
+      "peak_coefficient_error_pu": 0.0,
+      "witness": {
+        "row": 1,
+        "from_bus": 17,
+        "to_bus": 42,
+        "coefficient": "ff",
+        "source": [
+          0.0,
+          -10.0
+        ],
+        "recovered": [
+          0.0,
+          -10.0
+        ],
+        "abs_delta_pu": 0.0
+      },
+      "flat_probe_mismatched_rows": 0,
+      "flat_peak_current_error_pu": 0.0,
+      "aggregate_branch_nodal_error_pu": 0.0,
+      "third_probe_prediction_error_pu": 0.3248671658323612,
+      "voltage_bound_pu": 1.1,
+      "estimated_max_terminal_bound_mva": null,
+      "scope": "linear fixed source-oriented branch current model only; numerical bound uses estimated coefficients"
+    }
+  }
+}
