@@ -1,0 +1,224 @@
+[
+  {
+    "arm": "quantity",
+    "runner": "6764d1eb8969a1990293a8ee3494ee8f4ad54ea5",
+    "run_id": "51448644621",
+    "cases": [
+      {
+        "name": "case9",
+        "buses": 9,
+        "source_sha256": "3368aed6d8a6fc79721c398fd946192dc2f92b284c4ad08061e34b5d98e2d692",
+        "status": "assessed",
+        "results": {
+          "native_precision": {
+            "max_vm_delta_pu": 2.220446049250313e-16,
+            "max_angle_delta_deg": 1.7763568394002505e-15,
+            "expected_accept": true,
+            "native_accept": true
+          },
+          "five_decimal_angles": {
+            "max_vm_delta_pu": 2.220446049250313e-16,
+            "max_angle_delta_deg": 4.555388927185433e-06,
+            "expected_accept": true,
+            "native_accept": true
+          }
+        }
+      },
+      {
+        "name": "case14",
+        "buses": 14,
+        "source_sha256": "8e09b8cb0c8484994bdb0fee864846cb35aa9ecbf273d7c600c0828156dc41be",
+        "status": "unavailable",
+        "stage": "pandapower",
+        "reason": "FloatingPointError: invalid value encountered in divide"
+      },
+      {
+        "name": "case30",
+        "buses": 30,
+        "source_sha256": "f7f8c565be22f30d4ba9facab8707072ef5dc3bacb6ea9ef57245c11e0bde9f6",
+        "status": "assessed",
+        "results": {
+          "native_precision": {
+            "max_vm_delta_pu": 9.730805050622848e-11,
+            "max_angle_delta_deg": 1.1314641668036529e-08,
+            "expected_accept": true,
+            "native_accept": true
+          },
+          "five_decimal_angles": {
+            "max_vm_delta_pu": 9.730805050622848e-11,
+            "max_angle_delta_deg": 4.684876484528644e-06,
+            "expected_accept": true,
+            "native_accept": true
+          }
+        }
+      },
+      {
+        "name": "case57",
+        "buses": 57,
+        "source_sha256": "97802230f6b4dafd484e97f061c69542359648ab7ab5d51949368e68f4c975f6",
+        "status": "unavailable",
+        "stage": "pandapower",
+        "reason": "FloatingPointError: invalid value encountered in divide"
+      },
+      {
+        "name": "case118",
+        "buses": 118,
+        "source_sha256": "90c28f0d55324a6f11b6371c3fd8424b3c1bc18830699deaec207d7d72e50c25",
+        "status": "assessed",
+        "results": {
+          "native_precision": {
+            "max_vm_delta_pu": 2.6005864128819667e-12,
+            "max_angle_delta_deg": 2.965556689105142e-10,
+            "expected_accept": true,
+            "native_accept": true
+          },
+          "five_decimal_angles": {
+            "max_vm_delta_pu": 2.6005864128819667e-12,
+            "max_angle_delta_deg": 4.975916386484869e-06,
+            "expected_accept": true,
+            "native_accept": true
+          }
+        }
+      },
+      {
+        "name": "case300",
+        "buses": 300,
+        "source_sha256": "5790108c91a2a5b99cb0dde5272dabdc2c6b846db72ea5e807b2080aa0fb757c",
+        "status": "assessed",
+        "results": {
+          "native_precision": {
+            "max_vm_delta_pu": 1.3733458814613186e-13,
+            "max_angle_delta_deg": 1.4495071809506044e-11,
+            "expected_accept": true,
+            "native_accept": true
+          },
+          "five_decimal_angles": {
+            "max_vm_delta_pu": 1.3733458814613186e-13,
+            "max_angle_delta_deg": 4.9850639882720316e-06,
+            "expected_accept": true,
+            "native_accept": true
+          }
+        }
+      }
+    ],
+    "limits": {
+      "bus_vm_pu": 1e-06,
+      "bus_va_degree": 1e-05,
+      "branch_p_mw": null,
+      "branch_q_mvar": null,
+      "gen_p_mw": null,
+      "gen_q_mvar": null
+    }
+  },
+  {
+    "arm": "released",
+    "runner": "6764d1eb8969a1990293a8ee3494ee8f4ad54ea5",
+    "run_id": "51448644621",
+    "cases": [
+      {
+        "name": "case9",
+        "buses": 9,
+        "source_sha256": "3368aed6d8a6fc79721c398fd946192dc2f92b284c4ad08061e34b5d98e2d692",
+        "status": "assessed",
+        "results": {
+          "native_precision": {
+            "max_vm_delta_pu": 2.220446049250313e-16,
+            "max_angle_delta_deg": 1.7763568394002505e-15,
+            "expected_accept": true,
+            "native_accept": true
+          },
+          "five_decimal_angles": {
+            "max_vm_delta_pu": 2.220446049250313e-16,
+            "max_angle_delta_deg": 4.555388927185433e-06,
+            "expected_accept": true,
+            "native_accept": false
+          }
+        }
+      },
+      {
+        "name": "case14",
+        "buses": 14,
+        "source_sha256": "8e09b8cb0c8484994bdb0fee864846cb35aa9ecbf273d7c600c0828156dc41be",
+        "status": "unavailable",
+        "stage": "pandapower",
+        "reason": "FloatingPointError: invalid value encountered in divide"
+      },
+      {
+        "name": "case30",
+        "buses": 30,
+        "source_sha256": "f7f8c565be22f30d4ba9facab8707072ef5dc3bacb6ea9ef57245c11e0bde9f6",
+        "status": "assessed",
+        "results": {
+          "native_precision": {
+            "max_vm_delta_pu": 9.730805050622848e-11,
+            "max_angle_delta_deg": 1.1314641668036529e-08,
+            "expected_accept": true,
+            "native_accept": true
+          },
+          "five_decimal_angles": {
+            "max_vm_delta_pu": 9.730805050622848e-11,
+            "max_angle_delta_deg": 4.684876484528644e-06,
+            "expected_accept": true,
+            "native_accept": false
+          }
+        }
+      },
+      {
+        "name": "case57",
+        "buses": 57,
+        "source_sha256": "97802230f6b4dafd484e97f061c69542359648ab7ab5d51949368e68f4c975f6",
+        "status": "unavailable",
+        "stage": "pandapower",
+        "reason": "FloatingPointError: invalid value encountered in divide"
+      },
+      {
+        "name": "case118",
+        "buses": 118,
+        "source_sha256": "90c28f0d55324a6f11b6371c3fd8424b3c1bc18830699deaec207d7d72e50c25",
+        "status": "assessed",
+        "results": {
+          "native_precision": {
+            "max_vm_delta_pu": 2.6005864128819667e-12,
+            "max_angle_delta_deg": 2.965556689105142e-10,
+            "expected_accept": true,
+            "native_accept": true
+          },
+          "five_decimal_angles": {
+            "max_vm_delta_pu": 2.6005864128819667e-12,
+            "max_angle_delta_deg": 4.975916386484869e-06,
+            "expected_accept": true,
+            "native_accept": false
+          }
+        }
+      },
+      {
+        "name": "case300",
+        "buses": 300,
+        "source_sha256": "5790108c91a2a5b99cb0dde5272dabdc2c6b846db72ea5e807b2080aa0fb757c",
+        "status": "assessed",
+        "results": {
+          "native_precision": {
+            "max_vm_delta_pu": 1.3733458814613186e-13,
+            "max_angle_delta_deg": 1.4495071809506044e-11,
+            "expected_accept": true,
+            "native_accept": true
+          },
+          "five_decimal_angles": {
+            "max_vm_delta_pu": 1.3733458814613186e-13,
+            "max_angle_delta_deg": 4.9850639882720316e-06,
+            "expected_accept": true,
+            "native_accept": false
+          }
+        }
+      }
+    ],
+    "limits": {
+      "bus_vm_pu": 1e-06,
+      "bus_va_degree": 1e-05,
+      "branch_p_mw": null,
+      "branch_q_mvar": null,
+      "gen_p_mw": null,
+      "gen_q_mvar": null
+    }
+  }
+]

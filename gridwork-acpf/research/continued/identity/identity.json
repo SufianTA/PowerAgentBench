@@ -1,0 +1,1454 @@
+[
+  {
+    "arm": "stock",
+    "upstream": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+    "runner": "9d17f2b9b00e7d4b11e89aa4e734a1204e908e5b",
+    "run_id": "51448361347",
+    "source_sha256": "4b91f1af04d8a9bebd0924b3d8a30efe2d775636031ec644fa133b9a3587bb5c",
+    "clean_vm": [
+      1.0,
+      0.9800000000002456
+    ],
+    "roles": [
+      {
+        "source_row_0based": 0,
+        "bus": 1,
+        "kind": "ext_grid",
+        "index": 0,
+        "online": true
+      },
+      {
+        "source_row_0based": 1,
+        "bus": 1,
+        "kind": "sgen",
+        "index": 0,
+        "online": true
+      },
+      {
+        "source_row_0based": 2,
+        "bus": 1,
+        "kind": "sgen",
+        "index": 1,
+        "online": false
+      },
+      {
+        "source_row_0based": 3,
+        "bus": 2,
+        "kind": "sgen",
+        "index": 2,
+        "online": true
+      }
+    ],
+    "checks": [
+      {
+        "name": "clean",
+        "edits": {},
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "one_unit_p",
+        "edits": {
+          "p0": 1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 1,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": true
+      },
+      {
+        "name": "same_bus_opposed_p",
+        "edits": {
+          "p0": 1,
+          "p1": -1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 1,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": true
+      },
+      {
+        "name": "same_bus_opposed_q",
+        "edits": {
+          "q0": 1,
+          "q1": -1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "distinct_bus_opposed_q",
+        "edits": {
+          "q0": 1,
+          "q3": -1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 1
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "single_offline_q",
+        "edits": {
+          "q2": 1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 1
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "angle_inside_default",
+        "edits": {
+          "va": 3e-06
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 3e-06,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "angle_outside_default",
+        "edits": {
+          "va": 3e-05
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 3e-05,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "vm_inside_custom",
+        "edits": {
+          "vm": 0.0003
+        },
+        "overrides": {
+          "bus_vm_pu": 0.001
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0003,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "vm_outside_custom",
+        "edits": {
+          "vm": 0.003
+        },
+        "overrides": {
+          "bus_vm_pu": 0.001
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.003,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "disabled_angle",
+        "edits": {
+          "va": 0.01
+        },
+        "overrides": {
+          "bus_va_degree": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.01,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "disabled_magnitude",
+        "edits": {
+          "vm": 0.01
+        },
+        "overrides": {
+          "bus_vm_pu": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.01,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_p_inside",
+        "edits": {
+          "fp": 0.003
+        },
+        "overrides": {
+          "branch_p_mw": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.003,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_p_outside",
+        "edits": {
+          "fp": 0.03
+        },
+        "overrides": {
+          "branch_p_mw": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.03,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_p_disabled",
+        "edits": {
+          "fp": 1.0
+        },
+        "overrides": {
+          "branch_p_mw": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 1.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_q_inside",
+        "edits": {
+          "fq": 0.003
+        },
+        "overrides": {
+          "branch_q_mvar": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.003,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_q_outside",
+        "edits": {
+          "fq": 0.03
+        },
+        "overrides": {
+          "branch_q_mvar": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.03,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_q_disabled",
+        "edits": {
+          "fq": 1.0
+        },
+        "overrides": {
+          "branch_q_mvar": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 1.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_p_inside",
+        "edits": {
+          "tp": 0.003
+        },
+        "overrides": {
+          "branch_p_mw": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.003,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_p_outside",
+        "edits": {
+          "tp": 0.03
+        },
+        "overrides": {
+          "branch_p_mw": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.03,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_p_disabled",
+        "edits": {
+          "tp": 1.0
+        },
+        "overrides": {
+          "branch_p_mw": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 1.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_q_inside",
+        "edits": {
+          "tq": 0.003
+        },
+        "overrides": {
+          "branch_q_mvar": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.003,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_q_outside",
+        "edits": {
+          "tq": 0.03
+        },
+        "overrides": {
+          "branch_q_mvar": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.03,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_q_disabled",
+        "edits": {
+          "tq": 1.0
+        },
+        "overrides": {
+          "branch_q_mvar": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 1.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      }
+    ]
+  },
+  {
+    "arm": "released",
+    "upstream": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+    "runner": "9d17f2b9b00e7d4b11e89aa4e734a1204e908e5b",
+    "run_id": "51448361347",
+    "source_sha256": "8e73b491153b15d7c86fc965746b2293afc16538cb31369f28786229cc5520d7",
+    "clean_vm": [
+      1.0,
+      0.9800000000002456
+    ],
+    "roles": [
+      {
+        "source_row_0based": 0,
+        "bus": 1,
+        "kind": "ext_grid",
+        "index": 0,
+        "online": true
+      },
+      {
+        "source_row_0based": 1,
+        "bus": 1,
+        "kind": "sgen",
+        "index": 0,
+        "online": true
+      },
+      {
+        "source_row_0based": 2,
+        "bus": 1,
+        "kind": "sgen",
+        "index": 1,
+        "online": false
+      },
+      {
+        "source_row_0based": 3,
+        "bus": 2,
+        "kind": "sgen",
+        "index": 2,
+        "online": true
+      }
+    ],
+    "checks": [
+      {
+        "name": "clean",
+        "edits": {},
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "one_unit_p",
+        "edits": {
+          "p0": 1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 1,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "same_bus_opposed_p",
+        "edits": {
+          "p0": 1,
+          "p1": -1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 1,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "same_bus_opposed_q",
+        "edits": {
+          "q0": 1,
+          "q1": -1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "distinct_bus_opposed_q",
+        "edits": {
+          "q0": 1,
+          "q3": -1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 1
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "single_offline_q",
+        "edits": {
+          "q2": 1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 1
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "angle_inside_default",
+        "edits": {
+          "va": 3e-06
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 3e-06,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "angle_outside_default",
+        "edits": {
+          "va": 3e-05
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 3e-05,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "vm_inside_custom",
+        "edits": {
+          "vm": 0.0003
+        },
+        "overrides": {
+          "bus_vm_pu": 0.001
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0003,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "vm_outside_custom",
+        "edits": {
+          "vm": 0.003
+        },
+        "overrides": {
+          "bus_vm_pu": 0.001
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.003,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "disabled_angle",
+        "edits": {
+          "va": 0.01
+        },
+        "overrides": {
+          "bus_va_degree": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.01,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "disabled_magnitude",
+        "edits": {
+          "vm": 0.01
+        },
+        "overrides": {
+          "bus_vm_pu": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.01,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_p_inside",
+        "edits": {
+          "fp": 0.003
+        },
+        "overrides": {
+          "branch_p_mw": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.003,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_p_outside",
+        "edits": {
+          "fp": 0.03
+        },
+        "overrides": {
+          "branch_p_mw": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.03,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_p_disabled",
+        "edits": {
+          "fp": 1.0
+        },
+        "overrides": {
+          "branch_p_mw": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 1.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_q_inside",
+        "edits": {
+          "fq": 0.003
+        },
+        "overrides": {
+          "branch_q_mvar": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.003,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_q_outside",
+        "edits": {
+          "fq": 0.03
+        },
+        "overrides": {
+          "branch_q_mvar": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.03,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_q_disabled",
+        "edits": {
+          "fq": 1.0
+        },
+        "overrides": {
+          "branch_q_mvar": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 1.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_p_inside",
+        "edits": {
+          "tp": 0.003
+        },
+        "overrides": {
+          "branch_p_mw": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.003,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_p_outside",
+        "edits": {
+          "tp": 0.03
+        },
+        "overrides": {
+          "branch_p_mw": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.03,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_p_disabled",
+        "edits": {
+          "tp": 1.0
+        },
+        "overrides": {
+          "branch_p_mw": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 1.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_q_inside",
+        "edits": {
+          "tq": 0.003
+        },
+        "overrides": {
+          "branch_q_mvar": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.003,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_q_outside",
+        "edits": {
+          "tq": 0.03
+        },
+        "overrides": {
+          "branch_q_mvar": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.03,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_q_disabled",
+        "edits": {
+          "tq": 1.0
+        },
+        "overrides": {
+          "branch_q_mvar": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 1.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": false
+      }
+    ]
+  },
+  {
+    "arm": "quantity",
+    "upstream": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+    "runner": "9d17f2b9b00e7d4b11e89aa4e734a1204e908e5b",
+    "run_id": "51448361347",
+    "source_sha256": "d21961fc5c90b8ad1c6e9b253d48567761e461a2d3062bb3924e5dc699388c5b",
+    "clean_vm": [
+      1.0,
+      0.9800000000002456
+    ],
+    "roles": [
+      {
+        "source_row_0based": 0,
+        "bus": 1,
+        "kind": "ext_grid",
+        "index": 0,
+        "online": true
+      },
+      {
+        "source_row_0based": 1,
+        "bus": 1,
+        "kind": "sgen",
+        "index": 0,
+        "online": true
+      },
+      {
+        "source_row_0based": 2,
+        "bus": 1,
+        "kind": "sgen",
+        "index": 1,
+        "online": false
+      },
+      {
+        "source_row_0based": 3,
+        "bus": 2,
+        "kind": "sgen",
+        "index": 2,
+        "online": true
+      }
+    ],
+    "checks": [
+      {
+        "name": "clean",
+        "edits": {},
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "one_unit_p",
+        "edits": {
+          "p0": 1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 1,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "same_bus_opposed_p",
+        "edits": {
+          "p0": 1,
+          "p1": -1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 1,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "same_bus_opposed_q",
+        "edits": {
+          "q0": 1,
+          "q1": -1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "distinct_bus_opposed_q",
+        "edits": {
+          "q0": 1,
+          "q3": -1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 1
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "single_offline_q",
+        "edits": {
+          "q2": 1
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 1
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "angle_inside_default",
+        "edits": {
+          "va": 3e-06
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 3e-06,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "angle_outside_default",
+        "edits": {
+          "va": 3e-05
+        },
+        "overrides": {},
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 3e-05,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "vm_inside_custom",
+        "edits": {
+          "vm": 0.0003
+        },
+        "overrides": {
+          "bus_vm_pu": 0.001
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0003,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "vm_outside_custom",
+        "edits": {
+          "vm": 0.003
+        },
+        "overrides": {
+          "bus_vm_pu": 0.001
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.003,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "disabled_angle",
+        "edits": {
+          "va": 0.01
+        },
+        "overrides": {
+          "bus_va_degree": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.01,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "disabled_magnitude",
+        "edits": {
+          "vm": 0.01
+        },
+        "overrides": {
+          "bus_vm_pu": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.01,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "branch_f_p_inside",
+        "edits": {
+          "fp": 0.003
+        },
+        "overrides": {
+          "branch_p_mw": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.003,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "branch_f_p_outside",
+        "edits": {
+          "fp": 0.03
+        },
+        "overrides": {
+          "branch_p_mw": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.03,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_p_disabled",
+        "edits": {
+          "fp": 1.0
+        },
+        "overrides": {
+          "branch_p_mw": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 1.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "branch_f_q_inside",
+        "edits": {
+          "fq": 0.003
+        },
+        "overrides": {
+          "branch_q_mvar": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.003,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "branch_f_q_outside",
+        "edits": {
+          "fq": 0.03
+        },
+        "overrides": {
+          "branch_q_mvar": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.03,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "branch_f_q_disabled",
+        "edits": {
+          "fq": 1.0
+        },
+        "overrides": {
+          "branch_q_mvar": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 1.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "branch_t_p_inside",
+        "edits": {
+          "tp": 0.003
+        },
+        "overrides": {
+          "branch_p_mw": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.003,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "branch_t_p_outside",
+        "edits": {
+          "tp": 0.03
+        },
+        "overrides": {
+          "branch_p_mw": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.03,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_p_disabled",
+        "edits": {
+          "tp": 1.0
+        },
+        "overrides": {
+          "branch_p_mw": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 1.0,
+          "branch_q_mvar": 0.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "branch_t_q_inside",
+        "edits": {
+          "tq": 0.003
+        },
+        "overrides": {
+          "branch_q_mvar": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.003,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      },
+      {
+        "name": "branch_t_q_outside",
+        "edits": {
+          "tq": 0.03
+        },
+        "overrides": {
+          "branch_q_mvar": 0.01
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 0.03,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": false,
+        "native_accept": false
+      },
+      {
+        "name": "branch_t_q_disabled",
+        "edits": {
+          "tq": 1.0
+        },
+        "overrides": {
+          "branch_q_mvar": null
+        },
+        "predicted_max_deltas": {
+          "bus_vm_pu": 0.0,
+          "bus_va_degree": 0.0,
+          "branch_p_mw": 0.0,
+          "branch_q_mvar": 1.0,
+          "gen_p_mw": 0.0,
+          "gen_q_mvar": 0
+        },
+        "expected_accept": true,
+        "native_accept": true
+      }
+    ]
+  }
+]
