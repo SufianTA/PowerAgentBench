@@ -1,0 +1,38 @@
+name: Reproduce PowerArena angle and charging diagnostics
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - gridwork-acpf/conformance/forensics/**
+      - .github/workflows/gridwork-forensics.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  forensics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pyarrow==19.0.1
+      - uses: actions/download-artifact@v4
+        if: ${{ hashFiles('gridwork-acpf/conformance/forensics/publisher-pins.json') == '' }}
+        with:
+          name: public-release-evidence
+          run-id: 51262484579
+          github-token: ${{ github.token }}
+          path: original-release-audit
+      - name: Run closed-form diagnostics
+        shell: bash
+        run: |
+          pins=gridwork-acpf/conformance/forensics/publisher-pins.json
+          if [ ! -f "$pins" ]; then pins=$(find original-release-audit -name 'public-diagnostics.json' -print -quit); fi
+          python gridwork-acpf/conformance/forensics/diagnose.py --pins "$pins" --output forensics-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-forensics
+          path: forensics-results.json
