@@ -15,7 +15,7 @@ PDF = "PowerGrid_Reactive_Capability_Study.pdf"
 DRIVER = "PowerGrid_PV_Capability_Kit.zip"
 PATCHES = "PowerGrid_Converter_Conformance_Kit.zip"
 PINS = {
-    PDF:"ea6d3d577c025f881ba0873a38e351c4014350c9677395efbd549064013274c3",
+    PDF:"ee8158dad11dbe1f62588e2118eb6f4be9498c402b1365cad70c90c19b351a37",
     DRIVER:"68b3f50ec50eedbe52dba6cb6e414c92582218505c579adc4bda5c40f4472cab",
     PATCHES:"17f9f7ce46bb3a8e6bd179769a8aa911a39481d00ca4b312a819d08a01265c14",
 }
