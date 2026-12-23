@@ -1,0 +1,33 @@
+{
+  "verified_ci_url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51272034379",
+  "case": "case1354pegase",
+  "profile": "basic",
+  "http_status": 200,
+  "matpower_commit": "e6191418d34535cd5001ad8ea8c6cdb76d157926",
+  "source_sha256": "1b08b25a2f6c1d540d090009dfaff41ff2b05784a2d8d302a7ad695821557b89",
+  "buses": 1354,
+  "generators": 260,
+  "branches": 1991,
+  "qmin_unbounded": 2,
+  "qmax_unbounded": 2,
+  "report": {
+    "schema": "local-pv-audit/v1",
+    "decision": "accepted",
+    "profile": "basic",
+    "base_mva": 100,
+    "tolerance": 0.000001,
+    "failing_checks": [],
+    "max_residuals": {
+      "scheduled_injections_pu": 3.687858907142072e-12,
+      "reported_generation_pu": 1.9284129848529117e-12,
+      "reported_terminal_powers_pu": 1.4431122963287634e-12,
+      "slack_voltage_pu": 0,
+      "slack_angle_rad": 0
+    },
+    "pv_checked": 259,
+    "pv_violations": 0,
+    "witnesses": [],
+    "witnesses_omitted": 0,
+    "request_sha256": "d9b15ec58628aeef8f999408a24f8ce405ca6a9f38478baa1a59e9a22be88ec1"
+  }
+}
