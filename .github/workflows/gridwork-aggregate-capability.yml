@@ -1,0 +1,45 @@
+name: Co-located PV capability and machine allocation
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/continued/aggregate/equivalent.py'
+      - 'gridwork-acpf/research/continued/aggregate/experiment.py'
+      - 'gridwork-acpf/research/continued/aggregate/test_equivalent.py'
+      - '.github/workflows/gridwork-aggregate-capability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      STUDY: gridwork-acpf/research/continued/aggregate
+      PIN: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: ${{ env.PIN }}
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test mapping and run native comparison
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream rev-parse HEAD)" = "$PIN"
+          python -m unittest discover -s "$STUDY" -v
+          python -m pip install -e ./upstream
+          python "$STUDY/experiment.py" native.json upstream
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pv-capability-native-receipts
+          path: native.json
