@@ -1,0 +1,100 @@
+{
+  "artifact": "Recovered subset of a local AC power-flow benchmark record",
+  "source": "Three-repeat Windows run, captured console summary and one complete per-case record. This file contains no imputed results for unrecorded per-repetition observations.",
+  "official_powerarena_run": false,
+  "reference": "PYPOWER 5.1.19 runpf, Newton polar, constant-power loads, no generator reactive limit enforcement",
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3"
+  },
+  "solver_source_sha256": "c63007941ff2467130d3e69b0a0bc2c3deadb6b73f09f0f9e31273482cfe4a70",
+  "candidate_module_in_observed_run": "candidate",
+  "repeats": 3,
+  "acceptance_thresholds": {
+    "voltage_magnitude_pu": 0.000001,
+    "angle_deg": 0.0001,
+    "terminal_complex_power_mva": 0.001,
+    "independent_residual_pu": 1e-8
+  },
+  "scenario_count": 42,
+  "network_count": 14,
+  "scenarios": [
+    "as supplied",
+    "flat start",
+    "flat start, active and reactive demand multiplied by 1.1"
+  ],
+  "numerical_tolerance": 1e-9,
+  "iteration_cap_per_Newton_attempt": 50,
+  "summary": {
+    "candidate_converged": 39,
+    "reference_converged_same_start": 38,
+    "both_converged_same_start": 38,
+    "passed_all_tolerances_same_start": 38,
+    "matched_reference_from_alternate_start": 1,
+    "both_unconverged": 3,
+    "errors": 0,
+    "worst_common_start_errors": {
+      "vm_pu": 9.730838357313587e-11,
+      "angle_deg": 1.1314710945953266e-8,
+      "terminal_mva": 8.972552747542823e-8,
+      "residual_pu": 6.464500756919733e-10
+    }
+  },
+  "both_unconverged": [
+    {
+      "case": "case300",
+      "scenario": "flat_110pct_load",
+      "candidate_status": "line_search_stalled"
+    },
+    {
+      "case": "case9241pegase",
+      "scenario": "flat_110pct_load",
+      "candidate_status": "line_search_stalled"
+    },
+    {
+      "case": "case13659pegase",
+      "scenario": "flat_110pct_load",
+      "candidate_status": "iteration_limit"
+    }
+  ],
+  "captured_case": {
+    "case": "case13659pegase",
+    "scenario": "flat",
+    "buses": 13659,
+    "branches": 20467,
+    "runtime_ms": {
+      "candidate": [
+        426.5919999452308,
+        505.6249999906868,
+        534.2301999917254
+      ],
+      "reference": [
+        3885.446900036186,
+        4543.797599966638,
+        3603.273499989882
+      ]
+    },
+    "median_ms": {
+      "candidate": 505.6249999906868,
+      "reference": 3885.446900036186
+    },
+    "candidate_converged": true,
+    "reference_converged": false,
+    "candidate_status": "converged",
+    "iterations": 7,
+    "independent_equation_checks": {
+      "residual_pu": 6.575537891961858e-12,
+      "voltage_control_error_pu": 6.661338147750939e-16,
+      "slack_angle_error_deg": 0
+    },
+    "reference_from_supplied_start_converged": true,
+    "alternate_reference_errors": {
+      "vm_pu": 4.2366110619695974e-13,
+      "angle_deg": 1.311946107307449e-10,
+      "terminal_mva": 1.4476517169135493e-9,
+      "residual_pu": 6.575537891961858e-12
+    },
+    "alternate_reference_matched": true
+  },
+  "interpretation": "A numerical failure does not determine feasibility. The cold-start reference time on the largest grid is time to failure, not a successful-solve speed comparison. Benchmark results apply to the solver source digest above. Rerun benchmark.py to generate every raw row and its solver digest for the current checkout."
+}
