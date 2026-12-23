@@ -72,6 +72,32 @@ def verify_comparisons(summary, cases, states):
                     and case["branch"][i][side] == witness["bus"], f"{name} {label}: witness identity")
 
 
+def verify_bounds(ledger, source, primary):
+    diagnostic = read(ledger / "bound_controls" / "summary.json")
+    require(diagnostic["source_sha256"] == digest(source), "Control source binding")
+    require([r["control"] for r in diagnostic["cells"]] == ["bounded_q", "bounded_pmax"],
+            "Missing or duplicated generator controls")
+    for row in diagnostic["cells"]:
+        folder = ledger / "bound_controls" / row["control"]
+        state = read(folder / "case59-tap_only-state.json")
+        receipt = read(folder / "case59-tap_only-receipt.json")
+        tables = read(folder / "case59-tap_only-tables.json")
+        request = {"case": source, "solution": state, "profile": "basic", "tolerance": 1e-6}
+        require(receipt["request_sha256"] == row["request_sha256"] == digest(request),
+                "Bound intervention audit receipt")
+        for key, counts in row["native_q"].items():
+            col = tables[key]["columns"].index("q_mvar")
+            missing = [i for i, r in zip(tables[key]["index"], tables[key]["data"], strict=True) if r[col] is None]
+            require(missing == counts["missing_native_indices"] and counts["finite"] == counts["total"] - len(missing),
+                    "Native Q table counts")
+        vm = max(abs(x-y) for x,y in zip(primary["vm_pu"], state["vm_pu"], strict=True))
+        tm = max(abs(x-y) for k in ("branch_from_mva", "branch_to_mva")
+                 for p, q in zip(primary[k], state[k], strict=True) for x,y in zip(p, q, strict=True))
+        require(vm == row["comparison"]["max_vm_pu"] and tm == row["comparison"]["terminal"]["abs_delta"],
+                "Bound intervention voltage and terminal comparison")
+    print("2 bound controls matched original-source requests, native Q table counts and paired numerical extremes")
+
+
 def verify(ledger):
     summary = read(ledger / "summary.json")
     panel_file = "source_panel.txt" if summary.get("pandapower_initialization") == "source" else "panel.txt"
@@ -114,7 +140,9 @@ def verify(ledger):
         require(max(residuals) == row["worst_source"]["abs_delta"], stem + ": maximum residual")
         checked += 1
     verify_comparisons(summary, cases, states)
-    print(f"{len(summary['rows'])} registered cells; {checked} bound HTTP receipts; "
+    if (ledger / "bound_controls" / "summary.json").exists():
+        verify_bounds(ledger, cases["case59"], states[("case59", "tap_only")])
+    print(f"{len(summary['rows'])} ledger rows; {checked} bound HTTP receipts; "
           f"{total} terminal components checked; max scalar/sparse gap {largest:.12g} MW or MVAr")
 
 
