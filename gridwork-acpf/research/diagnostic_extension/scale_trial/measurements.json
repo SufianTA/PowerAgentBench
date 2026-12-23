@@ -1,0 +1,784 @@
+{
+  "all_matched_oracle": true,
+  "attempts": [
+    {
+      "buses": 32,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "f18696828cdfaf38002da913b84fcfec0fbd722100d90e2844468253b3599d77",
+      "repeat": 1,
+      "variant": "clean",
+      "wall_ns": 679951000
+    },
+    {
+      "buses": 32,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "bba383cfa68896be4b7411d17bdf240627cc1d0abed50508970dd223d1858313",
+      "repeat": 1,
+      "variant": "changed",
+      "wall_ns": 481699100
+    },
+    {
+      "buses": 256,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "e0641f1566c819882aecbb38462ca813107cdc5aa6960681f9746767d161f1a7",
+      "repeat": 1,
+      "variant": "clean",
+      "wall_ns": 553831900
+    },
+    {
+      "buses": 256,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "8b57baa6b7c6a438740335cfa50de9f30116f93031c6cda39c22fc827cfc6541",
+      "repeat": 1,
+      "variant": "changed",
+      "wall_ns": 509195600
+    },
+    {
+      "buses": 2048,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "0e4ea569823d049de1a934953351de764c4e4bfd01d81a26df916e87f1167240",
+      "repeat": 1,
+      "variant": "clean",
+      "wall_ns": 745199600
+    },
+    {
+      "buses": 2048,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "c21765265bafbb08227cf108f7548ed6b6e4743a3d376ef6797f3afee1f55dc4",
+      "repeat": 1,
+      "variant": "changed",
+      "wall_ns": 749480100
+    },
+    {
+      "buses": 256,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "8b57baa6b7c6a438740335cfa50de9f30116f93031c6cda39c22fc827cfc6541",
+      "repeat": 2,
+      "variant": "changed",
+      "wall_ns": 536362200
+    },
+    {
+      "buses": 256,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "e0641f1566c819882aecbb38462ca813107cdc5aa6960681f9746767d161f1a7",
+      "repeat": 2,
+      "variant": "clean",
+      "wall_ns": 579792600
+    },
+    {
+      "buses": 2048,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "c21765265bafbb08227cf108f7548ed6b6e4743a3d376ef6797f3afee1f55dc4",
+      "repeat": 2,
+      "variant": "changed",
+      "wall_ns": 807486100
+    },
+    {
+      "buses": 2048,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "0e4ea569823d049de1a934953351de764c4e4bfd01d81a26df916e87f1167240",
+      "repeat": 2,
+      "variant": "clean",
+      "wall_ns": 926955900
+    },
+    {
+      "buses": 32,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "bba383cfa68896be4b7411d17bdf240627cc1d0abed50508970dd223d1858313",
+      "repeat": 2,
+      "variant": "changed",
+      "wall_ns": 514660300
+    },
+    {
+      "buses": 32,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "f18696828cdfaf38002da913b84fcfec0fbd722100d90e2844468253b3599d77",
+      "repeat": 2,
+      "variant": "clean",
+      "wall_ns": 464592900
+    },
+    {
+      "buses": 2048,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "0e4ea569823d049de1a934953351de764c4e4bfd01d81a26df916e87f1167240",
+      "repeat": 3,
+      "variant": "clean",
+      "wall_ns": 707173000
+    },
+    {
+      "buses": 2048,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "c21765265bafbb08227cf108f7548ed6b6e4743a3d376ef6797f3afee1f55dc4",
+      "repeat": 3,
+      "variant": "changed",
+      "wall_ns": 729183200
+    },
+    {
+      "buses": 32,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "f18696828cdfaf38002da913b84fcfec0fbd722100d90e2844468253b3599d77",
+      "repeat": 3,
+      "variant": "clean",
+      "wall_ns": 450879700
+    },
+    {
+      "buses": 32,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "bba383cfa68896be4b7411d17bdf240627cc1d0abed50508970dd223d1858313",
+      "repeat": 3,
+      "variant": "changed",
+      "wall_ns": 482222200
+    },
+    {
+      "buses": 256,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "e0641f1566c819882aecbb38462ca813107cdc5aa6960681f9746767d161f1a7",
+      "repeat": 3,
+      "variant": "clean",
+      "wall_ns": 513858700
+    },
+    {
+      "buses": 256,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "8b57baa6b7c6a438740335cfa50de9f30116f93031c6cda39c22fc827cfc6541",
+      "repeat": 3,
+      "variant": "changed",
+      "wall_ns": 547830100
+    },
+    {
+      "buses": 32,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "bba383cfa68896be4b7411d17bdf240627cc1d0abed50508970dd223d1858313",
+      "repeat": 4,
+      "variant": "changed",
+      "wall_ns": 437794100
+    },
+    {
+      "buses": 32,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "f18696828cdfaf38002da913b84fcfec0fbd722100d90e2844468253b3599d77",
+      "repeat": 4,
+      "variant": "clean",
+      "wall_ns": 515773800
+    },
+    {
+      "buses": 256,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "8b57baa6b7c6a438740335cfa50de9f30116f93031c6cda39c22fc827cfc6541",
+      "repeat": 4,
+      "variant": "changed",
+      "wall_ns": 479163000
+    },
+    {
+      "buses": 256,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "e0641f1566c819882aecbb38462ca813107cdc5aa6960681f9746767d161f1a7",
+      "repeat": 4,
+      "variant": "clean",
+      "wall_ns": 540403800
+    },
+    {
+      "buses": 2048,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "c21765265bafbb08227cf108f7548ed6b6e4743a3d376ef6797f3afee1f55dc4",
+      "repeat": 4,
+      "variant": "changed",
+      "wall_ns": 700160400
+    },
+    {
+      "buses": 2048,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "0e4ea569823d049de1a934953351de764c4e4bfd01d81a26df916e87f1167240",
+      "repeat": 4,
+      "variant": "clean",
+      "wall_ns": 789479200
+    },
+    {
+      "buses": 256,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "e0641f1566c819882aecbb38462ca813107cdc5aa6960681f9746767d161f1a7",
+      "repeat": 5,
+      "variant": "clean",
+      "wall_ns": 475348100
+    },
+    {
+      "buses": 256,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "8b57baa6b7c6a438740335cfa50de9f30116f93031c6cda39c22fc827cfc6541",
+      "repeat": 5,
+      "variant": "changed",
+      "wall_ns": 519997500
+    },
+    {
+      "buses": 2048,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "0e4ea569823d049de1a934953351de764c4e4bfd01d81a26df916e87f1167240",
+      "repeat": 5,
+      "variant": "clean",
+      "wall_ns": 774027100
+    },
+    {
+      "buses": 2048,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "c21765265bafbb08227cf108f7548ed6b6e4743a3d376ef6797f3afee1f55dc4",
+      "repeat": 5,
+      "variant": "changed",
+      "wall_ns": 849596300
+    },
+    {
+      "buses": 32,
+      "errors": [],
+      "exit_code": 0,
+      "receipt_sha256": "f18696828cdfaf38002da913b84fcfec0fbd722100d90e2844468253b3599d77",
+      "repeat": 5,
+      "variant": "clean",
+      "wall_ns": 469999300
+    },
+    {
+      "buses": 32,
+      "errors": [],
+      "exit_code": 2,
+      "receipt_sha256": "bba383cfa68896be4b7411d17bdf240627cc1d0abed50508970dd223d1858313",
+      "repeat": 5,
+      "variant": "changed",
+      "wall_ns": 497105400
+    }
+  ],
+  "cases": {
+    "2048": {
+      "changed_location": "branch:2047:to",
+      "changed_terminal_q_mvar": 2.45269775390625,
+      "counts": {
+        "branch": 2047,
+        "bus": 2048,
+        "gen": 1
+      },
+      "expected_terminal_q_mvar": -0.04730224609375,
+      "files": {
+        "changed.zip": {
+          "bytes": 234783,
+          "sha256": "43ce2cee2578f7e983f484787a23ecdc5f766bbe2cb8453863616c4ccb454293"
+        },
+        "clean.zip": {
+          "bytes": 234784,
+          "sha256": "f12e30e9531aa99fab6a77bb6e5e01c3279fb79e057de506820c8dccedd0d8d3"
+        },
+        "radial2048.m": {
+          "bytes": 220941,
+          "sha256": "03351b80f0a08eff8b2d9077cbd27f21777bd7db552072ea13a240c2ebdcd165"
+        }
+      },
+      "source": "radial2048.m",
+      "source_buses": [
+        1024,
+        2048
+      ]
+    },
+    "256": {
+      "changed_location": "branch:255:to",
+      "changed_terminal_q_mvar": 2.12158203125,
+      "counts": {
+        "branch": 255,
+        "bus": 256,
+        "gen": 1
+      },
+      "expected_terminal_q_mvar": -0.37841796875,
+      "files": {
+        "changed.zip": {
+          "bytes": 27816,
+          "sha256": "f19917e2a18e5a7648579e8bd5bbc490dd242b713155e19002f03bbf0f8d7116"
+        },
+        "clean.zip": {
+          "bytes": 27817,
+          "sha256": "c38b702240814ce4300f0305d7261779295a7d685ce252a88e782874e0e5574f"
+        },
+        "radial256.m": {
+          "bytes": 26535,
+          "sha256": "4e75e33a893487258308927dd322586b31fde99ea1efb9b8f58269a5edf42160"
+        }
+      },
+      "source": "radial256.m",
+      "source_buses": [
+        128,
+        256
+      ]
+    },
+    "32": {
+      "changed_location": "branch:31:to",
+      "changed_terminal_q_mvar": -0.52734375,
+      "counts": {
+        "branch": 31,
+        "bus": 32,
+        "gen": 1
+      },
+      "expected_terminal_q_mvar": -3.02734375,
+      "files": {
+        "changed.zip": {
+          "bytes": 4446,
+          "sha256": "e26e86b447be2ff17829af0b3c3bb32ed177542555318661890d954b5bdcd7ca"
+        },
+        "clean.zip": {
+          "bytes": 4446,
+          "sha256": "bdc497b42340a5fc4530c0573bacd98f59501eac959fd643b51f75eda37afee7"
+        },
+        "radial32.m": {
+          "bytes": 3189,
+          "sha256": "2c2c71b08e91d9c5aeda21f9bbd74df2d4ed091aa0e7a6625c90238cab15dc59"
+        }
+      },
+      "source": "radial32.m",
+      "source_buses": [
+        16,
+        32
+      ]
+    }
+  },
+  "child_environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONHASHSEED": "0"
+  },
+  "completed_utc": "2026-12-23T19:26:07.389761+00:00",
+  "host": {
+    "architecture": "AMD64",
+    "clock": "QueryPerformanceCounter()",
+    "cpu_model": "12th Gen Intel(R) Core(TM) i5-1235U",
+    "interpreter": "CPython",
+    "logical_processors_visible": 12,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "system_manufacturer": "HP",
+    "system_product": "HP Pavilion x360 Convertible 15-er1xxx",
+    "visible_physical_memory_bytes": 8268537856
+  },
+  "receipts": {
+    "0e4ea569823d049de1a934953351de764c4e4bfd01d81a26df916e87f1167240": {
+      "archive_sha256": "f12e30e9531aa99fab6a77bb6e5e01c3279fb79e057de506820c8dccedd0d8d3",
+      "binding": "upload_sha256_and_case_sha256_matched",
+      "bridge_status": "reviewed",
+      "powerio": "0.12.5",
+      "profile": "pf-basic-v1",
+      "reason": null,
+      "reviewer_version": "1.1.0",
+      "schema": "powerarena-source-bridge/v1",
+      "solvers": {
+        "analytic-tree": {
+          "hosted_manifest": {
+            "result": true,
+            "status": "verified",
+            "termination": "converged"
+          },
+          "source_review": {
+            "decision": "accepted",
+            "failing_checks": [],
+            "location": null,
+            "max_residuals": {
+              "reported_generation_pu": 0.0,
+              "reported_terminal_powers_pu": 0.0,
+              "scheduled_injections_pu": 0.0,
+              "slack_angle_rad": 0.0,
+              "slack_voltage_pu": 0.0
+            },
+            "pv_checked": 0,
+            "reason": null,
+            "witness": null,
+            "worst_by_check": {}
+          }
+        }
+      },
+      "source_counts": {
+        "branch": 2047,
+        "bus": 2048,
+        "gen": 1
+      },
+      "source_model": "original MATPOWER v2, zero restatements",
+      "source_sha256": "03351b80f0a08eff8b2d9077cbd27f21777bd7db552072ea13a240c2ebdcd165",
+      "tolerance": 1e-06
+    },
+    "8b57baa6b7c6a438740335cfa50de9f30116f93031c6cda39c22fc827cfc6541": {
+      "archive_sha256": "f19917e2a18e5a7648579e8bd5bbc490dd242b713155e19002f03bbf0f8d7116",
+      "binding": "upload_sha256_and_case_sha256_matched",
+      "bridge_status": "reviewed",
+      "powerio": "0.12.5",
+      "profile": "pf-basic-v1",
+      "reason": null,
+      "reviewer_version": "1.1.0",
+      "schema": "powerarena-source-bridge/v1",
+      "solvers": {
+        "analytic-tree": {
+          "hosted_manifest": {
+            "result": true,
+            "status": "verified",
+            "termination": "converged"
+          },
+          "source_review": {
+            "decision": "inconsistent",
+            "failing_checks": [
+              "reported_terminal_powers_pu"
+            ],
+            "location": "branch:255:to",
+            "max_residuals": {
+              "reported_generation_pu": 0.0,
+              "reported_terminal_powers_pu": 0.025,
+              "scheduled_injections_pu": 0.0,
+              "slack_angle_rad": 0.0,
+              "slack_voltage_pu": 0.0
+            },
+            "pv_checked": 0,
+            "reason": "reported_terminal_powers_pu",
+            "witness": {
+              "absolute_residual": 2.5,
+              "expected": -0.37841796875,
+              "location": "branch:255:to",
+              "normalized_residual": 0.025,
+              "observed": 2.12158203125,
+              "quantity": "terminal_Q",
+              "source_buses": [
+                128,
+                256
+              ],
+              "threshold": 9.999999999999999e-05,
+              "unit": "MVAr"
+            },
+            "worst_by_check": {
+              "terminal": {
+                "absolute_residual": 2.5,
+                "expected": -0.37841796875,
+                "location": "branch:255:to",
+                "normalized_residual": 0.025,
+                "observed": 2.12158203125,
+                "quantity": "terminal_Q",
+                "source_buses": [
+                  128,
+                  256
+                ],
+                "threshold": 9.999999999999999e-05,
+                "unit": "MVAr"
+              }
+            }
+          }
+        }
+      },
+      "source_counts": {
+        "branch": 255,
+        "bus": 256,
+        "gen": 1
+      },
+      "source_model": "original MATPOWER v2, zero restatements",
+      "source_sha256": "4e75e33a893487258308927dd322586b31fde99ea1efb9b8f58269a5edf42160",
+      "tolerance": 1e-06
+    },
+    "bba383cfa68896be4b7411d17bdf240627cc1d0abed50508970dd223d1858313": {
+      "archive_sha256": "e26e86b447be2ff17829af0b3c3bb32ed177542555318661890d954b5bdcd7ca",
+      "binding": "upload_sha256_and_case_sha256_matched",
+      "bridge_status": "reviewed",
+      "powerio": "0.12.5",
+      "profile": "pf-basic-v1",
+      "reason": null,
+      "reviewer_version": "1.1.0",
+      "schema": "powerarena-source-bridge/v1",
+      "solvers": {
+        "analytic-tree": {
+          "hosted_manifest": {
+            "result": true,
+            "status": "verified",
+            "termination": "converged"
+          },
+          "source_review": {
+            "decision": "inconsistent",
+            "failing_checks": [
+              "reported_terminal_powers_pu"
+            ],
+            "location": "branch:31:to",
+            "max_residuals": {
+              "reported_generation_pu": 0.0,
+              "reported_terminal_powers_pu": 0.025,
+              "scheduled_injections_pu": 0.0,
+              "slack_angle_rad": 0.0,
+              "slack_voltage_pu": 0.0
+            },
+            "pv_checked": 0,
+            "reason": "reported_terminal_powers_pu",
+            "witness": {
+              "absolute_residual": 2.5,
+              "expected": -3.02734375,
+              "location": "branch:31:to",
+              "normalized_residual": 0.025,
+              "observed": -0.52734375,
+              "quantity": "terminal_Q",
+              "source_buses": [
+                16,
+                32
+              ],
+              "threshold": 9.999999999999999e-05,
+              "unit": "MVAr"
+            },
+            "worst_by_check": {
+              "terminal": {
+                "absolute_residual": 2.5,
+                "expected": -3.02734375,
+                "location": "branch:31:to",
+                "normalized_residual": 0.025,
+                "observed": -0.52734375,
+                "quantity": "terminal_Q",
+                "source_buses": [
+                  16,
+                  32
+                ],
+                "threshold": 9.999999999999999e-05,
+                "unit": "MVAr"
+              }
+            }
+          }
+        }
+      },
+      "source_counts": {
+        "branch": 31,
+        "bus": 32,
+        "gen": 1
+      },
+      "source_model": "original MATPOWER v2, zero restatements",
+      "source_sha256": "2c2c71b08e91d9c5aeda21f9bbd74df2d4ed091aa0e7a6625c90238cab15dc59",
+      "tolerance": 1e-06
+    },
+    "c21765265bafbb08227cf108f7548ed6b6e4743a3d376ef6797f3afee1f55dc4": {
+      "archive_sha256": "43ce2cee2578f7e983f484787a23ecdc5f766bbe2cb8453863616c4ccb454293",
+      "binding": "upload_sha256_and_case_sha256_matched",
+      "bridge_status": "reviewed",
+      "powerio": "0.12.5",
+      "profile": "pf-basic-v1",
+      "reason": null,
+      "reviewer_version": "1.1.0",
+      "schema": "powerarena-source-bridge/v1",
+      "solvers": {
+        "analytic-tree": {
+          "hosted_manifest": {
+            "result": true,
+            "status": "verified",
+            "termination": "converged"
+          },
+          "source_review": {
+            "decision": "inconsistent",
+            "failing_checks": [
+              "reported_terminal_powers_pu"
+            ],
+            "location": "branch:2047:to",
+            "max_residuals": {
+              "reported_generation_pu": 0.0,
+              "reported_terminal_powers_pu": 0.025,
+              "scheduled_injections_pu": 0.0,
+              "slack_angle_rad": 0.0,
+              "slack_voltage_pu": 0.0
+            },
+            "pv_checked": 0,
+            "reason": "reported_terminal_powers_pu",
+            "witness": {
+              "absolute_residual": 2.5,
+              "expected": -0.04730224609375,
+              "location": "branch:2047:to",
+              "normalized_residual": 0.025,
+              "observed": 2.45269775390625,
+              "quantity": "terminal_Q",
+              "source_buses": [
+                1024,
+                2048
+              ],
+              "threshold": 9.999999999999999e-05,
+              "unit": "MVAr"
+            },
+            "worst_by_check": {
+              "terminal": {
+                "absolute_residual": 2.5,
+                "expected": -0.04730224609375,
+                "location": "branch:2047:to",
+                "normalized_residual": 0.025,
+                "observed": 2.45269775390625,
+                "quantity": "terminal_Q",
+                "source_buses": [
+                  1024,
+                  2048
+                ],
+                "threshold": 9.999999999999999e-05,
+                "unit": "MVAr"
+              }
+            }
+          }
+        }
+      },
+      "source_counts": {
+        "branch": 2047,
+        "bus": 2048,
+        "gen": 1
+      },
+      "source_model": "original MATPOWER v2, zero restatements",
+      "source_sha256": "03351b80f0a08eff8b2d9077cbd27f21777bd7db552072ea13a240c2ebdcd165",
+      "tolerance": 1e-06
+    },
+    "e0641f1566c819882aecbb38462ca813107cdc5aa6960681f9746767d161f1a7": {
+      "archive_sha256": "c38b702240814ce4300f0305d7261779295a7d685ce252a88e782874e0e5574f",
+      "binding": "upload_sha256_and_case_sha256_matched",
+      "bridge_status": "reviewed",
+      "powerio": "0.12.5",
+      "profile": "pf-basic-v1",
+      "reason": null,
+      "reviewer_version": "1.1.0",
+      "schema": "powerarena-source-bridge/v1",
+      "solvers": {
+        "analytic-tree": {
+          "hosted_manifest": {
+            "result": true,
+            "status": "verified",
+            "termination": "converged"
+          },
+          "source_review": {
+            "decision": "accepted",
+            "failing_checks": [],
+            "location": null,
+            "max_residuals": {
+              "reported_generation_pu": 0.0,
+              "reported_terminal_powers_pu": 0.0,
+              "scheduled_injections_pu": 0.0,
+              "slack_angle_rad": 0.0,
+              "slack_voltage_pu": 0.0
+            },
+            "pv_checked": 0,
+            "reason": null,
+            "witness": null,
+            "worst_by_check": {}
+          }
+        }
+      },
+      "source_counts": {
+        "branch": 255,
+        "bus": 256,
+        "gen": 1
+      },
+      "source_model": "original MATPOWER v2, zero restatements",
+      "source_sha256": "4e75e33a893487258308927dd322586b31fde99ea1efb9b8f58269a5edf42160",
+      "tolerance": 1e-06
+    },
+    "f18696828cdfaf38002da913b84fcfec0fbd722100d90e2844468253b3599d77": {
+      "archive_sha256": "bdc497b42340a5fc4530c0573bacd98f59501eac959fd643b51f75eda37afee7",
+      "binding": "upload_sha256_and_case_sha256_matched",
+      "bridge_status": "reviewed",
+      "powerio": "0.12.5",
+      "profile": "pf-basic-v1",
+      "reason": null,
+      "reviewer_version": "1.1.0",
+      "schema": "powerarena-source-bridge/v1",
+      "solvers": {
+        "analytic-tree": {
+          "hosted_manifest": {
+            "result": true,
+            "status": "verified",
+            "termination": "converged"
+          },
+          "source_review": {
+            "decision": "accepted",
+            "failing_checks": [],
+            "location": null,
+            "max_residuals": {
+              "reported_generation_pu": 0.0,
+              "reported_terminal_powers_pu": 0.0,
+              "scheduled_injections_pu": 0.0,
+              "slack_angle_rad": 0.0,
+              "slack_voltage_pu": 0.0
+            },
+            "pv_checked": 0,
+            "reason": null,
+            "witness": null,
+            "worst_by_check": {}
+          }
+        }
+      },
+      "source_counts": {
+        "branch": 31,
+        "bus": 32,
+        "gen": 1
+      },
+      "source_model": "original MATPOWER v2, zero restatements",
+      "source_sha256": "2c2c71b08e91d9c5aeda21f9bbd74df2d4ed091aa0e7a6625c90238cab15dc59",
+      "tolerance": 1e-06
+    }
+  },
+  "release": {
+    "bytes": 93823,
+    "sha256": "46ee57302bb9466caea05e6b2f20ab2ae2b5e6a5cf0a5651d0d307fddf1c5c8a"
+  },
+  "repeats_per_variant": 5,
+  "schema": "powerarena-synthetic-radial-scale/v1",
+  "started_utc": "2026-12-23T19:25:47.902654+00:00",
+  "summary": {
+    "2048": {
+      "changed": {
+        "errors": 0,
+        "max_ns": 849596300,
+        "median_ns": 749480100,
+        "min_ns": 700160400
+      },
+      "clean": {
+        "errors": 0,
+        "max_ns": 926955900,
+        "median_ns": 774027100,
+        "min_ns": 707173000
+      }
+    },
+    "256": {
+      "changed": {
+        "errors": 0,
+        "max_ns": 547830100,
+        "median_ns": 519997500,
+        "min_ns": 479163000
+      },
+      "clean": {
+        "errors": 0,
+        "max_ns": 579792600,
+        "median_ns": 540403800,
+        "min_ns": 475348100
+      }
+    },
+    "32": {
+      "changed": {
+        "errors": 0,
+        "max_ns": 514660300,
+        "median_ns": 482222200,
+        "min_ns": 437794100
+      },
+      "clean": {
+        "errors": 0,
+        "max_ns": 679951000,
+        "median_ns": 469999300,
+        "min_ns": 450879700
+      }
+    }
+  },
+  "timing": "perf_counter_ns before subprocess.run to return, fresh process, receipt file output"
+}
