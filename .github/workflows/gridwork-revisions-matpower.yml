@@ -2,7 +2,7 @@ name: AC auditor MATPOWER 7.1 and 8.1 revision trial
 on:
   push:
     branches: [gridwork-acpf-solver-v1]
-    paths: ['gridwork-acpf/research/adapter_revision_trial/matpower/*.m','gridwork-acpf/research/adapter_revision_trial/matpower/*.py','.github/workflows/gridwork-revisions-matpower.yml']
+    paths: ['gridwork-acpf/solver.py','gridwork-acpf/audit.py','gridwork-acpf/regulation_audit/check.py','gridwork-acpf/research/adapter_revision_trial/matpower/*.m','gridwork-acpf/research/adapter_revision_trial/matpower/*.py','.github/workflows/gridwork-revisions-matpower.yml']
   workflow_dispatch:
 permissions: {contents: read}
 jobs:
