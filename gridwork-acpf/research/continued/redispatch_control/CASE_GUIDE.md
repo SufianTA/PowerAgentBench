@@ -1,0 +1,7 @@
+# RTS-73 derived fixed-PF control
+
+The two MATPOWER v2 .m files preserve the original IEEE/PGLib header. The dataset and its derivatives are CC BY 4.0. The supplied text file reproduces PGLib's license notice. Original network: IEEE Reliability Test System 1996; IEEE PES Power Grid Library OPF v23.07, source commit dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3, pglib_opf_case73_ieee_rts.m, SHA-256 fe8f15a2391e2c92138b712d146b04c038f0727e8e9220e1c6065507ea12a22c.
+
+The PowerGrid contributor project ran native MATPOWER 8.1 AC OPF with MIPS on that source. These two derived files take bus VM/VA, online generator PG/QG and voltage setpoints from the resulting AC-feasible state. The second reverses only the four generator rows at bus 101, carrying their cost rows with them. Historical comments copied from the PGLib source describe its original processing. The input-to-output changes making these particular files are described here and immediately above each function declaration.
+
+Use MATPOWER loadcase with either .m filename and then runpf with your chosen declared basic or Q-limited PF option. Solvers may reconstruct per-machine Q under different conventions. A PF result on one of these files applies to a redispatched source and is separate from the original fixed-dispatch case. The numerical evidence contains electrical checks and source digests for these files. [Original PGLib input](https://github.com/power-grid-lib/pglib-opf/blob/dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3/pglib_opf_case73_ieee_rts.m) · [License](https://creativecommons.org/licenses/by/4.0/)
