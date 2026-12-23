@@ -1,0 +1,908 @@
+{
+  "evidence_version": 1,
+  "scope": "Independent source-level replay against published PowerArena MATPOWER output on four case sources and both AC profiles. Official PowerArena verifier and commercial tools not executed.",
+  "site": "https://powerarena.dev",
+  "reference_suite": "demo-acpf",
+  "reference_harness": "745ce61",
+  "ci_commit": "e0cf618619be2bf8342b897f263205c7eb1405de",
+  "ci_run": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51259090630",
+  "artifact": {
+    "name": "published-table-comparison",
+    "id": 17632166289,
+    "sha256": "1be694bbfbb3156f4d81fa95672fa2aad9e3c30f12b88386c91a9502f35218ba"
+  },
+  "reference_source_inputs": {
+    "case9": "ee50fc7bf9f6019c0f3a3bc94d20978cc667b08f695dc725d00dbd998b358623",
+    "case14": "2ffc4e1b734ae6c5e92dbe68b4e36010ed695a4bbcc4d065c74c4fbc39fcf3c1",
+    "case118": "bc2e6f22b4b9e776572885ee4b50e4f4ab2ee0c5577e9126e86d906f14c4b5f7",
+    "ACTIVSg2000": "8d00618de8fd10bf35a599f59d2deebfecd0d86e28fcff73219ad7c4ebab860b"
+  },
+  "comparison_threshold": {
+    "power_or_vm_pu": 0.0001,
+    "wrapped_angles_rad": 0.0001
+  },
+  "matched": 8,
+  "total": 8,
+  "measurements": [
+    {
+      "case": "case9",
+      "profile": "pf-basic-v1",
+      "reference": "https://powerarena.dev/files/case9.matpower.pf-basic-v1/",
+      "candidate_audit": true,
+      "candidate_status": "converged",
+      "matched": true,
+      "reference_run": "case9.matpower.pf-basic-v1",
+      "reference_sha256": {
+        "summary.json": "6d76f06fa3b456da89a4e65d5a3725bf272b1f5c36a2b327a5bd67da60590d2b",
+        "bus.parquet": "0b0daf8a8ee4f88961cc98100d1e4f76d7e8bb8f4bc6219dfe5c544b4e610a11",
+        "gen.parquet": "4789f51a893ffa8768565ff6979fa6ae5267765bd08109396f3e9f44a7e2c5ee",
+        "branch.parquet": "d1e2f5afef79a79b189bb748f74a682fb618b78efcb018b6f787b3142c6e798a"
+      },
+      "offline_generators": {
+        "count": 0,
+        "reference_max_abs_pq_pu": 0,
+        "candidate_max_abs_pq_pu": 0
+      },
+      "generator_unit_comparison": {
+        "p_mw": {
+          "max": 1.4779288903810084e-14,
+          "element": "bus-1",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 1.5562662269985594e-13,
+          "element": "bus-2",
+          "unit": "pu"
+        }
+      },
+      "generator_unit_counts": {
+        "joined": 3,
+        "expected": 3,
+        "missing_count": 0,
+        "extra_count": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      "generator_score": "summed by bus",
+      "coverage": {
+        "bus": {
+          "joined": 9,
+          "expected": 9,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "gen": {
+          "joined": 3,
+          "expected": 3,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "branch": {
+          "joined": 9,
+          "expected": 9,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      },
+      "max_errors": {
+        "vm_pu": {
+          "max": 1.4432899320127035e-14,
+          "element": "9",
+          "unit": "pu"
+        },
+        "va_deg": {
+          "max": 6.735461610598891e-15,
+          "element": "8",
+          "unit": "rad"
+        },
+        "p_mw": {
+          "max": 1.4637180356658064e-14,
+          "element": "1",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 1.5556445021047694e-13,
+          "element": "2",
+          "unit": "pu"
+        },
+        "p_from_mw": {
+          "max": 3.993250174971763e-14,
+          "element": "8-9",
+          "unit": "pu"
+        },
+        "q_from_mvar": {
+          "max": 1.5502266137445985e-13,
+          "element": "8-2",
+          "unit": "pu"
+        },
+        "p_to_mw": {
+          "max": 3.851141627819743e-14,
+          "element": "8-9",
+          "unit": "pu"
+        },
+        "q_to_mvar": {
+          "max": 1.5562662269985594e-13,
+          "element": "8-2",
+          "unit": "pu"
+        }
+      },
+      "complete_id_join": true
+    },
+    {
+      "case": "case9",
+      "profile": "pf-qlim-v1",
+      "reference": "https://powerarena.dev/files/case9.matpower.pf-qlim-v1/",
+      "candidate_audit": true,
+      "candidate_status": "converged",
+      "matched": true,
+      "reference_run": "case9.matpower.pf-qlim-v1",
+      "reference_sha256": {
+        "summary.json": "230da0b2731b8cf4ebe5e3ba69b73445b7e96e82e5e87ab6b1cfc63c22c00770",
+        "bus.parquet": "0b0daf8a8ee4f88961cc98100d1e4f76d7e8bb8f4bc6219dfe5c544b4e610a11",
+        "gen.parquet": "4789f51a893ffa8768565ff6979fa6ae5267765bd08109396f3e9f44a7e2c5ee",
+        "branch.parquet": "d1e2f5afef79a79b189bb748f74a682fb618b78efcb018b6f787b3142c6e798a"
+      },
+      "offline_generators": {
+        "count": 0,
+        "reference_max_abs_pq_pu": 0,
+        "candidate_max_abs_pq_pu": 0
+      },
+      "generator_unit_comparison": {
+        "p_mw": {
+          "max": 1.4779288903810084e-14,
+          "element": "bus-1",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 1.5562662269985594e-13,
+          "element": "bus-2",
+          "unit": "pu"
+        }
+      },
+      "generator_unit_counts": {
+        "joined": 3,
+        "expected": 3,
+        "missing_count": 0,
+        "extra_count": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      "generator_score": "summed by bus",
+      "coverage": {
+        "bus": {
+          "joined": 9,
+          "expected": 9,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "gen": {
+          "joined": 3,
+          "expected": 3,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "branch": {
+          "joined": 9,
+          "expected": 9,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      },
+      "max_errors": {
+        "vm_pu": {
+          "max": 1.4432899320127035e-14,
+          "element": "9",
+          "unit": "pu"
+        },
+        "va_deg": {
+          "max": 6.735461610598891e-15,
+          "element": "8",
+          "unit": "rad"
+        },
+        "p_mw": {
+          "max": 1.4637180356658064e-14,
+          "element": "1",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 1.5556445021047694e-13,
+          "element": "2",
+          "unit": "pu"
+        },
+        "p_from_mw": {
+          "max": 3.993250174971763e-14,
+          "element": "8-9",
+          "unit": "pu"
+        },
+        "q_from_mvar": {
+          "max": 1.5502266137445985e-13,
+          "element": "8-2",
+          "unit": "pu"
+        },
+        "p_to_mw": {
+          "max": 3.851141627819743e-14,
+          "element": "8-9",
+          "unit": "pu"
+        },
+        "q_to_mvar": {
+          "max": 1.5562662269985594e-13,
+          "element": "8-2",
+          "unit": "pu"
+        }
+      },
+      "complete_id_join": true
+    },
+    {
+      "case": "case14",
+      "profile": "pf-basic-v1",
+      "reference": "https://powerarena.dev/files/case14.matpower.pf-basic-v1/",
+      "candidate_audit": true,
+      "candidate_status": "converged",
+      "matched": true,
+      "reference_run": "case14.matpower.pf-basic-v1",
+      "reference_sha256": {
+        "summary.json": "19723002873d31ec545db1a3963a01d1f684b738ca29495fc0ac3275ecd40730",
+        "bus.parquet": "994b905bbd4fd7850b3aa31948d4905a0dcf88e51c7e7dc2cc8fd9b1cbccbf48",
+        "gen.parquet": "6875e46c7ad23ee2fded1074da07fb67b0c43fbc2dba1ac007874af7dbce4313",
+        "branch.parquet": "7108ae464550e047034bfd810d360fdc045a38698759b69a896b353360fc3500"
+      },
+      "offline_generators": {
+        "count": 0,
+        "reference_max_abs_pq_pu": 0,
+        "candidate_max_abs_pq_pu": 0
+      },
+      "generator_unit_comparison": {
+        "p_mw": {
+          "max": 3.677826043713139e-11,
+          "element": "bus-1",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 8.735106860058295e-11,
+          "element": "bus-2-2",
+          "unit": "pu"
+        }
+      },
+      "generator_unit_counts": {
+        "joined": 5,
+        "expected": 5,
+        "missing_count": 0,
+        "extra_count": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      "generator_score": "summed by bus",
+      "coverage": {
+        "bus": {
+          "joined": 14,
+          "expected": 14,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "gen": {
+          "joined": 5,
+          "expected": 5,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "branch": {
+          "joined": 20,
+          "expected": 20,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      },
+      "max_errors": {
+        "vm_pu": {
+          "max": 1.0395684313380116e-11,
+          "element": "4",
+          "unit": "pu"
+        },
+        "va_deg": {
+          "max": 3.31477721068079e-12,
+          "element": "3",
+          "unit": "rad"
+        },
+        "p_mw": {
+          "max": 3.677939730550861e-11,
+          "element": "1",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 8.734453160741395e-11,
+          "element": "2",
+          "unit": "pu"
+        },
+        "p_from_mw": {
+          "max": 3.626411171353539e-11,
+          "element": "4-5",
+          "unit": "pu"
+        },
+        "q_from_mvar": {
+          "max": 1.45387435424027e-10,
+          "element": "4-5",
+          "unit": "pu"
+        },
+        "p_to_mw": {
+          "max": 3.63478847020815e-11,
+          "element": "4-5",
+          "unit": "pu"
+        },
+        "q_to_mvar": {
+          "max": 1.4565172179459297e-10,
+          "element": "4-5",
+          "unit": "pu"
+        }
+      },
+      "complete_id_join": true
+    },
+    {
+      "case": "case14",
+      "profile": "pf-qlim-v1",
+      "reference": "https://powerarena.dev/files/case14.matpower.pf-qlim-v1/",
+      "candidate_audit": true,
+      "candidate_status": "converged",
+      "matched": true,
+      "reference_run": "case14.matpower.pf-qlim-v1",
+      "reference_sha256": {
+        "summary.json": "dd0e5d15ddb7394332760c878eff8a18add0dca04326a20be4bb5c85beb14cda",
+        "bus.parquet": "994b905bbd4fd7850b3aa31948d4905a0dcf88e51c7e7dc2cc8fd9b1cbccbf48",
+        "gen.parquet": "6875e46c7ad23ee2fded1074da07fb67b0c43fbc2dba1ac007874af7dbce4313",
+        "branch.parquet": "7108ae464550e047034bfd810d360fdc045a38698759b69a896b353360fc3500"
+      },
+      "offline_generators": {
+        "count": 0,
+        "reference_max_abs_pq_pu": 0,
+        "candidate_max_abs_pq_pu": 0
+      },
+      "generator_unit_comparison": {
+        "p_mw": {
+          "max": 3.677826043713139e-11,
+          "element": "bus-1",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 8.735106860058295e-11,
+          "element": "bus-2-2",
+          "unit": "pu"
+        }
+      },
+      "generator_unit_counts": {
+        "joined": 5,
+        "expected": 5,
+        "missing_count": 0,
+        "extra_count": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      "generator_score": "summed by bus",
+      "coverage": {
+        "bus": {
+          "joined": 14,
+          "expected": 14,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "gen": {
+          "joined": 5,
+          "expected": 5,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "branch": {
+          "joined": 20,
+          "expected": 20,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      },
+      "max_errors": {
+        "vm_pu": {
+          "max": 1.0395684313380116e-11,
+          "element": "4",
+          "unit": "pu"
+        },
+        "va_deg": {
+          "max": 3.31477721068079e-12,
+          "element": "3",
+          "unit": "rad"
+        },
+        "p_mw": {
+          "max": 3.677939730550861e-11,
+          "element": "1",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 8.734453160741395e-11,
+          "element": "2",
+          "unit": "pu"
+        },
+        "p_from_mw": {
+          "max": 3.626411171353539e-11,
+          "element": "4-5",
+          "unit": "pu"
+        },
+        "q_from_mvar": {
+          "max": 1.45387435424027e-10,
+          "element": "4-5",
+          "unit": "pu"
+        },
+        "p_to_mw": {
+          "max": 3.63478847020815e-11,
+          "element": "4-5",
+          "unit": "pu"
+        },
+        "q_to_mvar": {
+          "max": 1.4565172179459297e-10,
+          "element": "4-5",
+          "unit": "pu"
+        }
+      },
+      "complete_id_join": true
+    },
+    {
+      "case": "case118",
+      "profile": "pf-basic-v1",
+      "reference": "https://powerarena.dev/files/case118.matpower.pf-basic-v1/",
+      "candidate_audit": true,
+      "candidate_status": "converged",
+      "matched": true,
+      "reference_run": "case118.matpower.pf-basic-v1",
+      "reference_sha256": {
+        "summary.json": "d240b2e10129fcfb38b4f3f2d3ecb60932a81f8f06ae797d9e6829807693d322",
+        "bus.parquet": "ca675beba04896dfa8aa2704be398c964ed8868263b6d6755804e65a6e729eb2",
+        "gen.parquet": "c6a9df2e7e3f94b48eccefd4e466103b3f9e88429e1581b6d7bf347dd84caf53",
+        "branch.parquet": "02f214e56ea868e71ad725a27050af61a8826381823b883c9abca52ecdf0aaa7"
+      },
+      "offline_generators": {
+        "count": 0,
+        "reference_max_abs_pq_pu": 0,
+        "candidate_max_abs_pq_pu": 0
+      },
+      "generator_unit_comparison": {
+        "p_mw": {
+          "max": 1.049329512170516e-12,
+          "element": "bus-69",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 6.777298722226988e-12,
+          "element": "bus-8-2",
+          "unit": "pu"
+        }
+      },
+      "generator_unit_counts": {
+        "joined": 54,
+        "expected": 54,
+        "missing_count": 0,
+        "extra_count": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      "generator_score": "summed by bus",
+      "coverage": {
+        "bus": {
+          "joined": 118,
+          "expected": 118,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "gen": {
+          "joined": 54,
+          "expected": 54,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "branch": {
+          "joined": 186,
+          "expected": 186,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      },
+      "max_errors": {
+        "vm_pu": {
+          "max": 3.3784086639343514e-13,
+          "element": "30",
+          "unit": "pu"
+        },
+        "va_deg": {
+          "max": 1.3570133702918916e-13,
+          "element": "113",
+          "unit": "rad"
+        },
+        "p_mw": {
+          "max": 1.064108801074326e-12,
+          "element": "69",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 6.791651685489342e-12,
+          "element": "8",
+          "unit": "pu"
+        },
+        "p_from_mw": {
+          "max": 1.042721464727947e-12,
+          "element": "30-38",
+          "unit": "pu"
+        },
+        "q_from_mvar": {
+          "max": 8.152483133017085e-12,
+          "element": "30-17",
+          "unit": "pu"
+        },
+        "p_to_mw": {
+          "max": 1.0185630117121036e-12,
+          "element": "30-38",
+          "unit": "pu"
+        },
+        "q_to_mvar": {
+          "max": 7.664056056455592e-12,
+          "element": "30-17",
+          "unit": "pu"
+        }
+      },
+      "complete_id_join": true
+    },
+    {
+      "case": "case118",
+      "profile": "pf-qlim-v1",
+      "reference": "https://powerarena.dev/files/case118.matpower.pf-qlim-v1/",
+      "candidate_audit": true,
+      "candidate_status": "converged",
+      "matched": true,
+      "reference_run": "case118.matpower.pf-qlim-v1",
+      "reference_sha256": {
+        "summary.json": "328d56161f56c3242e31e7ddff16ee7dc34ee431c5ecdd0896e4a6d9df2361a3",
+        "bus.parquet": "e75b15a8c9ff09f1075e4cafcc35fb0279a7a295a0d9fb25b71ae06ae4f77c3c",
+        "gen.parquet": "4640fec0ad1e530c9ecc2fb311d93333093f51f28c7268a654ba76c3d289cf2b",
+        "branch.parquet": "556399d98205295c09972f39748636926219e17cdbe72d0f06dad60d6d0bfdc4"
+      },
+      "offline_generators": {
+        "count": 0,
+        "reference_max_abs_pq_pu": 0,
+        "candidate_max_abs_pq_pu": 0
+      },
+      "generator_unit_comparison": {
+        "p_mw": {
+          "max": 2.4442670110147446e-12,
+          "element": "bus-69",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 3.582316665529106e-12,
+          "element": "bus-27-2",
+          "unit": "pu"
+        }
+      },
+      "generator_unit_counts": {
+        "joined": 54,
+        "expected": 54,
+        "missing_count": 0,
+        "extra_count": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      "generator_score": "summed by bus",
+      "coverage": {
+        "bus": {
+          "joined": 118,
+          "expected": 118,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "gen": {
+          "joined": 54,
+          "expected": 54,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "branch": {
+          "joined": 186,
+          "expected": 186,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      },
+      "max_errors": {
+        "vm_pu": {
+          "max": 1.6298074001497298e-13,
+          "element": "32",
+          "unit": "pu"
+        },
+        "va_deg": {
+          "max": 3.6571463824453173e-13,
+          "element": "27",
+          "unit": "rad"
+        },
+        "p_mw": {
+          "max": 2.4294877221109347e-12,
+          "element": "69",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 3.581925867024438e-12,
+          "element": "27",
+          "unit": "pu"
+        },
+        "p_from_mw": {
+          "max": 1.2222933776229184e-12,
+          "element": "65-68",
+          "unit": "pu"
+        },
+        "q_from_mvar": {
+          "max": 2.1802271099602423e-12,
+          "element": "27-32",
+          "unit": "pu"
+        },
+        "p_to_mw": {
+          "max": 1.2085976663911424e-12,
+          "element": "65-68",
+          "unit": "pu"
+        },
+        "q_to_mvar": {
+          "max": 2.1787638360137863e-12,
+          "element": "27-32",
+          "unit": "pu"
+        }
+      },
+      "complete_id_join": true
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-basic-v1",
+      "reference": "https://powerarena.dev/files/ACTIVSg2000.matpower.pf-basic-v1/",
+      "candidate_audit": true,
+      "candidate_status": "converged",
+      "matched": true,
+      "reference_run": "ACTIVSg2000.matpower.pf-basic-v1",
+      "reference_sha256": {
+        "summary.json": "93d0cd2f724a72ea23611597651091ce6b86a38842e865c1ae8e816d01721ff4",
+        "bus.parquet": "595cc29085f373483d2ea201dabb2f897c104b58dcad3fee910e1053f05b2252",
+        "gen.parquet": "899d96c1c90aaeeeade8114015909fb9f3d10a4da165830a3ea3471fd6982506",
+        "branch.parquet": "38dcbdeb08f2c9a9dfda241adbaca6a7f007b16446fdef040039dace3e55d355"
+      },
+      "offline_generators": {
+        "count": 112,
+        "reference_max_abs_pq_pu": 0,
+        "candidate_max_abs_pq_pu": 0
+      },
+      "generator_unit_comparison": {
+        "p_mw": {
+          "max": 2.2525910026161e-10,
+          "element": "bus-7098",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 1.1837937563541346e-9,
+          "element": "bus-4195",
+          "unit": "pu"
+        }
+      },
+      "generator_unit_counts": {
+        "joined": 544,
+        "expected": 544,
+        "missing_count": 0,
+        "extra_count": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      "generator_score": "summed by bus",
+      "coverage": {
+        "bus": {
+          "joined": 2000,
+          "expected": 2000,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "gen": {
+          "joined": 392,
+          "expected": 392,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "branch": {
+          "joined": 3206,
+          "expected": 3206,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      },
+      "max_errors": {
+        "vm_pu": {
+          "max": 6.806333274766985e-12,
+          "element": "4196",
+          "unit": "pu"
+        },
+        "va_deg": {
+          "max": 1.1668640807631225e-11,
+          "element": "4185",
+          "unit": "rad"
+        },
+        "p_mw": {
+          "max": 2.2525455278810113e-10,
+          "element": "7098",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 1.1838002933473034e-9,
+          "element": "4195",
+          "unit": "pu"
+        },
+        "p_from_mw": {
+          "max": 2.2525910026161e-10,
+          "element": "7098-7095",
+          "unit": "pu"
+        },
+        "q_from_mvar": {
+          "max": 1.189890923569692e-9,
+          "element": "4196-4195",
+          "unit": "pu"
+        },
+        "p_to_mw": {
+          "max": 2.2351969164446927e-10,
+          "element": "7098-7095",
+          "unit": "pu"
+        },
+        "q_to_mvar": {
+          "max": 1.1822159251551057e-9,
+          "element": "4196-4195",
+          "unit": "pu"
+        }
+      },
+      "complete_id_join": true
+    },
+    {
+      "case": "ACTIVSg2000",
+      "profile": "pf-qlim-v1",
+      "reference": "https://powerarena.dev/files/ACTIVSg2000.matpower.pf-qlim-v1/",
+      "candidate_audit": true,
+      "candidate_status": "converged",
+      "matched": true,
+      "reference_run": "ACTIVSg2000.matpower.pf-qlim-v1",
+      "reference_sha256": {
+        "summary.json": "54c889fd0caf533a9c31b5a784415f7d42bb28d1ce1580c26614b3355e2b0712",
+        "bus.parquet": "90e4b50b1c4acc4aa8a0b324d34373508644258695dc31fa169093384f7b8a78",
+        "gen.parquet": "8e061f2c95f46f53c74051e1382d9e8bd11315909a16c74f618234ef12145277",
+        "branch.parquet": "7ab1fc64eb93955c1d89882705e9c74e83183170a08f71dfa7967bad1ece7f7d"
+      },
+      "offline_generators": {
+        "count": 112,
+        "reference_max_abs_pq_pu": 0,
+        "candidate_max_abs_pq_pu": 0
+      },
+      "generator_unit_comparison": {
+        "p_mw": {
+          "max": 1.4588295016437768e-11,
+          "element": "bus-7098",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 1.1637161989597189e-9,
+          "element": "bus-7022",
+          "unit": "pu"
+        }
+      },
+      "generator_unit_counts": {
+        "joined": 544,
+        "expected": 544,
+        "missing_count": 0,
+        "extra_count": 0,
+        "missing_examples": [],
+        "extra_examples": []
+      },
+      "generator_score": "summed by bus",
+      "coverage": {
+        "bus": {
+          "joined": 2000,
+          "expected": 2000,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "gen": {
+          "joined": 392,
+          "expected": 392,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "branch": {
+          "joined": 3206,
+          "expected": 3206,
+          "missing_count": 0,
+          "extra_count": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        }
+      },
+      "max_errors": {
+        "vm_pu": {
+          "max": 6.531153395883393e-11,
+          "element": "7022",
+          "unit": "pu"
+        },
+        "va_deg": {
+          "max": 1.9672818459790196e-12,
+          "element": "7022",
+          "unit": "rad"
+        },
+        "p_mw": {
+          "max": 1.4588295016437768e-11,
+          "element": "7098",
+          "unit": "pu"
+        },
+        "q_mvar": {
+          "max": 1.1637155239441199e-9,
+          "element": "7022",
+          "unit": "pu"
+        },
+        "p_from_mw": {
+          "max": 1.4588295016437768e-11,
+          "element": "7098-7095",
+          "unit": "pu"
+        },
+        "q_from_mvar": {
+          "max": 1.1637170516110017e-9,
+          "element": "7022-7018",
+          "unit": "pu"
+        },
+        "p_to_mw": {
+          "max": 1.4456418284680694e-11,
+          "element": "7098-7095",
+          "unit": "pu"
+        },
+        "q_to_mvar": {
+          "max": 1.1365743901592396e-9,
+          "element": "7022-7018",
+          "unit": "pu"
+        }
+      },
+      "complete_id_join": true
+    }
+  ]
+}
