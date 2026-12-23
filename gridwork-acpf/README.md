@@ -6,7 +6,7 @@ This folder contains an independent balanced, steady-state AC power-flow solver 
 
 The [versioned standalone reviewer](https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-adapter-review-v1.0.0) compares two AC outputs against the source network and reports the failing component, terminal, quantity and units. The [official research program and seven-page note](research/lab_program/README.md) include the concealed 24-case score, six additional networks and the measured reference-bus switches on the 2,848-bus French case.
 
-The [diagnostic extension](research/diagnostic_extension/README.md) evaluates which reported fields explain a failed source check, repeats the native comparison at perturbed loads, and packages the operator crossover study. The [v1.1.0 standalone reviewer](https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-adapter-review-v1.1.0) adds optional, source-checked field substitution. The version used for the original study remains available.
+The [research release](https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-diagnostic-research-v1.0.0) includes the offline PowerArena importer, operator-study kit, technical addendum and 19.8 MB native evidence archive. The [diagnostic extension](research/diagnostic_extension/README.md) evaluates which reported fields explain a failed source check, repeats the native comparison at perturbed loads, and packages the operator crossover study. The [v1.1.0 standalone reviewer](https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-adapter-review-v1.1.0) adds optional, source-checked field substitution. The version used for the original study remains available.
 
 ## Research on generator voltage control
 

@@ -2,7 +2,7 @@
 
 PowerGrid v1.1 checks an AC power-flow export against the original circuit and can test which one or two reported values, replaced from an independently admissible reference, would restore agreement with the equations. An engineer can inspect the original equation witness, the substituted fields, and the recalculated result. Two prospective studies measured when that extra information helps. A separate experiment tested how disagreements in generator voltage control transfer across operating conditions.
 
-[Download the v1.1.0 reviewer](https://github.com/SufianTA/PowerAgentBench/releases/download/powergrid-adapter-review-v1.1.0/powergrid-adapter-review-v1.1.0.zip) · [Original research program](../lab_program/README.md) · [Frozen extension objectives](DELIVERY.md)
+[Download the research release, both offline kits, the report and native data](https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-diagnostic-research-v1.0.0) · [Download the v1.1.0 reviewer](https://github.com/SufianTA/PowerAgentBench/releases/download/powergrid-adapter-review-v1.1.0/powergrid-adapter-review-v1.1.0.zip) · [Original research program](../lab_program/README.md) · [Frozen extension objectives](DELIVERY.md)
 
 [Research addendum (PDF)](paper/restoration-study.pdf) · [Methods and reproduction](challenge/README.md)
 
@@ -30,7 +30,7 @@ The study design covered 60 native power flows with MATPOWER 8.1 and PowerGrid. 
 | PEGASE, 89 buses | The reference would stay fixed and the solvers would agree at all three loads. | All three Q-limit comparisons met the prediction. This network had appeared in earlier project work. |
 | Polish winter model, 2,746 buses | The fixed-reference result would transfer to a different multi-generator reference case. | At 102% load, the reference stayed at bus 28, but widening both reference generators left a 0.00375461 pu voltage difference and a 6.63036 MVAr terminal difference. That cell falsified the registered agreement prediction. |
 
-In the Polish follow-up we changed one source quantity. Increasing generator 199's upper reactive-power limit reduced the initial 6.63036 MVAr witness to 0.0000147 MVAr. A material difference persisted elsewhere. Widening limits at five previously identified PV buses reduced the largest network-wide terminal component difference to 6.89×10⁻¹⁰ pu. These deliberately large limits are diagnostic interventions on an offline model. The five-bus treatment was jointly sufficient in that model. Its minimum sufficient subset is undetermined. [Native protocols and results](transfer/) · [Polish intervention protocol](transfer/POLISH_INTERVENTION.md)
+In the Polish follow-up we changed one source quantity. Increasing generator 199's upper reactive-power limit reduced the initial 6.63036 MVAr witness to 0.0000147 MVAr. A material difference persisted elsewhere. Widening limits at five previously identified PV buses reduced the largest network-wide terminal component difference to 6.89×10⁻¹⁰ pu. These deliberately large limits are diagnostic interventions on an offline model. The five-bus treatment was jointly sufficient in that model. Its minimum sufficient subset is undetermined. [Native protocols and results](transfer/README.md) · [Polish intervention protocol](transfer/POLISH_INTERVENTION.md)
 
 ## Independent human evaluation
 
