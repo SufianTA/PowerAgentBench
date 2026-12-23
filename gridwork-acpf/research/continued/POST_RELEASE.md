@@ -1,0 +1,22 @@
+# What changes when the same 73-bus network is given a feasible dispatch?
+
+The most important distinction for a benchmark score is which assertion the reference can support. This follow-up supplies three inputs and an offline reproduction command. It follows the [v1.2 converter study](https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-reactive-capability-v1.2.0).
+
+## What the evidence supports
+
+| Question | Result |
+|---|---|
+| Can the original listed schedule meet demand within the reference machines’ MW limits? | Demand is 8,550 MW. Other online generators are scheduled for 6,262.5 MW and the three reference machines can supply at most 591 MW combined. The shortfall is at least 1,696.5 MW before losses. With only the first reference machine balancing, it is at least 1,824.5 MW. The original file is an OPF benchmark whose non-reference dispatch an optimizer can change. [Derivation and 66-source results](dispatch_screen/README.md) |
+| Does an electrically feasible dispatch exist on this same network? | Native AC OPF supplied the same load with 8,684.460885 MW of generation. The reconstructed maximum nodal imbalance was 2.69e−9 pu across 73 buses. The checker found zero modeled bound exceedances across 99 machines and 120 branches. Two independent native runs produced byte-identical derived cases and matching numerical states. The closest voltage bound was only 3.33e−9 pu away. [Witness and repeat](redispatch_control/README.md) |
+| Did the power-flow methods have to find the state themselves? | Resetting all 40 PQ voltage magnitudes to unity and all angles to zero changed all 72 non-reference relative angles. All 12 combinations of implementation, profile and row ordering then took four Newton iterations. All 24 observed cold/warm initial vectors matched the specified starts. The worst cold-run nodal imbalance was 1.66e−12 pu. The limited profile exercised an interior control state throughout. [Initialization experiment](redispatch_control/cold_start/README.md) |
+| Is a disagreement on one generator enough to reject a solver? | OPF and native power flow differed by 3.34212338 MVAr at generator row 33 on bus 123. At the measured bus total that machine’s feasible range is −25 to 124.7946274 MVAr under the source’s independent limits. Both endpoints were attained and independently checked in the full network. Direct import and the source-mapped adapter agreed electrically with native power flow. The source-mapped adapter also matched its machine-sharing convention. [Exact interval, constructive allocations and CLI](redispatch_control/allocation/README.md) |
+
+## What someone can test
+
+Extract the [RTS-73 study kit](https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-rts73-dispatch-study-v1.0.0) and run `python replay_study.py`. The archive contains the unchanged PGLib file, two attributed redispatched files, a no-dependency MW coverage screen, a per-bus allocation calculator, raw states, and checks of the cold and warm endpoints. The package replayed on fresh Windows and Linux runners, detected an intentionally changed source file and was downloaded and byte-verified after publication. [Release qualification](https://github.com/SufianTA/PowerAgentBench/actions/runs/51455368439). A new solver can load the supplied MATPOWER files directly. A test of electrical correctness can grade bus injections, voltages and oriented terminal powers. A test of compatibility with a specified machine-sharing policy can then grade source-aligned machine rows separately.
+
+For the earlier converter product, two fresh operating-system images downloaded its published ZIP, installed the pinned native dependency, ran its tests and both worked examples, and checked against MATPOWER. [Windows PowerShell and Ubuntu reproduction](platform_reproduction/README.md)
+
+## Provenance and adoption
+
+This is a release on the contributor fork. The [seven original PRs](../../POWERARENA_CONTRIBUTION.md) concern contingency ranking, workflow metrics, resource aggregation and tool execution. This work addresses what numerical evidence those tools can rely on. The same-day GitHub check found all seven open as drafts. Qian provided integration guidance on PowerAgentBench #20–22. No formal review had been submitted for any of the seven. The hosted platform's earlier PV tests and this study's local or CI executions are identified separately in their respective reports.

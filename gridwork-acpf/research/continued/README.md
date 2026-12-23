@@ -4,6 +4,8 @@ This contributor release tests whether two electrical descriptions of the same p
 
 [Technical report](PowerGrid_Reactive_Capability_Study.pdf) · [Download the release](https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-reactive-capability-v1.2.0) · [Physical model and limits of the argument](MODEL.md)
 
+The [RTS-73 follow-up and portable study kit](POST_RELEASE.md) test the original dispatch, an independently feasible redispatch, cold starts and per-machine scoring on the same network.
+
 ## What to run
 
 | Task | Entry point |

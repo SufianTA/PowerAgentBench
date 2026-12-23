@@ -4,6 +4,10 @@ This folder contains an independent balanced, steady-state AC power-flow solver 
 
 [Run the public two-bus browser trial](https://powergrid-source-review.steve-d-engineering.chatgpt.site/) · [Use the offline reviewer on your own export](https://github.com/SufianTA/PowerAgentBench/releases/download/powergrid-diagnostic-research-v1.0.0/PowerArena_Source_Review.zip)
 
+## Reproduce the 73-bus dispatch study
+
+The [portable study and measurements](research/continued/POST_RELEASE.md) include the original benchmark, a verified AC-feasible redispatch, both generator orderings and a one-command offline replay. A cold-start test and an exact single-bus allocation calculation distinguish electrical correctness from a particular generator-sharing policy.
+
 ## Generator and transformer conversion tests
 
 The [reactive capability release](https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-reactive-capability-v1.2.0) contains the native AC driver, four-patch converter repair kit, eight downloadable input cases, scientific report and full numerical receipts. In an original 2,736-bus Polish case, the combined generator and equipment-status corrections matched native MATPOWER terminal powers to 5.64e-12 pu. [Run the worked example](research/continued/aggregate/README.md) · [Inspect the original-source comparison](research/continued/census/natural/PROJECTION.md) · [Test cases on PowerArena](research/continued/TRY_CASES.md)
