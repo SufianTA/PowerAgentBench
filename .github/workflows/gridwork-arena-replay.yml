@@ -30,6 +30,16 @@ jobs:
           from pathlib import Path
           import json
           root = "https://powerarena.dev/files/case9.matpower.pf-basic-v1/"
+          from html.parser import HTMLParser
+          class CaseLinks(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "a" and "href" in a:
+                      print("CASE LINK", a["href"])
+              def handle_data(self, data):
+                  if data.strip() and len(data.strip()) < 330:
+                      print("CASE TEXT", data.strip())
+          CaseLinks().feed(urllib.request.urlopen("https://powerarena.dev/cases/", timeout=30).read().decode())
           for name in ("summary.json", "bus.parquet", "gen.parquet", "branch.parquet"):
               data = urllib.request.urlopen(root + name, timeout=30).read()
               print(name, hashlib.sha256(data).hexdigest())
