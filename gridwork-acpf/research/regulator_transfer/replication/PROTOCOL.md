@@ -1,0 +1,13 @@
+# Prospective native-capability replication
+
+The first transfer study observed material disagreement on narrowed generator intervals. This separate replication asks whether the same behavior occurs with every source generator capability intact when reactive demand alone changes. The protocol is committed before reading outcomes from these five templates.
+
+## Locked inputs and transformations
+
+Use MATPOWER 8.0 commit `e6191418d34535cd5001ad8ea8c6cdb76d157926`, evaluating the original MATLAB case functions using the existing Octave exporter. Prespecify case30, case_ACTIVSg500, case1354pegase, case1951rte and case2383wp, in that order. These five templates were unused in either partition of the previous transfer study. They may share benchmark ancestry with earlier templates. Cross each with signed bus-Q-demand multipliers 0.8, 1.0, 1.1, 1.2 for twenty planned attempts. Hold all bus active demands, generator schedules, limits, setpoints, branch data, shunts, taps, and other supported case fields fixed. One deterministic normalization converts an original type-2 PV with no online generator to type-1 PQ. List all changed IDs and their original types. Preserve original PQ buses even when connected to an online generator.
+
+## Frozen evaluation
+
+Use the original transfer study's existing `risk.screen`, paired control implementations, Newton limits (50 total updates including the common basic solution, 25 control masks), solver and audit tolerances (1e−9 and 1e−6), and primary comparison threshold (1e−4 pu maximum voltage magnitude discrepancy). Source reference implementation at `0f512fe4c3e743060c21a0f87d506154a6fdf732`. A positive requires both solves to converge, passing release electrical/control and frozen electrical checks, and discrepancy strictly over the threshold. Preserve null labels for every indeterminate case, including unavailable/unsupported data or nonconvergence. Count each failed attempted multiplier. Convergence alone cannot establish a suitable answer.
+
+Record the raw and evaluated source case and transformed-case checksums, each forecast, numerical statuses, wrong-direction IDs, maximum voltage difference and bus, solver budgets, and forecast-only and post-solve audit decisions. Report each template separately, distinguish native 1.0 rows from perturbations and from normalized bus controls, then tabulate every attempted case. Report whether any material discrepancy occurs at native demand and whether the frozen tangent misses any observed events. All rates are descriptive for this designed challenge. Do not pool with, retune on, or overwrite the earlier study. A replication with zero classifiable positives cannot establish sensitivity.
