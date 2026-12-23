@@ -1,7 +1,9 @@
 """Construct six public rehearsal forms from explicit voltages and separate real-current equations."""
 import cmath
 from copy import deepcopy
+import json
 import math
+from pathlib import Path
 
 def make_case(index, size=4):
     n=size
@@ -30,7 +32,7 @@ def make_case(index, size=4):
          "branch_from_mva":both[0],"branch_to_mva":both[1]}
     return case,sol
 
-def forms():
+def construct_forms():
     rows=[]
     for i in range(6):
         case,ref=make_case(i,size=4+(i%3))
@@ -54,3 +56,7 @@ def forms():
     c,s=make_case(13,size=3)
     return {"purpose":"public-rehearsal","tasks":rows,"orientation":{"source":c,"solution":s,"reference":deepcopy(s),"profile":"basic",
         "explanation":"Practice only. The supplied state satisfies this three-bus source. Bus IDs align each voltage with its source bus; each branch end reports power entering the original circuit."}}
+
+def forms():
+    """Use the same sealed numeric inputs on all platforms, including their final bits."""
+    return json.loads(Path(__file__).with_name("rehearsal-cases.json").read_bytes())

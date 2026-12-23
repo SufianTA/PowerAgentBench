@@ -10,7 +10,7 @@ PINNED = {
     "regulation_audit/check.py": "48e19b387b2d26adeb5fac72676609c5c74e7652b9619cbb51fb85145628e79b",
     "LICENSE": "ff9add31be2dffc9043cedd970a2deb95c14c28eccb9668ce6eafaa9ea48eb0b",
 }
-PILOT = ("README.md","study.py","pilot.py","rehearsal_forms.py","rehearse.py","test_pilot.py")
+PILOT = ("README.md","study.py","pilot.py","rehearsal_forms.py","rehearsal-cases.json","rehearse.py","test_pilot.py")
 
 def normalized(path):
     return path.read_bytes().replace(b"\r\n", b"\n")

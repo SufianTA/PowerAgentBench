@@ -39,6 +39,8 @@ def validate_forms(forms):
     train = forms["orientation"]
     if any(not isinstance(train.get(k),dict) for k in PUBLIC) or not train.get("explanation") or train.get("profile") not in ("basic","qlim"):
         raise ValueError("Missing common orientation exercise")
+    if digest(train["source"]) in {digest(t["source"]) for t in tasks}:
+        raise ValueError("Orientation source must be distinct from every measured source")
 
 def reviewer_fingerprint(script):
     root=script.resolve().parents[1]
@@ -117,10 +119,23 @@ def enroll(db,code,experience,eligible):
     if cur.rowcount!=1: raise ValueError("Unknown or already assessed participant")
     db.commit()
 
+def end_active(db,code,now,reason):
+    row=db.execute("SELECT pos,started FROM trials WHERE code=? AND state='active'",(code,)).fetchone()
+    if row is None:return
+    expired=now-row["started"]>=CAP
+    db.execute("UPDATE trials SET state=?,elapsed=? WHERE code=? AND pos=? AND state='active'",
+               ("timeout" if expired else reason,CAP if expired else None,code,row["pos"]))
+    if row["pos"]==3:db.execute("UPDATE people SET break_until=? WHERE code=?",(now+BREAK,code))
+
 @atomic_admin
-def withdraw_participant(db,code):
+def withdraw_participant(db,code,session=None):
     if db.execute("SELECT close_note FROM study").fetchone()[0] is not None:
         raise ValueError("Collection already closed")
+    if session is not None:
+        session.owns()
+        end_active(db,code,session.now(),"withdrawn")
+    elif db.execute("SELECT 1 FROM trials WHERE code=? AND state='active'",(code,)).fetchone():
+        raise ValueError("Use the live session withdrawal button. For a crashed server recover the interrupted session first.")
     changed=db.execute("UPDATE people SET withdrew=1 WHERE code=? AND eligible=1 AND withdrew=0",(code,))
     if changed.rowcount!=1:raise ValueError("Eligible enrolled participant required")
     db.execute("UPDATE trials SET state='withdrawn' WHERE code=? AND state IN ('active','pending')",(code,))
@@ -162,9 +177,7 @@ class Session:
         if not current or current[0]!=self.owner:
             self.db.rollback()
             return
-        if self.db.execute("SELECT state FROM trials WHERE code=? AND pos=3",(self.code,)).fetchone()[0]=="active":
-            self.db.execute("UPDATE people SET break_until=? WHERE code=?",(self.now()+BREAK,self.code))
-        self.db.execute("UPDATE trials SET state='interrupted' WHERE code=? AND state='active'",(self.code,))
+        end_active(self.db,self.code,self.now(),"interrupted")
         self.db.execute("DELETE FROM locking WHERE code=?",(self.code,));self.db.commit()
 
     def head(self):
@@ -220,7 +233,7 @@ class Session:
 
     def withdraw(self):
         self.owns()
-        withdraw_participant(self.db,self.code)
+        withdraw_participant(self.db,self.code,self)
 
     def material(self,slot):
         view=self.state()

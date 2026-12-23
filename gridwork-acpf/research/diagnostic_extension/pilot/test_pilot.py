@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 
 from pilot import serve
 from rehearse import Clock, run
-from rehearsal_forms import forms
+from rehearsal_forms import construct_forms, forms
 from study import BREAK, CAP, KINDS, Session, analyze, close_cohort, enroll, import_scoring, initialize, open_db, withdraw_participant, write_scoring
 
 REVIEWER=Path(os.environ["POWERGRID_PILOT_REVIEWER"]).resolve()
@@ -50,11 +50,38 @@ class PilotTests(unittest.TestCase):
     def test_admin_withdraw_preserves_active_disposition(self):
         s=self.session();s.start(1);s.submit(1,"accepted","historical response")
         s.start(2)
-        with open_db(self.path) as admin:withdraw_participant(admin,"P01")
+        with open_db(self.path) as admin:
+            with self.assertRaisesRegex(ValueError,"live session"):withdraw_participant(admin,"P01")
+        s.withdraw()
         s.close()
         status=[r[0] for r in self.db.execute("SELECT state FROM trials WHERE code='P01' ORDER BY pos")]
         self.assertEqual(status,["submitted"]+["withdrawn"]*5)
         with self.assertRaises(ValueError):s.submit(2,"accepted","late")
+
+    def test_expired_unobserved_deadline_at_close_and_withdrawal(self):
+        for code,elapsed,action,expected in (("P01",721,"close","timeout"),("P02",720,"withdraw","timeout"),
+                                             ("P03",719,"close","interrupted"),("P04",719,"withdraw","withdrawn")):
+            s=self.session(code);s.start(1);self.clock.step(elapsed);getattr(s,action)()
+            result=self.db.execute("SELECT state,elapsed FROM trials WHERE code=? AND pos=1",(code,)).fetchone()
+            self.assertEqual(tuple(result),(expected,CAP if expected=="timeout" else None))
+
+    def test_orientation_overlap_rejected(self):
+        demo=forms()
+        demo["orientation"].update({k:demo["tasks"][0][k] for k in ("source","reference","solution")})
+        with self.assertRaisesRegex(ValueError,"Orientation source"):
+            initialize(self.dir/"repeat.sqlite",demo,"rehearsal",REVIEWER,3)
+
+    def test_sealed_forms_against_independent_circuit_construction(self):
+        def compare(a,b):
+            if isinstance(a,dict):
+                self.assertEqual(a.keys(),b.keys())
+                for k in a:compare(a[k],b[k])
+            elif isinstance(a,list):
+                self.assertEqual(len(a),len(b))
+                for x,y in zip(a,b):compare(x,y)
+            elif isinstance(a,float):self.assertAlmostEqual(a,b,delta=1e-10)
+            else:self.assertEqual(a,b)
+        compare(construct_forms(),forms())
 
     def test_human_scoring_embargo(self):
         self.db.execute("UPDATE study SET mode='human'");self.db.commit()

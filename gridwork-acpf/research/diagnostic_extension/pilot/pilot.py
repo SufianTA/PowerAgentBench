@@ -54,6 +54,8 @@ def serve(db,code,script,port,recover=False,on_ready=None):
         def do_GET(self):
             if not self.allowed():return self.send(403,b"Loopback host required","text/plain")
             try:
+                if self.path=="/withdraw":
+                    return self.send(200,page("Withdraw from the study","<p>This ends your session. Previously submitted responses are retained under this protocol.</p>"+controls("withdraw")+"<button>Confirm withdrawal</button></form><p><a href='/'>Continue session</a></p>"))
                 parts=urlsplit(self.path).path.strip("/").split("/")
                 if parts!=[""]:
                     if len(parts)!=2:raise ValueError("Unknown path")
@@ -87,7 +89,7 @@ def serve(db,code,script,port,recover=False,on_ready=None):
                    '<label>Evidence<textarea required maxlength="3000" name="evidence"></textarea></label>'
                    '<label><input type="checkbox" name="assisted" value="yes"> I received help on this task</label>'
                    '<button>Submit first final answer</button></form>')
-                return self.send(200,page(f"Task {slot} of 6",content))
+                return self.send(200,page(f"Task {slot} of 6",content+"<p><a href='/withdraw'>Withdraw from study</a></p>"))
             except (ValueError,KeyError,subprocess.SubprocessError) as e:return self.send(409,page("Unavailable",html.escape(str(e))+' <a href="/">Return to session</a>'))
         def do_POST(self):
             if not self.allowed() or self.headers.get("Origin") not in (None,"http://"+host):return self.send(403,b"Origin mismatch","text/plain")
@@ -96,14 +98,23 @@ def serve(db,code,script,port,recover=False,on_ready=None):
                 if not 0<=n<=20000:raise ValueError("Invalid request size")
                 data=parse_qs(self.rfile.read(n).decode())
                 if self.path=="/train":session.train()
+                elif self.path=="/withdraw":
+                    session.withdraw()
+                    return self.send(200,page("Withdrawal recorded","<p>Your session has ended.</p>"))
                 elif self.path=="/start":session.start(int(data["slot"][0]))
                 elif self.path=="/answer":
                     session.submit(int(data["slot"][0]),data["verdict"][0],data["evidence"][0],data.get("assisted")==["yes"])
                 else: return self.send(404,b"Unknown action","text/plain")
                 self.redirect()
             except (IndexError,ValueError,KeyError,UnicodeError) as e:return self.send(409,page("Request not recorded",html.escape(str(e))+' <a href="/">Return to session</a>'))
+    class ParticipantServer(HTTPServer):
+        def service_actions(self):
+            # Enforce a live deadline even when the participant closes the page.
+            owner=db.execute("SELECT owner FROM locking WHERE code=?",(code,)).fetchone()
+            if owner and owner[0]==session.owner:session.state()
+
     try:
-        with HTTPServer(("127.0.0.1",port),Handler) as http:
+        with ParticipantServer(("127.0.0.1",port),Handler) as http:
             host=f"127.0.0.1:{http.server_port}"
             print(f"Participant session http://{host}",flush=True)
             if on_ready:on_ready(http)
