@@ -115,6 +115,19 @@ class ApiTests(unittest.TestCase):
                 self.assertEqual(len(recent), 1)
                 self.assertNotIn("case", recent[0])
 
+    def test_intervention_completed_and_exported_with_baseline(self):
+        with tempfile.TemporaryDirectory() as tmp, running_server(Path(tmp)/"s.db") as port:
+            change = {"bus": 2, "shunt_mvar": 5.0}
+            payload = {**PAYLOAD, "request": {**PAYLOAD["request"], "intervention": change}}
+            code, job, _ = request(port, "POST", "/api/studies", payload)
+            self.assertEqual(code, 202)
+            row = wait_for(port, job["id"], {"succeeded","error"})
+            self.assertEqual(row["status"], "succeeded", row["error"])
+            self.assertEqual(row["request"]["intervention"], change)
+            self.assertEqual(len(row["result"]["intervention"]["runs"]), 6)
+            self.assertEqual(len(row["result"]["intervention"]["comparison"]), 6)
+            self.assertEqual(request(port, "GET", "/api/studies/"+job["id"]+"/download")[1], row)
+
     def test_crash_recovers_running_and_queued_jobs(self):
         with tempfile.TemporaryDirectory() as tmp:
             db = Path(tmp)/"studies.sqlite"
