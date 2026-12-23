@@ -95,6 +95,37 @@ class SourceTerminalsTest(unittest.TestCase):
         self.assertEqual(bad.stdout, "")
         self.assertIn("unassigned", bad.stderr)
 
+    def test_exported_metadata_targets_parallel_devices_without_endpoint_inference(self):
+        data = example()
+        del data["ownership"]
+        shunts = data["shunts"]
+        for i, shunt in enumerate(shunts):
+            shunt.update(shunt_id="shunt:" + shunt["shunt_id"], native_index=i)
+        data["branches"].reverse()
+        data["shunts"].reverse()
+        def ref(key, index):
+            return dict(table="shunt", key=key, index=index)
+        data["powerio_id_map"] = {"branch": {
+            "transformer": {"flip": True, "terminal_charging": {"from": ref("x",1), "to": ref("y",2)}},
+            "line": {"terminal_charging": {"from": ref("z",3)}}}}
+        # x and z share the identical physical bus, but belong to different source circuits.
+        answer = cli(data)
+        self.assertEqual(answer.returncode, 0, answer.stderr)
+        out = json.loads(answer.stdout)
+        by_id = {r["circuit_id"]:r for r in out["source_branches"]}
+        self.assertEqual([by_id["transformer"]["p_from_mw"], by_id["line"]["p_from_mw"]],[9.,12.])
+        self.assertEqual([by_id["transformer"]["q_from_mvar"], by_id["line"]["q_from_mvar"]],[8.,1.])
+        self.assertEqual(out["native"]["powerio_id_map"], data["powerio_id_map"])
+        unpatched = deepcopy(data)
+        unpatched["powerio_id_map"] = {"branch":{"transformer":{"flip":True},"line":{}}}
+        self.assertIn("unassigned", cli(unpatched).stderr)
+        duplicate = deepcopy(data)
+        duplicate["powerio_id_map"]["branch"]["line"]["terminal_charging"]["from"]["index"] = 1
+        self.assertIn("duplicate", cli(duplicate).stderr)
+        bad_index = deepcopy(data)
+        bad_index["powerio_id_map"]["branch"]["line"]["terminal_charging"]["from"]["index"] = 99
+        self.assertIn("native index differs", cli(bad_index).stderr)
+
     def test_real_powerio_pandapower_receipts_against_analytical_oracle(self):
         receipt = json.loads((FORENSICS / "powerio-pandapower.json").read_text())
         oracle = json.loads((FORENSICS / "unity-tap-expected.json").read_text())
