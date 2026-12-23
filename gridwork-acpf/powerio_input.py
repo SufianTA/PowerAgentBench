@@ -27,6 +27,17 @@ def to_arrays(text):
     return case
 
 
+def verify_source_dclines(source, case):
+    """Refuse an explicit nonempty native declaration lost in PowerIO's round-trip."""
+    if case.get("dcline"):
+        return
+    plain = re.sub(rb"%[^\r\n]*", b"", source)
+    for declaration in re.finditer(rb"\bmpc\.dcline\s*=\s*", plain):
+        rhs = plain[declaration.end():]
+        if not re.match(rb"\[\s*\][ \t]*(?:;|\r?\n|$)", rhs):
+            raise ValueError("Source declares MATPOWER dcline but PowerIO emitted no converter rows")
+
+
 def convert(path, is_ir=False):
     import powerio
 
@@ -41,12 +52,8 @@ def convert(path, is_ir=False):
     restored = powerio.deserialize(snapshot.artifacts[0].data)
     out = powerio.emit(restored, "matpower")
     case = to_arrays(out.text)
-    if not is_ir and path.suffix.lower() == ".m" and not case.get("dcline"):
-        # An IR conversion cannot recreate lost converter rows or their remapped endpoints.
-        plain = re.sub(rb"%[^\r\n]*", b"", source)
-        declarations = re.finditer(rb"\bmpc\.dcline\s*=\s*", plain)
-        if any(not re.match(rb"\[\s*\]\s*;", plain[decl.end():]) for decl in declarations):
-            raise ValueError("Source declares MATPOWER dcline but PowerIO emitted no converter rows")
+    if not is_ir and path.suffix.lower() == ".m":
+        verify_source_dclines(source, case)
     diagnostics = []
     for stage, notes in (("input", module.diagnostics), ("serialize", snapshot.diagnostics),
                          ("restore", restored.diagnostics), ("emit", out.diagnostics)):
