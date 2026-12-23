@@ -1,0 +1,78 @@
+name: Native upstream converter comparison
+on:
+  push:
+    paths:
+      - 'gridwork-acpf/research/generalization/related/native_compare.py'
+      - '.github/workflows/native-upstream-comparator.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arm: release
+            version: 3.5.6
+            revision: fe517927858f8ffb8ef28db5a15f1a175f57dbbd
+          - arm: upstream-fix
+            version: 4.0.0
+            revision: 083ea0e52924f018d11168805d699c5dccc77ceb
+          - arm: release-adapter
+            version: 3.5.6
+            revision: fe517927858f8ffb8ef28db5a15f1a175f57dbbd
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+      NATIVE_ARM: ${{ matrix.arm }}
+      UPSTREAM_REF: ${{ matrix.revision }}
+      EXPECTED_PP_VERSION: ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+      - uses: actions/checkout@v4
+        if: matrix.arm == 'upstream-fix'
+        with:
+          repository: e2nIEE/pandapower
+          ref: ${{ matrix.revision }}
+          path: pp-fixed
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native release dependencies
+        if: matrix.arm != 'upstream-fix'
+        run: python -m pip install -r gridwork-acpf/research/source_validation/transformer/requirements.txt
+      - name: Install upstream development revision and its declared dependencies
+        if: matrix.arm == 'upstream-fix'
+        run: |
+          test "$(git -C pp-fixed rev-parse HEAD)" = "$UPSTREAM_REF"
+          python -m pip install ./pp-fixed PYPOWER==5.1.19
+          python -c 'import inspect, pathlib; from pandapower.converter.pypower.from_ppc import from_ppc; assert pathlib.Path(inspect.getfile(from_ppc)).read_bytes() == pathlib.Path("pp-fixed/pandapower/converter/pypower/from_ppc.py").read_bytes()'
+      - name: Solve independent reference and measure native converter
+        run: |
+          set -euo pipefail
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > /tmp/octave-install.log
+          fi
+          export PRODUCT="$PWD/gridwork-acpf" TRIAL_OUT="$PWD/measurements" MATPOWER_ROOT="$PWD/mp81" PANEL_FILE="$PWD/panel.txt"
+          mkdir "$TRIAL_OUT"
+          python -m pip freeze > "$TRIAL_OUT/pip-freeze.txt"
+          octave-cli --version > "$TRIAL_OUT/octave-version.txt"
+          script="$PRODUCT/research/generalization/related/native_compare.py"
+          python "$script" prepare
+          octave-cli --quiet "$PRODUCT/research/source_validation/native/run_matpower.m"
+          python "$script" measure
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-comparison-${{ matrix.arm }}
+          path: measurements/
