@@ -32,7 +32,7 @@ jobs:
           docker build -f system/Dockerfile -t powergrid-study .
           docker run -d --name powergrid-study -p 127.0.0.1:8765:8765 -v powergrid-ci:/data powergrid-study
           trap 'docker logs powergrid-study; docker rm -f powergrid-study' EXIT
-          curl --retry 15 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8765/api/health
+          curl --retry 15 --retry-all-errors --retry-delay 1 --fail http://127.0.0.1:8765/api/health
           python - <<'PY'
           import json
           from pathlib import Path
