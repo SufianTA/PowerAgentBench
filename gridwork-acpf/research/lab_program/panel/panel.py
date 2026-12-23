@@ -199,6 +199,10 @@ def main():
     result = {"metadata":metadata,"sources":sources,"cells":cells,"pairs":pairs,
               "hardest":{"tier":rank(hardest)[0],"pair":hardest}}
     dump(OUT/"panel.json",result)
+    import base64, gzip
+    encoded = base64.b64encode(gzip.compress(encode(result),mtime=0)).decode()
+    for offset in range(0,len(encoded),1200):
+        print(f"PANEL_LEDGER {offset:08d} {encoded[offset:offset+1200]}",flush=True)
     print("PANEL_SUMMARY "+json.dumps({"sources":sources,"hardest":result["hardest"],"cells":[
         [r["case"],r["profile"],r["engine"],r["status"],r.get("decision"),r.get("reason")] for r in cells]}),flush=True)
     if len(cells)!=24: raise AssertionError("Incomplete panel ledger")
