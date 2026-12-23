@@ -1,0 +1,985 @@
+{
+  "manifest_commit": "ff98af87a17dfc7591f3d371beb77bd5ff61a126",
+  "matches": 20,
+  "nominal_request": {
+    "case": {
+      "baseMVA": 137.5,
+      "branch": [
+        [
+          407,
+          901,
+          0.012,
+          0.12,
+          0.032,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          -360,
+          360
+        ],
+        [
+          407,
+          901,
+          0.022,
+          0.18,
+          0.045,
+          0,
+          0,
+          0,
+          1.05,
+          8,
+          1,
+          -360,
+          360
+        ],
+        [
+          901,
+          32,
+          0.016,
+          0.14,
+          0.023,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          -360,
+          360
+        ],
+        [
+          407,
+          8888,
+          0.02,
+          0.21,
+          0.01,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -360,
+          360
+        ]
+      ],
+      "bus": [
+        [
+          407,
+          3,
+          12.0,
+          4.0,
+          0.7,
+          1.3,
+          1,
+          1.03,
+          15,
+          230,
+          1,
+          1.15,
+          0.85
+        ],
+        [
+          901,
+          2,
+          80.0,
+          29.0,
+          0.3,
+          -3.75,
+          1,
+          1.01,
+          8,
+          115,
+          1,
+          1.15,
+          0.85
+        ],
+        [
+          32,
+          1,
+          101.83052702237632,
+          19.0260193317748,
+          1.2,
+          2.1,
+          1,
+          0.976,
+          2,
+          115,
+          1,
+          1.15,
+          0.85
+        ],
+        [
+          8888,
+          4,
+          0.0,
+          0.0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          115,
+          1,
+          1.15,
+          0.85
+        ]
+      ],
+      "gen": [
+        [
+          407,
+          144.16915589087645,
+          -4.647676848897776,
+          495.3523231511022,
+          -504.6476768488978,
+          1.03,
+          137.5,
+          1,
+          600,
+          -600,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          901,
+          22.035207971840173,
+          29.516209928907884,
+          64.51620992890788,
+          -5.483790071092116,
+          1.01,
+          137.5,
+          1,
+          600,
+          -600,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          901,
+          33.052811957760255,
+          44.27431489336182,
+          89.27431489336182,
+          -0.7256851066381813,
+          1.01,
+          137.5,
+          1,
+          600,
+          -600,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          901,
+          0.0,
+          0.0,
+          900.0,
+          -900.0,
+          1.08,
+          137.5,
+          0,
+          600,
+          -600,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "version": "2"
+    },
+    "profile": "qlim",
+    "solution": {
+      "branch_from_mva": [
+        [
+          147.04797026406868,
+          15.450454528057708
+        ],
+        [
+          -15.621444373192205,
+          -22.718961376955484
+        ],
+        [
+          104.29833741334085,
+          25.497608727714496
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "branch_to_mva": [
+        [
+          -145.24317193645192,
+          -1.9806712518903105
+        ],
+        [
+          15.726824452711506,
+          17.448212346445512
+        ],
+        [
+          -102.97361822237632,
+          -17.0256097317748
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "bus_ids": [
+        407,
+        901,
+        32,
+        8888
+      ],
+      "converged": true,
+      "generation_by_bus_mva": [
+        [
+          144.16915589087645,
+          -4.647676848897776
+        ],
+        [
+          55.08801992960043,
+          73.7905248222697
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "va_deg": [
+        15,
+        8,
+        2,
+        null
+      ],
+      "vm_pu": [
+        1.03,
+        1.01,
+        0.976,
+        null
+      ]
+    },
+    "tolerance": 1e-06
+  },
+  "product_commit": "2dc6b39608b7f18c47fadf83f1f0fa6696f9c941",
+  "schema": 1,
+  "total": 20,
+  "trials": [
+    {
+      "decision": "accepted",
+      "digest_match": true,
+      "expected": "accepted",
+      "http_status": 200,
+      "id": "A01",
+      "name": "nominal",
+      "passed": true,
+      "request_sha256": "27644a5d100b989b16325ffebd7a94d7b5bcc9b50465116bddb5b1a485f23828",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "accepted",
+        "failing_checks": [],
+        "max_residuals": {
+          "reported_generation_pu": 2.0670334131202914e-16,
+          "reported_terminal_powers_pu": 2.0670334131202914e-16,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "27644a5d100b989b16325ffebd7a94d7b5bcc9b50465116bddb5b1a485f23828",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "accepted",
+      "digest_match": true,
+      "expected": "accepted",
+      "http_status": 200,
+      "id": "A02",
+      "name": "reorder_bus_outputs",
+      "passed": true,
+      "request_sha256": "48fa9cf06bec184397a447da5b2e0200286a7beec5d88434e5f2ae7d4d1427f1",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "accepted",
+        "failing_checks": [],
+        "max_residuals": {
+          "reported_generation_pu": 2.0670334131202914e-16,
+          "reported_terminal_powers_pu": 2.0670334131202914e-16,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "48fa9cf06bec184397a447da5b2e0200286a7beec5d88434e5f2ae7d4d1427f1",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "accepted",
+      "digest_match": true,
+      "expected": "accepted",
+      "http_status": 200,
+      "id": "A03",
+      "name": "wrapped_angles",
+      "passed": true,
+      "request_sha256": "9280abc36d1f740fb3fedd62d4ab2a088d2fec96c816d6e3c323c1d0845adc1b",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "accepted",
+        "failing_checks": [],
+        "max_residuals": {
+          "reported_generation_pu": 1.4365882221186027e-14,
+          "reported_terminal_powers_pu": 8.474836993793194e-15,
+          "scheduled_injections_pu": 1.4365882221186027e-14,
+          "slack_angle_rad": 4.996003610813204e-16,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "9280abc36d1f740fb3fedd62d4ab2a088d2fec96c816d6e3c323c1d0845adc1b",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "accepted",
+      "digest_match": true,
+      "expected": "accepted",
+      "http_status": 200,
+      "id": "A04",
+      "name": "base_conversion",
+      "passed": true,
+      "request_sha256": "6103708c1442f142792fd230c8af8013e8ce1ed41dfeed8c4787bb10ab8bb68d",
+      "response": {
+        "base_mva": 275.0,
+        "decision": "accepted",
+        "failing_checks": [],
+        "max_residuals": {
+          "reported_generation_pu": 1.0335167065601457e-16,
+          "reported_terminal_powers_pu": 1.0335167065601457e-16,
+          "scheduled_injections_pu": 1.0335167065601457e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "6103708c1442f142792fd230c8af8013e8ce1ed41dfeed8c4787bb10ab8bb68d",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "accepted",
+      "digest_match": true,
+      "expected": "accepted",
+      "http_status": 200,
+      "id": "A05",
+      "name": "upper_bound_voltage_below_target",
+      "passed": true,
+      "request_sha256": "e6dbfa4b570b836d38430abe469526cc418e3345d40410e83ef26c35124ca523",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "accepted",
+        "failing_checks": [],
+        "max_residuals": {
+          "reported_generation_pu": 2.0670334131202914e-16,
+          "reported_terminal_powers_pu": 2.0670334131202914e-16,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "e6dbfa4b570b836d38430abe469526cc418e3345d40410e83ef26c35124ca523",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "inconsistent",
+      "digest_match": true,
+      "expected": "inconsistent",
+      "http_status": 200,
+      "id": "A06",
+      "name": "wrong_upper_bound",
+      "passed": true,
+      "request_sha256": "d2f06c8684e210b7f9be018ddc39de5a739e3fb705e9b1680a347c7b78a281a4",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "local_pv_control"
+        ],
+        "max_residuals": {
+          "reported_generation_pu": 2.0670334131202914e-16,
+          "reported_terminal_powers_pu": 2.0670334131202914e-16,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 1,
+        "request_sha256": "d2f06c8684e210b7f9be018ddc39de5a739e3fb705e9b1680a347c7b78a281a4",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [
+          {
+            "bus": 901,
+            "control_distance_linf_pu": 0.01200000000000001,
+            "nearest_admissible_mode": "target",
+            "online_generator_count": 2,
+            "passes": false,
+            "q_reconstructed_mvar": 73.7905248222697,
+            "q_reported_mvar": 73.7905248222697,
+            "qmax_mvar": 73.7905248222697,
+            "qmin_mvar": -6.2094751777302974,
+            "residual": 0.5818181818181818,
+            "residual_unit": "pu_power",
+            "rule": "upper_voltage_requires_qmin",
+            "source_generator_rows_1based": [
+              2,
+              3
+            ],
+            "target_pu": 0.998,
+            "vm_minus_target_pu": 0.01200000000000001,
+            "vm_pu": 1.01
+          }
+        ],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "accepted",
+      "digest_match": true,
+      "expected": "accepted",
+      "http_status": 200,
+      "id": "A07",
+      "name": "basic_outside_q_range",
+      "passed": true,
+      "request_sha256": "826b69caa35ca9505e76f157941c3b197831142f4da661ce706da611fe073078",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "accepted",
+        "failing_checks": [],
+        "max_residuals": {
+          "reported_generation_pu": 2.0670334131202914e-16,
+          "reported_terminal_powers_pu": 2.0670334131202914e-16,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "basic",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "826b69caa35ca9505e76f157941c3b197831142f4da661ce706da611fe073078",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "inconsistent",
+      "digest_match": true,
+      "expected": "inconsistent",
+      "http_status": 200,
+      "id": "A08",
+      "name": "qlim_outside_q_range",
+      "passed": true,
+      "request_sha256": "194b97fbf5d05c99ff032e2b1c6ba71f4c7ae796e79b4aa732b87d3a4a882f2c",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "local_pv_control"
+        ],
+        "max_residuals": {
+          "reported_generation_pu": 2.0670334131202914e-16,
+          "reported_terminal_powers_pu": 2.0670334131202914e-16,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 1,
+        "request_sha256": "194b97fbf5d05c99ff032e2b1c6ba71f4c7ae796e79b4aa732b87d3a4a882f2c",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [
+          {
+            "bus": 901,
+            "control_distance_linf_pu": 0.1,
+            "nearest_admissible_mode": "target",
+            "online_generator_count": 2,
+            "passes": false,
+            "q_reconstructed_mvar": 73.7905248222697,
+            "q_reported_mvar": 73.7905248222697,
+            "qmax_mvar": 60.0405248222697,
+            "qmin_mvar": -6.2094751777302974,
+            "residual": 0.1,
+            "residual_unit": "pu_power",
+            "rule": "at_target_requires_q_in_bounds",
+            "source_generator_rows_1based": [
+              2,
+              3
+            ],
+            "target_pu": 1.01,
+            "vm_minus_target_pu": 0.0,
+            "vm_pu": 1.01
+          }
+        ],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "inconsistent",
+      "digest_match": true,
+      "expected": "inconsistent",
+      "http_status": 200,
+      "id": "A09",
+      "name": "unbounded_upper_wrong_voltage",
+      "passed": true,
+      "request_sha256": "ffce9f43bd362196327af4b9e5805ce786cf5f09668c1dc8e68b9914323e7275",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "local_pv_control"
+        ],
+        "max_residuals": {
+          "reported_generation_pu": 2.0670334131202914e-16,
+          "reported_terminal_powers_pu": 2.0670334131202914e-16,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 1,
+        "request_sha256": "ffce9f43bd362196327af4b9e5805ce786cf5f09668c1dc8e68b9914323e7275",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [
+          {
+            "bus": 901,
+            "control_distance_linf_pu": 0.01200000000000001,
+            "nearest_admissible_mode": "target",
+            "online_generator_count": 2,
+            "passes": false,
+            "q_reconstructed_mvar": 73.7905248222697,
+            "q_reported_mvar": 73.7905248222697,
+            "qmax_mvar": "+inf",
+            "qmin_mvar": -6.2094751777302974,
+            "residual": 0.01200000000000001,
+            "residual_unit": "pu_voltage",
+            "rule": "below_target_without_qmax",
+            "source_generator_rows_1based": [
+              2,
+              3
+            ],
+            "target_pu": 1.022,
+            "vm_minus_target_pu": -0.01200000000000001,
+            "vm_pu": 1.01
+          }
+        ],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "indeterminate",
+      "digest_match": true,
+      "expected": "indeterminate",
+      "http_status": 422,
+      "id": "A10",
+      "name": "contains_conflicting_setpoints",
+      "passed": true,
+      "request_sha256": "3ad8d6ec2fa3131a03d99ede9ecee719882d10fc77932ffb35940f83ce794472",
+      "response": {
+        "decision": "indeterminate",
+        "profile": "qlim",
+        "reason": "Incompatible local generator voltage targets at bus 901",
+        "request_sha256": "3ad8d6ec2fa3131a03d99ede9ecee719882d10fc77932ffb35940f83ce794472",
+        "schema": "local-pv-audit/v1",
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "indeterminate",
+      "digest_match": true,
+      "expected": "indeterminate",
+      "http_status": 422,
+      "id": "A11",
+      "name": "missing_pq_bus_voltage_row",
+      "passed": true,
+      "request_sha256": "fda3281a1a37cc8421d5be2277e33bf13c7f2788d771fd24422be82d7091fa80",
+      "response": {
+        "decision": "indeterminate",
+        "profile": "qlim",
+        "reason": "Duplicate, missing, or extra solution bus ID",
+        "request_sha256": "fda3281a1a37cc8421d5be2277e33bf13c7f2788d771fd24422be82d7091fa80",
+        "schema": "local-pv-audit/v1",
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "indeterminate",
+      "digest_match": true,
+      "expected": "indeterminate",
+      "http_status": 422,
+      "id": "A12",
+      "name": "duplicate_bus_id",
+      "passed": true,
+      "request_sha256": "f4e426d5cff508efdae699110ef1fa51981b5ce3d3d81fa292b5192cb41a7085",
+      "response": {
+        "decision": "indeterminate",
+        "profile": "qlim",
+        "reason": "Duplicate, missing, or extra solution bus ID",
+        "request_sha256": "f4e426d5cff508efdae699110ef1fa51981b5ce3d3d81fa292b5192cb41a7085",
+        "schema": "local-pv-audit/v1",
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "inconsistent",
+      "digest_match": true,
+      "expected": "inconsistent",
+      "http_status": 200,
+      "id": "A13",
+      "name": "swap_parallel_terminal_rows",
+      "passed": true,
+      "request_sha256": "db1108efcad13b108ca31e62a0645bf2de127cd52f62ae5dd034ef56aadd1395",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "reported_terminal_powers_pu"
+        ],
+        "max_residuals": {
+          "reported_generation_pu": 2.0670334131202914e-16,
+          "reported_terminal_powers_pu": 1.1830502882709883,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "db1108efcad13b108ca31e62a0645bf2de127cd52f62ae5dd034ef56aadd1395",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "inconsistent",
+      "digest_match": true,
+      "expected": "inconsistent",
+      "http_status": 200,
+      "id": "A14",
+      "name": "receive_end_sign_error",
+      "passed": true,
+      "request_sha256": "c8b3827c384dd9d592f82167708217d966bcca7a775ca83b52941c07fff6e6bc",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "reported_terminal_powers_pu"
+        ],
+        "max_residuals": {
+          "reported_generation_pu": 2.0670334131202914e-16,
+          "reported_terminal_powers_pu": 0.2476452324621789,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "c8b3827c384dd9d592f82167708217d966bcca7a775ca83b52941c07fff6e6bc",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "inconsistent",
+      "digest_match": true,
+      "expected": "inconsistent",
+      "http_status": 200,
+      "id": "A15",
+      "name": "offline_branch_leak",
+      "passed": true,
+      "request_sha256": "e475fb3f985ed2bf9493ac183e51f6de1f7c61b4e3730c36c03a268904ac5dd2",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "reported_terminal_powers_pu"
+        ],
+        "max_residuals": {
+          "reported_generation_pu": 2.0670334131202914e-16,
+          "reported_terminal_powers_pu": 0.01,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "e475fb3f985ed2bf9493ac183e51f6de1f7c61b4e3730c36c03a268904ac5dd2",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "inconsistent",
+      "digest_match": true,
+      "expected": "inconsistent",
+      "http_status": 200,
+      "id": "A16",
+      "name": "omitted_transformer_phase",
+      "passed": true,
+      "request_sha256": "9a7e922d34ceeba92d99c44ba6f51d8686c525b5a50b189df9fc459b429e7205",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "scheduled_injections_pu",
+          "reported_generation_pu",
+          "reported_terminal_powers_pu"
+        ],
+        "max_residuals": {
+          "reported_generation_pu": 0.7604121399553568,
+          "reported_terminal_powers_pu": 0.7604121399553568,
+          "scheduled_injections_pu": 0.7507326602366354,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "9a7e922d34ceeba92d99c44ba6f51d8686c525b5a50b189df9fc459b429e7205",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "inconsistent",
+      "digest_match": true,
+      "expected": "inconsistent",
+      "http_status": 200,
+      "id": "A17",
+      "name": "fictitious_pq_generation",
+      "passed": true,
+      "request_sha256": "a5e20542cdb8ba6a04517a3477f493a87f7ef92e7cc33f8ea5864f60edb3cdd9",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "reported_generation_pu"
+        ],
+        "max_residuals": {
+          "reported_generation_pu": 0.1,
+          "reported_terminal_powers_pu": 2.0670334131202914e-16,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "a5e20542cdb8ba6a04517a3477f493a87f7ef92e7cc33f8ea5864f60edb3cdd9",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "inconsistent",
+      "digest_match": true,
+      "expected": "inconsistent",
+      "http_status": 200,
+      "id": "A18",
+      "name": "fixed_slack_offset",
+      "passed": true,
+      "request_sha256": "77e50a6702b7d78ca616357284c432af2d75b74b0feaa61f086f1812813e0172",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "slack_angle_rad"
+        ],
+        "max_residuals": {
+          "reported_generation_pu": 1.446923389184204e-15,
+          "reported_terminal_powers_pu": 1.1368683772161603e-15,
+          "scheduled_injections_pu": 1.1110304595521567e-15,
+          "slack_angle_rad": 0.12217304763960307,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "77e50a6702b7d78ca616357284c432af2d75b74b0feaa61f086f1812813e0172",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "accepted",
+      "digest_match": true,
+      "expected": "accepted",
+      "http_status": 200,
+      "id": "A19",
+      "name": "near_tolerance_power",
+      "passed": true,
+      "request_sha256": "e5a986038541283b444ad6557cc340bdbf990a57c8da4283f7d01443a4762f80",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "accepted",
+        "failing_checks": [],
+        "max_residuals": {
+          "reported_generation_pu": 2.0670334131202914e-16,
+          "reported_terminal_powers_pu": 5.000000000036793e-07,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "e5a986038541283b444ad6557cc340bdbf990a57c8da4283f7d01443a4762f80",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    },
+    {
+      "decision": "inconsistent",
+      "digest_match": true,
+      "expected": "inconsistent",
+      "http_status": 200,
+      "id": "A20",
+      "name": "above_tolerance_power",
+      "passed": true,
+      "request_sha256": "b13ae99b996df86101318b7e3418f2664b86f57c2c55204b8b234bb54b7baa09",
+      "response": {
+        "base_mva": 137.5,
+        "decision": "inconsistent",
+        "failing_checks": [
+          "reported_terminal_powers_pu"
+        ],
+        "max_residuals": {
+          "reported_generation_pu": 2.0670334131202914e-16,
+          "reported_terminal_powers_pu": 2.000000000003413e-06,
+          "scheduled_injections_pu": 2.0670334131202914e-16,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        },
+        "profile": "qlim",
+        "pv_checked": 1,
+        "pv_violations": 0,
+        "request_sha256": "b13ae99b996df86101318b7e3418f2664b86f57c2c55204b8b234bb54b7baa09",
+        "schema": "local-pv-audit/v1",
+        "tolerance": 1e-06,
+        "witnesses": [],
+        "witnesses_omitted": 0
+      },
+      "witness_match": true
+    }
+  ]
+}
