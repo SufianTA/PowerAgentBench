@@ -1,0 +1,75 @@
+name: Portable pandapower converter regression kit
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/generalization/maintainer/**'
+      - 'gridwork-acpf/research/generalization/roles/online-representative.patch'
+      - 'gridwork-acpf/research/generalization/roles/test_native_roles.py'
+      - 'gridwork-acpf/research/generalization/roles/PANDAPOWER_LICENSE.txt'
+      - 'gridwork-acpf/research/generalization/related/generator-active-power.patch'
+      - '.github/workflows/gridwork-maintainer-kit.yml'
+      - 'LICENSE'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  UPSTREAM: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+  ARCHIVE: PowerGrid_Converter_Regression_Kit.zip
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild and compare the distributable byte for byte
+        run: |
+          folder=gridwork-acpf/research/generalization/maintainer
+          python "$folder/build_kit.py" --output "$RUNNER_TEMP/$ARCHIVE"
+          cmp "$folder/$ARCHIVE" "$RUNNER_TEMP/$ARCHIVE"
+          sha256sum "$RUNNER_TEMP/$ARCHIVE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: converter-regression-kit
+          path: ${{ runner.temp }}/PowerGrid_Converter_Regression_Kit.zip
+  reproduce:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: ${{ env.UPSTREAM }}
+          path: upstream
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: converter-regression-kit
+          path: downloaded
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install upstream and extract the downloaded archive
+        run: |
+          test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM"
+          python -m pip install -e ./upstream pytest pytest-timeout
+          python -m zipfile -e "downloaded/$ARCHIVE" kit
+      - name: Reproduce both defects on unmodified source
+        run: python kit/check_regressions.py stock upstream
+      - name: Run upstream transformer controls before patching
+        working-directory: upstream
+        run: python -m pytest -q test/converter/test_from_ppc.py -k 'trafo_tap_at_lv_bus or trafo_positive_susceptance'
+      - name: Apply both source patches together
+        run: |
+          git -C upstream apply --check ../kit/online-representative.patch ../kit/generator-active-power.patch
+          git -C upstream apply ../kit/online-representative.patch ../kit/generator-active-power.patch
+          test "$(git -C upstream diff --name-only)" = pandapower/converter/pypower/from_ppc.py
+      - name: Repeat both regressions with the repairs
+        run: python kit/check_regressions.py patched upstream
+      - name: Run the same upstream transformer controls after patching
+        working-directory: upstream
+        run: python -m pytest -q test/converter/test_from_ppc.py -k 'trafo_tap_at_lv_bus or trafo_positive_susceptance'
