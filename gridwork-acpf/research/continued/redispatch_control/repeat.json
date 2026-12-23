@@ -1,0 +1,29 @@
+{
+  "first_run": "51453228187",
+  "repeat_run": "51454253394",
+  "first_revision": "93da1c8c194ea69351a1f536325e32733112948a",
+  "repeat_revision": "5fe1af263fef95208e78118e68f37811bacaa32f",
+  "first_compressed_evidence_sha256": "4e0fd2b4eed5aedffbce28f57e727a9cc9047118e137d2451f850f8f84b28c40",
+  "repeat_compressed_evidence_sha256": "f0ce9faaf1247d52a07d7051c9ca99bfd9ce6123c09acc33b8b872cd0436edd8",
+  "first_zip_sha256": "15906c5206ae0bf53c9ba2556402adbaaf7f4b467acc7a35fe63aa856894d6b4",
+  "repeat_zip_sha256": "15906c5206ae0bf53c9ba2556402adbaaf7f4b467acc7a35fe63aa856894d6b4",
+  "first_content_excluding_run_id_and_runner_sha256": "f43f710ec4e03d54ac4922ae756cc8ab905ed8e819c37363921f6c5067f9dfe3",
+  "repeat_content_excluding_run_id_and_runner_sha256": "f43f710ec4e03d54ac4922ae756cc8ab905ed8e819c37363921f6c5067f9dfe3",
+  "identical_all_other_payload_fields": true,
+  "identical_endpoints": true,
+  "identical_case_zip_bytes": true,
+  "identical_derived_inputs": true,
+  "n_assessed_pairs": 12,
+  "max_absolute_deltas_across_repeats": {
+    "max_vm_pu": 0.0,
+    "max_angle_deg": 0.0,
+    "max_terminal_pu": 0.0,
+    "max_bus_gen_pq_pu": 0.0,
+    "max_unit_p_pu": 0.0,
+    "max_unit_q_pu": 0.0
+  },
+  "qualified_witness_both": [
+    true,
+    true
+  ]
+}
