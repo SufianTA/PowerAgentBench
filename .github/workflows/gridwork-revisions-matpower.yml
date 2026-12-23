@@ -54,6 +54,7 @@ jobs:
           export AUDITOR_ROOT="$PWD/gridwork-acpf" SERVICE_REVISION="$GITHUB_SHA"
           REQUIRE_DC_SCOPE=1 python "$trial/grade_dcline.py"
           python "$trial/grade.py"
+          python "$trial/compare_cli.py"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
