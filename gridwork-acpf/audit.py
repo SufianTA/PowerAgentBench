@@ -24,7 +24,7 @@ def evaluate(case, result, enforce_q_limits=False, tolerance=1e-6):
         if gen[7] > 0:
             gens[int(gen[0])].append(gen)
     net = {i: 0j for i in active}
-    error = {"terminal_power_pu": 0.0, "p_balance_pu": 0.0, "q_balance_pu": 0.0,
+    error = {"generation_pu": 0.0, "terminal_power_pu": 0.0, "p_balance_pu": 0.0, "q_balance_pu": 0.0,
              "voltage_control_pu": 0.0, "slack_angle_rad": 0.0, "q_bound_pu": 0.0}
     def record(name, value):
         value = abs(float(value))
@@ -49,8 +49,10 @@ def evaluate(case, result, enforce_q_limits=False, tolerance=1e-6):
         for key, computed in (("branch_from_mva", sf), ("branch_to_mva", st)):
             diff = (complex(*result[key][index]) - computed) / base
             record("terminal_power_pu", max(abs(diff.real), abs(diff.imag)))
+    if len(result["generation_by_bus_mva"]) != len(ids):
+        raise ValueError("Generator bus totals do not match the bus rows")
     generation = []
-    for i in ids:
+    for k, i in enumerate(ids):
         if i not in active:
             continue
         b, online, v = buses[i], gens[i], volts[i]
@@ -58,6 +60,9 @@ def evaluate(case, result, enforce_q_limits=False, tolerance=1e-6):
         pg, qg = sum(g[1] for g in online), sum(g[2] for g in online)
         kind = int(b[1])
         if online:
+            reported = complex(*result["generation_by_bus_mva"][k])
+            discrepancy = (reported - total) / base
+            record("generation_pu", max(abs(discrepancy.real), abs(discrepancy.imag)))
             generation.append({"bus": i, "pg_mw": total.real, "qg_mvar": total.imag})
         if kind != 3:
             record("p_balance_pu", (total.real - pg) / base)
