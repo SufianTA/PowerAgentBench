@@ -39,6 +39,17 @@ def read(url):
 
 
 def inventory():
+    # Stop when the platform changes its inputs. A reviewer must pin the new
+    # source bytes before grading them against an earlier release.
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from replay import CASES as pinned_sources
+
+    source_page = read(SITE + "/cases/").decode().lower()
+    for name, (_, digest) in pinned_sources.items():
+        if digest not in source_page:
+            raise ValueError(f"Published source identity changed or is unavailable for {name}")
+
     cases = {}
     for name in CASES:
         url = f"{SITE}/cases/{name}/"
