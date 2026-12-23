@@ -9,7 +9,8 @@ import numpy as np
 from scipy.optimize import root
 from pypower.makeYbus import makeYbus
 
-from experiment import LOADS, WIDTHS, arm, describe, scenario, solve, independent
+from experiment import LOADS, WIDTHS, arm, describe, scenario, solve
+from audit import evaluate
 
 
 def check(case):
@@ -69,8 +70,9 @@ def check(case):
     pairs = lambda a: np.column_stack((a.real, a.imag)).tolist()
     solved = {"bus_ids": ids.tolist(), "vm_pu": vm.tolist(), "va_deg": np.rad2deg(np.angle(v)).tolist(),
               "generation_by_bus_mva": pairs(s), "branch_from_mva": pairs(sf), "branch_to_mva": pairs(st)}
-    out["audit"] = independent(case, solved, controls)
-    if not out["audit"]["passed"]:
+    audited = evaluate(case, solved, enforce_q_limits=True, tolerance=1e-6)
+    out["audit"] = {"passed": audited["passed"], "max_errors": audited["max_errors"]}
+    if not audited["passed"]:
         return out
     out["state"] = "audited_root"
     for name, release in (("freeze", False), ("release", True)):
