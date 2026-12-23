@@ -1,0 +1,1219 @@
+{
+  "upstream_commit": "083ea0e52924f018d11168805d699c5dccc77ceb",
+  "arm": "patched",
+  "converter_sha256": "7fcf3f605d33f748150cd9b03d8f83f82715d8ea237c2da7ab0300a7180106c1",
+  "pandapower": "4.0.0",
+  "records": [
+    {
+      "name": "single",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 2,
+          "bus": 2,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.055
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 0.0,
+      "max_terminal_component_gap": 1.9895196601282805e-13,
+      "terminal_row": 2,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "matpower_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "native_terminals": [
+        [
+          16.402999993996428,
+          -12.991381151496077,
+          -16.324296179097058,
+          12.428517393040119
+        ],
+        [
+          36.32429618051936,
+          32.11577576999656,
+          -35.89407793442702,
+          -30.816080260662986
+        ],
+        [
+          29.279983197226507,
+          8.016119336404179,
+          -29.105922066381172,
+          -7.183919733480841
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          16.402999993996435,
+          -12.99138115149598,
+          -16.324296179097065,
+          12.428517393039929
+        ],
+        [
+          36.32429618051934,
+          32.11577576999636,
+          -35.894077934426974,
+          -30.816080260662808
+        ],
+        [
+          29.2799831972265,
+          8.016119336404179,
+          -29.10592206638117,
+          -7.183919733480841
+        ]
+      ],
+      "input_sha256": "7a55c13462a52cd3b2fecc9800ce8dac9529b79fe931f1dc4304d73b6dba9369"
+    },
+    {
+      "name": "pv_forward",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 2,
+          "bus": 2,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        },
+        {
+          "source_row": 3,
+          "bus": 2,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.055
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 0.0,
+      "max_terminal_component_gap": 1.9895196601282805e-13,
+      "terminal_row": 2,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "matpower_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "native_terminals": [
+        [
+          16.402999993996428,
+          -12.991381151496077,
+          -16.324296179097058,
+          12.428517393040119
+        ],
+        [
+          36.32429618051936,
+          32.11577576999656,
+          -35.89407793442702,
+          -30.816080260662986
+        ],
+        [
+          29.279983197226507,
+          8.016119336404179,
+          -29.105922066381172,
+          -7.183919733480841
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          16.402999993996435,
+          -12.99138115149598,
+          -16.324296179097065,
+          12.428517393039929
+        ],
+        [
+          36.32429618051934,
+          32.11577576999636,
+          -35.894077934426974,
+          -30.816080260662808
+        ],
+        [
+          29.2799831972265,
+          8.016119336404179,
+          -29.10592206638117,
+          -7.183919733480841
+        ]
+      ],
+      "input_sha256": "6099ca8584552c139181e604e306307f86d77c78afa7f076004a81fd2c47e2f7"
+    },
+    {
+      "name": "pv_reverse",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 2,
+          "bus": 2,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.055
+        },
+        {
+          "source_row": 3,
+          "bus": 2,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 0.0,
+      "max_terminal_component_gap": 1.9895196601282805e-13,
+      "terminal_row": 2,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "matpower_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "native_terminals": [
+        [
+          16.402999993996428,
+          -12.991381151496077,
+          -16.324296179097058,
+          12.428517393040119
+        ],
+        [
+          36.32429618051936,
+          32.11577576999656,
+          -35.89407793442702,
+          -30.816080260662986
+        ],
+        [
+          29.279983197226507,
+          8.016119336404179,
+          -29.105922066381172,
+          -7.183919733480841
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          16.402999993996435,
+          -12.99138115149598,
+          -16.324296179097065,
+          12.428517393039929
+        ],
+        [
+          36.32429618051934,
+          32.11577576999636,
+          -35.894077934426974,
+          -30.816080260662808
+        ],
+        [
+          29.2799831972265,
+          8.016119336404179,
+          -29.10592206638117,
+          -7.183919733480841
+        ]
+      ],
+      "input_sha256": "3119d782de411e2652d055541df4203d776d743fffb9c5e0de3c651e1a36cf8b"
+    },
+    {
+      "name": "ref_forward",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        },
+        {
+          "source_row": 2,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 3,
+          "bus": 2,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.055
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 0.0,
+      "max_terminal_component_gap": 1.9895196601282805e-13,
+      "terminal_row": 2,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "matpower_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "native_terminals": [
+        [
+          16.402999993996428,
+          -12.991381151496077,
+          -16.324296179097058,
+          12.428517393040119
+        ],
+        [
+          36.32429618051936,
+          32.11577576999656,
+          -35.89407793442702,
+          -30.816080260662986
+        ],
+        [
+          29.279983197226507,
+          8.016119336404179,
+          -29.105922066381172,
+          -7.183919733480841
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          16.402999993996435,
+          -12.99138115149598,
+          -16.324296179097065,
+          12.428517393039929
+        ],
+        [
+          36.32429618051934,
+          32.11577576999636,
+          -35.894077934426974,
+          -30.816080260662808
+        ],
+        [
+          29.2799831972265,
+          8.016119336404179,
+          -29.10592206638117,
+          -7.183919733480841
+        ]
+      ],
+      "input_sha256": "480fa08681fc99cbe34deadb1dd82aa176671a08cb6777efff3b3fbef6919911"
+    },
+    {
+      "name": "ref_reverse",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 2,
+          "bus": 1,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        },
+        {
+          "source_row": 3,
+          "bus": 2,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.055
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 0.0,
+      "max_terminal_component_gap": 1.9895196601282805e-13,
+      "terminal_row": 2,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "matpower_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "native_terminals": [
+        [
+          16.402999993996428,
+          -12.991381151496077,
+          -16.324296179097058,
+          12.428517393040119
+        ],
+        [
+          36.32429618051936,
+          32.11577576999656,
+          -35.89407793442702,
+          -30.816080260662986
+        ],
+        [
+          29.279983197226507,
+          8.016119336404179,
+          -29.105922066381172,
+          -7.183919733480841
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          16.402999993996435,
+          -12.99138115149598,
+          -16.324296179097065,
+          12.428517393039929
+        ],
+        [
+          36.32429618051934,
+          32.11577576999636,
+          -35.894077934426974,
+          -30.816080260662808
+        ],
+        [
+          29.2799831972265,
+          8.016119336404179,
+          -29.10592206638117,
+          -7.183919733480841
+        ]
+      ],
+      "input_sha256": "48803ecc0353c668f7ee962b0399e7f8c62902abf6de042bd4eb99eae4a066a5"
+    },
+    {
+      "name": "pq_forward",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 2,
+          "bus": 3,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        },
+        {
+          "source_row": 3,
+          "bus": 3,
+          "source_online": true,
+          "element": "sgen",
+          "native_online": true,
+          "target": null
+        },
+        {
+          "source_row": 4,
+          "bus": 2,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.055
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 2.220446049250313e-16,
+      "max_terminal_component_gap": 1.8829382497642655e-13,
+      "terminal_row": 2,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        1.0549999999999997,
+        1.0150839561729001
+      ],
+      "matpower_vm": [
+        1.035,
+        1.055,
+        1.0150839561729001
+      ],
+      "native_terminals": [
+        [
+          3.806210152402124,
+          -11.916436147771368,
+          -3.7797761962690064,
+          10.857008731035958
+        ],
+        [
+          23.779776196344578,
+          30.654749475928323,
+          -23.501870344940162,
+          -30.27336663034973
+        ],
+        [
+          13.54330237052711,
+          7.007733691438636,
+          -13.498129655122185,
+          -7.726633369427351
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          3.806210152402124,
+          -11.91643614777146,
+          -3.779776196268995,
+          10.857008731036053
+        ],
+        [
+          23.77977619634458,
+          30.65474947592851,
+          -23.50187034494017,
+          -30.273366630349912
+        ],
+        [
+          13.543302370527108,
+          7.007733691438636,
+          -13.498129655122181,
+          -7.726633369427349
+        ]
+      ],
+      "input_sha256": "3b7e65b6e200b2414df55cc3dbd7d30f8803d05cc90d9aedacfc10db4dea916c"
+    },
+    {
+      "name": "pq_reverse",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 2,
+          "bus": 3,
+          "source_online": true,
+          "element": "sgen",
+          "native_online": true,
+          "target": null
+        },
+        {
+          "source_row": 3,
+          "bus": 3,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        },
+        {
+          "source_row": 4,
+          "bus": 2,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.055
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 2.220446049250313e-16,
+      "max_terminal_component_gap": 1.8829382497642655e-13,
+      "terminal_row": 2,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        1.0549999999999997,
+        1.0150839561729001
+      ],
+      "matpower_vm": [
+        1.035,
+        1.055,
+        1.0150839561729001
+      ],
+      "native_terminals": [
+        [
+          3.806210152402124,
+          -11.916436147771368,
+          -3.7797761962690064,
+          10.857008731035958
+        ],
+        [
+          23.779776196344578,
+          30.654749475928323,
+          -23.501870344940162,
+          -30.27336663034973
+        ],
+        [
+          13.54330237052711,
+          7.007733691438636,
+          -13.498129655122185,
+          -7.726633369427351
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          3.806210152402124,
+          -11.91643614777146,
+          -3.779776196268995,
+          10.857008731036053
+        ],
+        [
+          23.77977619634458,
+          30.65474947592851,
+          -23.50187034494017,
+          -30.273366630349912
+        ],
+        [
+          13.543302370527108,
+          7.007733691438636,
+          -13.498129655122181,
+          -7.726633369427349
+        ]
+      ],
+      "input_sha256": "53de03c084c66f4e53528b7655ffeddd3d65139028521283efe1650ec6b9d1d5"
+    },
+    {
+      "name": "both_online_forward",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 2,
+          "bus": 2,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.055
+        },
+        {
+          "source_row": 3,
+          "bus": 2,
+          "source_online": true,
+          "element": "sgen",
+          "native_online": true,
+          "target": null
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 2.220446049250313e-16,
+      "max_terminal_component_gap": 1.8829382497642655e-13,
+      "terminal_row": 2,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        1.055,
+        1.0113243916789605
+      ],
+      "matpower_vm": [
+        1.035,
+        1.055,
+        1.0113243916789603
+      ],
+      "native_terminals": [
+        [
+          11.749999780684863,
+          -12.62700085099537,
+          -11.697408565425059,
+          11.816067395963548
+        ],
+        [
+          38.69740856666703,
+          31.903395278379836,
+          -38.23769325591051,
+          -30.42658462896378
+        ],
+        [
+          26.911832819735142,
+          8.111327050063846,
+          -26.76230674480341,
+          -7.573415366006017
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          11.749999780684863,
+          -12.62700085099537,
+          -11.697408565425059,
+          11.81606739596355
+        ],
+        [
+          38.69740856666707,
+          31.903395278380025,
+          -38.237693255910536,
+          -30.426584628963948
+        ],
+        [
+          26.911832819735142,
+          8.111327050063938,
+          -26.76230674480341,
+          -7.573415366006106
+        ]
+      ],
+      "input_sha256": "fd83cc1b3335d4d09b598a23ce748d2a641947af52963eb7cff8b480d22654b8"
+    },
+    {
+      "name": "both_online_reverse",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 2,
+          "bus": 2,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.055
+        },
+        {
+          "source_row": 3,
+          "bus": 2,
+          "source_online": true,
+          "element": "sgen",
+          "native_online": true,
+          "target": null
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 2.220446049250313e-16,
+      "max_terminal_component_gap": 1.8829382497642655e-13,
+      "terminal_row": 2,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        1.055,
+        1.0113243916789605
+      ],
+      "matpower_vm": [
+        1.035,
+        1.055,
+        1.0113243916789603
+      ],
+      "native_terminals": [
+        [
+          11.749999780684863,
+          -12.62700085099537,
+          -11.697408565425059,
+          11.816067395963548
+        ],
+        [
+          38.69740856666703,
+          31.903395278379836,
+          -38.23769325591051,
+          -30.42658462896378
+        ],
+        [
+          26.911832819735142,
+          8.111327050063846,
+          -26.76230674480341,
+          -7.573415366006017
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          11.749999780684863,
+          -12.62700085099537,
+          -11.697408565425059,
+          11.81606739596355
+        ],
+        [
+          38.69740856666707,
+          31.903395278380025,
+          -38.237693255910536,
+          -30.426584628963948
+        ],
+        [
+          26.911832819735142,
+          8.111327050063938,
+          -26.76230674480341,
+          -7.573415366006106
+        ]
+      ],
+      "input_sha256": "cecf3c209a6a88a3a25405a010b77108b692acf54387ff7afdcc8f825a787adc"
+    },
+    {
+      "name": "all_off_forward",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 2,
+          "bus": 2,
+          "source_online": false,
+          "element": "gen",
+          "native_online": false,
+          "target": 1.055
+        },
+        {
+          "source_row": 3,
+          "bus": 2,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 5.551115123125783e-16,
+      "max_terminal_component_gap": 2.7711166694643907e-13,
+      "terminal_row": 1,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        0.989638491319363,
+        0.9662877456544157
+      ],
+      "matpower_vm": [
+        1.035,
+        0.9896384913193624,
+        0.9662877456544153
+      ],
+      "native_terminals": [
+        [
+          34.45502085634554,
+          21.399122123106878,
+          -34.14266968312859,
+          -19.662151583646423
+        ],
+        [
+          26.14266968312855,
+          14.662151583646438,
+          -25.955614408848476,
+          -14.687677748507802
+        ],
+        [
+          39.48180566479983,
+          27.358400930831277,
+          -39.04438559115146,
+          -23.312322251491924
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          34.45502085634558,
+          21.399122123107155,
+          -34.14266968312862,
+          -19.662151583646587
+        ],
+        [
+          26.142669683128577,
+          14.662151583646517,
+          -25.955614408848497,
+          -14.687677748507793
+        ],
+        [
+          39.48180566479984,
+          27.35840093083146,
+          -39.044385591151475,
+          -23.31232225149208
+        ]
+      ],
+      "input_sha256": "b0bed9cf64e39189e9d35bcbbcbcfc82ee35d11ccccf1e0f0aaab2e847c1d913"
+    },
+    {
+      "name": "all_off_reverse",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 2,
+          "bus": 2,
+          "source_online": false,
+          "element": "gen",
+          "native_online": false,
+          "target": 1.055
+        },
+        {
+          "source_row": 3,
+          "bus": 2,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 5.551115123125783e-16,
+      "max_terminal_component_gap": 2.7711166694643907e-13,
+      "terminal_row": 1,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        0.989638491319363,
+        0.9662877456544157
+      ],
+      "matpower_vm": [
+        1.035,
+        0.9896384913193624,
+        0.9662877456544153
+      ],
+      "native_terminals": [
+        [
+          34.45502085634554,
+          21.399122123106878,
+          -34.14266968312859,
+          -19.662151583646423
+        ],
+        [
+          26.14266968312855,
+          14.662151583646438,
+          -25.955614408848476,
+          -14.687677748507802
+        ],
+        [
+          39.48180566479983,
+          27.358400930831277,
+          -39.04438559115146,
+          -23.312322251491924
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          34.45502085634558,
+          21.399122123107155,
+          -34.14266968312862,
+          -19.662151583646587
+        ],
+        [
+          26.142669683128577,
+          14.662151583646517,
+          -25.955614408848497,
+          -14.687677748507793
+        ],
+        [
+          39.48180566479984,
+          27.35840093083146,
+          -39.044385591151475,
+          -23.31232225149208
+        ]
+      ],
+      "input_sha256": "c5566f9598c9c6f7e6411ac88d1629f5b648d8f01f86e5fdaed6d48e3e781b2f"
+    },
+    {
+      "name": "inactive_vg_forward",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 2,
+          "bus": 2,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        },
+        {
+          "source_row": 3,
+          "bus": 2,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.055
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 0.0,
+      "max_terminal_component_gap": 1.9895196601282805e-13,
+      "terminal_row": 2,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "matpower_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "native_terminals": [
+        [
+          16.402999993996428,
+          -12.991381151496077,
+          -16.324296179097058,
+          12.428517393040119
+        ],
+        [
+          36.32429618051936,
+          32.11577576999656,
+          -35.89407793442702,
+          -30.816080260662986
+        ],
+        [
+          29.279983197226507,
+          8.016119336404179,
+          -29.105922066381172,
+          -7.183919733480841
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          16.402999993996435,
+          -12.99138115149598,
+          -16.324296179097065,
+          12.428517393039929
+        ],
+        [
+          36.32429618051934,
+          32.11577576999636,
+          -35.894077934426974,
+          -30.816080260662808
+        ],
+        [
+          29.2799831972265,
+          8.016119336404179,
+          -29.10592206638117,
+          -7.183919733480841
+        ]
+      ],
+      "input_sha256": "7002289c9edc7c5a3535ad97640e12ba7327a5dfbc836bbb1898fbe887ab75a4"
+    },
+    {
+      "name": "inactive_vg_reverse",
+      "mapping": [
+        {
+          "source_row": 1,
+          "bus": 1,
+          "source_online": true,
+          "element": "ext_grid",
+          "native_online": true,
+          "target": 1.035
+        },
+        {
+          "source_row": 2,
+          "bus": 2,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.055
+        },
+        {
+          "source_row": 3,
+          "bus": 2,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 0.0,
+      "max_terminal_component_gap": 1.9895196601282805e-13,
+      "terminal_row": 2,
+      "quantity": "from_Q_MVAr",
+      "native_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "matpower_vm": [
+        1.035,
+        1.055,
+        1.011433773759253
+      ],
+      "native_terminals": [
+        [
+          16.402999993996428,
+          -12.991381151496077,
+          -16.324296179097058,
+          12.428517393040119
+        ],
+        [
+          36.32429618051936,
+          32.11577576999656,
+          -35.89407793442702,
+          -30.816080260662986
+        ],
+        [
+          29.279983197226507,
+          8.016119336404179,
+          -29.105922066381172,
+          -7.183919733480841
+        ]
+      ],
+      "matpower_terminals": [
+        [
+          16.402999993996435,
+          -12.99138115149598,
+          -16.324296179097065,
+          12.428517393039929
+        ],
+        [
+          36.32429618051934,
+          32.11577576999636,
+          -35.894077934426974,
+          -30.816080260662808
+        ],
+        [
+          29.2799831972265,
+          8.016119336404179,
+          -29.10592206638117,
+          -7.183919733480841
+        ]
+      ],
+      "input_sha256": "f57ca144395fcb46de4eb5636bbcb8edf9bb7f79ff28e5d1e441ad05531c6025"
+    },
+    {
+      "name": "case1888rte",
+      "mapping": [
+        {
+          "source_row": 7,
+          "bus": 817,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        },
+        {
+          "source_row": 8,
+          "bus": 817,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.039
+        },
+        {
+          "source_row": 9,
+          "bus": 817,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        },
+        {
+          "source_row": 33,
+          "bus": 973,
+          "source_online": false,
+          "element": "sgen",
+          "native_online": false,
+          "target": null
+        },
+        {
+          "source_row": 34,
+          "bus": 973,
+          "source_online": true,
+          "element": "gen",
+          "native_online": true,
+          "target": 1.039
+        }
+      ],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 7.107647803650252e-13,
+      "max_terminal_component_gap": 9.13523479084688e-10,
+      "terminal_row": 1539,
+      "quantity": "from_Q_MVAr",
+      "input_sha256": "f52cb4c4cec312297d97429892888f339e650a45241379362d08223e681d4282"
+    },
+    {
+      "name": "pglib_opf_case197_snem",
+      "mapping": [],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 5.440092820663267e-15,
+      "max_terminal_component_gap": 7.531752999057062e-12,
+      "terminal_row": 56,
+      "quantity": "to_Q_MVAr",
+      "input_sha256": "eaac62d67c73d97522514534eb225612432214c7d4e70df24fa39f02e34f10d6"
+    },
+    {
+      "name": "pglib_opf_case588_sdet",
+      "mapping": [],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 4.5630166312093934e-14,
+      "max_terminal_component_gap": 6.479856651253613e-10,
+      "terminal_row": 91,
+      "quantity": "from_Q_MVAr",
+      "input_sha256": "e2a62c39afcccfcde9849039f327f62965ea11c7323ff51893bf280081eb133c"
+    },
+    {
+      "name": "pglib_opf_case793_goc",
+      "mapping": [],
+      "matpower_converged": true,
+      "status": "converged",
+      "max_vm_gap_pu": 4.340972026284362e-14,
+      "max_terminal_component_gap": 1.8127721546079556e-10,
+      "terminal_row": 565,
+      "quantity": "to_Q_MVAr",
+      "input_sha256": "6063ac82774f314458e4552b5f54a528fbc93b4fceee34e90d2b747d6b8797a5"
+    }
+  ]
+}
