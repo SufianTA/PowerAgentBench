@@ -1,0 +1,5 @@
+# Fixed eligibility extension for published sources
+
+The original three-source cohort remains unchanged. Reading the original source tables after registration showed that case14 and case57 encode absent nominal bus kV as zero, while direct pandapower conversion and original-row projection require a physical voltage base. No observed numerical outcomes motivated this extension. No substituted kV is admitted.
+
+Add a separately identified second cohort fixed to MATPOWER 8.1 case9, case30 and case39, before inspecting these additional sources or any outcomes. For each source, use exactly the same PV generator selection, 1/8 and 7/8 representation, three engines, two control profiles, initializations, native comparisons, raw source binding and 1e-6 pu endpoint as in [the original protocol](PROTOCOL.md). Keep the original cohort of three and this cohort of three distinguishable at every stage. Missing eligibility or model information, a solver error and an observed discrepancy will be reported separately. The extension has a prespecified 54 engine-condition attempts. Case names will not be replaced after outcomes are seen.
