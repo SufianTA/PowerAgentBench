@@ -34,7 +34,7 @@ def cx(x):
 
 def pair(x):
     require(math.isfinite(x.real) and math.isfinite(x.imag),"nonfinite electrical response")
-    return [x.real,x.imag]
+    return [float(x.real),float(x.imag)]
 
 
 def packed(values):
