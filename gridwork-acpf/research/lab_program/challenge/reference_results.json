@@ -1,0 +1,24 @@
+{
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "results": {
+    "three_flat": {
+      "max_complex_voltage_pu": 3.7878989011964013e-16,
+      "max_complex_terminal_error_mva": 3.3266757983254893e-13,
+      "max_complex_generation_error_mva": 4.628900988706827e-13,
+      "max_equation_mismatch_pu": 2.3227947343329447e-15
+    },
+    "high_start": {
+      "max_complex_voltage_pu": 1.3877787807814457e-17,
+      "max_complex_terminal_error_mva": 0.0,
+      "max_complex_generation_error_mva": 0.0,
+      "max_equation_mismatch_pu": 0.0
+    },
+    "low_start": {
+      "max_complex_voltage_pu": 3.1031676915590914e-17,
+      "max_complex_terminal_error_mva": 0.0,
+      "max_complex_generation_error_mva": 0.0,
+      "max_equation_mismatch_pu": 0.0
+    }
+  }
+}
