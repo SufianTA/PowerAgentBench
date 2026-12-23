@@ -1,0 +1,40 @@
+name: Release qualified source validation tools
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['gridwork-acpf/research/source_validation/RELEASE.md']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'SufianTA/PowerAgentBench' && github.event.head_commit.message == 'Release qualified PowerGrid source validation tools 1.0.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    env:
+      TAG: powergrid-source-validation-v1.0.0
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble and verify qualified artifacts
+        run: |
+          set -euo pipefail
+          python gridwork-acpf/research/source_validation/assemble_release.py dist
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          unzip -t dist/PowerGrid_Source_Validation_Evidence.zip | tail -1
+      - name: Publish assets to contributor fork and verify download
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG"; then
+            echo "Existing release tag left intact." >&2
+            exit 1
+          fi
+          gh release create "$TAG" dist/* --target "$GITHUB_SHA" --latest=false \
+            --title "PowerGrid source validation 1.0.0" --notes-file gridwork-acpf/research/source_validation/RELEASE.md
+          gh release download "$TAG" --dir retrieved
+          (cd retrieved && sha256sum -c SHA256SUMS.txt)
+          diff -qr dist retrieved
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" = "$GITHUB_SHA"
