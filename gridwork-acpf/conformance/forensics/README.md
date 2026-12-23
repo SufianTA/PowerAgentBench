@@ -42,6 +42,29 @@ python conformance/forensics/pandapower_fixture.py --out pandapower-native.json
 
 The native receipt retains package versions, converter-module digest, input digest, native element lookup, both end powers, bus and external grid tables, normalized results, and every metric. [Executed native comparison](https://github.com/SufianTA/PowerAgentBench/actions/runs/51264147061) · [Pinned converter implementation](https://github.com/e2nIEE/pandapower/blob/v3.3.2/pandapower/converter/pypower/from_ppc.py)
 
+## Replaying the PowerIO conversion boundary
+
+The same analytical network took a second path using only public APIs. PowerIO 0.12.5 parsed its MATPOWER source, serialized and restored the balanced-network IR, then emitted `pandapower-json`. Pandapower 3.3.2 loaded that JSON with `from_json_string` and solved it using its native Newton solver. We read the native result tables using the emitted element-ID map. No publisher result entered the solve.
+
+| Source tap encodings | Native elements | Generated charging shunts | Raw discrepancies |
+| --- | --- | ---: | --- |
+| 0, 1 | line, transformer | 2 | Angle origin and transformer terminal Q |
+| 1, 0 | transformer, line | 2 | Angle origin and transformer terminal Q |
+| 0, 0 | line, line | 0 | Angle origin |
+
+In both mixed cases, each auxiliary shunt was rated −6 MVAr in pandapower's consumption convention. At the solved voltages the source and receiving shunts drew −6.3654 and −5.8806 MVAr respectively. The transformer result table gives the series-branch flow, while these two contributions appear in the shunt result table, exactly as PowerIO's emission warning describes. Adding the solved shunt results to their own transformer terminals recovers the MATPOWER convention. The discrepancy follows the explicit-unity circuit when circuit order changes.
+
+The native solve used a zero-degree angle origin in all three PowerIO-driven variants. The oracle used 30 degrees at the slack. Accounting for this origin independently and reassembling the applicable auxiliary shunts recovered the oracle in all three cases. The maximum branch-terminal error was 1.39e−15 pu and the maximum angle error was 7.11e−15 degrees. The directly converted native pandapower controls above preserve the original terminal accounting. This isolates a reproducible public conversion-and-reporting mechanism on the fixture. The private PowerArena execution path was not inspected.
+
+Attribution is unique on the mixed fixtures because exactly one source transformer has charging, the two terminals are distinct and there are no original bus shunts. Multiple circuits meeting the same bus require an auditable source-to-auxiliary mapping. An ordinary physical bus shunt must stay separate from source circuit terminal power.
+
+```sh
+python -m pip install pandapower==3.3.2 powerio==0.12.5
+python conformance/forensics/powerio_pandapower_fixture.py
+```
+
+[Public-API experiment](https://github.com/SufianTA/PowerAgentBench/actions/runs/51264561206) · [Exact native values and emitter warnings](powerio-pandapower.json) · [PowerIO transformer charging implementation](https://github.com/eigenergy/powerio/blob/v0.12.5/powerio-tx/src/format/pandapower.rs#L1575-L1600)
+
 ## Reproduce
 
 From `gridwork-acpf` with Python 3.12 and network access:
