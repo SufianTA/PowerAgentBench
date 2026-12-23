@@ -19,5 +19,5 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Run published public page without credentials
         env:
-          PUBLIC_DEMO: https://rawcdn.githack.com/SufianTA/PowerAgentBench/177f2ec1e0d468a30868b0dcede485004608df2d/gridwork-acpf/research/diagnostic_extension/try/index.html
+          PUBLIC_DEMO: https://powergrid-source-review.steve-d-engineering.chatgpt.site/
         run: python gridwork-acpf/research/diagnostic_extension/try/check_browser.py "$PUBLIC_DEMO"
