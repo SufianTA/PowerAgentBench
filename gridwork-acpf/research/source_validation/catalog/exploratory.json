@@ -1,0 +1,847 @@
+{
+  "data_tree": "319f3af3b64acec8b527bf9b2501d1c3f0123e39",
+  "matpower_commit": "1a828c7af590714499284e36ee9c81273388c594",
+  "models": 78,
+  "native_basic_all_eligible": [
+    {
+      "buses": 118,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case118.m",
+      "pv_checked": 53,
+      "reader": "candidate_only",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 6.565414878423326e-14,
+        "reported_terminal_powers_pu": 2.5140445281124357e-14,
+        "scheduled_injections_pu": 1.5005241493781796e-12,
+        "slack_angle_rad": 1.1102230246251565e-16,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 1197,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case1197.m",
+      "pv_checked": 0,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 2.952527111688141e-14,
+        "reported_terminal_powers_pu": 2.952527111688141e-14,
+        "scheduled_injections_pu": 4.644298973177641e-12,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 13659,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case13659pegase.m",
+      "pv_checked": 4091,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 5.190656793274684e-12,
+        "reported_terminal_powers_pu": 2.643503194121877e-12,
+        "scheduled_injections_pu": 2.2890651507623263e-09,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 14,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case14.m",
+      "pv_checked": 4,
+      "reader": "candidate_only",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 1.093511059480079e-11,
+        "reported_terminal_powers_pu": 1.909583602355269e-15,
+        "scheduled_injections_pu": 1.3157972933441898e-10,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 145,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case145.m",
+      "pv_checked": 49,
+      "reader": "candidate_only",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 2.6943780540023e-12,
+        "reported_terminal_powers_pu": 6.681877273706505e-13,
+        "scheduled_injections_pu": 7.789537903590826e-12,
+        "slack_angle_rad": 1.3877787807814457e-17,
+        "slack_voltage_pu": 2.220446049250313e-16
+      }
+    },
+    {
+      "buses": 17,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case17me.m",
+      "pv_checked": 0,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 6.394884621840901e-16,
+        "reported_terminal_powers_pu": 1.267319582609616e-15,
+        "scheduled_injections_pu": 4.140021658827209e-15,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 18,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case18.m",
+      "pv_checked": 0,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 1.3367085216486885e-14,
+        "reported_terminal_powers_pu": 3.097522238704187e-14,
+        "scheduled_injections_pu": 5.278000259067994e-14,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 24,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case24_ieee_rts.m",
+      "pv_checked": 10,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 1.6257217794191092e-13,
+        "reported_terminal_powers_pu": 1.6626700016786343e-14,
+        "scheduled_injections_pu": 2.3095481083146298e-12,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 30,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case30.m",
+      "pv_checked": 5,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 2.1576951780843956e-10,
+        "reported_terminal_powers_pu": 5.009326287108706e-15,
+        "scheduled_injections_pu": 9.569986048063583e-10,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 300,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case300.m",
+      "pv_checked": 68,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 2.296474121976644e-13,
+        "reported_terminal_powers_pu": 2.2041035663278307e-13,
+        "scheduled_injections_pu": 1.3706369372812333e-12,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 30,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case30Q.m",
+      "pv_checked": 5,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 2.1576951780843956e-10,
+        "reported_terminal_powers_pu": 5.009326287108706e-15,
+        "scheduled_injections_pu": 9.569986048063583e-10,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 30,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case30pwl.m",
+      "pv_checked": 5,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 2.1576951780843956e-10,
+        "reported_terminal_powers_pu": 5.009326287108706e-15,
+        "scheduled_injections_pu": 9.569986048063583e-10,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 39,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case39.m",
+      "pv_checked": 9,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 1.6200374375330283e-14,
+        "reported_terminal_powers_pu": 6.039613253960852e-14,
+        "scheduled_injections_pu": 8.58477733345353e-13,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 4,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case4_dist.m",
+      "pv_checked": 1,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 1.7763568394002505e-14,
+        "reported_terminal_powers_pu": 2.425837308805967e-14,
+        "scheduled_injections_pu": 2.6862850277531436e-09,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 4,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case4gs.m",
+      "pv_checked": 1,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 1.446522901460412e-10,
+        "reported_terminal_powers_pu": 2.842170943040401e-15,
+        "scheduled_injections_pu": 1.0685118922992842e-09,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 5,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case5.m",
+      "pv_checked": 3,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 1.0207656941929599e-11,
+        "reported_terminal_powers_pu": 2.8599345114344035e-14,
+        "scheduled_injections_pu": 6.414538233912026e-11,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 57,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case57.m",
+      "pv_checked": 6,
+      "reader": "candidate_only",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 3.410605131648481e-14,
+        "reported_terminal_powers_pu": 4.947153797729698e-15,
+        "scheduled_injections_pu": 3.452740315879055e-12,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 60,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case60nordic.m",
+      "pv_checked": 22,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 1.3242629393062089e-09,
+        "reported_terminal_powers_pu": 4.888534022029489e-14,
+        "scheduled_injections_pu": 3.099352170465863e-09,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 6,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case6ww.m",
+      "pv_checked": 2,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 7.566910653622471e-11,
+        "reported_terminal_powers_pu": 1.2789769243681803e-15,
+        "scheduled_injections_pu": 2.086390793465398e-10,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 89,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case89pegase.m",
+      "pv_checked": 11,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 6.446043698815629e-11,
+        "reported_terminal_powers_pu": 1.5223378113660146e-12,
+        "scheduled_injections_pu": 5.840149981395371e-09,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 9,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case9.m",
+      "pv_checked": 2,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 4.298783551348606e-15,
+        "reported_terminal_powers_pu": 4.476419235288631e-15,
+        "scheduled_injections_pu": 1.5916157281026246e-14,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 9,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case9Q.m",
+      "pv_checked": 2,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 3.694822225952521e-15,
+        "reported_terminal_powers_pu": 3.517186542012496e-15,
+        "scheduled_injections_pu": 5.428546501207165e-14,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 9,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case9target.m",
+      "pv_checked": 2,
+      "reader": "released",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 8.526512829121202e-16,
+        "reported_terminal_powers_pu": 2.7000623958883807e-15,
+        "scheduled_injections_pu": 2.1032064978498965e-14,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    },
+    {
+      "buses": 30,
+      "converged": true,
+      "decision": "accepted",
+      "name": "case_ieee30.m",
+      "pv_checked": 5,
+      "reader": "candidate_only",
+      "reason": null,
+      "residuals": {
+        "reported_generation_pu": 2.8537186835819737e-10,
+        "reported_terminal_powers_pu": 4.813927034774679e-15,
+        "scheduled_injections_pu": 3.4691384365181933e-09,
+        "slack_angle_rad": 0.0,
+        "slack_voltage_pu": 0.0
+      }
+    }
+  ],
+  "new_parses": [
+    {
+      "bytes": 33696,
+      "git_blob": "7c60c62743e570fbc142968874b14692338e26b6",
+      "name": "case118.m",
+      "native_comparison": {
+        "fields": {
+          "baseMVA": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 1
+          },
+          "branch": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 2418
+          },
+          "bus": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 1534
+          },
+          "gen": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 1134
+          }
+        },
+        "version_equal": true
+      },
+      "native_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "bus_name",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "native_loaded": true,
+      "native_pf_basic": {
+        "converged": true,
+        "decision": "accepted",
+        "pv_checked": 53,
+        "reason": null,
+        "residuals": {
+          "reported_generation_pu": 6.565414878423326e-14,
+          "reported_terminal_powers_pu": 2.5140445281124357e-14,
+          "scheduled_injections_pu": 1.5005241493781796e-12,
+          "slack_angle_rad": 1.1102230246251565e-16,
+          "slack_voltage_pu": 0.0
+        }
+      },
+      "native_sizes": {
+        "baseMVA": [
+          1,
+          1
+        ],
+        "branch": [
+          186,
+          13
+        ],
+        "bus": [
+          118,
+          13
+        ],
+        "gen": [
+          54,
+          21
+        ]
+      },
+      "reader": "parsed",
+      "role": "model",
+      "sha256": "bc2e6f22b4b9e776572885ee4b50e4f4ab2ee0c5577e9126e86d906f14c4b5f7",
+      "size": {
+        "branch": 186,
+        "bus": 118,
+        "gen": 54
+      },
+      "source_gate": "eligible"
+    },
+    {
+      "bytes": 4597,
+      "git_blob": "a67682c6654077a0dd71f0eab936de2ec830903d",
+      "name": "case14.m",
+      "native_comparison": {
+        "fields": {
+          "baseMVA": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 1
+          },
+          "branch": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 260
+          },
+          "bus": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 182
+          },
+          "gen": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 105
+          }
+        },
+        "version_equal": true
+      },
+      "native_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "bus_name",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "native_loaded": true,
+      "native_pf_basic": {
+        "converged": true,
+        "decision": "accepted",
+        "pv_checked": 4,
+        "reason": null,
+        "residuals": {
+          "reported_generation_pu": 1.093511059480079e-11,
+          "reported_terminal_powers_pu": 1.909583602355269e-15,
+          "scheduled_injections_pu": 1.3157972933441898e-10,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        }
+      },
+      "native_sizes": {
+        "baseMVA": [
+          1,
+          1
+        ],
+        "branch": [
+          20,
+          13
+        ],
+        "bus": [
+          14,
+          13
+        ],
+        "gen": [
+          5,
+          21
+        ]
+      },
+      "reader": "parsed",
+      "role": "model",
+      "sha256": "2ffc4e1b734ae6c5e92dbe68b4e36010ed695a4bbcc4d065c74c4fbc39fcf3c1",
+      "size": {
+        "branch": 20,
+        "bus": 14,
+        "gen": 5
+      },
+      "source_gate": "eligible"
+    },
+    {
+      "bytes": 60400,
+      "git_blob": "3f850dac98cbfeec2c824ebf706e2b6f21b1bc3f",
+      "name": "case145.m",
+      "native_comparison": {
+        "fields": {
+          "baseMVA": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 1
+          },
+          "branch": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 5889
+          },
+          "bus": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 1885
+          },
+          "gen": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 1050
+          }
+        },
+        "version_equal": true
+      },
+      "native_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "bus_name",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "native_loaded": true,
+      "native_pf_basic": {
+        "converged": true,
+        "decision": "accepted",
+        "pv_checked": 49,
+        "reason": null,
+        "residuals": {
+          "reported_generation_pu": 2.6943780540023e-12,
+          "reported_terminal_powers_pu": 6.681877273706505e-13,
+          "scheduled_injections_pu": 7.789537903590826e-12,
+          "slack_angle_rad": 1.3877787807814457e-17,
+          "slack_voltage_pu": 2.220446049250313e-16
+        }
+      },
+      "native_sizes": {
+        "baseMVA": [
+          1,
+          1
+        ],
+        "branch": [
+          453,
+          13
+        ],
+        "bus": [
+          145,
+          13
+        ],
+        "gen": [
+          50,
+          21
+        ]
+      },
+      "reader": "parsed",
+      "role": "model",
+      "sha256": "b3f7ed697ff8bd9dcf7bc27b1b69ca918d686789f8e4e8202d3394b0fb2fac50",
+      "size": {
+        "branch": 453,
+        "bus": 145,
+        "gen": 50
+      },
+      "source_gate": "eligible"
+    },
+    {
+      "bytes": 13674,
+      "git_blob": "873da14223032f5b111c7e5852efe933c022725f",
+      "name": "case57.m",
+      "native_comparison": {
+        "fields": {
+          "baseMVA": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 1
+          },
+          "branch": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 1040
+          },
+          "bus": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 741
+          },
+          "gen": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 147
+          }
+        },
+        "version_equal": true
+      },
+      "native_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "bus_name",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "native_loaded": true,
+      "native_pf_basic": {
+        "converged": true,
+        "decision": "accepted",
+        "pv_checked": 6,
+        "reason": null,
+        "residuals": {
+          "reported_generation_pu": 3.410605131648481e-14,
+          "reported_terminal_powers_pu": 4.947153797729698e-15,
+          "scheduled_injections_pu": 3.452740315879055e-12,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        }
+      },
+      "native_sizes": {
+        "baseMVA": [
+          1,
+          1
+        ],
+        "branch": [
+          80,
+          13
+        ],
+        "bus": [
+          57,
+          13
+        ],
+        "gen": [
+          7,
+          21
+        ]
+      },
+      "reader": "parsed",
+      "role": "model",
+      "sha256": "2218325a6e8fe6c7b8b28202f523670459268075a6fd41b4959d66f17d47d28b",
+      "size": {
+        "branch": 80,
+        "bus": 57,
+        "gen": 7
+      },
+      "source_gate": "eligible"
+    },
+    {
+      "bytes": 8052,
+      "git_blob": "e8d29ee685369b54807609e5631e86881653fb52",
+      "name": "case_ieee30.m",
+      "native_comparison": {
+        "fields": {
+          "baseMVA": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 1
+          },
+          "branch": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 533
+          },
+          "bus": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 390
+          },
+          "gen": {
+            "max_absolute": 0.0,
+            "outside_tolerance": 0,
+            "shape_equal": true,
+            "unequal": 0,
+            "values": 126
+          }
+        },
+        "version_equal": true
+      },
+      "native_fields": [
+        "baseMVA",
+        "branch",
+        "bus",
+        "bus_name",
+        "gen",
+        "gencost",
+        "version"
+      ],
+      "native_loaded": true,
+      "native_pf_basic": {
+        "converged": true,
+        "decision": "accepted",
+        "pv_checked": 5,
+        "reason": null,
+        "residuals": {
+          "reported_generation_pu": 2.8537186835819737e-10,
+          "reported_terminal_powers_pu": 4.813927034774679e-15,
+          "scheduled_injections_pu": 3.4691384365181933e-09,
+          "slack_angle_rad": 0.0,
+          "slack_voltage_pu": 0.0
+        }
+      },
+      "native_sizes": {
+        "baseMVA": [
+          1,
+          1
+        ],
+        "branch": [
+          41,
+          13
+        ],
+        "bus": [
+          30,
+          13
+        ],
+        "gen": [
+          6,
+          21
+        ]
+      },
+      "reader": "parsed",
+      "role": "model",
+      "sha256": "b3bcc6165577e9e70a39af98f808405233a184289056cab8ce35fbc5a3ad953e",
+      "size": {
+        "branch": 41,
+        "bus": 30,
+        "gen": 6
+      },
+      "source_gate": "eligible"
+    }
+  ],
+  "octave": "8.4.0",
+  "previously_parsed_preserved": 27,
+  "reader": {
+    "parsed": 32,
+    "refused": 46
+  },
+  "release_first_field_of_new_parses": {
+    "bus_name": 5
+  },
+  "schema": "terminal-literal-bus-names/v1",
+  "source_gate": {
+    "eligible": 24,
+    "refused": 8
+  }
+}
