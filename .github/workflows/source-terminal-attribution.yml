@@ -1,0 +1,44 @@
+name: Terminal attribution and native archive replay
+on:
+  push:
+    paths:
+      - 'gridwork-acpf/research/source_validation/decomposition/**'
+      - '.github/workflows/source-terminal-attribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and exercise the shipped kit
+        env:
+          STUDY: gridwork-acpf/research/source_validation/decomposition
+        run: |
+          set -euo pipefail
+          python "$STUDY/build.py" /tmp/kit.zip
+          cmp /tmp/kit.zip "$STUDY/PowerGrid_Terminal_Attribution.zip"
+          unzip -q /tmp/kit.zip -d /tmp/kit
+          cd /tmp/kit
+          python -m unittest discover -s "$STUDY" -v
+          python make-example.py /tmp/example
+          python compare-export.py /tmp/example/results.zip /tmp/example/teaching.m reference altered-export --output /tmp/example-result.json
+          python -c 'import json; p=json.load(open("/tmp/example-result.json"))["peak"]; assert p["row"] == 2 and abs(p["right_export_residual"]-2.5)<1e-12'
+      - name: Reconstruct frozen public source and replay all native pairs
+        env:
+          STUDY: gridwork-acpf/research/source_validation/decomposition
+          TRANSFER: gridwork-acpf/research/diagnostic_extension/transfer
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fsSL -o /tmp/evidence.zip https://github.com/SufianTA/PowerAgentBench/releases/download/powergrid-diagnostic-research-v1.0.0/Native-Reference-Transfer-Evidence.zip
+          echo '0a7874a8b72b9f1714b6dbd1c8eede7374a4e0b05f1b1837d8d21d5e09ec2597  /tmp/evidence.zip' | sha256sum -c
+          unzip -q /tmp/evidence.zip -d /tmp/evidence
+          curl --retry 3 -fsSL -o /tmp/case2746wop.m https://raw.githubusercontent.com/MATPOWER/matpower/1a828c7af590714499284e36ee9c81273388c594/data/case2746wop.m
+          python "$TRANSFER/restore_polish.py" /tmp/case2746wop.m /tmp/evidence/archives /tmp/restored
+          python "$STUDY/study.py" /tmp/restored /tmp/evidence/archives --output /tmp/replay.json
+          python "$STUDY/verify_replay.py" "$STUDY/ledger.json" /tmp/replay.json

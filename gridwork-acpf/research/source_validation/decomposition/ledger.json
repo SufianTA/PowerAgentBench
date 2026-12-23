@@ -1,0 +1,1616 @@
+{
+  "left": "matpower",
+  "right": "powergrid",
+  "summary": {
+    "primary": {
+      "pairs": 27,
+      "compared": 27,
+      "terminal_components": 270000,
+      "pairs_with_any_full_indeterminate": 18,
+      "pairs_above_0p001": {
+        "reported_gap": 5,
+        "state_term": 5,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "max_abs": {
+        "reported_gap": 6.630355791262183,
+        "state_term": 6.630355791241634,
+        "left_export_residual": 9.943050827132538e-10,
+        "right_export_residual": 1.5615206905295054e-09,
+        "closure_error": 4.440892098500626e-16
+      }
+    },
+    "exploratory": {
+      "pairs": 3,
+      "compared": 3,
+      "terminal_components": 42168,
+      "pairs_with_any_full_indeterminate": 3,
+      "pairs_above_0p001": {
+        "reported_gap": 2,
+        "state_term": 2,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "max_abs": {
+        "reported_gap": 6.630355791262183,
+        "state_term": 6.630355791241634,
+        "left_export_residual": 7.661089540533794e-10,
+        "right_export_residual": 1.5665548858123657e-09,
+        "closure_error": 4.440892098500626e-16
+      }
+    },
+    "replay": {
+      "pairs": 3,
+      "compared": 3,
+      "terminal_components": 45312,
+      "pairs_with_any_full_indeterminate": 3,
+      "pairs_above_0p001": {
+        "reported_gap": 1,
+        "state_term": 1,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "max_abs": {
+        "reported_gap": 2.787793964277313,
+        "state_term": 2.7877939642634786,
+        "left_export_residual": 5.587708074017428e-10,
+        "right_export_residual": 5.302354111336172e-10,
+        "closure_error": 2.5849394142282115e-26
+      }
+    }
+  },
+  "pairs": [
+    {
+      "archive": "polish-control-states.zip",
+      "stratum": "exploratory",
+      "treatment": "five_buses",
+      "case_sha256": "588ce363a8da2f15e804b27ad87687491c0cbd2cc2b9cf4f35a319070f245f61",
+      "state_sha256": [
+        "8d7b78ec024e6b28e7fd9fd6e04ebe6994965430319e0b7f1ae9aabfdbf934d4",
+        "91818ed47bfb3f2ec62645d581e206b65257170e7c2e852b53450e61f782002d"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3514,
+      "components": 14056,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 1732,
+        "from_bus": 1687,
+        "to_bus": 1274,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": -6.886698100672106e-08,
+        "state_term": -6.886755876678308e-08,
+        "left_export_residual": 6.061817714453355e-13,
+        "right_export_residual": 2.842170943040401e-14,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 6.886698100672106e-08,
+        "state_term": 6.886755876678308e-08,
+        "left_export_residual": 3.7689940057816784e-10,
+        "right_export_residual": 1.5665548858123657e-09,
+        "closure_error": 6.462348535570529e-27
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "polish-control-states.zip",
+      "stratum": "exploratory",
+      "treatment": "max199",
+      "case_sha256": "6b1795114e802296288f4e0dd9a79279d0c5742d5d07d06c8f71131c07a5856c",
+      "state_sha256": [
+        "e5d0b7180cdfbef192c06b865c6bd8814bcf5b67b825da8c09a191fda793cf07",
+        "eee38546b9a20657ea7fe1f39721baef983fc4e3410dcfc0c776805b29c98e93"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3514,
+      "components": 14056,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 1381,
+        "from_bus": 1911,
+        "to_bus": 1914,
+        "side": "from",
+        "unit": "MVAr",
+        "reported_gap": 1.0062176289471516,
+        "state_term": 1.0062176288412241,
+        "left_export_residual": -7.280109848295524e-11,
+        "right_export_residual": -1.7872869850776851e-10,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 1.0062176289471516,
+        "state_term": 1.0062176288412241,
+        "left_export_residual": 7.661089540533794e-10,
+        "right_export_residual": 1.5608279113621393e-09,
+        "closure_error": 2.220446049250313e-16
+      },
+      "counts_above_threshold": {
+        "reported_gap": 1093,
+        "state_term": 1093,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "polish-control-states.zip",
+      "stratum": "exploratory",
+      "treatment": "original",
+      "case_sha256": "cd4379cfbfb82841fac5c1dabff77b2b3c864f15d0e15db0bcf117ac5c8fb96d",
+      "state_sha256": [
+        "32d7e77f4e7dd58280c03aa9e955bee1ac400ee8baee0d54a3a4e24512065460",
+        "98e08962dae0351990180bf5cf306d1d99552a3a822a640d9451810477719d0d"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3514,
+      "components": 14056,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 2983,
+        "from_bus": 897,
+        "to_bus": 896,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": 6.630355791262183,
+        "state_term": 6.630355791241634,
+        "left_export_residual": 0.0,
+        "right_export_residual": -2.0548895918182097e-11,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 6.630355791262183,
+        "state_term": 6.630355791241634,
+        "left_export_residual": 3.9452180411458926e-10,
+        "right_export_residual": 7.632436904714268e-10,
+        "closure_error": 4.440892098500626e-16
+      },
+      "counts_above_threshold": {
+        "reported_gap": 3976,
+        "state_term": 3976,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "replay-case2848rte-100.zip",
+      "stratum": "replay",
+      "treatment": "basic",
+      "case_sha256": "287b1ea7eada6c766e866156d32f948b78b272462408f105c6da6a541365631a",
+      "state_sha256": [
+        "e106abd4260e67e36ee965f2419cb83dba094656adf336efe32f010850e33443",
+        "f1e2d8697481735b28feb4942daad6f28864ef812ca5b344c48647bc8495ac49"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3776,
+      "components": 15104,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 2721,
+        "from_bus": 2152,
+        "to_bus": 1658,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": 5.576076684832287e-07,
+        "state_term": 5.576069934676298e-07,
+        "left_export_residual": -1.5987211554602254e-14,
+        "right_export_residual": -6.910028105266974e-13,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 5.576076684832287e-07,
+        "state_term": 5.576069934676298e-07,
+        "left_export_residual": 3.793729774770327e-10,
+        "right_export_residual": 5.302354111336172e-10,
+        "closure_error": 1.2924697071141057e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "replay-case2848rte-100.zip",
+      "stratum": "replay",
+      "treatment": "original_qlim",
+      "case_sha256": "287b1ea7eada6c766e866156d32f948b78b272462408f105c6da6a541365631a",
+      "state_sha256": [
+        "f64e57161df3d06355bcb4a343c1603b8b8771cc7c84d1c744c082d6a1954af7",
+        "8fd371d1c10b9570d742a00cba104b74cac1b4ba8adc3752e0cab89dd893bac2"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3776,
+      "components": 15104,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 5,
+        "from_bus": 1710,
+        "to_bus": 3,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": -2.787793964277313,
+        "state_term": -2.7877939642634786,
+        "left_export_residual": -1.3841372492606752e-11,
+        "right_export_residual": -7.105427357601002e-15,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 2.787793964277313,
+        "state_term": 2.7877939642634786,
+        "left_export_residual": 5.587708074017428e-10,
+        "right_export_residual": 3.8389202927646693e-10,
+        "closure_error": 2.5849394142282115e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 6906,
+        "state_term": 6906,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "replay-case2848rte-100.zip",
+      "stratum": "replay",
+      "treatment": "widened_qlim",
+      "case_sha256": "f827ad324607a61013b83ccb1e6779f441f58d0f01bcabee0f7635bfcac66b68",
+      "state_sha256": [
+        "f075126d2efdb4c5284fa343163a2b125461e251734f4f67da3a85093983fc78",
+        "190079fef3a7609b4968b587f07f8fcac63fc6fcc3806573b34dd69a8cc80150"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3776,
+      "components": 15104,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 1156,
+        "from_bus": 1453,
+        "to_bus": 499,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": 6.38818690390508e-07,
+        "state_term": 6.388186406525165e-07,
+        "left_export_residual": 1.7763568394002505e-15,
+        "right_export_residual": -4.796163466380676e-14,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 6.38818690390508e-07,
+        "state_term": 6.388186406525165e-07,
+        "left_export_residual": 3.786724267484942e-10,
+        "right_export_residual": 3.8389202927646693e-10,
+        "closure_error": 1.2924697071141057e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2746wop-100.zip",
+      "stratum": "primary",
+      "treatment": "basic",
+      "case_sha256": "1352b5519d840d6b43ebe0bc889e18b27c4d1c99d97a1715dfcf2ff2d3f94a31",
+      "state_sha256": [
+        "52018cdb98be541034e4bde2c6aa8c842dbf4ba0a5444e08f456e443f88b2e84",
+        "fa441db651a1fdf32ca02171c65641a88fc50bd7d46af10aaca9d833842c18ed"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3514,
+      "components": 14056,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 2832,
+        "from_bus": 29,
+        "to_bus": 28,
+        "side": "from",
+        "unit": "MW",
+        "reported_gap": 1.2408810334818554e-07,
+        "state_term": 1.2413460126481368e-07,
+        "left_export_residual": -5.2295945351943374e-11,
+        "right_export_residual": -5.7980287238024175e-12,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 1.2408810334818554e-07,
+        "state_term": 1.2413460126481368e-07,
+        "left_export_residual": 3.8751579722884344e-10,
+        "right_export_residual": 5.801226166113338e-10,
+        "closure_error": 2.5849394142282115e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2746wop-100.zip",
+      "stratum": "primary",
+      "treatment": "original_qlim",
+      "case_sha256": "1352b5519d840d6b43ebe0bc889e18b27c4d1c99d97a1715dfcf2ff2d3f94a31",
+      "state_sha256": [
+        "ab692e4a4004e8ee5e22d791f29f68b928e5f61c2fcafe4266b20639b9651cbd",
+        "471533c587b70cc3ea0b00e6e52f76b585671e7b8130012dfaf135e53fb9bbb3"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3514,
+      "components": 14056,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 2667,
+        "from_bus": 2475,
+        "to_bus": 2612,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": 2.0928686117471784e-08,
+        "state_term": 2.092906470352318e-08,
+        "left_export_residual": 0.0,
+        "right_export_residual": 3.785860513971784e-13,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 2.0928686117471784e-08,
+        "state_term": 2.092906470352318e-08,
+        "left_export_residual": 5.009326287108706e-10,
+        "right_export_residual": 7.869491724932232e-10,
+        "closure_error": 2.5849394142282115e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2746wop-100.zip",
+      "stratum": "primary",
+      "treatment": "widened_qlim",
+      "case_sha256": "777ef814b6b96b979a7fc7ff2398ebeac0f872805ecb22be12900976af749711",
+      "state_sha256": [
+        "ab692e4a4004e8ee5e22d791f29f68b928e5f61c2fcafe4266b20639b9651cbd",
+        "471533c587b70cc3ea0b00e6e52f76b585671e7b8130012dfaf135e53fb9bbb3"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3514,
+      "components": 14056,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 2667,
+        "from_bus": 2475,
+        "to_bus": 2612,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": 2.0928686117471784e-08,
+        "state_term": 2.092906470352318e-08,
+        "left_export_residual": 0.0,
+        "right_export_residual": 3.785860513971784e-13,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 2.0928686117471784e-08,
+        "state_term": 2.092906470352318e-08,
+        "left_export_residual": 5.009326287108706e-10,
+        "right_export_residual": 7.869491724932232e-10,
+        "closure_error": 2.5849394142282115e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2746wop-102.zip",
+      "stratum": "primary",
+      "treatment": "basic",
+      "case_sha256": "cd4379cfbfb82841fac5c1dabff77b2b3c864f15d0e15db0bcf117ac5c8fb96d",
+      "state_sha256": [
+        "28aa5dfa64b7c9c0371d012c2bf34f01689b6e64d6e15fba2b6e75b642539f49",
+        "5aa91c3bdb185ccb6e7086d9f5ba7d89496be41296e930c56dc7615e410bea57"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3514,
+      "components": 14056,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 2832,
+        "from_bus": 29,
+        "to_bus": 28,
+        "side": "from",
+        "unit": "MW",
+        "reported_gap": 1.3769079743042312e-07,
+        "state_term": 1.3772007179113643e-07,
+        "left_export_residual": -2.3419488570652902e-11,
+        "right_export_residual": 5.8548721426632255e-12,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 1.3769079743042312e-07,
+        "state_term": 1.3772007179113643e-07,
+        "left_export_residual": 5.636554556431861e-10,
+        "right_export_residual": 6.745004554886691e-10,
+        "closure_error": 1.2924697071141057e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2746wop-102.zip",
+      "stratum": "primary",
+      "treatment": "original_qlim",
+      "case_sha256": "cd4379cfbfb82841fac5c1dabff77b2b3c864f15d0e15db0bcf117ac5c8fb96d",
+      "state_sha256": [
+        "32d7e77f4e7dd58280c03aa9e955bee1ac400ee8baee0d54a3a4e24512065460",
+        "98e08962dae0351990180bf5cf306d1d99552a3a822a640d9451810477719d0d"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3514,
+      "components": 14056,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 2983,
+        "from_bus": 897,
+        "to_bus": 896,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": 6.630355791262183,
+        "state_term": 6.630355791241634,
+        "left_export_residual": 0.0,
+        "right_export_residual": -2.0548895918182097e-11,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 6.630355791262183,
+        "state_term": 6.630355791241634,
+        "left_export_residual": 3.9452180411458926e-10,
+        "right_export_residual": 7.632436904714268e-10,
+        "closure_error": 4.440892098500626e-16
+      },
+      "counts_above_threshold": {
+        "reported_gap": 3976,
+        "state_term": 3976,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2746wop-102.zip",
+      "stratum": "primary",
+      "treatment": "widened_qlim",
+      "case_sha256": "0e7201b25e27511675a330ff1a94076d4a572f0aa37246f990b185822d0ec24c",
+      "state_sha256": [
+        "32d7e77f4e7dd58280c03aa9e955bee1ac400ee8baee0d54a3a4e24512065460",
+        "98e08962dae0351990180bf5cf306d1d99552a3a822a640d9451810477719d0d"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3514,
+      "components": 14056,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 2983,
+        "from_bus": 897,
+        "to_bus": 896,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": 6.630355791262183,
+        "state_term": 6.630355791241634,
+        "left_export_residual": 0.0,
+        "right_export_residual": -2.0548895918182097e-11,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 6.630355791262183,
+        "state_term": 6.630355791241634,
+        "left_export_residual": 3.9452180411458926e-10,
+        "right_export_residual": 7.632436904714268e-10,
+        "closure_error": 4.440892098500626e-16
+      },
+      "counts_above_threshold": {
+        "reported_gap": 3976,
+        "state_term": 3976,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2746wop-98.zip",
+      "stratum": "primary",
+      "treatment": "basic",
+      "case_sha256": "73ec4aeb86304447d5b195918438f3f9b134113a18699f9e5169e30f6911d9bd",
+      "state_sha256": [
+        "f2e1c234baa7ba35e79063440375667b5735f9a52d1d0fcbb74c5cbed5de16b1",
+        "22336990ed93d09b93bb21b5cd922b6e5a2d86812f01ffa5d7113fc7f452188c"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3514,
+      "components": 14056,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 2832,
+        "from_bus": 29,
+        "to_bus": 28,
+        "side": "from",
+        "unit": "MW",
+        "reported_gap": 1.1620522855082527e-07,
+        "state_term": 1.1623455975495744e-07,
+        "left_export_residual": -5.684341886080802e-14,
+        "right_export_residual": 2.927436071331613e-11,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 1.1620522855082527e-07,
+        "state_term": 1.1623455975495744e-07,
+        "left_export_residual": 3.7416647558075056e-10,
+        "right_export_residual": 1.5615206905295054e-09,
+        "closure_error": 1.2924697071141057e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2746wop-98.zip",
+      "stratum": "primary",
+      "treatment": "original_qlim",
+      "case_sha256": "73ec4aeb86304447d5b195918438f3f9b134113a18699f9e5169e30f6911d9bd",
+      "state_sha256": [
+        "c03e212376889461ce20a4e0e1af52231ee096e36669569c39ece2d9e0d3689d",
+        "81429353794fd923d8451bc1abf6ed610e6c5e53e16721120d60af75e848035c"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3514,
+      "components": 14056,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 74,
+        "from_bus": 24,
+        "to_bus": 33,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": -1.5677201758990122e-09,
+        "state_term": -1.561616613798833e-09,
+        "left_export_residual": -8.876455126483052e-12,
+        "right_export_residual": -2.772893026303791e-12,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 1.5677201758990122e-09,
+        "state_term": 1.561616613798833e-09,
+        "left_export_residual": 3.78548747903551e-10,
+        "right_export_residual": 3.960562433569237e-10,
+        "closure_error": 1.2924697071141057e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2746wop-98.zip",
+      "stratum": "primary",
+      "treatment": "widened_qlim",
+      "case_sha256": "c228bc2d85d0f5a7fe3ee8020762f588f4eb617df42e86154055e6f1af8316e5",
+      "state_sha256": [
+        "c03e212376889461ce20a4e0e1af52231ee096e36669569c39ece2d9e0d3689d",
+        "81429353794fd923d8451bc1abf6ed610e6c5e53e16721120d60af75e848035c"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3514,
+      "components": 14056,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 74,
+        "from_bus": 24,
+        "to_bus": 33,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": -1.5677201758990122e-09,
+        "state_term": -1.561616613798833e-09,
+        "left_export_residual": -8.876455126483052e-12,
+        "right_export_residual": -2.772893026303791e-12,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 1.5677201758990122e-09,
+        "state_term": 1.561616613798833e-09,
+        "left_export_residual": 3.78548747903551e-10,
+        "right_export_residual": 3.960562433569237e-10,
+        "closure_error": 1.2924697071141057e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2848rte-100.zip",
+      "stratum": "primary",
+      "treatment": "basic",
+      "case_sha256": "287b1ea7eada6c766e866156d32f948b78b272462408f105c6da6a541365631a",
+      "state_sha256": [
+        "e106abd4260e67e36ee965f2419cb83dba094656adf336efe32f010850e33443",
+        "63e7f06da01a5a2941d0c99a7f41640c5d7bf91de792e7177ba75c605a724ac6"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3776,
+      "components": 15104,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 2721,
+        "from_bus": 2152,
+        "to_bus": 1658,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": 5.576100292614683e-07,
+        "state_term": 5.576093382586578e-07,
+        "left_export_residual": -1.5987211554602254e-14,
+        "right_export_residual": -7.069900220812997e-13,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 5.576100292614683e-07,
+        "state_term": 5.576093382586578e-07,
+        "left_export_residual": 3.793729774770327e-10,
+        "right_export_residual": 3.85796283808304e-10,
+        "closure_error": 6.462348535570529e-27
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2848rte-100.zip",
+      "stratum": "primary",
+      "treatment": "original_qlim",
+      "case_sha256": "287b1ea7eada6c766e866156d32f948b78b272462408f105c6da6a541365631a",
+      "state_sha256": [
+        "f64e57161df3d06355bcb4a343c1603b8b8771cc7c84d1c744c082d6a1954af7",
+        "5e9af05eda2162633106d07f6a6464b932e3b76ffb951d2aa0681b3408e55314"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3776,
+      "components": 15104,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 5,
+        "from_bus": 1710,
+        "to_bus": 3,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": -2.787793964390353,
+        "state_term": -2.787793964376519,
+        "left_export_residual": -1.3841372492606752e-11,
+        "right_export_residual": -7.105427357601002e-15,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 2.787793964390353,
+        "state_term": 2.787793964376519,
+        "left_export_residual": 5.587708074017428e-10,
+        "right_export_residual": 7.340190677496139e-10,
+        "closure_error": 2.220446049250313e-16
+      },
+      "counts_above_threshold": {
+        "reported_gap": 6906,
+        "state_term": 6906,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2848rte-100.zip",
+      "stratum": "primary",
+      "treatment": "widened_qlim",
+      "case_sha256": "f827ad324607a61013b83ccb1e6779f441f58d0f01bcabee0f7635bfcac66b68",
+      "state_sha256": [
+        "f075126d2efdb4c5284fa343163a2b125461e251734f4f67da3a85093983fc78",
+        "689f5f98ca1789b535ce37f09d8d9a7e16ad599bbbf5fbbf6b3569c9a0ea00c9"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3776,
+      "components": 15104,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 1156,
+        "from_bus": 1453,
+        "to_bus": 499,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": 6.388189195405403e-07,
+        "state_term": 6.388188698025488e-07,
+        "left_export_residual": 1.7763568394002505e-15,
+        "right_export_residual": -4.796163466380676e-14,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 6.388189195405403e-07,
+        "state_term": 6.388188698025488e-07,
+        "left_export_residual": 3.786724267484942e-10,
+        "right_export_residual": 7.340190677496139e-10,
+        "closure_error": 1.2924697071141057e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2848rte-102.zip",
+      "stratum": "primary",
+      "treatment": "basic",
+      "case_sha256": "47d0b54f86d1dc540a294c0a3428af09a32e39725e8b5d8388de8ee6f518b3bd",
+      "state_sha256": [
+        "2cd9121f9cdf8a24c6e3f353b7788a450b5dc7fe4e741835a811bcfbcf78216a",
+        "2c85f4321ae9acadd3b2b5d0531fffb031e447345f88115a1254794adaf48832"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3776,
+      "components": 15104,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 2749,
+        "from_bus": 1710,
+        "to_bus": 1698,
+        "side": "from",
+        "unit": "MVAr",
+        "reported_gap": 7.907345889179851e-10,
+        "state_term": 7.907487997727003e-10,
+        "left_export_residual": 1.4850343177386094e-12,
+        "right_export_residual": 1.4992451724538114e-12,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 7.907345889179851e-10,
+        "state_term": 9.13416897674324e-10,
+        "left_export_residual": 1.901057089526148e-10,
+        "right_export_residual": 7.366730281344047e-10,
+        "closure_error": 5.169878828456423e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2848rte-102.zip",
+      "stratum": "primary",
+      "treatment": "original_qlim",
+      "case_sha256": "47d0b54f86d1dc540a294c0a3428af09a32e39725e8b5d8388de8ee6f518b3bd",
+      "state_sha256": [
+        "8fec65cc37c3417a6c94963c1e80555ab41c0051c3a53ea15238512ec2d774d9",
+        "6e52839552dcea35b913825d4d6e04206c2abc56bb0592feb43d0036eee24702"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3776,
+      "components": 15104,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 5,
+        "from_bus": 1710,
+        "to_bus": 3,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": -0.27614486219145107,
+        "state_term": -0.27614486220348056,
+        "left_export_residual": 6.0751403907488566e-12,
+        "right_export_residual": -5.9543481256696396e-12,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 0.27614486219145107,
+        "state_term": 0.27614486220348056,
+        "left_export_residual": 9.943050827132538e-10,
+        "right_export_residual": 7.129870027711149e-10,
+        "closure_error": 7.754818242684634e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 2871,
+        "state_term": 2871,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2848rte-102.zip",
+      "stratum": "primary",
+      "treatment": "widened_qlim",
+      "case_sha256": "fb113277d1a065d8238d89016a707af982f4de928b0be8fdb904c3b3a8fa5b7c",
+      "state_sha256": [
+        "2d0142921caf2bf27353c08c5104346835b8d19cfe298df800c70c2c86bbb77d",
+        "381248d14c6ab56e82c4d52d1154050453d08adc3e71d2f2dc206e3988cc1935"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3776,
+      "components": 15104,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 1156,
+        "from_bus": 1453,
+        "to_bus": 499,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": 8.22691708535217e-07,
+        "state_term": 8.22691708535217e-07,
+        "left_export_residual": 0.0,
+        "right_export_residual": 0.0,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 8.22691708535217e-07,
+        "state_term": 8.22691708535217e-07,
+        "left_export_residual": 3.8064484897404327e-10,
+        "right_export_residual": 7.129870027711149e-10,
+        "closure_error": 2.5849394142282115e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2848rte-98.zip",
+      "stratum": "primary",
+      "treatment": "basic",
+      "case_sha256": "926b98f9947d185c5521e939bad39c3d2a89e3f817b89e35c2686a481d6c57c9",
+      "state_sha256": [
+        "da5466374d465df63e93a2aa7dfcb8475d107addb5cf03106987ceb506540819",
+        "96228c2a59c0fdb47fd909d28ea04058998c853cc18674ac4424fc7dfe7dc75e"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3776,
+      "components": 15104,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 3746,
+        "from_bus": 1001,
+        "to_bus": 2539,
+        "side": "from",
+        "unit": "MVAr",
+        "reported_gap": 6.634763849433511e-10,
+        "state_term": 6.634763849433511e-10,
+        "left_export_residual": 0.0,
+        "right_export_residual": 0.0,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 6.634763849433511e-10,
+        "state_term": 1.0088996305057663e-09,
+        "left_export_residual": 4.013358534393774e-10,
+        "right_export_residual": 4.013329945698348e-10,
+        "closure_error": 7.754818242684634e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2848rte-98.zip",
+      "stratum": "primary",
+      "treatment": "original_qlim",
+      "case_sha256": "926b98f9947d185c5521e939bad39c3d2a89e3f817b89e35c2686a481d6c57c9",
+      "state_sha256": [
+        "b8293911396ea5b1b42153eead393493e55ba20d50d53593987ffe99dbc30a44",
+        "dab2b746958d6b4fa2deec431133819733ed2b8dd28dc86aaa1e0443080d591d"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3776,
+      "components": 15104,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 5,
+        "from_bus": 1710,
+        "to_bus": 3,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": -0.24955044680847038,
+        "state_term": -0.24955044681030358,
+        "left_export_residual": 1.8758328224066645e-12,
+        "right_export_residual": 4.263256414560601e-14,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 0.24955044680847038,
+        "state_term": 0.24955044681030358,
+        "left_export_residual": 5.760512067354284e-10,
+        "right_export_residual": 3.851283736366895e-10,
+        "closure_error": 2.5849394142282115e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 2995,
+        "state_term": 2995,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case2848rte-98.zip",
+      "stratum": "primary",
+      "treatment": "widened_qlim",
+      "case_sha256": "7cacbb35e101de688a892345e361986705f33eb716910a446e1d26d6eaf3344a",
+      "state_sha256": [
+        "6cb5b4572b4592efdf593d92c59f252577ef0f6bc6574c81978dca99a5e4fed3",
+        "34630cf432611e23b74f0d30ad8f42e90fb591857d7ab5614f5df45c4f9df7da"
+      ],
+      "full_decisions": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 3776,
+      "components": 15104,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 2418,
+        "from_bus": 1558,
+        "to_bus": 1318,
+        "side": "to",
+        "unit": "MVAr",
+        "reported_gap": 9.348468665848486e-10,
+        "state_term": 1.1265228749834932e-09,
+        "left_export_residual": -1.9167600839864463e-10,
+        "right_export_residual": 0.0,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 9.348468665848486e-10,
+        "state_term": 1.1265228749834932e-09,
+        "left_export_residual": 3.661440040048092e-10,
+        "right_export_residual": 3.851283736366895e-10,
+        "closure_error": 1.2924697071141057e-26
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case89pegase-100.zip",
+      "stratum": "primary",
+      "treatment": "basic",
+      "case_sha256": "8f6a2a7246a73ac04e098a57812a319cbcd3a83ab8c850aef02e1f7909eb8d95",
+      "state_sha256": [
+        "f2f5657cc1f91d9314ce46c1e90a746c3c060d8674f90fa1a305d5d392f78115",
+        "680ba1822c1a1ade255b659cbe66694007987368536477c558a880602d7e5de4"
+      ],
+      "full_decisions": [
+        "accepted",
+        "accepted"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 210,
+      "components": 840,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 95,
+        "from_bus": 5416,
+        "to_bus": 7637,
+        "side": "from",
+        "unit": "MVAr",
+        "reported_gap": -7.897999125816568e-07,
+        "state_term": -7.897986620264419e-07,
+        "left_export_residual": 1.7053025658242404e-13,
+        "right_export_residual": 1.4210854715202004e-12,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 7.897999125816568e-07,
+        "state_term": 7.897986620264419e-07,
+        "left_export_residual": 9.536194056636305e-11,
+        "right_export_residual": 1.9622348190750927e-10,
+        "closure_error": 0.0
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case89pegase-100.zip",
+      "stratum": "primary",
+      "treatment": "original_qlim",
+      "case_sha256": "8f6a2a7246a73ac04e098a57812a319cbcd3a83ab8c850aef02e1f7909eb8d95",
+      "state_sha256": [
+        "f2f5657cc1f91d9314ce46c1e90a746c3c060d8674f90fa1a305d5d392f78115",
+        "680ba1822c1a1ade255b659cbe66694007987368536477c558a880602d7e5de4"
+      ],
+      "full_decisions": [
+        "accepted",
+        "accepted"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 210,
+      "components": 840,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 95,
+        "from_bus": 5416,
+        "to_bus": 7637,
+        "side": "from",
+        "unit": "MVAr",
+        "reported_gap": -7.897999125816568e-07,
+        "state_term": -7.897986620264419e-07,
+        "left_export_residual": 1.7053025658242404e-13,
+        "right_export_residual": 1.4210854715202004e-12,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 7.897999125816568e-07,
+        "state_term": 7.897986620264419e-07,
+        "left_export_residual": 9.536194056636305e-11,
+        "right_export_residual": 1.9622348190750927e-10,
+        "closure_error": 0.0
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case89pegase-100.zip",
+      "stratum": "primary",
+      "treatment": "widened_qlim",
+      "case_sha256": "79b4555819d29d5cfdeded1e922a90fb77353afff14cd74e116e1dc9fcd45ec5",
+      "state_sha256": [
+        "f2f5657cc1f91d9314ce46c1e90a746c3c060d8674f90fa1a305d5d392f78115",
+        "680ba1822c1a1ade255b659cbe66694007987368536477c558a880602d7e5de4"
+      ],
+      "full_decisions": [
+        "accepted",
+        "accepted"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 210,
+      "components": 840,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 95,
+        "from_bus": 5416,
+        "to_bus": 7637,
+        "side": "from",
+        "unit": "MVAr",
+        "reported_gap": -7.897999125816568e-07,
+        "state_term": -7.897986620264419e-07,
+        "left_export_residual": 1.7053025658242404e-13,
+        "right_export_residual": 1.4210854715202004e-12,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 7.897999125816568e-07,
+        "state_term": 7.897986620264419e-07,
+        "left_export_residual": 9.536194056636305e-11,
+        "right_export_residual": 1.9622348190750927e-10,
+        "closure_error": 0.0
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case89pegase-102.zip",
+      "stratum": "primary",
+      "treatment": "basic",
+      "case_sha256": "0a650d133bbd0aaae9e83c8985e9548d0c2ffc80db2df18c328aee466e4911b9",
+      "state_sha256": [
+        "ae89749f06abb259d3a68a91faf5bb407b159cf6014e196b97edf07b95ce0ed2",
+        "da6523c56395469b857a9f9b7160f96f220c9a8365a93ddc08966d5ede2945f3"
+      ],
+      "full_decisions": [
+        "accepted",
+        "accepted"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 210,
+      "components": 840,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 95,
+        "from_bus": 5416,
+        "to_bus": 7637,
+        "side": "from",
+        "unit": "MVAr",
+        "reported_gap": -9.606137894024869e-07,
+        "state_term": -9.606138178241963e-07,
+        "left_export_residual": 8.526512829121202e-14,
+        "right_export_residual": 5.684341886080802e-14,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 9.606137894024869e-07,
+        "state_term": 9.606138178241963e-07,
+        "left_export_residual": 4.8892889736862344e-11,
+        "right_export_residual": 9.799805411603302e-11,
+        "closure_error": 0.0
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case89pegase-102.zip",
+      "stratum": "primary",
+      "treatment": "original_qlim",
+      "case_sha256": "0a650d133bbd0aaae9e83c8985e9548d0c2ffc80db2df18c328aee466e4911b9",
+      "state_sha256": [
+        "7299b6c248aa7354c8c3a889bf433302ce7dd5f96b6d5bb3c6b187c5402148ad",
+        "d8f936bce484d35db74359e63ce1533e190d246439d6b879be335e360322ae09"
+      ],
+      "full_decisions": [
+        "accepted",
+        "accepted"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 210,
+      "components": 840,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 99,
+        "from_bus": 3242,
+        "to_bus": 5097,
+        "side": "from",
+        "unit": "MVAr",
+        "reported_gap": 2.849596114629094e-10,
+        "state_term": 1.8832935211321455e-10,
+        "left_export_residual": 1.6271428648906294e-12,
+        "right_export_residual": -9.50031164848042e-11,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 2.849596114629094e-10,
+        "state_term": 2.835847112692136e-10,
+        "left_export_residual": 1.8809487301041372e-10,
+        "right_export_residual": 9.889333796309074e-11,
+        "closure_error": 0.0
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case89pegase-102.zip",
+      "stratum": "primary",
+      "treatment": "widened_qlim",
+      "case_sha256": "80b4d3e5cc2fcaf96ac2f494b9d670f10c28d9aebbe79596309c98c67409ccc2",
+      "state_sha256": [
+        "7299b6c248aa7354c8c3a889bf433302ce7dd5f96b6d5bb3c6b187c5402148ad",
+        "d8f936bce484d35db74359e63ce1533e190d246439d6b879be335e360322ae09"
+      ],
+      "full_decisions": [
+        "accepted",
+        "accepted"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 210,
+      "components": 840,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 99,
+        "from_bus": 3242,
+        "to_bus": 5097,
+        "side": "from",
+        "unit": "MVAr",
+        "reported_gap": 2.849596114629094e-10,
+        "state_term": 1.8832935211321455e-10,
+        "left_export_residual": 1.6271428648906294e-12,
+        "right_export_residual": -9.50031164848042e-11,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 2.849596114629094e-10,
+        "state_term": 2.835847112692136e-10,
+        "left_export_residual": 1.8809487301041372e-10,
+        "right_export_residual": 9.889333796309074e-11,
+        "closure_error": 0.0
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case89pegase-98.zip",
+      "stratum": "primary",
+      "treatment": "basic",
+      "case_sha256": "211959bcc3a412b6b48deab73bc801b4cfaddc238d91ba1362ec191e743d13eb",
+      "state_sha256": [
+        "e0dd5487a99553a8eb40602624eef55cb1b261930f421a38fd93e0ec5e5aa308",
+        "ebf4239237aa3dd9bd8145e2c1d2a8dca36f58c0eeaa20d254ab37619abe51ce"
+      ],
+      "full_decisions": [
+        "accepted",
+        "accepted"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 210,
+      "components": 840,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 95,
+        "from_bus": 5416,
+        "to_bus": 7637,
+        "side": "from",
+        "unit": "MVAr",
+        "reported_gap": -6.496917706044769e-07,
+        "state_term": -6.496900937236205e-07,
+        "left_export_residual": 1.7053025658242404e-13,
+        "right_export_residual": 1.8474111129762605e-12,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 6.496917706044769e-07,
+        "state_term": 6.496900937236205e-07,
+        "left_export_residual": 9.414691248821327e-11,
+        "right_export_residual": 2.885016670006735e-10,
+        "closure_error": 0.0
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case89pegase-98.zip",
+      "stratum": "primary",
+      "treatment": "original_qlim",
+      "case_sha256": "211959bcc3a412b6b48deab73bc801b4cfaddc238d91ba1362ec191e743d13eb",
+      "state_sha256": [
+        "e0dd5487a99553a8eb40602624eef55cb1b261930f421a38fd93e0ec5e5aa308",
+        "ebf4239237aa3dd9bd8145e2c1d2a8dca36f58c0eeaa20d254ab37619abe51ce"
+      ],
+      "full_decisions": [
+        "accepted",
+        "accepted"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 210,
+      "components": 840,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 95,
+        "from_bus": 5416,
+        "to_bus": 7637,
+        "side": "from",
+        "unit": "MVAr",
+        "reported_gap": -6.496917706044769e-07,
+        "state_term": -6.496900937236205e-07,
+        "left_export_residual": 1.7053025658242404e-13,
+        "right_export_residual": 1.8474111129762605e-12,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 6.496917706044769e-07,
+        "state_term": 6.496900937236205e-07,
+        "left_export_residual": 9.414691248821327e-11,
+        "right_export_residual": 2.885016670006735e-10,
+        "closure_error": 0.0
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    },
+    {
+      "archive": "states-case89pegase-98.zip",
+      "stratum": "primary",
+      "treatment": "widened_qlim",
+      "case_sha256": "da0e82ac3e05584e7874cc6afb22e475e26efb42dbea0255131797bf4fb3553e",
+      "state_sha256": [
+        "e0dd5487a99553a8eb40602624eef55cb1b261930f421a38fd93e0ec5e5aa308",
+        "ebf4239237aa3dd9bd8145e2c1d2a8dca36f58c0eeaa20d254ab37619abe51ce"
+      ],
+      "full_decisions": [
+        "accepted",
+        "accepted"
+      ],
+      "schema": "powergrid.terminal-decomposition.v1",
+      "status": "compared",
+      "scope": "branch terminals only",
+      "alignment": "normalized contract: both exports in source branch row order",
+      "branches": 210,
+      "components": 840,
+      "baseMVA": 100.0,
+      "threshold_MW_or_MVAr": 0.001,
+      "peak": {
+        "row": 95,
+        "from_bus": 5416,
+        "to_bus": 7637,
+        "side": "from",
+        "unit": "MVAr",
+        "reported_gap": -6.496917706044769e-07,
+        "state_term": -6.496900937236205e-07,
+        "left_export_residual": 1.7053025658242404e-13,
+        "right_export_residual": 1.8474111129762605e-12,
+        "closure_error": 0.0
+      },
+      "max_abs": {
+        "reported_gap": 6.496917706044769e-07,
+        "state_term": 6.496900937236205e-07,
+        "left_export_residual": 9.414691248821327e-11,
+        "right_export_residual": 2.885016670006735e-10,
+        "closure_error": 0.0
+      },
+      "counts_above_threshold": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+[
+  {
+    "study": "RTS24",
+    "schema": "powergrid.terminal-decomposition.v1",
+    "status": "compared",
+    "scope": "branch terminals only",
+    "alignment": "PowerIO 0.12.5 original directed branch UIDs, bound to upload",
+    "branches": 38,
+    "components": 152,
+    "baseMVA": 100.0,
+    "threshold_MW_or_MVAr": 0.001,
+    "peak": {
+      "row": 32,
+      "from_bus": 18,
+      "to_bus": 21,
+      "side": "to",
+      "unit": "MVAr",
+      "reported_gap": -2.0872192862952943e-12,
+      "state_term": -1.3145040611561853e-12,
+      "left_export_residual": -1.3091749906379846e-12,
+      "right_export_residual": -5.364597654988756e-13,
+      "closure_error": 0.0
+    },
+    "max_abs": {
+      "reported_gap": 2.0872192862952943e-12,
+      "state_term": 2.0463630789890885e-12,
+      "left_export_residual": 1.4850343177386094e-12,
+      "right_export_residual": 1.5987211554602254e-12,
+      "closure_error": 0.0
+    },
+    "counts_above_threshold": {
+      "reported_gap": 0,
+      "state_term": 0,
+      "left_export_residual": 0,
+      "right_export_residual": 0
+    },
+    "left": "matpower",
+    "right": "pandapower",
+    "full_source_review": {
+      "matpower": "accepted",
+      "pandapower": "accepted"
+    },
+    "profile": "pf-basic-v1",
+    "source_sha256": "a383a9001fd03ab54b2bc590364a71119fd07e82ab814adfd824ce08f9eb26ce",
+    "archive_sha256": "36fb435304b0d03c45ad5a5314e7f54acd7cbe8429f4cc595c1f3159b2ac5729"
+  },
+  {
+    "study": "IEEE57-Qhalf",
+    "schema": "powergrid.terminal-decomposition.v1",
+    "status": "compared",
+    "scope": "branch terminals only",
+    "alignment": "PowerIO 0.12.5 original directed branch UIDs, bound to upload",
+    "branches": 80,
+    "components": 320,
+    "baseMVA": 100.0,
+    "threshold_MW_or_MVAr": 0.001,
+    "peak": {
+      "row": 18,
+      "from_bus": 3,
+      "to_bus": 15,
+      "side": "to",
+      "unit": "MVAr",
+      "reported_gap": -0.5239816242129107,
+      "state_term": -0.5239816242126327,
+      "left_export_residual": -3.304023721284466e-13,
+      "right_export_residual": -5.240252676230739e-14,
+      "closure_error": 0.0
+    },
+    "max_abs": {
+      "reported_gap": 0.5239816242129107,
+      "state_term": 0.5239816242126327,
+      "left_export_residual": 3.552713678800501e-13,
+      "right_export_residual": 9.046097204645775e-13,
+      "closure_error": 0.0
+    },
+    "counts_above_threshold": {
+      "reported_gap": 258,
+      "state_term": 258,
+      "left_export_residual": 0,
+      "right_export_residual": 0
+    },
+    "left": "matpower",
+    "right": "pandapower",
+    "full_source_review": {
+      "matpower": "accepted",
+      "pandapower": "inconsistent"
+    },
+    "profile": "pf-qlim-v1",
+    "source_sha256": "b74c2ab310bea7c0402bf43c82e831e0c90eebb139d62d915433dce07e2cfb01",
+    "archive_sha256": "84058a6f8680fc352460d95438a6d20aeb8d8a6b1c6af886b5e4f006494bca77"
+  },
+  {
+    "study": "IEEE57-Qhalf",
+    "schema": "powergrid.terminal-decomposition.v1",
+    "status": "compared",
+    "scope": "branch terminals only",
+    "alignment": "PowerIO 0.12.5 original directed branch UIDs, bound to upload",
+    "branches": 80,
+    "components": 320,
+    "baseMVA": 100.0,
+    "threshold_MW_or_MVAr": 0.001,
+    "peak": {
+      "row": 18,
+      "from_bus": 3,
+      "to_bus": 15,
+      "side": "to",
+      "unit": "MVAr",
+      "reported_gap": -0.5239816242142687,
+      "state_term": -0.523981624214306,
+      "left_export_residual": -3.304023721284466e-13,
+      "right_export_residual": -3.6770586575585185e-13,
+      "closure_error": 0.0
+    },
+    "max_abs": {
+      "reported_gap": 0.5239816242142687,
+      "state_term": 0.523981624214306,
+      "left_export_residual": 3.552713678800501e-13,
+      "right_export_residual": 1.1510792319313623e-12,
+      "closure_error": 0.0
+    },
+    "counts_above_threshold": {
+      "reported_gap": 258,
+      "state_term": 258,
+      "left_export_residual": 0,
+      "right_export_residual": 0
+    },
+    "left": "matpower",
+    "right": "surge",
+    "full_source_review": {
+      "matpower": "accepted",
+      "surge": "inconsistent"
+    },
+    "profile": "pf-qlim-v1",
+    "source_sha256": "b74c2ab310bea7c0402bf43c82e831e0c90eebb139d62d915433dce07e2cfb01",
+    "archive_sha256": "84058a6f8680fc352460d95438a6d20aeb8d8a6b1c6af886b5e4f006494bca77"
+  },
+  {
+    "study": "IEEE57-Qhalf",
+    "schema": "powergrid.terminal-decomposition.v1",
+    "status": "compared",
+    "scope": "branch terminals only",
+    "alignment": "PowerIO 0.12.5 original directed branch UIDs, bound to upload",
+    "branches": 80,
+    "components": 320,
+    "baseMVA": 100.0,
+    "threshold_MW_or_MVAr": 0.001,
+    "peak": {
+      "row": 8,
+      "from_bus": 8,
+      "to_bus": 9,
+      "side": "to",
+      "unit": "MVAr",
+      "reported_gap": -2.7675639557855902e-12,
+      "state_term": -2.135180920959101e-12,
+      "left_export_residual": -1.9539925233402755e-13,
+      "right_export_residual": 4.369837824924616e-13,
+      "closure_error": 0.0
+    },
+    "max_abs": {
+      "reported_gap": 2.7675639557855902e-12,
+      "state_term": 2.5579538487363607e-12,
+      "left_export_residual": 9.046097204645775e-13,
+      "right_export_residual": 1.1510792319313623e-12,
+      "closure_error": 0.0
+    },
+    "counts_above_threshold": {
+      "reported_gap": 0,
+      "state_term": 0,
+      "left_export_residual": 0,
+      "right_export_residual": 0
+    },
+    "left": "pandapower",
+    "right": "surge",
+    "full_source_review": {
+      "pandapower": "inconsistent",
+      "surge": "inconsistent"
+    },
+    "profile": "pf-qlim-v1",
+    "source_sha256": "b74c2ab310bea7c0402bf43c82e831e0c90eebb139d62d915433dce07e2cfb01",
+    "archive_sha256": "84058a6f8680fc352460d95438a6d20aeb8d8a6b1c6af886b5e4f006494bca77"
+  },
+  {
+    "study": "two-bus",
+    "schema": "powergrid.terminal-decomposition.v1",
+    "status": "compared",
+    "scope": "branch terminals only",
+    "alignment": "PowerIO 0.12.5 original directed branch UIDs, bound to upload",
+    "branches": 2,
+    "components": 8,
+    "baseMVA": 100.0,
+    "threshold_MW_or_MVAr": 0.001,
+    "peak": {
+      "row": 2,
+      "from_bus": 1,
+      "to_bus": 2,
+      "side": "from",
+      "unit": "MVAr",
+      "reported_gap": -6.3653999999999815,
+      "state_term": -4.618527782440651e-14,
+      "left_export_residual": 5.1514348342607263e-14,
+      "right_export_residual": 6.365399999999987,
+      "closure_error": 0.0
+    },
+    "max_abs": {
+      "reported_gap": 6.3653999999999815,
+      "state_term": 7.815970093361102e-14,
+      "left_export_residual": 8.526512829121202e-14,
+      "right_export_residual": 6.365399999999987,
+      "closure_error": 0.0
+    },
+    "counts_above_threshold": {
+      "reported_gap": 2,
+      "state_term": 0,
+      "left_export_residual": 0,
+      "right_export_residual": 2
+    },
+    "left": "matpower",
+    "right": "pandapower",
+    "full_source_review": {
+      "matpower": "accepted",
+      "pandapower": "inconsistent"
+    },
+    "profile": "pf-basic-v1",
+    "source_sha256": "b51dbc3e18ca3b0a125fd1e860cd58d0581b88fb170fa4efd850da48367ff3a4",
+    "archive_sha256": "92e1be6780e21dfe149bbd40a76ed7afd27fc49c5b42ec9f116396735e8d46da"
+  }
+]
