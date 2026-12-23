@@ -1,0 +1,529 @@
+{
+  "schema": 1,
+  "runner": "e316e4f202f5b65aefc321db66ff56f38bbd1c79",
+  "powerio_source_commit": "deaec0de574e1418d7ea8095fd72654ad1b85e11",
+  "matpower_source_commit": "1a828c7af590714499284e36ee9c81273388c594",
+  "versions": {
+    "powerio": "0.12.5",
+    "pandapower": "3.5.6",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3"
+  },
+  "cases": {
+    "pv_offline_first": {
+      "source_sha256": "bd987a456c5c367118d1a5b137b5b25dcea0974a71a42e7aabac97902d21e806",
+      "source_bytes": 568,
+      "stage": "complete",
+      "status": "assessed",
+      "native_json_sha256": "10c0e1d689cb8e6765fee858131c0f58a4b7eb7d28ebedfc7be43f87547c8e45",
+      "diagnostics": {
+        "parse": [],
+        "serialize": [],
+        "deserialize": [],
+        "emit": [
+          {
+            "code": "EMIT.PANDAPOWER.FIELD_DROPPED",
+            "severity": "warning",
+            "message": "3 branch rate_b/rate_c value set(s) dropped: pandapower carries one loading limit",
+            "target": null
+          }
+        ]
+      },
+      "generator_map": {
+        "bus-1": {
+          "table": "gen",
+          "index": 0
+        },
+        "bus-2-2": {
+          "table": "gen",
+          "index": 1
+        },
+        "bus-2-3": {
+          "table": "gen",
+          "index": 2
+        }
+      },
+      "native_devices": [
+        {
+          "bus": 1,
+          "kind": "gen",
+          "index": 0,
+          "native_name": "None",
+          "online": true,
+          "slack": true,
+          "vg": 1.035
+        },
+        {
+          "bus": 2,
+          "kind": "gen",
+          "index": 1,
+          "native_name": "None",
+          "online": false,
+          "slack": false,
+          "vg": 1.055
+        },
+        {
+          "bus": 2,
+          "kind": "gen",
+          "index": 2,
+          "native_name": "None",
+          "online": true,
+          "slack": false,
+          "vg": 1.055
+        }
+      ],
+      "state": {
+        "vm_pu": [
+          1.035,
+          1.055,
+          1.011433773759253
+        ],
+        "terminals_pu": [
+          [
+            0.16402999993996428,
+            -0.12991381151496076,
+            -0.1632429617909706,
+            0.12428517393040119
+          ],
+          [
+            0.3632429618051936,
+            0.3211577576999656,
+            -0.35894077934427016,
+            -0.30816080260662987
+          ],
+          [
+            0.29279983197226506,
+            0.08016119336404179,
+            -0.29105922066381174,
+            -0.07183919733480841
+          ]
+        ]
+      },
+      "reference": {
+        "vm_pu": [
+          1.035,
+          1.055,
+          1.011433773759253
+        ],
+        "terminals_pu": [
+          [
+            0.16402999993996434,
+            -0.12991381151495981,
+            -0.16324296179097064,
+            0.12428517393039928
+          ],
+          [
+            0.3632429618051934,
+            0.32115775769996363,
+            -0.35894077934426977,
+            -0.3081608026066281
+          ],
+          [
+            0.292799831972265,
+            0.08016119336404179,
+            -0.2910592206638117,
+            -0.07183919733480841
+          ]
+        ]
+      },
+      "vs_matpower": {
+        "max_vm_pu": 0.0,
+        "max_terminal_pu": 1.942890293094024e-15,
+        "pass_1e_6_pu": true
+      }
+    },
+    "pv_online_first": {
+      "source_sha256": "11b5fc5b0dc667da066c0ac2eef5be6db250975f9ddfa2d0716fe4c62a6dc20a",
+      "source_bytes": 567,
+      "stage": "complete",
+      "status": "assessed",
+      "native_json_sha256": "56be0570e121f13995451368b62695dad43d601c1fa930fbb2df0c0cd6d2b8b5",
+      "diagnostics": {
+        "parse": [],
+        "serialize": [],
+        "deserialize": [],
+        "emit": [
+          {
+            "code": "EMIT.PANDAPOWER.FIELD_DROPPED",
+            "severity": "warning",
+            "message": "3 branch rate_b/rate_c value set(s) dropped: pandapower carries one loading limit",
+            "target": null
+          }
+        ]
+      },
+      "generator_map": {
+        "bus-1": {
+          "table": "gen",
+          "index": 0
+        },
+        "bus-2-2": {
+          "table": "gen",
+          "index": 1
+        },
+        "bus-2-3": {
+          "table": "gen",
+          "index": 2
+        }
+      },
+      "native_devices": [
+        {
+          "bus": 1,
+          "kind": "gen",
+          "index": 0,
+          "native_name": "None",
+          "online": true,
+          "slack": true,
+          "vg": 1.035
+        },
+        {
+          "bus": 2,
+          "kind": "gen",
+          "index": 1,
+          "native_name": "None",
+          "online": true,
+          "slack": false,
+          "vg": 1.055
+        },
+        {
+          "bus": 2,
+          "kind": "gen",
+          "index": 2,
+          "native_name": "None",
+          "online": false,
+          "slack": false,
+          "vg": 1.055
+        }
+      ],
+      "state": {
+        "vm_pu": [
+          1.035,
+          1.055,
+          1.011433773759253
+        ],
+        "terminals_pu": [
+          [
+            0.16402999993996428,
+            -0.12991381151496076,
+            -0.1632429617909706,
+            0.12428517393040119
+          ],
+          [
+            0.3632429618051936,
+            0.3211577576999656,
+            -0.35894077934427016,
+            -0.30816080260662987
+          ],
+          [
+            0.29279983197226506,
+            0.08016119336404179,
+            -0.29105922066381174,
+            -0.07183919733480841
+          ]
+        ]
+      },
+      "reference": {
+        "vm_pu": [
+          1.035,
+          1.055,
+          1.011433773759253
+        ],
+        "terminals_pu": [
+          [
+            0.16402999993996434,
+            -0.12991381151495981,
+            -0.16324296179097064,
+            0.12428517393039928
+          ],
+          [
+            0.3632429618051934,
+            0.32115775769996363,
+            -0.35894077934426977,
+            -0.3081608026066281
+          ],
+          [
+            0.292799831972265,
+            0.08016119336404179,
+            -0.2910592206638117,
+            -0.07183919733480841
+          ]
+        ]
+      },
+      "vs_matpower": {
+        "max_vm_pu": 0.0,
+        "max_terminal_pu": 1.942890293094024e-15,
+        "pass_1e_6_pu": true
+      }
+    },
+    "ref_offline_first": {
+      "source_sha256": "440a568e6aefbe78f8862ca6dc94fecfd619e20c7b0bc716798148071cde1d63",
+      "source_bytes": 577,
+      "stage": "complete",
+      "status": "assessed",
+      "native_json_sha256": "ce482573f15acc4b4e395ecaf221ff4874e2863a74bfbd149e80070fea2e4655",
+      "diagnostics": {
+        "parse": [],
+        "serialize": [],
+        "deserialize": [],
+        "emit": [
+          {
+            "code": "EMIT.PANDAPOWER.FIELD_DROPPED",
+            "severity": "warning",
+            "message": "3 branch rate_b/rate_c value set(s) dropped: pandapower carries one loading limit",
+            "target": null
+          }
+        ]
+      },
+      "generator_map": {
+        "bus-1": {
+          "table": "gen",
+          "index": 0
+        },
+        "bus-1-2": {
+          "table": "gen",
+          "index": 1
+        },
+        "bus-2-2": {
+          "table": "gen",
+          "index": 2
+        }
+      },
+      "native_devices": [
+        {
+          "bus": 1,
+          "kind": "gen",
+          "index": 0,
+          "native_name": "None",
+          "online": false,
+          "slack": true,
+          "vg": 1.035
+        },
+        {
+          "bus": 1,
+          "kind": "gen",
+          "index": 1,
+          "native_name": "None",
+          "online": true,
+          "slack": true,
+          "vg": 1.035
+        },
+        {
+          "bus": 2,
+          "kind": "gen",
+          "index": 2,
+          "native_name": "None",
+          "online": true,
+          "slack": false,
+          "vg": 1.055
+        }
+      ],
+      "state": {
+        "vm_pu": [
+          1.035,
+          1.055,
+          1.011433773759253
+        ],
+        "terminals_pu": [
+          [
+            0.16402999993996428,
+            -0.12991381151496076,
+            -0.1632429617909706,
+            0.12428517393040119
+          ],
+          [
+            0.3632429618051936,
+            0.3211577576999656,
+            -0.35894077934427016,
+            -0.30816080260662987
+          ],
+          [
+            0.29279983197226506,
+            0.08016119336404179,
+            -0.29105922066381174,
+            -0.07183919733480841
+          ]
+        ]
+      },
+      "reference": {
+        "vm_pu": [
+          1.035,
+          1.055,
+          1.011433773759253
+        ],
+        "terminals_pu": [
+          [
+            0.16402999993996434,
+            -0.12991381151495981,
+            -0.16324296179097064,
+            0.12428517393039928
+          ],
+          [
+            0.3632429618051934,
+            0.32115775769996363,
+            -0.35894077934426977,
+            -0.3081608026066281
+          ],
+          [
+            0.292799831972265,
+            0.08016119336404179,
+            -0.2910592206638117,
+            -0.07183919733480841
+          ]
+        ]
+      },
+      "vs_matpower": {
+        "max_vm_pu": 0.0,
+        "max_terminal_pu": 1.942890293094024e-15,
+        "pass_1e_6_pu": true
+      }
+    },
+    "ref_online_first": {
+      "source_sha256": "1164d74015dd2bbac9c120f14acdc3aded95cc3c8c1497a1bf56a85663952703",
+      "source_bytes": 576,
+      "stage": "complete",
+      "status": "assessed",
+      "native_json_sha256": "e512a8222102b8811ef2fff6499c42f21080c8d8ec29bcabd5bba3d59bffb832",
+      "diagnostics": {
+        "parse": [],
+        "serialize": [],
+        "deserialize": [],
+        "emit": [
+          {
+            "code": "EMIT.PANDAPOWER.FIELD_DROPPED",
+            "severity": "warning",
+            "message": "3 branch rate_b/rate_c value set(s) dropped: pandapower carries one loading limit",
+            "target": null
+          }
+        ]
+      },
+      "generator_map": {
+        "bus-1": {
+          "table": "gen",
+          "index": 0
+        },
+        "bus-1-2": {
+          "table": "gen",
+          "index": 1
+        },
+        "bus-2-2": {
+          "table": "gen",
+          "index": 2
+        }
+      },
+      "native_devices": [
+        {
+          "bus": 1,
+          "kind": "gen",
+          "index": 0,
+          "native_name": "None",
+          "online": true,
+          "slack": true,
+          "vg": 1.035
+        },
+        {
+          "bus": 1,
+          "kind": "gen",
+          "index": 1,
+          "native_name": "None",
+          "online": false,
+          "slack": true,
+          "vg": 1.035
+        },
+        {
+          "bus": 2,
+          "kind": "gen",
+          "index": 2,
+          "native_name": "None",
+          "online": true,
+          "slack": false,
+          "vg": 1.055
+        }
+      ],
+      "state": {
+        "vm_pu": [
+          1.035,
+          1.055,
+          1.011433773759253
+        ],
+        "terminals_pu": [
+          [
+            0.16402999993996428,
+            -0.12991381151496076,
+            -0.1632429617909706,
+            0.12428517393040119
+          ],
+          [
+            0.3632429618051936,
+            0.3211577576999656,
+            -0.35894077934427016,
+            -0.30816080260662987
+          ],
+          [
+            0.29279983197226506,
+            0.08016119336404179,
+            -0.29105922066381174,
+            -0.07183919733480841
+          ]
+        ]
+      },
+      "reference": {
+        "vm_pu": [
+          1.035,
+          1.055,
+          1.011433773759253
+        ],
+        "terminals_pu": [
+          [
+            0.16402999993996434,
+            -0.12991381151495981,
+            -0.16324296179097064,
+            0.12428517393039928
+          ],
+          [
+            0.3632429618051934,
+            0.32115775769996363,
+            -0.35894077934426977,
+            -0.3081608026066281
+          ],
+          [
+            0.292799831972265,
+            0.08016119336404179,
+            -0.2910592206638117,
+            -0.07183919733480841
+          ]
+        ]
+      },
+      "vs_matpower": {
+        "max_vm_pu": 0.0,
+        "max_terminal_pu": 1.942890293094024e-15,
+        "pass_1e_6_pu": true
+      }
+    }
+  },
+  "permutations": {
+    "pv": {
+      "matpower": {
+        "max_vm_pu": 0.0,
+        "max_terminal_pu": 0.0,
+        "pass_1e_6_pu": true
+      },
+      "powerio_pandapower": {
+        "max_vm_pu": 0.0,
+        "max_terminal_pu": 0.0,
+        "pass_1e_6_pu": true
+      }
+    },
+    "ref": {
+      "matpower": {
+        "max_vm_pu": 0.0,
+        "max_terminal_pu": 0.0,
+        "pass_1e_6_pu": true
+      },
+      "powerio_pandapower": {
+        "max_vm_pu": 0.0,
+        "max_terminal_pu": 0.0,
+        "pass_1e_6_pu": true
+      }
+    }
+  }
+}
