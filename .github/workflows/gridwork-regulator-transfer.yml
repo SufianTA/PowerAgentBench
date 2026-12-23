@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        partition: [development]
+        partition: [development, holdout]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -37,6 +37,8 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -yq --no-install-recommends octave > octave-install.log
           fi
+      - name: Check analytic policy and budget controls
+        run: python -m unittest discover -s "$STUDY" -p 'test_experiment.py' -v
       - name: Evaluate pinned network definitions
         run: |
           export CASE_NAMES="$(python -c 'import os,sys; sys.path.insert(0,os.environ["STUDY"]); import experiment as e; print(",".join(e.DEVELOPMENT if os.environ["PARTITION"]=="development" else e.HOLDOUT))')"
@@ -54,7 +56,15 @@ jobs:
           for offset in range(0,len(packed),3000):
               print("PAIRED_DATA",offset,packed[offset:offset+3000])
           PY
+      - name: Audit small held-out grids with independent complementarity formulation
+        if: matrix.partition == 'holdout'
+        run: |
+          python -m pip install PYPOWER==5.1.19
+          python "$STUDY/independent.py" --case-dir evaluated --out complementarity.json
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: regulator-transfer-${{ matrix.partition }}
-          path: ${{ matrix.partition }}.json
+          path: |
+            ${{ matrix.partition }}.json
+            complementarity.json
