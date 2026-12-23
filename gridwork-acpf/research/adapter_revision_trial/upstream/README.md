@@ -56,4 +56,4 @@ Enable `aggregate_pv=True` only on a standard AC-only case without generator cos
 - [Promoted adapter CI](https://github.com/SufianTA/PowerAgentBench/actions/runs/51279156933) runs source-preservation tests, checks pinned native outcomes and repeats the service replay. The workflow installs both releases in isolated environments and checks out the service by exact commit. [Workflow](../../../../.github/workflows/gridwork-revision-pandapower-diagnostic.yml).
 - [Machine-readable result summary](summary.json), [shipped adapter](../../../regulation_audit/pandapower_adapter.py) and [physical invariants](../../../regulation_audit/test_pandapower_adapter.py).
 
-These are offline tests on published cases. This work has no hosted PowerArena receipt.
+The release trial and the crossed controls above ran offline. A subsequent [hosted PowerArena comparison](../hosted_rts/OFFLINE_COMPARISON.md) reconciles RTS24 against both platform solver exports. The tap-normalized local state agrees with hosted pandapower to 6.67e-16 pu in voltage magnitude and 5.05e-12 MVAr in branch reactive power.
