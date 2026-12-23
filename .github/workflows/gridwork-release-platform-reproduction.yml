@@ -1,0 +1,41 @@
+name: Reproduce downloaded PV capability kit on Windows and Linux
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/continued/platform_reproduction/reproduce.py'
+      - '.github/workflows/gridwork-release-platform-reproduction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  downloaded:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: gridwork-acpf/research/continued/platform_reproduction
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download release archives, install into a fresh environment, test and compare
+        env:
+          DELIVERY_OUT: ${{ runner.temp }}/pv-delivery
+        run: python gridwork-acpf/research/continued/platform_reproduction/reproduce.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: downloaded-pv-kit-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/pv-delivery/receipt.json
+            ${{ runner.temp }}/pv-delivery/*.log
+            ${{ runner.temp }}/pv-delivery/*-result.json
