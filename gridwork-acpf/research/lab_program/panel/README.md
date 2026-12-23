@@ -13,6 +13,8 @@ Two independent implementations solved each of six named public AC networks twic
 | case2737sop | 2,737 | 1.57e-13 | 8.21e-11 | 1.97e-10 | 4 accepted |
 | case2848rte | 2,848 | 1.94e-10 | 8.35e-4 | 2.79e-2 | 4 indeterminate |
 
+![Native voltage and terminal-component differences for both profiles on the six selected networks](panel-voltage.svg)
+
 All 24 solves converged. The original basic-profile prediction was only partly right: the six voltage and terminal comparisons met both registered thresholds, but two basic states could not be admitted under the input contract. The Q-limit prediction of a divergence in native convergence or admission decisions was incorrect. The one **numerically material** pair nevertheless produced the same abstention from the shared auditor. Its input declared bus 172 a regulating PV bus, yet the only generator at 172 was out of service. This source ambiguity predates either solve.
 
 The largest cross-engine Q-limit voltage gap was at bus 19 in the French case. The largest branch gap was a reactive-power component measured at the receiving terminal of source branch row 5 (1710→3), 2.78779 MVAr on the 100 MVA source base. Separate electrical and control tests are necessary to attribute this difference. Figures in this paragraph compare native state vectors and do not certify either complete state.
