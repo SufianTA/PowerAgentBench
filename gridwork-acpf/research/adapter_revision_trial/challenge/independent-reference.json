@@ -1,0 +1,69 @@
+{
+  "numpy": "1.26.4",
+  "oracle": "PYPOWER Newton AC power flow, fixed-voltage PV and unconstrained slack",
+  "pypower": "5.1.19",
+  "rows": [
+    {
+      "case": "A01",
+      "initial_pv_angle_deg_pq_angle_deg_pq_vm_pu": [
+        0,
+        0,
+        1
+      ],
+      "max_abs_error": {
+        "angle_deg": 0,
+        "generation_mva": 3.115924337511764e-13,
+        "magnitude_pu": 4.440892098500626e-16,
+        "terminal_power_mva": 2.7077645387821616e-13
+      },
+      "passed": true
+    },
+    {
+      "case": "A01",
+      "initial_pv_angle_deg_pq_angle_deg_pq_vm_pu": [
+        -7,
+        -15,
+        0.92
+      ],
+      "max_abs_error": {
+        "angle_deg": 0,
+        "generation_mva": 3.395072900944446e-13,
+        "magnitude_pu": 4.440892098500626e-16,
+        "terminal_power_mva": 3.522034119063199e-13
+      },
+      "passed": true
+    },
+    {
+      "case": "A04",
+      "initial_pv_angle_deg_pq_angle_deg_pq_vm_pu": [
+        0,
+        0,
+        1
+      ],
+      "max_abs_error": {
+        "angle_deg": 0,
+        "generation_mva": 3.115924337511764e-13,
+        "magnitude_pu": 4.440892098500626e-16,
+        "terminal_power_mva": 2.7077645387821616e-13
+      },
+      "passed": true
+    },
+    {
+      "case": "A04",
+      "initial_pv_angle_deg_pq_angle_deg_pq_vm_pu": [
+        -7,
+        -15,
+        0.92
+      ],
+      "max_abs_error": {
+        "angle_deg": 0,
+        "generation_mva": 3.395072900944446e-13,
+        "magnitude_pu": 4.440892098500626e-16,
+        "terminal_power_mva": 3.522034119063199e-13
+      },
+      "passed": true
+    }
+  ],
+  "scipy": "1.13.1",
+  "scope": "A01 and A04 have interior PV reactive dispatch. This check exercises phasors, summed online generation and all original branch terminals."
+}
