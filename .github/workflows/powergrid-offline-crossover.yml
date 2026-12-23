@@ -1,0 +1,47 @@
+name: Offline operator crossover
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/diagnostic_extension/pilot/**'
+      - '.github/workflows/powergrid-offline-crossover.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: b27c26009c7ef967d09884f8e284fdc57d389ea0
+          path: pinned
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild and unpack the distributed kit
+        shell: bash
+        run: |
+          python gridwork-acpf/research/diagnostic_extension/pilot/build_kit.py pinned/gridwork-acpf pinned/LICENSE rebuilt.zip
+          python -c "from pathlib import Path; assert Path('rebuilt.zip').read_bytes() == Path('gridwork-acpf/research/diagnostic_extension/pilot/PowerGrid_Operator_Study.zip').read_bytes()"
+          python -m zipfile -e rebuilt.zip offline-kit
+      - name: Exercise withdrawals, timeouts, blinded scoring and both browser arms
+        working-directory: offline-kit
+        env:
+          POWERGRID_PILOT_REVIEWER: reviewer/adapter_review/review.py
+        run: python -m unittest discover -p test_pilot.py -v
+      - name: Reproduce the full scripted cohort
+        shell: bash
+        working-directory: offline-kit
+        run: |
+          python rehearse.py reviewer/adapter_review/review.py --output ci-receipt.json
+          python -c "import json; from pathlib import Path; assert json.loads(Path('ci-receipt.json').read_text()) == json.loads(Path('../gridwork-acpf/research/diagnostic_extension/pilot/rehearsal-receipt.json').read_text())"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pilot-rehearsal-${{ matrix.os }}
+          path: offline-kit/ci-receipt.json
