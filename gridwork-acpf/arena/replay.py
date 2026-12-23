@@ -136,10 +136,9 @@ def project(name, case, result, audit):
     from generator_allocation import allocate_generators
     allocation = allocate_generators(case, result)
     for i, g in enumerate(case["gen"]):
-        if g[7] > 0:
-            label = gen_labels[i]
-            rows["gen"][label] = dict(gen=label, p_mw=allocation["pg_mw"][i], q_mvar=allocation["qg_mvar"][i])
-            mapping["gen"][label] = {"bus": int(g[0]), "matpower_row_1_based": i + 1}
+        label = gen_labels[i]
+        rows["gen"][label] = dict(gen=label, p_mw=allocation["pg_mw"][i], q_mvar=allocation["qg_mvar"][i])
+        mapping["gen"][label] = {"bus": int(g[0]), "matpower_row_1_based": i + 1, "online": g[7] > 0}
     return rows, mapping
 
 
@@ -150,7 +149,8 @@ def by_bus(rows, gen_map):
         raise ValueError(f"Generator membership mismatch: {len(rows)} table vs {len(gen_map)} source")
     groups = defaultdict(list)
     for ident, values in rows.items():
-        groups[str(gen_map[ident]["bus"])].append(values)
+        if gen_map[ident]["online"]:
+            groups[str(gen_map[ident]["bus"])].append(values)
     return {bus: {"gen": bus, **{col: math.fsum(g[col] for g in values) for col in COLUMNS["gen"]}}
             for bus, values in groups.items()}
 
@@ -232,6 +232,13 @@ def main():
                     rows, ids = project(name, case, result, audit)
                     unit_coverage, unit_errors = compare(ref, rows, case["baseMVA"])
                     reference_gen = by_bus(ref["gen"], ids["gen"])
+                    offline = [g for g, attrs in ids["gen"].items() if not attrs["online"]]
+                    record["offline_generators"] = {"count": len(offline)}
+                    for label, source_rows in (("reference", ref), ("candidate", rows)):
+                        record["offline_generators"][label + "_max_abs_pq_pu"] = max(
+                            (abs(source_rows["gen"][g][c])/case["baseMVA"] for g in offline for c in COLUMNS["gen"]),
+                            default=0.0
+                        )
                     # Compare reconstructed bus totals, independently of any unit allocation.
                     solved_gen = {str(g["bus"]): {"p_mw": g["pg_mw"], "q_mvar": g["qg_mvar"]}
                                   for g in audit["generation_by_bus"]}
@@ -242,7 +249,9 @@ def main():
                     record["generator_score"] = "summed by bus"
                     complete = all(c["missing_count"] == c["extra_count"] == 0 for c in coverage.values())
                     record.update(coverage=coverage, max_errors=errors, complete_id_join=complete)
-                    record["matched"] = complete and all(v["max"] is not None and v["max"] <= 1e-4
+                    offline_ok = all(record["offline_generators"][s + "_max_abs_pq_pu"] <= 1e-4
+                                     for s in ("reference", "candidate"))
+                    record["matched"] = complete and offline_ok and all(v["max"] is not None and v["max"] <= 1e-4
                                                         for v in errors.values())
                     if complete and ".matpower." in root:
                         run_id = f"{name}.gridwork-acpf.{profile}"
