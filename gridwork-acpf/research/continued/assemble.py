@@ -14,7 +14,9 @@ REPO = HERE.parents[2]
 PDF = "PowerGrid_Reactive_Capability_Study.pdf"
 DRIVER = "PowerGrid_PV_Capability_Kit.zip"
 PATCHES = "PowerGrid_Converter_Conformance_Kit.zip"
+REPAIRS = "PowerGrid_Converter_Repair_Kit.zip"
 PINS = {
+    REPAIRS:"4f0ad0bb41fdf50237cd17848fe44789becd33bd4abc95658c220ce7d072a706",
     PDF:"ee8158dad11dbe1f62588e2118eb6f4be9498c402b1365cad70c90c19b351a37",
     DRIVER:"68b3f50ec50eedbe52dba6cb6e414c92582218505c579adc4bda5c40f4472cab",
     PATCHES:"17f9f7ce46bb3a8e6bd179769a8aa911a39481d00ca4b312a819d08a01265c14",
@@ -51,6 +53,7 @@ def build(out):
     out.mkdir(exist_ok=False)
     load("build_driver",HERE/"aggregate/build_kit.py").build(out/DRIVER)
     shutil.copyfile(HERE/"identity/kit"/PATCHES,out/PATCHES)
+    shutil.copyfile(HERE/"census/natural/kit"/REPAIRS,out/REPAIRS)
     shutil.copyfile(HERE/PDF,out/PDF)
     for name,pin in PINS.items():
         if sha((out/name).read_bytes())!=pin:
