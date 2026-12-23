@@ -1,0 +1,32 @@
+name: Independent PV state admission
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - gridwork-acpf/regulation_audit/**
+      - gridwork-acpf/audit.py
+      - .github/workflows/gridwork-regulation-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test direction, identity, units, omission and failure decisions
+        run: python -m unittest discover -s gridwork-acpf/regulation_audit -v
+      - name: Install public table reader and project replay dependencies
+        run: python -m pip install numpy==2.2.6 scipy==1.15.3 pyarrow==19.0.1
+      - name: Evaluate two pinned public outputs independently
+        run: python gridwork-acpf/regulation_audit/verify_public.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regulation-audit-public-receipts
+          path: |
+            *-pv-report.json
+            pv-audit-summary.json
