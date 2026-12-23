@@ -20,3 +20,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s gridwork-acpf/conformance/charging -v
+      - name: Reconstruct source flows with compiled PowerIO map
+        run: |
+          python gridwork-acpf/conformance/charging/verify_parallel_export.py > parallel-projection.json
+          python -c "import json; print(json.load(open('parallel-projection.json'))['worst_terminal_component_mw_or_mvar'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-terminal-projection
+          path: parallel-projection.json
+          if-no-files-found: error
