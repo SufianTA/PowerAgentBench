@@ -1,0 +1,36 @@
+name: Rebuild the PowerGrid research note and examiner exercise
+on:
+  workflow_dispatch:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - '.github/workflows/powergrid-lab-paper.yml'
+      - 'gridwork-acpf/research/lab_program/paper/**'
+      - 'gridwork-acpf/research/lab_program/examination/check_board.py'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python -m pip install reportlab==4.4.10 pypdf==6.4.0
+      - name: Run intake and examiner's independent checked exercise
+        run: |
+          python gridwork-acpf/research/lab_program/contribution/rts24.py
+          python gridwork-acpf/research/lab_program/examination/check_board.py
+      - name: Rebuild and compare the full report text to the committed PDF
+        run: |
+          trial=gridwork-acpf/research/lab_program/paper
+          python "$trial/build.py" /tmp/powergrid-regen.pdf
+          python - "$trial/PowerGrid_Research_Note.pdf" /tmp/powergrid-regen.pdf <<'PY'
+          import sys
+          from pypdf import PdfReader
+          original, result = (PdfReader(p) for p in sys.argv[1:])
+          assert len(original.pages) == len(result.pages) == 7
+          for a, b in zip(original.pages, result.pages, strict=True):
+              assert a.extract_text() == b.extract_text()
+          PY
