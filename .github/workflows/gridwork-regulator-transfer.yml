@@ -47,6 +47,8 @@ jobs:
           octave-cli --quiet "$STUDY/export_cases.m"
       - name: Run both numerical policies
         run: python "$STUDY/experiment.py" --partition "$PARTITION" --matpower matpower-source --case-dir evaluated --out "$PARTITION.json"
+      - name: Verify every case against the original prospective decisions
+        run: python "$STUDY/verify_replay.py" "$STUDY/results/$PARTITION.json" "$PARTITION.json"
       - name: Emit compressed machine-readable results
         run: |
           python - <<'PY'
