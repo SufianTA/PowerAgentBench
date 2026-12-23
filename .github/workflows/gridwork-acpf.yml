@@ -27,7 +27,7 @@ jobs:
       - id: profiles
         continue-on-error: true
         run: python profile_study.py
-      - run: python -m unittest -v test_profiles
+      - run: python -m unittest discover -v
       - run: python run.py two_bus.json > example-result.json
       - run: python benchmark.py --large --fetch --repeats 3 --output benchmark_results.json
       - run: |
