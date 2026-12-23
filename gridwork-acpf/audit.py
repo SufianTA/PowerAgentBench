@@ -45,7 +45,8 @@ def validate_dclines(case, source):
             raise ValueError(f"Active MATPOWER dcline at row {i} needs DC converter terminal accounting")
 
 
-def evaluate(case, result, enforce_q_limits=False, tolerance=1e-6):
+def evaluate(case, result, enforce_q_limits=False, tolerance=1e-6, *,
+             check_terminal_reports=True, observe=None):
     """Reconstruct terminal currents, bus balances, and regulating-bus constraints.
 
     Array positions follow the original branch records, including parallel circuits.
@@ -74,7 +75,8 @@ def evaluate(case, result, enforce_q_limits=False, tolerance=1e-6):
         if not math.isfinite(value):
             raise ValueError("Non-finite residual")
         error[name] = max(error[name], value)
-    if any(len(result[s]) != len(case["branch"]) for s in ("branch_from_mva", "branch_to_mva")):
+    if check_terminal_reports and any(len(result[s]) != len(case["branch"]) for s in
+                                      ("branch_from_mva", "branch_to_mva")):
         raise ValueError("Branch count mismatch")
     for index, line in enumerate(case["branch"]):
         f, t = int(line[0]), int(line[1])
@@ -89,9 +91,15 @@ def evaluate(case, result, enforce_q_limits=False, tolerance=1e-6):
             sf, st = vf * i_f.conjugate() * base, vt * i_t.conjugate() * base
             net[f] += sf
             net[t] += st
-        for key, computed in (("branch_from_mva", sf), ("branch_to_mva", st)):
-            diff = (complex(*result[key][index]) - computed) / base
-            record("terminal_power_pu", max(abs(diff.real), abs(diff.imag)))
+        if check_terminal_reports:
+            for side, computed in (("from", sf), ("to", st)):
+                reported = complex(*result[f"branch_{side}_mva"][index])
+                diff = (reported - computed) / base
+                record("terminal_power_pu", max(abs(diff.real), abs(diff.imag)))
+                if observe is not None:
+                    location = f"branch:{index + 1}:{side}"
+                    observe(location, "terminal_P", "MW", computed.real, reported.real, base)
+                    observe(location, "terminal_Q", "MVAr", computed.imag, reported.imag, base)
     if len(result["generation_by_bus_mva"]) != len(ids):
         raise ValueError("Generator bus totals do not match the bus rows")
     generation = []
@@ -107,10 +115,17 @@ def evaluate(case, result, enforce_q_limits=False, tolerance=1e-6):
             discrepancy = (reported - total) / base
             record("generation_pu", max(abs(discrepancy.real), abs(discrepancy.imag)))
             generation.append({"bus": i, "pg_mw": total.real, "qg_mvar": total.imag})
+            if observe is not None:
+                observe(f"bus:{i}", "reported_Pg", "MW", total.real, reported.real, base)
+                observe(f"bus:{i}", "reported_Qg", "MVAr", total.imag, reported.imag, base)
         if kind != 3:
             record("p_balance_pu", (total.real - pg) / base)
+            if observe is not None:
+                observe(f"bus:{i}", "scheduled_Pg", "MW", pg, total.real, base)
         if kind == 1 or not online:
             record("q_balance_pu", (total.imag - qg) / base)
+            if observe is not None:
+                observe(f"bus:{i}", "scheduled_Qg", "MVAr", qg, total.imag, base)
         if kind in (2, 3) and online:
             target = online[0][5]
             dv = abs(v) - target
@@ -126,5 +141,9 @@ def evaluate(case, result, enforce_q_limits=False, tolerance=1e-6):
         if kind == 3:
             theta = cmath.phase(v) - math.radians(b[8])
             record("slack_angle_rad", math.remainder(theta, 2*math.pi))
+            if observe is not None:
+                expected = math.radians(b[8])
+                observe(f"bus:{i}", "slack_angle", "rad", expected,
+                        expected + math.remainder(theta, 2*math.pi), 1.0)
     return {"passed": all(x <= tolerance for x in error.values()), "tolerance": tolerance,
             "max_errors": error, "generation_by_bus": generation}
