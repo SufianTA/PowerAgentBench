@@ -8,7 +8,7 @@ function link(url,title){let u;try{u=new URL(url);}catch{return create("span",ti
   if(u.protocol!=="https:")return create("span",title);const a=create("a",title);a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";return a;}
 function table(cols,rows){const t=create("table"),h=t.createTHead().insertRow(),b=t.createTBody();for(const c of cols){const col=create("th",c);col.scope="col";h.append(col);}for(const row of rows){const tr=b.insertRow();for(const v of row){const td=tr.insertCell();if(v instanceof Node)td.append(v);else td.textContent=v??"—";}}return t;}
 let data, visible=[], selected=null;
-function verdict(r){return r.result==="match"?create("span","Within tolerance","pill"):r.result==="field_difference"?create("span","Field difference","pill warn"):create("span",String(r.result),"pill fail");}
+function verdict(r){if(r.solver==="matpower")return create("span","Reference");return r.result==="match"?create("span","Within tolerance","pill"):r.result==="field_difference"?create("span","Field difference","pill warn"):create("span",String(r.result),"pill fail");}
 function choose(r,scroll=false){
   selected=r;
   const detail=el("run-detail");detail.replaceChildren();
@@ -18,7 +18,7 @@ function choose(r,scroll=false){
   const h=create("p");h.append(verdict(r),document.createTextNode(" · "+profileName(r.profile)));detail.append(h);
   const fields=Object.keys(r.peaks||{}).sort((a,b)=>(r.peaks[b]?.max||0)-(r.peaks[a]?.max||0));
   const rows=fields.map(k=>{const v=r.peaks[k],unit=k==="va_deg"?"rad":"pu";return [fieldNames[k]||k,prettyValue(v?.max)+" "+unit,v?.example??"—",r.field_counts?.[k]??0];});
-  const wrap=create("div",undefined,"scroll");wrap.append(table(["Quantity","Max difference","Element ID","Over limit"],rows));detail.append(wrap);
+  const wrap=create("div",undefined,"scroll");if(rows.length)wrap.append(table(["Quantity","Max difference","Element ID","Over limit"],rows));else wrap.append(create("p",r.solver==="matpower"?"This run supplies the MATPOWER reference for this grid and profile.":"All compared fields stayed within tolerance. The dataset records peak errors for fields that exceeded the threshold.","help"));detail.append(wrap);
   detail.append(create("h4","Individual generator rows"),create("p","Active-power differences: "+(r.unit_p??"—")+" · Reactive-power differences: "+(r.unit_q??"—")));
   const links=create("div",undefined,"source-links");
   if(r.url)links.append(link(r.url.endsWith("/")?r.url+"summary.json":r.url,"Published run ↗"));
@@ -27,9 +27,9 @@ function choose(r,scroll=false){
 }
 function filters(){
   const values={case:el("network").value,profile:el("profile").value,solver:el("solver").value,result:el("outcome").value};
-  visible=data.records.filter(r=>Object.entries(values).every(([k,v])=>!v||r[k]===v));
+  visible=data.records.filter(r=>Object.entries(values).every(([k,v])=>!v||(k==="result"&&v==="unit_split"?r.result==="match"&&(r.unit_p>0||r.unit_q>0):r[k]===v)));
   const diff=visible.filter(r=>r.result==="field_difference").length,match=visible.filter(r=>r.result==="match").length;
-  el("coverage").textContent=visible.length+" of "+data.records.length+" published runs · "+match+" within tolerance · "+diff+" with field differences";
+  const referenceCount=visible.filter(r=>r.solver==="matpower").length;el("coverage").textContent=visible.length+" of "+data.records.length+" published runs · "+(match-referenceCount)+" matched MATPOWER · "+diff+" with field differences"+(referenceCount?" · "+referenceCount+" MATPOWER references":"");
   const list=el("runs-list");list.replaceChildren();
   if(!visible.length){list.append(create("p","No published run matches these filters.","help"));choose(null);return;}
   const entries=visible.map(r=>{const b=create("button",r.solver,"point");b.type="button";b.title="Inspect "+r.solver+" on "+r.case+", "+profileName(r.profile);b.addEventListener("click",()=>choose(r,true));return [b,r.case,profileName(r.profile),verdict(r)];});
@@ -41,6 +41,8 @@ function populate(id,key,name){const s=el(id),opts=[new Option("All "+name,"")];
     opts.push(new Option(key==="profile"?profileName(v):v,v));s.replaceChildren(...opts);}
 async function init(){
   try{const r=await fetch("evidence.json");if(!r.ok)throw Error("HTTP "+r.status);data=await r.json();if(!Array.isArray(data.records)||!data.records.length)throw Error("The published dataset is empty.");
+    const external=data.records.filter(r=>r.solver!=="matpower"), matches=external.filter(r=>r.result==="match"), unitOnly=matches.filter(r=>r.unit_p>0||r.unit_q>0);
+    const tiles=el("bench-totals");for(const [value,title] of [[matches.length+" / "+external.length,"Other solver runs within tolerance"],[external.filter(r=>r.result==="field_difference").length,"Runs with field differences"],[unitOnly.length,"Matched bus totals, differing unit splits"]]){const card=create("div",undefined,"tile");card.append(create("strong",value),create("small",title));tiles.append(card);}
     populate("network","case","grids");populate("solver","solver","solvers");populate("profile","profile","profiles");
     for(const id of ["network","solver","profile","outcome"])el(id).addEventListener("change",filters);
     el("clear").addEventListener("click",()=>{for(const id of ["network","solver","profile","outcome"])el(id).value="";filters();});
