@@ -42,6 +42,32 @@ def prepare_sources():
     Path(os.environ["PANEL_FILE"]).write_text("\n".join([*REAL, *cases]) + "\n")
 
 
+def reading_controls(n, net, case, reference, port, validate):
+    """Test one change in one exported native meter at a time on a two-bus positive control."""
+    controls = []
+    for label, family, field in (("clean", None, None), ("generator_P", "ext_grid", "p_mw"),
+                                 ("generator_Q", "ext_grid", "q_mvar"), ("branch_P", "trafo", "p_hv_mw")):
+        table = net["res_" + family] if family else None
+        if table is not None:
+            if len(table) != 1:
+                raise ValueError(f"Unexpected fixture native topology for {family}")
+            idx = table.index[0]
+            original = table.at[idx, field]
+            table.at[idx, field] = original + 1.0
+        try:
+            match = bool(validate(reference, net))
+            observed, _ = n.project(case, net)
+            report = n.post(port, case, n.json_observations(observed, []), "fixture_01-control-" + label)
+            controls.append({"label": label, "table": None if family is None else "res_" + family, "field": field,
+                             "increment": 0.0 if family is None else 1.0, "native_match": match,
+                             "decision": report["decision"], "failing_checks": report["failing_checks"],
+                             "max_residuals": report["max_residuals"], "request_sha256": report["request_sha256"]})
+        finally:
+            if table is not None:
+                table.at[idx, field] = original
+    return controls
+
+
 def native_stock(n, case, name, ref, port, row):
     import numpy as np
     from pandapower.converter.pypower.from_ppc import validate_from_ppc
@@ -66,6 +92,8 @@ def native_stock(n, case, name, ref, port, row):
         row["upstream_validate_from_ppc"] = {"matched": bool(validate_from_ppc(ref, net))}
     except Exception as exc:
         row["upstream_validate_from_ppc"] = {"error": f"{type(exc).__name__}: {exc}"}
+    if name == "fixture_01":
+        row["reading_controls"] = reading_controls(n, net, case, ref, port, validate_from_ppc)
     row["stage"] = "project"
     state, _ = n.project(case, net)
     row["stage"] = "compare"
