@@ -3,7 +3,8 @@ on:
   push:
     branches: [gridwork-acpf-solver-v1]
     paths:
-      - 'gridwork-acpf/conformance/texas/control_study.py'
+      - 'gridwork-acpf/conformance/texas/*.py'
+      - 'gridwork-acpf/conformance/texas/evidence.json'
       - '.github/workflows/gridwork-texas-controls.yml'
       - 'gridwork-acpf/solver.py'
       - 'gridwork-acpf/arena/identity.py'
@@ -28,6 +29,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy==2.2.6 scipy==1.15.3 pyarrow==19.0.1
       - run: python conformance/texas/control_study.py
+      - run: python conformance/texas/check_evidence.py texas-controls.json
       - uses: actions/upload-artifact@v4
         with:
           name: texas-control-ablation
