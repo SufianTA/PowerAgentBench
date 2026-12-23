@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
+import re
 import secrets
 import sqlite3
 from statistics import mean, median
@@ -74,6 +75,7 @@ def initialize(path, forms, kind, reviewer, seed=None):
             CREATE TABLE study (mode TEXT, seed TEXT, forms TEXT, forms_hash TEXT, reviewer_hash TEXT, close_note TEXT, score_lock INTEGER DEFAULT 0);
             CREATE TABLE people (code TEXT PRIMARY KEY, seq INTEGER, rotation INTEGER, eligible INTEGER,
                 experience TEXT, trained INTEGER DEFAULT 0, withdrew INTEGER DEFAULT 0, break_until REAL DEFAULT 0);
+            CREATE TABLE screenouts (code TEXT PRIMARY KEY,experience TEXT NOT NULL);
             CREATE TABLE trials (code TEXT, pos INTEGER, period INTEGER, task TEXT, arm TEXT,
                 score_id TEXT UNIQUE, state TEXT DEFAULT 'pending', started REAL, elapsed REAL,
                 response TEXT, evidence TEXT, assisted INTEGER DEFAULT 0, grade INTEGER, PRIMARY KEY(code,pos));
@@ -115,6 +117,15 @@ def atomic_admin(action):
 def enroll(db,code,experience,eligible):
     if db.execute("SELECT close_note FROM study").fetchone()[0] is not None: raise ValueError("Cohort already closed")
     if not experience.strip() or len(experience)>250: raise ValueError("Record prior experience in 1–250 characters")
+    if not eligible:
+        if not re.fullmatch(r"E[0-9]{2,6}",code):raise ValueError("Use a separate screening code such as E01 for a person screened out before randomization")
+        db.execute("CREATE TABLE IF NOT EXISTS screenouts (code TEXT PRIMARY KEY,experience TEXT NOT NULL)")
+        if db.execute("SELECT 1 FROM screenouts WHERE code=?",(code,)).fetchone():raise ValueError("Screening code already recorded")
+        db.execute("INSERT INTO screenouts VALUES(?,?)",(code,experience.strip()))
+        return
+    if db.execute("SELECT mode FROM study").fetchone()[0]=="human":
+        next_code=db.execute("SELECT code FROM people WHERE eligible IS NULL ORDER BY code LIMIT 1").fetchone()
+        if next_code is None or code!=next_code[0]:raise ValueError("Enroll eligible participants in chronological slot order, P01 through P12")
     cur=db.execute("UPDATE people SET eligible=?, experience=? WHERE code=? AND eligible IS NULL",(int(eligible),experience.strip(),code))
     if cur.rowcount!=1: raise ValueError("Unknown or already assessed participant")
     db.commit()
@@ -315,9 +326,12 @@ def analyze(db):
         if len(d.get("usual",[]))==len(d.get("reviewer",[]))==3:
             diffs.append({"participant":p["code"],"reviewer_minus_usual_s":mean(d["reviewer"])-mean(d["usual"])})
     first={arm:[mean(vals) for (_,a),vals in period1.items() if a==arm and len(vals)==3] for arm in ("usual","reviewer")}
+    screenouts=0
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='screenouts'").fetchone():
+        screenouts=db.execute("SELECT COUNT(*) FROM screenouts").fetchone()[0]
     return {"mode":mode,"forms_sha256":fh,"reviewer_sha256":rh,"collection_close_note":close,"scores_locked":bool(locked),
             "participants_planned":12,"participants_eligible":sum(p["eligible"]==1 for p in people),
-            "participants_not_assessed":sum(p["eligible"] is None for p in people),"participants_ineligible":sum(p["eligible"]==0 for p in people),
+            "participants_not_assessed":sum(p["eligible"] is None for p in people),"participants_ineligible":screenouts+sum(p["eligible"]==0 for p in people),
             "withdrawals":sum(p["withdrew"] for p in people),"state_counts":counts,"strata":strata,"paired":diffs,
             "median_paired_difference_s":median(r["reviewer_minus_usual_s"] for r in diffs) if diffs else None,
             "first_period_mean_of_each_complete_participant_s":first,"rows":times}

@@ -90,6 +90,20 @@ class PilotTests(unittest.TestCase):
         scorefile=self.dir/"empty.csv";write_scoring(self.db,scorefile);import_scoring(self.db,scorefile)
         self.assertIsNone(analyze(self.db)["median_paired_difference_s"])
 
+    def test_screened_out_people_do_not_consume_randomized_slots(self):
+        self.db.execute("UPDATE study SET mode='human'");self.db.commit()
+        enroll(self.db,"E01","Saw the cases previously",False)
+        with self.assertRaisesRegex(ValueError,"already recorded"):enroll(self.db,"E01","repeat",False)
+        with self.assertRaisesRegex(ValueError,"chronological"):enroll(self.db,"P02","first eligible",True)
+        for i in range(1,13):
+            code=f"P{i:02d}"
+            enroll(self.db,code,"eligible",True)
+            withdraw_participant(self.db,code)
+        close_cohort(self.db,"Simulated withdrawals")
+        scoring=self.dir/"screening.csv";write_scoring(self.db,scoring);import_scoring(self.db,scoring)
+        report=analyze(self.db)
+        self.assertEqual((report["participants_ineligible"],report["participants_eligible"],report["withdrawals"]),(1,12,12))
+
     def test_first_answer_and_deadline(self):
         s=self.session();s.start(1);self.clock.step(2)
         s.submit(1,"accepted","Original report",False)
