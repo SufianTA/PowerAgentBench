@@ -100,6 +100,8 @@ def perform(port,c,name,profile,states):
             dump(work/(label+".http.json"),report)
             det.update(http=status,decision=report.get("decision"),checks=report.get("failing_checks"),
                        witnesses=report.get("witnesses"),native_solutions=summary(run(label,ec)))
+            det["reduced_case"]=ec
+            det["frozen_candidate"]=es
             equivalent[engine]=det
         result["two_bus_fixed_boundary"]=equivalent
     # Recover MP's solved clamps, then change only the local freezing decision.
