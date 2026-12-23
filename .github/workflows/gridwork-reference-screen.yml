@@ -1,0 +1,31 @@
+name: Gridwork reference screening
+on:
+  workflow_dispatch:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - '.github/workflows/gridwork-reference-screen.yml'
+      - 'gridwork-acpf/research/diagnostic_extension/transfer/screen.py'
+      - 'gridwork-acpf/research/diagnostic_extension/transfer/verify.py'
+      - 'gridwork-acpf/research/diagnostic_extension/transfer/ledger.json'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+      - name: Recompute registered screen against the original source files
+        run: python gridwork-acpf/research/diagnostic_extension/transfer/screen.py gridwork-acpf/research/diagnostic_extension/transfer/ledger.json mp81/data switch-screen.json
+      - name: Verify the registered design, native receipts and figure
+        run: python gridwork-acpf/research/diagnostic_extension/transfer/verify.py gridwork-acpf/research/diagnostic_extension/transfer/ledger.json gridwork-acpf/research/diagnostic_extension/transfer/voltage-transfer.svg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: switched-reference-screen
+          path: switch-screen.json
