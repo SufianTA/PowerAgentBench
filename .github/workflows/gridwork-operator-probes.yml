@@ -1,0 +1,39 @@
+name: AC terminal operator falsification and native measurements
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/generalization/operators/*.py'
+      - '.github/workflows/gridwork-operator-probes.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+      STUDY: gridwork-acpf/research/generalization/operators
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install frozen native engine
+        run: python -m pip install -r gridwork-acpf/research/source_validation/transformer/requirements.txt
+      - name: Test independent probing and numerical controls
+        run: python -m unittest discover -s "$STUDY" -v
+      - name: Recompile and measure all declared sources
+        run: python "$STUDY/study.py" gridwork-acpf/research/source_validation/native/native-receipts.tar.xz /tmp/operator-ledger.json
+      - name: Preserve full case receipt
+        if: always()
+        run: |
+          python -c 'import pathlib,base64,zlib; d=pathlib.Path("/tmp/operator-ledger.json").read_bytes(); print("OPERATOR_DATA "+base64.b64encode(zlib.compress(d,9)).decode())'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: operator-ledger
+          path: /tmp/operator-ledger.json
