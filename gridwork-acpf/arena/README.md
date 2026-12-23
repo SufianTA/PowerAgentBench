@@ -24,11 +24,32 @@ The WSCC 9-bus MATPOWER basic entry provides four downloadable files. The case p
 | File | Published content |
 |---|---|
 | [summary.json](https://powerarena.dev/files/case9.matpower.pf-basic-v1/summary.json) | `contract` (1), `run_id`, `analysis` (acpf), `method`, `termination`, `iterations`, `reported_mismatch_pu`, `reported_mismatch_norm`, `losses_mw`, `slack_p_mw`, `slack_q_mvar` |
-| [bus.parquet](https://powerarena.dev/files/case9.matpower.pf-basic-v1/bus.parquet) | Per-bus results |
-| [gen.parquet](https://powerarena.dev/files/case9.matpower.pf-basic-v1/gen.parquet) | Per-generator results |
-| [branch.parquet](https://powerarena.dev/files/case9.matpower.pf-basic-v1/branch.parquet) | Per-branch results |
+| [bus.parquet](https://powerarena.dev/files/case9.matpower.pf-basic-v1/bus.parquet) | String `bus`, float64 `vm_pu` and `va_deg` |
+| [gen.parquet](https://powerarena.dev/files/case9.matpower.pf-basic-v1/gen.parquet) | String `gen`, float64 `p_mw` and `q_mvar` |
+| [branch.parquet](https://powerarena.dev/files/case9.matpower.pf-basic-v1/branch.parquet) | String `branch`, float64 `p_from_mw`, `q_from_mvar`, `p_to_mw`, `q_to_mvar` |
 
 In this published MATPOWER run the solver reports four iterations, 4.64102147448 MW losses, and slack generation of 71.64102147448 MW and 27.04592353349 MVAr. Comparing against these aggregate values alone would miss individual voltage, angle and branch-flow errors. [Case and results](https://powerarena.dev/cases/case9/)
+
+## Export a candidate
+
+From `gridwork-acpf/`, run:
+
+```sh
+python -m pip install numpy==2.2.6 scipy==1.15.3 pyarrow==19.0.1
+python arena/bundle.py two_bus.json candidate-results --case-id demo --profile pf-basic-v1
+```
+
+The exporter accepts ordered MATPOWER v2 array JSON and builds the four v1-style result files. Its sidecar records source hashes, element identifiers, branch orientations, and generator output summed by bus. For colocated units it also reports the modeled split used to populate `gen.parquet`. The split follows the MATPOWER 8.0 bookkeeping convention and does not affect the electrical comparison, which uses the bus total. The exporter refuses incomplete or unverified solutions. [MATPOWER allocation](https://github.com/MATPOWER/matpower/blob/8.0/lib/pfsoln.m)
+
+## Reproduce the published-table comparison
+
+```sh
+python arena/replay.py
+```
+
+The replay retrieves the four original MATPOWER 8.0 fixtures listed by PowerArena, checks the published SHA-256 for each and applies the published bus-type normalization rule. This source-level replay uses the solver's MATPOWER input path. PowerArena uses a PowerIO 0.12.5 conversion. Each run compares all bus voltages and wrapped angles, all branch powers, and summed generation against the downloadable MATPOWER outputs. It pins each downloaded result file by digest, records per-field maxima and element identity, and writes `arena-replay.json` and candidate Parquet bundles. The script exits unsuccessfully if a requested comparison fails. CI archives the files and independently exercises the reference-free export command.
+
+[Replay workflow](https://github.com/SufianTA/PowerAgentBench/actions/workflows/gridwork-arena-replay.yml?query=branch%3Agridwork-acpf-solver-v1) · [Published sources](https://powerarena.dev/cases/) · [Normalization](https://powerarena.dev/about/#bus-types)
 
 ## Maintainer review and admission
 
