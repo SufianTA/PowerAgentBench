@@ -1,0 +1,147 @@
+name: Extracted source-metered solver qualification
+on:
+  push:
+    paths:
+      - 'gridwork-acpf/research/source_validation/transformer/PowerGrid_Metered_Solver_v1.0.0.zip'
+      - 'gridwork-acpf/research/source_validation/transformer/solve.py'
+      - 'gridwork-acpf/research/source_validation/transformer/transformer.py'
+      - 'gridwork-acpf/research/source_validation/transformer/make_solver_kit.py'
+      - 'gridwork-acpf/research/source_validation/transformer/requirements.txt'
+      - 'gridwork-acpf/research/source_validation/transformer/example.json'
+      - 'gridwork-acpf/research/source_validation/transformer/KIT.md'
+      - 'gridwork-acpf/research/adapter_revision_trial/upstream/measure.py'
+      - 'gridwork-acpf/regulation_audit/check.py'
+      - 'gridwork-acpf/audit.py'
+      - '.github/workflows/solver-kit-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild, compare and extract the committed archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          here=gridwork-acpf/research/source_validation/transformer
+          zip=PowerGrid_Metered_Solver_v1.0.0.zip
+          dest="$RUNNER_TEMP/extracted"
+          mkdir -p "$dest" "$RUNNER_TEMP/solver-evidence"
+          cp "$here/$zip" "$RUNNER_TEMP/$zip"
+          python "$here/make_solver_kit.py"
+          cmp "$RUNNER_TEMP/$zip" "$here/$zip"
+          (cd "$RUNNER_TEMP" && sha256sum "$zip" > solver-evidence/archive.sha256)
+          unzip -q "$RUNNER_TEMP/$zip" -d "$dest"
+          (cd "$dest" && sha256sum -c CONTENTS.sha256)
+          python -m pip install -r "$dest/requirements.txt"
+      - name: Reproduce native MATPOWER 8.1 case300 input
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > /tmp/solver-octave-install.log
+          fi
+          test "$(git -C mp81 rev-parse HEAD)" = 1a828c7af590714499284e36ee9c81273388c594
+          test "$(git hash-object mp81/data/case300.m)" = 004203b8adae83b3f21ce9ceb4a13db9b18f0132
+          export MATPOWER_ROOT="$PWD/mp81" TRIAL_OUT="$RUNNER_TEMP/solver-evidence" PRODUCT="$PWD/gridwork-acpf"
+          export PANEL_FILE="$TRIAL_OUT/panel.txt"
+          echo case300 > "$PANEL_FILE"
+          octave-cli --quiet "$PRODUCT/research/source_validation/native/run_matpower.m"
+          python - <<'PY'
+          import os, sys
+          from pathlib import Path
+          from scipy.io import loadmat
+          root = Path(os.environ["PRODUCT"])
+          sys.path.insert(0, str(root / "research/source_validation/native"))
+          from run_panel import source_case, save, OUT
+          export = loadmat(OUT / "case300-source.mat", simplify_cells=True)["mpc"]
+          assert bool(loadmat(OUT / "case300-matpower.mat", simplify_cells=True)["ok"])
+          save(OUT / "case300.json", source_case(export))
+          PY
+          (cd "$TRIAL_OUT" && echo 'e157246adcc9f8688326388600becde74cb2979d66304b1a9177ef15b92b2ce6  case300.json' | sha256sum -c -)
+      - name: Execute the extracted solver and check source decisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/solver-evidence"
+          unset PYTHONPATH
+          kit="$RUNNER_TEMP/extracted"
+          python "$kit/solve.py" "$kit/example.json" -o example-result.json
+          python "$kit/solve.py" "$kit/example.json" --source-start -o source-start-result.json
+          python "$kit/solve.py" case300.json -o case300-result.json
+          python - <<'PY'
+          import copy, hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          kit = Path(os.environ["RUNNER_TEMP"]) / "extracted"
+          read = lambda p: json.loads(Path(p).read_bytes())
+          example = read(kit / "example.json")
+          summary = {}
+          for name, source, buses, branches in [
+              ("example", kit / "example.json", 2, 1), ("source-start", kit / "example.json", 2, 1),
+              ("case300", "case300.json", 300, 411)]:
+              r = read(f"{name}-result.json")
+              assert r["input_sha256"] == hashlib.sha256(Path(source).read_bytes()).hexdigest()
+              assert r["decision"] == r["audit"]["decision"] == "accepted" and r["native_converged"]
+              assert r["missing_observations"] == [] and r["audit"]["failing_checks"] == []
+              assert r["initialization"] == ("source" if name == "source-start" else "flat")
+              assert len(r["mappings"]["branch"]) == branches and len(r["solution"]["bus_ids"]) == buses
+              assert len(r["native_shunts"]) >= 2 and len(r["flipped_rows"]) >= 1
+              assert r["audit"]["max_residuals"]["reported_terminal_powers_pu"] < 1e-6
+              if name != "case300":
+                  assert r["flipped_rows"] == [1] and len(r["native_shunts"]) == 2
+                  assert r["mappings"]["branch"][0]["source_ordered_sides"] == ["lv", "hv"]
+                  for m in r["native_shunts"]:
+                      k = f"branch_{m['side']}_mva"
+                      assert m["row"] == 1 and m["native_q_mvar"] < 0
+                      assert r["solution"][k][0][1] == r["series_terminals"][k][0][1] + m["native_q_mvar"]
+              else:
+                  assert len(r["mappings"]["gen"]) == 69
+              summary[name] = [r["decision"], r["input_sha256"], len(r["native_shunts"]), r["audit"]["max_residuals"]]
+          def invoke(name, case):
+              source = Path(name + ".json")
+              result = Path(name + "-result.json")
+              source.write_text(json.dumps(case))
+              p = subprocess.run([sys.executable, str(kit / "solve.py"), str(source), "-o", str(result)])
+              return p.returncode, read(result)
+          code, r = invoke("extended", dict(example, dcline=[[7, 23, 1]]))
+          assert code == 3 and r["decision"] == "indeterminate" and r["audit"]["stage"] == "source"
+          detached = copy.deepcopy(example)
+          detached["bus"].append([99, 4, 0, 0, 0, 0, 1, 1, 0, 33, 1, 1.15, .85])
+          code, r = invoke("isolated", detached)
+          assert code == 3 and r["decision"] == "indeterminate" and r["native_converged"]
+          assert r["missing_observations"] and r["solution"]["vm_pu"][2] is None
+          offline = copy.deepcopy(example)
+          offline["branch"].append([7,23,.03,.2,0,100,100,100,1,0,0,-360,360])
+          code, r = invoke("offline-impedance", offline)
+          if code == 0:
+              assert r["decision"] == "accepted" and r["solution"]["branch_from_mva"][1] == [0, 0]
+              assert r["solution"]["branch_to_mva"][1] == [0, 0]
+          else:
+              assert code == 3 and r["decision"] == "indeterminate" and r["audit"]["stage"] == "project"
+              assert "in-service mismatch" in r["audit"]["reason"]
+          summary["offline-impedance"] = [r["decision"], r["audit"].get("reason")]
+          summary["missing and extended controls"] = ["indeterminate", "indeterminate"]
+          Path("qualification.json").write_text(json.dumps(summary, indent=2) + "\n")
+          print("SOLVER_KIT_QUALIFICATION", json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extracted-solver-qualification
+          path: ${{ runner.temp }}/solver-evidence
