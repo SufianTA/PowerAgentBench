@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy==2.2.6 scipy==1.15.3 PYPOWER==5.1.19
       - name: Check physical equivalences against two independent engines
-        run: python conformance/suite.py --out conformance_results.json
+        run: python conformance/suite.py --out conformance_results.json --fixtures conformance_fixtures
       - name: Emit auditable result
         if: always()
         run: python -c "import json; print('CONFORMANCE_RESULT='+json.dumps(json.load(open('conformance_results.json')),separators=(',',':')))"
@@ -31,5 +31,9 @@ jobs:
         if: always()
         with:
           name: solver-neutral-conformance
-          path: gridwork-acpf/conformance_results.json
+          path: |
+            gridwork-acpf/conformance_results.json
+            gridwork-acpf/conformance_fixtures
+            gridwork-acpf/conformance/grade.py
+            gridwork-acpf/conformance/README.md
           if-no-files-found: error
