@@ -1,0 +1,47 @@
+name: Gridwork AC control edges
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - '.github/workflows/gridwork-control-edge-revisions.yml'
+  workflow_dispatch:
+    inputs:
+      product_revision:
+        description: Exact product commit to challenge
+        required: true
+        default: 2dc6b39608b7f18c47fadf83f1f0fa6696f9c941
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PRODUCT: ${{ inputs.product_revision || '2dc6b39608b7f18c47fadf83f1f0fa6696f9c941' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PRODUCT }}
+          path: product
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Challenge the published HTTP contract
+        shell: bash
+        run: |
+          set -eu
+          python --version
+          git -C product rev-parse HEAD
+          python product/gridwork-acpf/system/server.py --port 18765 --database "$RUNNER_TEMP/edges.sqlite" > service.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          python gridwork-acpf/research/adapter_revision_trial/control_edges/runner.py --out control-edge-results.json --revision "$(git -C product rev-parse HEAD)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: control-edges-${{ github.run_id }}
+          path: |
+            control-edge-results.json
+            service.log
