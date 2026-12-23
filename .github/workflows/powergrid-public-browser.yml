@@ -1,0 +1,29 @@
+name: PowerGrid public browser trial
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/diagnostic_extension/try/**'
+      - '.github/workflows/powergrid-public-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Serve the public demo and run the real Python reviewer in Chromium
+        working-directory: gridwork-acpf/research/diagnostic_extension/try
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --retry 8 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8765/index.html --output /dev/null
+          python check_browser.py http://127.0.0.1:8765/index.html
