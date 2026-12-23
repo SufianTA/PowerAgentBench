@@ -20,12 +20,12 @@ def compare(physical, allocation, expected):
             "unit_p_mw": max(abs(p[k]-v) for k,v in zip("AB",[15,25]))}
 
 
-def read_report(native, matpower):
+def read_report(native, matpower, arms=("stock", "equivalent")):
     reference = {(r["name"],bool(r["enforce_q_lims"])): r for r in matpower["records"]}
     rows = native["rows"]
     keys = {(r["load"],r["order"],r["limits"],r["arm"]) for r in rows}
     expected_keys = {(d,o,l,a) for d in (0,30,-40,-80) for o in ("AB","BA") for l in (False,True)
-                     for a in ("stock","equivalent")}
+                     for a in arms}
     if keys != expected_keys or len(rows) != 32 or len(reference) != 16 or len(matpower["records"]) != 16:
         raise ValueError("incomplete or duplicated registered outcomes")
     outcomes = []
