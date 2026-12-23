@@ -1,0 +1,23 @@
+name: Verify public PowerGrid try-it link
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['.github/workflows/powergrid-public-endpoint.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Run published public page without credentials
+        env:
+          PUBLIC_DEMO: https://rawcdn.githack.com/SufianTA/PowerAgentBench/177f2ec1e0d468a30868b0dcede485004608df2d/gridwork-acpf/research/diagnostic_extension/try/index.html
+        run: python gridwork-acpf/research/diagnostic_extension/try/check_browser.py "$PUBLIC_DEMO"
