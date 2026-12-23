@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103a35"><title>Public benchmarks · PowerGrid</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="evidence.css"><script defer src="evidence.js"></script></head>
+<body><a class="skip" href="#main">Skip to benchmark results</a><header class="mast"><div class="mast-inner"><a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>PowerGrid</a><nav aria-label="Workspace"><a href="./">Study</a><a href="evidence.html" aria-current="page">Public benchmarks</a></nav></div></header>
+<main id="main"><div class="page-head"><div><p class="eyebrow">POWERARENA · AC POWER FLOW</p><h1>Public benchmarks</h1></div></div>
+<div class="evidence-lead"><div><h2>How closely do the solvers agree?</h2><p>Compare published solver tables with MATPOWER on the same grid and reactive-limit profile. Select a run to see which physical quantity differed and where.</p></div><a class="source-method" href="https://powerarena.dev/about/">PowerArena methodology ↗</a></div>
+<p id="load-status" class="status" role="status">Loading published results…</p>
+<div id="explorer" hidden>
+<section class="card bench-filters" aria-label="Filter benchmark runs"><div><label for="network">Grid</label><select id="network"></select></div><div><label for="solver">Solver</label><select id="solver"></select></div><div><label for="profile">Profile</label><select id="profile"></select></div><div><label for="outcome">Result</label><select id="outcome"><option value="">All results</option><option value="field_difference">Field differences</option><option value="match">Within tolerance</option></select></div><button id="clear" type="button">Reset</button></section>
+<p id="coverage" class="results-context" aria-live="polite"></p>
+<div class="bench-layout"><section class="card"><div class="section-head"><h2>Solver runs</h2><a href="evidence.json" download>Download data</a></div><div id="runs-list" class="scroll"></div></section>
+<section class="card bench-detail" aria-labelledby="detail-title"><p class="eyebrow">SELECTED RUN</p><h2 id="detail-title">Run detail</h2><div id="run-detail" aria-live="polite"></div></section></div>
+<section class="card bench-note"><h3>Reading the comparison</h3><p id="method-copy"></p><p>The comparison sums generator output at each bus. Two solvers can assign different shares to individual generators while agreeing on the total injection into the network. Unit differences are shown separately.</p><div id="report-source"></div></section>
+</div></main><footer><span>PowerGrid</span><span>Gridwork ACPF · Published solver results</span></footer></body></html>
