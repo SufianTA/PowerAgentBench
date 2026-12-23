@@ -56,6 +56,8 @@ The separate experimental reader, `terminal-literal-bus-names/v1`, adds one term
 
 The five newly eligible originals are `case14`, `case_ieee30`, `case57`, `case118` and `case145`. Each passed the full native basic physics check. All 27 original parses retained their dimensions, native comparisons and model-gate decisions. The eight RTE models retained their original source-gate refusals. The candidate refused 46 model files at the syntax stage. These results cover the pinned stock cases and the malformed-input checks in this study. [Exploratory receipt](exploratory.json) · [Expanded run](https://github.com/SufianTA/PowerAgentBench/actions/runs/51426774200)
 
+The grammar is also available through a separately versioned, importable PowerArena reviewer and portable ZIP. Its complete-archive qualification uses original upload hashes, native solution CSVs and the same archive-binding and terminal-physics engine. [Download and qualification](qualified_reader/RELEASE.md)
+
 ## Reproduction
 
 With the study repository checked out, a separate clean checkout of the pinned MATPOWER commit, Python 3.10+ and Octave on PATH, run the following commands.
