@@ -1,0 +1,146 @@
+{
+  "baseline_commit": "c713b8196995238f1b4d701a84daa15c2115e1b0",
+  "current_commit": "38b3da58e07adaf60fb34f596f50754d1227ddf8",
+  "powerio_version": "0.12.5",
+  "ci_run": 51279691594,
+  "original": {
+    "absent": {
+      "adapter_refused": false,
+      "diagnostics": [],
+      "solver_converged": true,
+      "solver_status": "converged",
+      "upstream_emitted_dcline": null
+    },
+    "active": {
+      "adapter_refused": false,
+      "diagnostics": [],
+      "solver_converged": true,
+      "solver_status": "converged",
+      "upstream_emitted_dcline": [
+        [
+          1,
+          2,
+          1,
+          5,
+          5,
+          0,
+          0,
+          1,
+          1,
+          0,
+          10,
+          -10,
+          10,
+          -10,
+          10,
+          0,
+          0
+        ]
+      ]
+    },
+    "empty": {
+      "adapter_refused": false,
+      "diagnostics": [],
+      "solver_converged": true,
+      "solver_status": "converged",
+      "upstream_emitted_dcline": null
+    },
+    "offline": {
+      "adapter_refused": false,
+      "diagnostics": [],
+      "solver_converged": true,
+      "solver_status": "converged",
+      "upstream_emitted_dcline": [
+        [
+          1,
+          2,
+          0,
+          5,
+          5,
+          0,
+          0,
+          1,
+          1,
+          0,
+          10,
+          -10,
+          10,
+          -10,
+          10,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "repaired": {
+    "absent": {
+      "adapter_refused": false,
+      "diagnostics": [],
+      "solver_converged": true,
+      "solver_status": "converged",
+      "upstream_emitted_dcline": null
+    },
+    "active": {
+      "adapter_refused": false,
+      "diagnostics": [],
+      "solver_converged": false,
+      "solver_status": "invalid_case",
+      "upstream_emitted_dcline": [
+        [
+          1,
+          2,
+          1,
+          5,
+          5,
+          0,
+          0,
+          1,
+          1,
+          0,
+          10,
+          -10,
+          10,
+          -10,
+          10,
+          0,
+          0
+        ]
+      ]
+    },
+    "empty": {
+      "adapter_refused": false,
+      "diagnostics": [],
+      "solver_converged": true,
+      "solver_status": "converged",
+      "upstream_emitted_dcline": null
+    },
+    "offline": {
+      "adapter_refused": false,
+      "diagnostics": [],
+      "solver_converged": true,
+      "solver_status": "converged",
+      "upstream_emitted_dcline": [
+        [
+          1,
+          2,
+          0,
+          5,
+          5,
+          0,
+          0,
+          1,
+          1,
+          0,
+          10,
+          -10,
+          10,
+          -10,
+          10,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}
