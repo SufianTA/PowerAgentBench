@@ -29,3 +29,15 @@ The reduction takes the original two-port current equation of the target bus, fi
 Both one-branch inputs and both frozen candidates are contained in [interventions.json](interventions.json), field `two_bus_fixed_boundary`. The archive also records fresh native solves of each two-bus case, source generator rows affected by each interval widening, and per-factor materiality measurements. [Successful end-to-end replay](https://github.com/SufianTA/PowerAgentBench/actions/runs/51387720290)
 
 The first attempt at the follow-up reduced the system correctly but Octave's JSON serialization flattened its one-row terminal matrix. The grader stopped at that shape error. Emitting explicit lists of native terminal pairs recovered the declared schema and left every source electrical value unchanged. [Initial interrupted reduction](https://github.com/SufianTA/PowerAgentBench/actions/runs/51387138821)
+
+## Replay the reduced inputs directly
+
+With the PowerGrid HTTP service already running, post [reduced_matpower.json](reduced_matpower.json) and [reduced_powergrid.json](reduced_powergrid.json) to `/api/regulation-audit`. From this folder:
+
+```sh
+for engine in matpower powergrid; do
+  curl -sS -H 'Content-Type: application/json' --data-binary "@reduced_${engine}.json" http://127.0.0.1:8765/api/regulation-audit
+done
+```
+
+Both transport requests should return HTTP 200. The engineering verdict is inside each JSON response. Run `python test_reduction.py` for an additional independent current-equation test covering incoming and outgoing non-unity taps, phase shifts, line charging and a local shunt.
