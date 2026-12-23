@@ -5,42 +5,54 @@
       "engine": "matpower",
       "input_same": true,
       "state_same": true,
-      "request_same": true
+      "request_same": true,
+      "direct_max_replay_vm_pu": 0,
+      "direct_max_replay_terminal_component_pu": 0
     },
     {
       "treatment": "basic",
       "engine": "powergrid",
       "input_same": true,
       "state_same": false,
-      "request_same": false
+      "request_same": false,
+      "direct_max_replay_vm_pu": 2.2226664952995634e-13,
+      "direct_max_replay_terminal_component_pu": 7.51709583468596e-12
     },
     {
       "treatment": "original_qlim",
       "engine": "matpower",
       "input_same": true,
       "state_same": true,
-      "request_same": true
+      "request_same": true,
+      "direct_max_replay_vm_pu": 0,
+      "direct_max_replay_terminal_component_pu": 0
     },
     {
       "treatment": "original_qlim",
       "engine": "powergrid",
       "input_same": true,
       "state_same": false,
-      "request_same": false
+      "request_same": false,
+      "direct_max_replay_vm_pu": 2.0694557179012918e-13,
+      "direct_max_replay_terminal_component_pu": 7.086100595188327e-12
     },
     {
       "treatment": "widened_qlim",
       "engine": "matpower",
       "input_same": true,
       "state_same": true,
-      "request_same": true
+      "request_same": true,
+      "direct_max_replay_vm_pu": 0,
+      "direct_max_replay_terminal_component_pu": 0
     },
     {
       "treatment": "widened_qlim",
       "engine": "powergrid",
       "input_same": true,
       "state_same": false,
-      "request_same": false
+      "request_same": false,
+      "direct_max_replay_vm_pu": 2.0694557179012918e-13,
+      "direct_max_replay_terminal_component_pu": 7.086100595188327e-12
     }
   ],
   "pairs": [
