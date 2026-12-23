@@ -1,0 +1,80 @@
+name: Prospective PGLib generator representation replication
+on:
+  push:
+    branches: [gridwork-external-panel-v1, gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/generalization/external/permutation/study.py'
+      - 'gridwork-acpf/research/generalization/external/permutation/reference.m'
+      - '.github/workflows/gridwork-external-permutation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  representation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+          path: upstream
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+      - uses: actions/checkout@v4
+        with:
+          repository: power-grid-lib/pglib-opf
+          ref: dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3
+          path: pglib
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerAgentBench
+          ref: 7e5545e6b91e6465dec01653f134505673a5b693
+          path: role-release
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned converter checkout and native reference runtime
+        run: |
+          set -euo pipefail
+          python -m pip install -e ./upstream PYPOWER==5.1.19 > /tmp/pilot-pip.log &
+          pip_pid=$!
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > /tmp/pilot-apt.log
+          fi
+          wait "$pip_pid"
+      - name: Measure before and after for each registered family
+        run: |
+          set -euo pipefail
+          export STUDY_OUT="$PWD/permutation-out" PGLIB_ROOT="$PWD/pglib" MATPOWER_ROOT="$PWD/mp81"
+          export PROJECTOR_DIR="$PWD/role-release/gridwork-acpf/research/adapter_revision_trial/upstream"
+          pilot=gridwork-acpf/research/generalization/external/permutation/study.py
+          patch="$PWD/role-release/gridwork-acpf/research/generalization/roles/online-representative.patch"
+          echo "c076a83178985180436c2870aacbd693849c34cf7d974f544c8823ea885fedff  $patch" | sha256sum --check
+          python "$pilot" reference
+          python "$pilot" stock
+          git -C upstream apply "$patch"
+          python "$pilot" patched
+          python "$pilot" assemble
+          python - <<'PY'
+          import pathlib,zlib,base64,hashlib
+          raw=pathlib.Path("permutation-out/permutation.json").read_bytes()
+          print("PERMUTATION_SHA", hashlib.sha256(raw).hexdigest())
+          print("PERMUTATION_LEDGER", base64.b64encode(zlib.compress(raw,9)).decode())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prospective-representation-measurements
+          path: |
+            permutation-out/*.json
+            permutation-out/*.npz
