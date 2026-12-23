@@ -142,7 +142,7 @@ def main():
             if not math.isclose(target, max_distance, rel_tol=1e-8, abs_tol=1e-12):
                 problems.append("graph_distance")
         if goal == "inconsistent" and target is not None:
-            if not any(w.get("bus_id") == 211 for w in witnesses):
+            if not any(w.get("bus") == 211 for w in witnesses):
                 problems.append("missing_bus_211")
         row = {"id": name, "expected": goal, "observed": observed, "status": status,
                "expected_distance_pu": target, "reported_distance_pu": max_distance,
