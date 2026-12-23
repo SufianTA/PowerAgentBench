@@ -29,6 +29,19 @@ These results identify what the published terminal values contain. Inspecting th
 
 `unity-tap-case.json` is a two-bus, two-circuit MATPOWER input. `unity-tap-expected.json` contains the complete analytic answer. Run an adapter normally and check both branch ends and both bus angles. The slack is 1.03 pu at 30 degrees. The chosen receiving phasor is 0.99 pu at 24 degrees. Demand at bus 2 equals the negative sum of the two receiving-terminal powers. The two circuit rows have identical R, X and B. Their only difference is the raw encoding of unity tap. Each circuit should report sending power of 60.95807408 MW and 14.54699566 MVAr, and receiving power of −60.37085355 MW and −19.74634926 MVAr. The included regression deliberately shifts the angle origin and removes charging from one circuit to verify that the two errors produce distinct diagnostics.
 
+## Native pandapower test
+
+We installed pandapower 3.3.2, converted the analytical fixture with its own `from_ppc`, ran its Newton solver with `runpp`, and read the native bus, branch and external-grid result tables. Four tap encodings (0/1, 1/0, 0/0 and 1/1) were tested both with equal nominal bus voltage bases (230/230 kV) and unequal bases (230/138 kV). The per-unit analytical answer is the same across the variants.
+
+All eight matched the analytical oracle. With equal voltage bases, the converter created two lines. With unequal voltage bases, it created two impedance elements. Both native element classes reported the expected terminal charging at both ends. The largest terminal-component discrepancy was 4.99e−13 pu. This narrows follow-up investigation to the release-specific converter, engine version, configuration, and result export path. Reproducing the exact PowerArena adapter remains a separate test.
+
+```sh
+python -m pip install pandapower==3.3.2
+python conformance/forensics/pandapower_fixture.py --out pandapower-native.json
+```
+
+The native receipt retains package versions, converter-module digest, input digest, native element lookup, both end powers, bus and external grid tables, normalized results, and every metric. [Executed native comparison](https://github.com/SufianTA/PowerAgentBench/actions/runs/51264147061) · [Pinned converter implementation](https://github.com/e2nIEE/pandapower/blob/v3.3.2/pandapower/converter/pypower/from_ppc.py)
+
 ## Reproduce
 
 From `gridwork-acpf` with Python 3.12 and network access:
