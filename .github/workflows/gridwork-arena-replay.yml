@@ -40,11 +40,23 @@ jobs:
                   if data.strip() and len(data.strip()) < 330:
                       print("CASE TEXT", data.strip())
           CaseLinks().feed(urllib.request.urlopen("https://powerarena.dev/cases/", timeout=30).read().decode())
+          import re
+          from html import unescape
+          method = urllib.request.urlopen("https://powerarena.dev/about/",timeout=30).read().decode()
+          idx = method.find('id="bus-types"')
+          print("BUS POLICY",unescape(re.sub('<[^>]+>',' ',method[idx:idx+5800])))
+          for case in ('case14','case118','ACTIVSg2000'):
+              for stem, key in [('branch','branch'),('gen','gen')]:
+                  url = f'https://powerarena.dev/files/{case}.matpower.pf-basic-v1/{stem}.parquet'
+                  with urllib.request.urlopen(url, timeout=45) as resp:
+                      tbl = parquet.ParquetFile(io.BytesIO(resp.read())).read(use_threads=False)
+                  vals=tbl[key].to_pylist()
+                  print("ID SAMPLE",case,stem,vals[:10],[v for v in vals if not re.fullmatch('(?:bus-)?[0-9]+(?:-[0-9]+)?',v)][:16])
           for name in ("summary.json", "bus.parquet", "gen.parquet", "branch.parquet"):
               data = urllib.request.urlopen(root + name, timeout=30).read()
               print(name, hashlib.sha256(data).hexdigest())
               if name.endswith(".parquet"):
-                  table = parquet.read_table(io.BytesIO(data))
+                  table = parquet.ParquetFile(io.BytesIO(data)).read(use_threads=False)
                   print(table.schema, table.slice(0, 12).to_pylist())
               else:
                   print(json.loads(data))
