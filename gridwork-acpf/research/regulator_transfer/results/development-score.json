@@ -1,0 +1,244 @@
+{
+  "partition": "development",
+  "attempted": 24,
+  "paired": 21,
+  "comparable_forecasts": 21,
+  "statuses": {
+    "paired": 21,
+    "arm_failed": 1,
+    "basic_failed": 2
+  },
+  "failure_reasons": [
+    {
+      "case": "case39",
+      "load": 1.15,
+      "width": 0.5,
+      "status": "arm_failed",
+      "basic": "converged",
+      "freeze": "line_search_stalled",
+      "release": "line_search_stalled"
+    },
+    {
+      "case": "case39",
+      "load": 1.3,
+      "width": 1.0,
+      "status": "basic_failed",
+      "basic": "line_search_stalled",
+      "freeze": null,
+      "release": null
+    },
+    {
+      "case": "case39",
+      "load": 1.3,
+      "width": 0.5,
+      "status": "basic_failed",
+      "basic": "line_search_stalled",
+      "freeze": null,
+      "release": null
+    }
+  ],
+  "templates": {
+    "case118": {
+      "attempted": 8,
+      "paired": 8,
+      "positive": 4,
+      "first_order": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 4,
+        "fn": 1,
+        "n": 8,
+        "alerts": 3,
+        "sensitivity": 0.75,
+        "precision": 1.0,
+        "specificity": 1.0
+      },
+      "gate": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 4,
+        "fn": 0,
+        "n": 8,
+        "alerts": 4,
+        "sensitivity": 1.0,
+        "precision": 1.0,
+        "specificity": 1.0
+      },
+      "outcomes": {
+        "paired": 8
+      },
+      "max_vm_pu": 0.04763057213142319
+    },
+    "case14": {
+      "attempted": 8,
+      "paired": 8,
+      "positive": 0,
+      "first_order": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 8,
+        "fn": 0,
+        "n": 8,
+        "alerts": 0,
+        "sensitivity": null,
+        "precision": null,
+        "specificity": 1.0
+      },
+      "gate": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 8,
+        "fn": 0,
+        "n": 8,
+        "alerts": 0,
+        "sensitivity": null,
+        "precision": null,
+        "specificity": 1.0
+      },
+      "outcomes": {
+        "paired": 8
+      },
+      "max_vm_pu": 0.0
+    },
+    "case39": {
+      "attempted": 8,
+      "paired": 5,
+      "positive": 1,
+      "first_order": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 4,
+        "fn": 0,
+        "n": 5,
+        "alerts": 1,
+        "sensitivity": 1.0,
+        "precision": 1.0,
+        "specificity": 1.0
+      },
+      "gate": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 4,
+        "fn": 0,
+        "n": 5,
+        "alerts": 1,
+        "sensitivity": 1.0,
+        "precision": 1.0,
+        "specificity": 1.0
+      },
+      "outcomes": {
+        "paired": 5,
+        "arm_failed": 1,
+        "basic_failed": 2
+      },
+      "max_vm_pu": 0.004080499250823655
+    }
+  },
+  "positive_templates": [
+    "case118",
+    "case39"
+  ],
+  "presolve": {
+    "any_limit": {
+      "tp": 5,
+      "fp": 13,
+      "tn": 3,
+      "fn": 0,
+      "n": 21,
+      "alerts": 18,
+      "sensitivity": 1.0,
+      "precision": 0.2777777777777778,
+      "specificity": 0.1875
+    },
+    "multiple_limits": {
+      "tp": 5,
+      "fp": 10,
+      "tn": 6,
+      "fn": 0,
+      "n": 21,
+      "alerts": 15,
+      "sensitivity": 1.0,
+      "precision": 0.3333333333333333,
+      "specificity": 0.375
+    },
+    "first_order": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "n": 21,
+      "alerts": 4,
+      "sensitivity": 0.8,
+      "precision": 1.0,
+      "specificity": 1.0
+    }
+  },
+  "gate": {
+    "tp": 5,
+    "fp": 0,
+    "tn": 16,
+    "fn": 0,
+    "n": 21,
+    "alerts": 5,
+    "sensitivity": 1.0,
+    "precision": 1.0,
+    "specificity": 1.0
+  },
+  "matched_budget": {
+    "count_then_excess": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "n": 21,
+      "alerts": 4,
+      "sensitivity": 0.8,
+      "precision": 1.0,
+      "specificity": 1.0
+    },
+    "excess_only": {
+      "tp": 4,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "n": 21,
+      "alerts": 4,
+      "sensitivity": 0.8,
+      "precision": 1.0,
+      "specificity": 1.0
+    }
+  },
+  "alert_reduction": 0.7777777777777778,
+  "meets_prespecified_hurdle": false,
+  "work_all_attempts": {
+    "basic": 92,
+    "always_release": 251,
+    "always_both": 375,
+    "postsolve_gate": 326,
+    "freeze_only": 216,
+    "first_order_additional_factorizations": 19
+  },
+  "work_paired": {
+    "basic": 69,
+    "always_release": 209,
+    "always_both": 319,
+    "postsolve_gate": 270,
+    "freeze_only": 179,
+    "first_order_additional_factorizations": 18
+  },
+  "gate_requests_after_basic": 6,
+  "release_not_usable_after_gate": 1,
+  "gate_cleared_unknown": 0,
+  "native": {
+    "attempted": 3,
+    "paired": 3,
+    "positive": 0
+  },
+  "misses": [
+    [
+      "case118",
+      1.0,
+      0.5
+    ]
+  ]
+}
