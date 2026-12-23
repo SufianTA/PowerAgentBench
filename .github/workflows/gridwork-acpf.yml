@@ -49,6 +49,24 @@ jobs:
       - name: Require verified outcomes on all eight profile runs
         if: steps.profiles.outcome != 'success'
         run: exit 1
+      - name: Package standalone solver, studies and raw results
+        if: success()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          paths = sorted(p for p in Path('.').rglob('*') if p.is_file()
+                         and not any(i in {'__pycache__','benchmark-inputs'} for i in p.parts)
+                         and p.suffix in {'.py','.json','.md','.txt','.yml'})
+          with ZipFile('Gridwork-ACPF.zip', 'w', ZIP_DEFLATED) as archive:
+              for p in paths:
+                  archive.write(p, 'Gridwork-ACPF/' + p.as_posix())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: Gridwork-ACPF-release
+          path: gridwork-acpf/Gridwork-ACPF.zip
   powerio:
     runs-on: ubuntu-latest
     timeout-minutes: 5
