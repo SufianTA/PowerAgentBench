@@ -7,6 +7,8 @@ on:
       - '.github/workflows/gridwork-revision-pandapower-diagnostic.yml'
       - 'gridwork-acpf/research/adapter_revision_trial/upstream/diagnose.py'
       - 'gridwork-acpf/research/adapter_revision_trial/upstream/native_adapter.py'
+      - 'gridwork-acpf/regulation_audit/pandapower_adapter.py'
+      - 'gridwork-acpf/regulation_audit/test_pandapower_adapter.py'
 permissions:
   contents: read
 jobs:
@@ -27,6 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check source-port and aggregation invariants
+        run: python gridwork-acpf/regulation_audit/test_pandapower_adapter.py -v
       - name: Prepare two isolated native environments
         run: |
           mkdir receipts
@@ -47,6 +51,31 @@ jobs:
           for RELEASE in 3.5.5 3.5.6; do
             "$RUNNER_TEMP/up-$RELEASE/bin/python" "$DIR/diagnose.py" "$DIR/native-receipts.zip" "$RELEASE" "receipts/$RELEASE.json"
           done
+      - name: Verify the shipped adapter regression contract
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for version in ("3.5.5", "3.5.6"):
+              result = json.loads(Path(f"receipts/{version}.json").read_bytes())
+              assert len(result["replay"]) == 6
+              assert all(s["before"] == s["report"]["decision"] for s in result["replay"])
+              assert len(result["localization"]) == 2
+              for row in result["localization"]:
+                  assert row["source_exceedances_1based"] == [7, 14, 15, 16, 17]
+                  assert row["opposite_end_max_pu"] < 1e-10
+                  assert row["full_port_equivalence_max_pu"] < 1e-10
+              controls = result["controls"]
+              assert len(controls) == 6
+              for cell in controls:
+                  report = cell["report"]
+                  tap, pv = (cell["controls"][k] for k in ("tap", "aggregate_pv"))
+                  if tap:
+                      assert report["max_residuals"]["reported_terminal_powers_pu"] < 1e-10
+                  expected = "accepted" if tap and (pv or cell["profile"] == "basic") else "inconsistent"
+                  assert report["decision"] == expected
+              print(f"Verified {version}: six matched HTTP replays, two branch localizations, six native controls.")
+          PY
       - name: Preserve machine-readable numerical observations in the run log
         if: always()
         run: |
