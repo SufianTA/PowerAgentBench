@@ -37,6 +37,8 @@ def analyze(d):
     result={"reference":d["ref_bus"],"source_rows":d["ref_source_rows"],"attempts":[],"comparisons":[]}
     for (arm,limits,reverse),r in records.items():
         summary={k:r[k] for k in ("arm","reversed","limits","status","input_hash")}
+        if "reference_q_stages" in r:
+            summary["native_reference_q_stages_mvar"]=r["reference_q_stages"]
         if r["status"]=="assessed":
             rows=[r["state"]["gen"][i-1] for i in d["ref_source_rows"]]
             q=sum(v[1] for v in rows)

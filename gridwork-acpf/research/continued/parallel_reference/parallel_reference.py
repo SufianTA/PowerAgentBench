@@ -23,7 +23,7 @@ class ParallelReference:
     def case(self):
         return self.equivalent.case
 
-    def source_results(self, readings, *, solved_reference_bus):
+    def source_results(self, readings, *, solved_reference_bus, reference_q_stages=None):
         """Expand solved pairs in source order after checking the reference policy."""
         if solved_reference_bus != self.reference_bus:
             raise UnsupportedCase("native reference reassignment requires a separate profile")
@@ -34,8 +34,16 @@ class ParallelReference:
         # AC solver noise near a boundary is not evidence that the original reference
         # can remain unconstrained. The floor is in Mvar, independent of system base.
         margin = max(1e-7, 1e-12 * max(abs(lower), abs(upper)))
-        if self.enforce_q_limits and not (lower + margin < q < upper - margin):
-            raise UnsupportedCase("reference Q is at, outside or unresolved near aggregate capability")
+        if self.enforce_q_limits:
+            if reference_q_stages is None:
+                raise UnsupportedCase("requires reference Q from every native Q-limit stage")
+            stages = tuple(reference_q_stages)
+            if not stages or not all(math.isfinite(x) for x in stages) or not math.isclose(
+                stages[-1], q, rel_tol=1e-10, abs_tol=1e-7
+            ):
+                raise UnsupportedCase("missing or inconsistent native reference Q-limit trace")
+            if any(not lower + margin < demand < upper - margin for demand in (*stages, q)):
+                raise UnsupportedCase("reference Q is at, outside or unresolved near aggregate capability")
         out = [(0.0, 0.0)] * self.source_count
         for original, reading in zip(self.source_positions, collapsed):
             out[original] = reading

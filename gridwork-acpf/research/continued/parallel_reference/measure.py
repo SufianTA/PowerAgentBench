@@ -1,5 +1,7 @@
 """Run the registered four AC conditions and retain each observed original-source state."""
 
+from contextlib import nullcontext
+from unittest.mock import patch
 import base64
 import gzip
 import hashlib
@@ -30,6 +32,7 @@ def source_state(bus, branches, gen, rows):
 
 def run(case, rows, profile, arm):
     stage = "prepare"
+    reference_history=[]
     try:
         adapter = prepare_parallel(case,enforce_q_limits=bool(profile)) if arm == "parallel" else None
         eff = adapter.case if adapter else case
@@ -39,7 +42,22 @@ def run(case, rows, profile, arm):
         net = from_ppc(raw,f_hz=60,validate_conversion=False)
         starts = {int(b[0]):b[7:9] for b in eff["bus"]}
         stage = "solve"
-        pp.runpp(net,algorithm="nr",calculate_voltage_angles=True,trafo_model="pi",numba=False,
+        from pandapower.pf import run_newton_raphson_pf as nr
+        native_projection = nr.ppci_to_pfsoln
+        def observe(*args, **kwargs):
+            bus,gen,branch=native_projection(*args, **kwargs)
+            ref_ids=bus[bus[:,1]==3,0]
+            if len(ref_ids)!=1:
+                raise UnsupportedCase("native limit stage lacks one reference")
+            regs=gen[(gen[:,0]==ref_ids[0]) & (gen[:,7]>0)]
+            if len(regs)!=1:
+                raise UnsupportedCase("cannot attribute native reference-stage Q uniquely")
+            reference_history.append(float(regs[0,2]))
+            return bus,gen,branch
+        traced=bool(profile and adapter)
+        context=patch.object(nr,"ppci_to_pfsoln",side_effect=observe) if traced else nullcontext()
+        with context:
+            pp.runpp(net,algorithm="nr",calculate_voltage_angles=True,trafo_model="pi",numba=False,
                  lightsim2grid=False,enforce_q_lims=bool(profile),init="auto",
                  init_vm_pu=np.array([starts[int(i)][0] for i in net.bus.index]),
                  init_va_degree=np.array([starts[int(i)][1] for i in net.bus.index]),
@@ -53,7 +71,7 @@ def run(case, rows, profile, arm):
         if len(active_slacks) != 1:
             raise UnsupportedCase("requires one in-service native reference")
         if adapter:
-            generators=adapter.source_results(generators,solved_reference_bus=int(active_slacks[0]))
+            generators=adapter.source_results(generators,solved_reference_bus=int(active_slacks[0]),reference_q_stages=reference_history)
         source_bus=np.array(case["bus"])
         source_gen=np.array(case["gen"])
         source_branch=np.array(case["branch"])
@@ -61,9 +79,9 @@ def run(case, rows, profile, arm):
         source_gen[:,1:3]=np.array(generators)
         full_branches=np.column_stack([source_branch[:,:13],state["branch_from_mva"],state["branch_to_mva"]])
         return {"status":"assessed","state":source_state(source_bus, full_branches, source_gen, rows),
-                "active_reference_bus":int(active_slacks[0])}
+                "active_reference_bus":int(active_slacks[0]),"reference_q_stages":reference_history}
     except (UnsupportedCase,ValueError,RuntimeError,FloatingPointError,pp.LoadflowNotConverged) as exc:
-        return {"status":"unavailable","stage":stage,"reason":f"{type(exc).__name__}: {exc}"}
+        return {"status":"unavailable","stage":stage,"reason":f"{type(exc).__name__}: {exc}","reference_q_stages":reference_history}
 
 
 def main():
