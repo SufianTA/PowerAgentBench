@@ -1,0 +1,44 @@
+# Gridwork AC power-flow solver
+
+This folder contains an independent balanced, steady-state AC power-flow solver and the tools to check a run. The numerical solver uses NumPy and SciPy. PYPOWER supplies the independent reference in the benchmark. Cases are public research networks.
+
+## Run
+
+Use Python 3.12. From this directory:
+
+```sh
+python -m pip install numpy==2.2.6 scipy==1.15.3
+python run.py two_bus.json > basic-result.json
+python run.py two_bus.json --profile qlim > qlim-result.json
+python -m unittest -v test_profiles
+```
+
+Pass a JSON object with `baseMVA`, `bus`, `gen` and `branch` matrices in MATPOWER v2 column order. Bus IDs need not be contiguous. The example has an analytic receiving-end voltage of 0.98 pu at −0.06 radians. A run returns the ordered bus phasors, complex power entering both ends of each branch in MW/MVAr pairs, solver status, input and implementation digests, and an independent scalar check. The process returns 0 for a verified solution, 2 for failure to converge or verify, and 1 for an input or execution error.
+
+The CLI requests a maximum mismatch of 1e−8 pu and sets the solver iteration parameter to 50. The basic profile holds PV voltage. The qlim profile requests reactive-limit enforcement. See the solver and run evidence for initialization and iteration accounting. The audit reconstructs both terminal currents from the pi circuit, transformer magnitude and phase, line charging, and bus shunts. It checks specified injections, controlled voltages, slack angles and PV reactive-limit complementarity at 1e−6. Generator totals in the audit are reconstructed at each bus. Thermal ratings, operational voltage bounds and dispatch optimization are separate engineering questions.
+
+## Reproduce the tests
+
+```sh
+python -m pip install PYPOWER==5.1.19
+python benchmark.py --large --fetch --repeats 3 --output benchmark_results.json
+python profile_study.py
+```
+
+The first study uses 14 public networks, three scenarios per network, and a PYPOWER comparison with Q limits off. The scenarios use the supplied case, a flat initialization, and a flat initialization at 110% of the published load. The four large cases are MATPOWER 8.1 PEGASE fixtures with pinned digests. The harness records failures, voltage errors, angle errors, both-end terminal flow errors, an independent balance check and per-repetition timing. An explicitly labeled alternate-start comparison tests whether a converged solution agrees with a reference that needed a different start.
+
+The second study checks the basic and reactive-limit profiles on the MATPOWER 8.1 versions of case9, case14, case118 and synthetic ACTIVSg2000. It records the exact input Git blobs. These eight runs use our local checker. Official arena fixtures, commercial references, integration and ranking are controlled by PowerArena. For ACTIVSg2000 see A. B. Birchfield et al., *Grid Structural Characteristics as Validation Criteria for Synthetic Networks*, IEEE Transactions on Power Systems (2017), [DOI](https://doi.org/10.1109/TPWRS.2016.2616385).
+
+To compare two accepted receipts for exactly the same input bytes and profile:
+
+```sh
+python compare.py case.json first-result.json second-result.json
+```
+
+The report covers voltage magnitude, wrapped angle in radians, terminal P/Q on system base and generator P/Q aggregated by bus. Matching power balance alone cannot identify which nonlinear root was reached.
+
+## Evidence
+
+[Continuous validation](https://github.com/SufianTA/PowerAgentBench/actions/workflows/gridwork-acpf.yml?query=branch%3Agridwork-acpf-solver-v1) records the checkout and publishes the generated JSON files for each completed run. The [Windows record](evidence/windows-summary.json) preserves measured results for the earlier solver digest printed in that file. For current results, use the CI run for the code revision you are reviewing.
+
+[PowerArena methodology](https://powerarena.dev/about/) · [MATPOWER 8.1 public cases](https://github.com/MATPOWER/matpower/tree/8.1/data)
