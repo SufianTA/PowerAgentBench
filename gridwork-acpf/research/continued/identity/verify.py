@@ -67,6 +67,27 @@ def verify_panel(arms):
     return counts
 
 
+def verify_nominal(arms):
+    by_name = {arm["arm"]: arm for arm in arms}
+    assert set(by_name) == {"released", "quantity"}
+    for arm in arms:
+        assert [c["name"] for c in arm["cases"]] == ["case14", "case57"]
+        for case in arm["cases"]:
+            assert case["all_original_kv_zero"]
+            assert case["matpower_format_pypower_reference_max_change_all_variant_vm_va_pq"] == 0
+            assert all(v == 0 for v in case["native_bus_difference_110_to_220"].values())
+            variants = case["variants"]
+            assert [r["nominal_kv"] for r in variants] == [0, 110, 220]
+            assert variants[0]["status"] == "unavailable"
+            assert variants[1]["results"] == variants[2]["results"]
+            for v in variants[1:]:
+                a = v["results"]["rounded"]
+                assert a["max_vm_pu"] < 1e-6 < a["max_va_deg"] < 1e-5
+                assert a["expected_accept"] and a["native_accept"] == (arm["arm"] == "quantity")
+    print("Two original zero-kV cases remain unobserved; both positive-base variants verified in each arm.")
+
+
 if __name__ == "__main__":
     verify_identity(json.loads((HERE / "identity.json").read_bytes()))
     verify_panel(json.loads((HERE / "precision.json").read_bytes()))
+    verify_nominal(json.loads((HERE / "nominal.json").read_bytes()))
