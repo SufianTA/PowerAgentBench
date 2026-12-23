@@ -10,6 +10,8 @@ Download and unpack [PowerGrid_Terminal_Attribution.zip](PowerGrid_Terminal_Attr
 python compare-export.py results.zip original.m matpower pandapower --output pair.json
 ```
 
+For a single export-wide source verdict on every solver, use `python review-export.py results.zip original.m`. Both commands use the qualified literal bus-name reader v1.1.0.
+
 The original uploaded MATPOWER file must match the PowerArena receipt byte for byte. The two solver names must be distinct and must match the manifest. The included bridge checks run association, identities, units, converged status, provenance and exporter format (PowerIO 0.12.5). Use a new output filename to preserve earlier results. Source and solver files stay on the machine. A receipt with status `compared` means the terminal computation ran. The full original-source decisions are retained separately. Exit code 2 denotes an unavailable comparison or an invocation/output error.
 
 To try a small working example with reordered CSV rows and one known discrepancy:

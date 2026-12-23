@@ -23,6 +23,15 @@ class HostedPair(unittest.TestCase):
         self.assertAlmostEqual(p["reported_gap"],-2.5)
         self.assertAlmostEqual(p["state_term"],0.)
 
+    def test_qualified_bus_labels_bind_both_runs(self):
+        labeled=example.SOURCE+b"mpc.bus_name = {\n'Bus 42';\n'Bus 7';\n};\n"
+        r=self.run_pair(members(labeled),labeled)
+        self.assertEqual(r["source_reader_version"],"powerarena-bus-name-reader/1.1.0")
+        self.assertAlmostEqual(r["peak"]["right_export_residual"],2.5)
+        modified=labeled+b"mpc.bus(1,3) = 1;\n"
+        with self.assertRaises(bridge.Unsupported):
+            self.run_pair(members(modified),modified)
+
     def test_declared_precision_used_on_requested_side(self):
         with tempfile.TemporaryDirectory() as tmp:
             source=Path(tmp)/"s.m"

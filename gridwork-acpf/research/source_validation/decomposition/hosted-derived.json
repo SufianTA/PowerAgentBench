@@ -42,7 +42,8 @@
     },
     "profile": "pf-basic-v1",
     "source_sha256": "a383a9001fd03ab54b2bc590364a71119fd07e82ab814adfd824ce08f9eb26ce",
-    "archive_sha256": "36fb435304b0d03c45ad5a5314e7f54acd7cbe8429f4cc595c1f3159b2ac5729"
+    "archive_sha256": "36fb435304b0d03c45ad5a5314e7f54acd7cbe8429f4cc595c1f3159b2ac5729",
+    "source_reader_version": "powerarena-bus-name-reader/1.1.0"
   },
   {
     "study": "IEEE57-Qhalf",
@@ -87,7 +88,8 @@
     },
     "profile": "pf-qlim-v1",
     "source_sha256": "b74c2ab310bea7c0402bf43c82e831e0c90eebb139d62d915433dce07e2cfb01",
-    "archive_sha256": "84058a6f8680fc352460d95438a6d20aeb8d8a6b1c6af886b5e4f006494bca77"
+    "archive_sha256": "84058a6f8680fc352460d95438a6d20aeb8d8a6b1c6af886b5e4f006494bca77",
+    "source_reader_version": "powerarena-bus-name-reader/1.1.0"
   },
   {
     "study": "IEEE57-Qhalf",
@@ -132,7 +134,8 @@
     },
     "profile": "pf-qlim-v1",
     "source_sha256": "b74c2ab310bea7c0402bf43c82e831e0c90eebb139d62d915433dce07e2cfb01",
-    "archive_sha256": "84058a6f8680fc352460d95438a6d20aeb8d8a6b1c6af886b5e4f006494bca77"
+    "archive_sha256": "84058a6f8680fc352460d95438a6d20aeb8d8a6b1c6af886b5e4f006494bca77",
+    "source_reader_version": "powerarena-bus-name-reader/1.1.0"
   },
   {
     "study": "IEEE57-Qhalf",
@@ -177,7 +180,8 @@
     },
     "profile": "pf-qlim-v1",
     "source_sha256": "b74c2ab310bea7c0402bf43c82e831e0c90eebb139d62d915433dce07e2cfb01",
-    "archive_sha256": "84058a6f8680fc352460d95438a6d20aeb8d8a6b1c6af886b5e4f006494bca77"
+    "archive_sha256": "84058a6f8680fc352460d95438a6d20aeb8d8a6b1c6af886b5e4f006494bca77",
+    "source_reader_version": "powerarena-bus-name-reader/1.1.0"
   },
   {
     "study": "two-bus",
@@ -222,6 +226,7 @@
     },
     "profile": "pf-basic-v1",
     "source_sha256": "b51dbc3e18ca3b0a125fd1e860cd58d0581b88fb170fa4efd850da48367ff3a4",
-    "archive_sha256": "92e1be6780e21dfe149bbd40a76ed7afd27fc49c5b42ec9f116396735e8d46da"
+    "archive_sha256": "92e1be6780e21dfe149bbd40a76ed7afd27fc49c5b42ec9f116396735e8d46da",
+    "source_reader_version": "powerarena-bus-name-reader/1.1.0"
   }
 ]

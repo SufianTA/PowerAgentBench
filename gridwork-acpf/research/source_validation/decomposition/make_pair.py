@@ -9,8 +9,8 @@ from arena_pair import BRIDGE
 import example
 
 
-def members():
-    files=example.bundle()
+def members(source=example.SOURCE):
+    files=example.bundle(source)
     manifest,report=files["manifest.json"],files["report.json"]
     alt="altered-export"
     manifest["solvers"][alt]=copy.deepcopy(manifest["solvers"]["reference"])

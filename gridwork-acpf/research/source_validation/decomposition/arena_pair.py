@@ -9,8 +9,10 @@ from zipfile import ZipFile
 from decompose import SCHEMA, Unavailable, decompose, write_new, add_precision_options
 
 BRIDGE = Path(__file__).resolve().parents[2] / "diagnostic_extension" / "arena_bridge"
-sys.path.insert(0,str(BRIDGE))
-import bridge
+CATALOG = Path(__file__).resolve().parents[1] / "catalog"
+sys.path.insert(0,str(CATALOG))
+# This bridge instance is part of the checksum-pinned qualified reader in the kit.
+from qualified_reader import VERSION as READER_VERSION, _bridge as bridge
 
 
 def compare(archive, source, left, right, rows=False, left_resolution=None, right_resolution=None):
@@ -39,6 +41,7 @@ def compare(archive, source, left, right, rows=False, left_resolution=None, righ
             result=decompose(case,*states,rows=rows,left_resolution=left_resolution,right_resolution=right_resolution)
     result.update(left=left,right=right,full_source_review=decisions,profile=profile,
                   source_sha256=hashlib.sha256(raw).hexdigest(),archive_sha256=h.hexdigest(),
+                  source_reader_version=READER_VERSION,
                   alignment="PowerIO 0.12.5 original directed branch UIDs, bound to upload")
     return result
 
