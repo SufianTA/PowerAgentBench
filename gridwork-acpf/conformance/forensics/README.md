@@ -25,6 +25,10 @@ The ACTIVSg2000 input has four parallel circuits between buses 7161 and 7292. Al
 
 These results identify what the published terminal values contain. Inspecting the specific adapter's export and conversion paths would be necessary to identify the software instruction that produced the difference. The data support a maintainer regression fixture containing electrically equivalent zero and explicit-unity tap encodings, with a charged branch at each encoding. The fixture should grade complex terminal powers and independently check nodal closure.
 
+## Minimal adapter fixture
+
+`unity-tap-case.json` is a two-bus, two-circuit MATPOWER input. `unity-tap-expected.json` contains the complete analytic answer. Run an adapter normally and check both branch ends and both bus angles. The slack is 1.03 pu at 30 degrees. The chosen receiving phasor is 0.99 pu at 24 degrees. Demand at bus 2 equals the negative sum of the two receiving-terminal powers. The two circuit rows have identical R, X and B. Their only difference is the raw encoding of unity tap. Each circuit should report sending power of 60.95807408 MW and 14.54699566 MVAr, and receiving power of −60.37085355 MW and −19.74634926 MVAr. The included regression deliberately shifts the angle origin and removes charging from one circuit to verify that the two errors produce distinct diagnostics.
+
 ## Reproduce
 
 From `gridwork-acpf` with Python 3.12 and network access:
