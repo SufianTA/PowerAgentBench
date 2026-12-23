@@ -1,0 +1,41 @@
+name: Qualify versioned PowerArena bus-name reviewer
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1, catalog-source-validation-v1]
+    paths:
+      - '.github/workflows/gridwork-source-reader-bus-names.yml'
+      - 'gridwork-acpf/research/source_validation/catalog/qualified_reader/*.py'
+      - 'gridwork-acpf/research/source_validation/catalog/qualified_reader/*.zip'
+      - 'gridwork-acpf/research/source_validation/catalog/bus_names_v1.py'
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  complete-archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      STUDY: gridwork-acpf/research/source_validation/catalog
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: matpower-source
+          persist-credentials: false
+      - name: Install native evaluator
+        run: |
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > "$RUNNER_TEMP/octave-install.log"
+          fi
+      - name: Rebuild and exercise the shipped reviewer on complete archives
+        run: |
+          python -m unittest discover -s "$STUDY" -p test_bus_names.py -v
+          python "$STUDY/qualified_reader/qualify.py" matpower-source qualification.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-reviewer-qualification
+          path: qualification.json
