@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'gridwork-acpf/research/source_validation/transformer/trial.py'
+      - 'gridwork-acpf/research/source_validation/transformer/test_transformer.py'
+      - 'gridwork-acpf/research/source_validation/transformer/check_qualification.py'
       - 'gridwork-acpf/research/source_validation/transformer/transformer.py'
       - '.github/workflows/source-transformer-repair.yml'
   workflow_dispatch:
@@ -40,6 +42,7 @@ jobs:
           export TRIAL_OUT="$PWD/measurements" PRODUCT="$PWD/gridwork-acpf" MATPOWER_ROOT="$PWD/mp81" PANEL_FILE="$PWD/$study/transformer/panel.txt"
           mkdir "$TRIAL_OUT"
           octave-cli --quiet "$study/native/run_matpower.m"
+          python -m unittest discover -s "$study/transformer" -p test_transformer.py -v
           python "$study/transformer/trial.py"
           python "$study/transformer/check_qualification.py" measurements/transformer-ledger.json
           python -c 'import base64,zlib,pathlib; d=zlib.compress(pathlib.Path("measurements/transformer-ledger.json").read_bytes(),9); print("METERED2 "+base64.b64encode(d).decode())'

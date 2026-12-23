@@ -1,0 +1,6026 @@
+{
+  "cases": [
+    {
+      "branches": 411,
+      "buses": 300,
+      "design": "public_case",
+      "name": "case300",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            337,
+            350,
+            376,
+            377,
+            380,
+            381,
+            382,
+            383,
+            385,
+            396,
+            406,
+            407,
+            408,
+            409,
+            410,
+            411
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 4.2518877307884395e-11,
+            "abs_delta_pu": 4.25188773078844e-13,
+            "bus": 231,
+            "component": "Q",
+            "reference": -527.8280345369451,
+            "reported": -527.8280345369876,
+            "row": 317,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.3528733688872307e-13,
+            "reported_terminal_powers_pu": 8.51461123829722e-13,
+            "scheduled_injections_pu": 1.2095568990844185e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 163,
+              "index": 29,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.215903232642642,
+              "q_mvar_at_1pu": 2.967513536026656,
+              "row": 373,
+              "side": "from"
+            },
+            {
+              "bus": 137,
+              "index": 30,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.124721575751036,
+              "q_mvar_at_1pu": 2.85,
+              "row": 373,
+              "side": "to"
+            },
+            {
+              "bus": 164,
+              "index": 31,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 1.7477623113974887,
+              "q_mvar_at_1pu": 1.8053780571068436,
+              "row": 374,
+              "side": "from"
+            },
+            {
+              "bus": 155,
+              "index": 32,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 1.7090085936355472,
+              "q_mvar_at_1pu": 1.6500000000000001,
+              "row": 374,
+              "side": "to"
+            },
+            {
+              "bus": 204,
+              "index": 33,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 0.5085862206262507,
+              "q_mvar_at_1pu": 0.5442176870748299,
+              "row": 382,
+              "side": "from"
+            },
+            {
+              "bus": 2040,
+              "index": 34,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 0.5639405519674987,
+              "q_mvar_at_1pu": 0.6,
+              "row": 382,
+              "side": "to"
+            },
+            {
+              "bus": 218,
+              "index": 35,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 0.5394570526192891,
+              "q_mvar_at_1pu": 0.5314061005420343,
+              "row": 385,
+              "side": "from"
+            },
+            {
+              "bus": 219,
+              "index": 36,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 0.5569559003529577,
+              "q_mvar_at_1pu": 0.5,
+              "row": 385,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "90c602276e600ea021e8c57819a1eaadd3fd2ec7dacbd7d1c4639959fd2a29f9",
+          "status": "assessed",
+          "versus_matpower": {
+            "bus": 9033,
+            "eligible_terminal": null,
+            "max_vm_pu": 1.4011014570769476e-13,
+            "terminal": {
+              "abs_delta": 1.8067680684907828e-10,
+              "abs_delta_pu": 1.8067680684907828e-12,
+              "bus": 7049,
+              "component": "Q",
+              "reference": 38.838399458786206,
+              "reported": 38.83839945860553,
+              "row": 403,
+              "side": "from",
+              "unit": "MVAr"
+            }
+          }
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [
+            337,
+            350,
+            376,
+            377,
+            380,
+            381,
+            382,
+            383,
+            385,
+            396,
+            406,
+            407,
+            408,
+            409,
+            410,
+            411
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1204.6617484565847,
+            "abs_delta_pu": 12.046617484565848,
+            "bus": 3,
+            "component": "Q",
+            "reference": 1142.974910957021,
+            "reported": -61.68683749956373,
+            "row": 337,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 8.472222890726657,
+            "reported_terminal_powers_pu": 12.046617484565854,
+            "scheduled_injections_pu": 12.04661748456582,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 163,
+              "index": 29,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.215885049306721,
+              "q_mvar_at_1pu": 2.967513536026656,
+              "row": 373,
+              "side": "from"
+            },
+            {
+              "bus": 137,
+              "index": 30,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.124694625649812,
+              "q_mvar_at_1pu": 2.85,
+              "row": 373,
+              "side": "to"
+            },
+            {
+              "bus": 164,
+              "index": 31,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 1.7477587125644862,
+              "q_mvar_at_1pu": 1.8053780571068436,
+              "row": 374,
+              "side": "from"
+            },
+            {
+              "bus": 155,
+              "index": 32,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 1.7090070735145444,
+              "q_mvar_at_1pu": 1.6500000000000001,
+              "row": 374,
+              "side": "to"
+            },
+            {
+              "bus": 204,
+              "index": 33,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 0.4355408207508476,
+              "q_mvar_at_1pu": 0.5442176870748299,
+              "row": 382,
+              "side": "from"
+            },
+            {
+              "bus": 2040,
+              "index": 34,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 0.5678658949486336,
+              "q_mvar_at_1pu": 0.6,
+              "row": 382,
+              "side": "to"
+            },
+            {
+              "bus": 218,
+              "index": 35,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 0.5661193784596238,
+              "q_mvar_at_1pu": 0.5314061005420343,
+              "row": 385,
+              "side": "from"
+            },
+            {
+              "bus": 219,
+              "index": 36,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 0.5522772909749175,
+              "q_mvar_at_1pu": 0.5,
+              "row": 385,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "877a19960e73fd1bc8c85f84f85ecd037c16d7321c4ca051200e3edd93ed6233",
+          "status": "assessed",
+          "versus_matpower": {
+            "bus": 17,
+            "eligible_terminal": null,
+            "max_vm_pu": 0.1071252525471228,
+            "terminal": {
+              "abs_delta": 164.3968070423308,
+              "abs_delta_pu": 1.6439680704233082,
+              "bus": 7062,
+              "component": "Q",
+              "reference": 150.00510484086354,
+              "reported": -14.391702201467254,
+              "row": 396,
+              "side": "from",
+              "unit": "MVAr"
+            }
+          }
+        },
+        "matpower": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.1965539670200087e-11,
+            "abs_delta_pu": 1.1965539670200087e-13,
+            "bus": 188,
+            "component": "Q",
+            "reference": 129.7106799713376,
+            "reported": 129.71067997132565,
+            "row": 217,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.296474121976644e-13,
+            "reported_terminal_powers_pu": 2.2041035663278307e-13,
+            "scheduled_injections_pu": 1.3706369372812333e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "e8493e0f2117e5f68be419ddba1b3f7ba2d02f89d86f89df7d9118473042cf11",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            337,
+            350,
+            376,
+            377,
+            380,
+            381,
+            382,
+            383,
+            385,
+            396,
+            406,
+            407,
+            408,
+            409,
+            410,
+            411
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 4.7066350816749036e-11,
+            "abs_delta_pu": 4.706635081674903e-13,
+            "bus": 237,
+            "component": "Q",
+            "reference": 132.39979206103266,
+            "reported": 132.3997920609856,
+            "row": 317,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 3.353761712787673e-13,
+            "reported_terminal_powers_pu": 5.434230843093247e-13,
+            "scheduled_injections_pu": 1.1668888078020245e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "ada736d54aed5c63c092fd21eefaf3349d514a4043704c6bf7feb063aa4679cc",
+          "status": "assessed",
+          "versus_matpower": {
+            "bus": 9033,
+            "eligible_terminal": null,
+            "max_vm_pu": 1.509903313490213e-13,
+            "terminal": {
+              "abs_delta": 1.9262103023720556e-10,
+              "abs_delta_pu": 1.9262103023720554e-12,
+              "bus": 7049,
+              "component": "Q",
+              "reference": 38.838399458786206,
+              "reported": 38.838399458593585,
+              "row": 403,
+              "side": "from",
+              "unit": "MVAr"
+            }
+          }
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            337,
+            350,
+            376,
+            377,
+            380,
+            381,
+            382,
+            383,
+            385,
+            396,
+            406,
+            407,
+            408,
+            409,
+            410,
+            411
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1204.6617326269727,
+            "abs_delta_pu": 12.046617326269727,
+            "bus": 3,
+            "component": "Q",
+            "reference": 1142.9750266706621,
+            "reported": -61.68670595631064,
+            "row": 337,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 8.472222890726664,
+            "reported_terminal_powers_pu": 12.046617326269718,
+            "scheduled_injections_pu": 12.046617326269597,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "2db39f27128e29c46ccd4891d495f395226ed7ef6a1d0e03baf152e067fd7841",
+          "status": "assessed",
+          "versus_matpower": {
+            "bus": 17,
+            "eligible_terminal": null,
+            "max_vm_pu": 0.10712526023575919,
+            "terminal": {
+              "abs_delta": 164.396715088137,
+              "abs_delta_pu": 1.64396715088137,
+              "bus": 7062,
+              "component": "Q",
+              "reference": 150.00510484086354,
+              "reported": -14.391610247273448,
+              "row": 396,
+              "side": "from",
+              "unit": "MVAr"
+            }
+          }
+        }
+      }
+    },
+    {
+      "branches": 46,
+      "buses": 39,
+      "design": "public_case",
+      "name": "case39",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.1070255823142361e-11,
+            "abs_delta_pu": 1.1070255823142361e-13,
+            "bus": 5,
+            "component": "Q",
+            "reference": -43.112382527890354,
+            "reported": -43.112382527901424,
+            "row": 10,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.72917680174578e-12,
+            "reported_terminal_powers_pu": 1.2796874671039405e-13,
+            "scheduled_injections_pu": 3.324089448142331e-11,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "15fa01ecfecfd6b7b300a2c2d7c87579fb990c3397961dc6b7b1ef409cbc8431",
+          "status": "assessed",
+          "versus_matpower": {
+            "bus": 5,
+            "eligible_terminal": null,
+            "max_vm_pu": 5.755396159656812e-13,
+            "terminal": {
+              "abs_delta": 2.7392843549023382e-09,
+              "abs_delta_pu": 2.739284354902338e-11,
+              "bus": 6,
+              "component": "P",
+              "reference": 537.5095986195594,
+              "reported": 537.5095986168201,
+              "row": 10,
+              "side": "to",
+              "unit": "MW"
+            }
+          }
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.1070255823142361e-11,
+            "abs_delta_pu": 1.1070255823142361e-13,
+            "bus": 5,
+            "component": "Q",
+            "reference": -43.112382527890354,
+            "reported": -43.112382527901424,
+            "row": 10,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.72917680174578e-12,
+            "reported_terminal_powers_pu": 1.2796874671039405e-13,
+            "scheduled_injections_pu": 3.324089448142331e-11,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "15fa01ecfecfd6b7b300a2c2d7c87579fb990c3397961dc6b7b1ef409cbc8431",
+          "status": "assessed",
+          "versus_matpower": {
+            "bus": 5,
+            "eligible_terminal": null,
+            "max_vm_pu": 5.755396159656812e-13,
+            "terminal": {
+              "abs_delta": 2.7392843549023382e-09,
+              "abs_delta_pu": 2.739284354902338e-11,
+              "bus": 6,
+              "component": "P",
+              "reference": 537.5095986195594,
+              "reported": 537.5095986168201,
+              "row": 10,
+              "side": "to",
+              "unit": "MW"
+            }
+          }
+        },
+        "matpower": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.5347723092418164e-12,
+            "abs_delta_pu": 1.5347723092418165e-14,
+            "bus": 26,
+            "component": "Q",
+            "reference": 68.2052323177468,
+            "reported": 68.20523231774527,
+            "row": 42,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.6200374375330283e-14,
+            "reported_terminal_powers_pu": 6.039613253960852e-14,
+            "scheduled_injections_pu": 8.58477733345353e-13,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "bc7679ca2435e42c235cb86deef30a1e01eeb9e9bf4d28926656c83717e47123",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.1070255823142361e-11,
+            "abs_delta_pu": 1.1070255823142361e-13,
+            "bus": 5,
+            "component": "Q",
+            "reference": -43.112382527890354,
+            "reported": -43.112382527901424,
+            "row": 10,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.72917680174578e-12,
+            "reported_terminal_powers_pu": 1.2796874671039405e-13,
+            "scheduled_injections_pu": 3.324089448142331e-11,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "15fa01ecfecfd6b7b300a2c2d7c87579fb990c3397961dc6b7b1ef409cbc8431",
+          "status": "assessed",
+          "versus_matpower": {
+            "bus": 5,
+            "eligible_terminal": null,
+            "max_vm_pu": 5.755396159656812e-13,
+            "terminal": {
+              "abs_delta": 2.7392843549023382e-09,
+              "abs_delta_pu": 2.739284354902338e-11,
+              "bus": 6,
+              "component": "P",
+              "reference": 537.5095986195594,
+              "reported": 537.5095986168201,
+              "row": 10,
+              "side": "to",
+              "unit": "MW"
+            }
+          }
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.1070255823142361e-11,
+            "abs_delta_pu": 1.1070255823142361e-13,
+            "bus": 5,
+            "component": "Q",
+            "reference": -43.112382527890354,
+            "reported": -43.112382527901424,
+            "row": 10,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.72917680174578e-12,
+            "reported_terminal_powers_pu": 1.2796874671039405e-13,
+            "scheduled_injections_pu": 3.324089448142331e-11,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "15fa01ecfecfd6b7b300a2c2d7c87579fb990c3397961dc6b7b1ef409cbc8431",
+          "status": "assessed",
+          "versus_matpower": {
+            "bus": 5,
+            "eligible_terminal": null,
+            "max_vm_pu": 5.755396159656812e-13,
+            "terminal": {
+              "abs_delta": 2.7392843549023382e-09,
+              "abs_delta_pu": 2.739284354902338e-11,
+              "bus": 6,
+              "component": "P",
+              "reference": 537.5095986195594,
+              "reported": 537.5095986168201,
+              "row": 10,
+              "side": "to",
+              "unit": "MW"
+            }
+          }
+        }
+      }
+    },
+    {
+      "branches": 2531,
+      "buses": 1888,
+      "design": "public_case",
+      "name": "case1888rte",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "flipped_rows": [
+            1867,
+            1868,
+            1869,
+            1872,
+            1873,
+            1878,
+            1879,
+            1883,
+            1884,
+            1885,
+            1886,
+            1887,
+            1888,
+            1890,
+            1891,
+            1897,
+            1898,
+            1900,
+            1901,
+            1902,
+            1904,
+            1912,
+            1913,
+            1915,
+            1918,
+            1919,
+            1922,
+            1923,
+            1924,
+            1925,
+            1926,
+            1927,
+            1928,
+            1929,
+            1940,
+            1941,
+            1945,
+            1946,
+            1947,
+            1949,
+            1952,
+            1955,
+            1956,
+            1958,
+            1959,
+            1960,
+            1961,
+            1962,
+            1965,
+            1968,
+            1969,
+            1970,
+            1971,
+            1973,
+            1975,
+            1982,
+            1983,
+            1984,
+            1986,
+            1987,
+            1990,
+            1992,
+            1993,
+            1996,
+            1997,
+            2001,
+            2002,
+            2008,
+            2009,
+            2010,
+            2013,
+            2014,
+            2016,
+            2017,
+            2018,
+            2025,
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2037,
+            2038,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2047,
+            2049,
+            2050,
+            2051,
+            2052,
+            2053,
+            2062,
+            2063,
+            2067,
+            2068,
+            2070,
+            2071,
+            2077,
+            2078,
+            2079,
+            2091,
+            2092,
+            2105,
+            2106,
+            2107,
+            2109,
+            2110,
+            2130,
+            2131,
+            2135,
+            2136,
+            2139,
+            2140,
+            2141,
+            2142,
+            2145,
+            2147,
+            2159,
+            2162,
+            2164,
+            2165,
+            2166,
+            2167,
+            2168,
+            2169,
+            2170,
+            2177,
+            2178,
+            2181,
+            2182,
+            2190,
+            2191,
+            2192,
+            2193,
+            2194,
+            2195,
+            2196,
+            2197,
+            2199,
+            2200,
+            2206,
+            2207,
+            2211,
+            2212,
+            2213,
+            2214,
+            2215,
+            2216,
+            2217,
+            2222,
+            2223,
+            2225,
+            2226,
+            2232,
+            2233,
+            2237,
+            2239,
+            2240,
+            2241
+          ],
+          "http": 422,
+          "max_own_state": {
+            "abs_delta": 5.173887984710746e-10,
+            "abs_delta_pu": 5.173887984710745e-12,
+            "bus": 766,
+            "component": "Q",
+            "reference": 317.4380470400249,
+            "reported": 317.4380470395075,
+            "row": 2501,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": null,
+          "native_shunts": [
+            {
+              "bus": 154,
+              "index": 45,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -0.21759344704119982,
+              "q_mvar_at_1pu": -0.2,
+              "row": 1899,
+              "side": "from"
+            },
+            {
+              "bus": 152,
+              "index": 46,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -0.2179054038471343,
+              "q_mvar_at_1pu": -0.2,
+              "row": 1899,
+              "side": "to"
+            },
+            {
+              "bus": 431,
+              "index": 47,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -0.3666043206153259,
+              "q_mvar_at_1pu": -0.305,
+              "row": 2108,
+              "side": "from"
+            },
+            {
+              "bus": 999,
+              "index": 48,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -0.36649081635647884,
+              "q_mvar_at_1pu": -0.305,
+              "row": 2108,
+              "side": "to"
+            }
+          ],
+          "reason": "Regulated bus 58 has no online generator",
+          "request_sha256": "d8df6669f338e358d9e6a070d7aa43f3da8cecfd908b031756535b721f28ff52",
+          "status": "assessed",
+          "versus_matpower": {
+            "bus": 973,
+            "eligible_terminal": null,
+            "max_vm_pu": 0.0010958250535832992,
+            "terminal": {
+              "abs_delta": 4.691461399894548,
+              "abs_delta_pu": 0.04691461399894548,
+              "bus": 1321,
+              "component": "Q",
+              "reference": 3.6061930000058715,
+              "reported": -1.085268399888676,
+              "row": 1415,
+              "side": "from",
+              "unit": "MVAr"
+            }
+          }
+        },
+        "charging_only": {
+          "reason": "Power Flow nr did not converge after 50 iterations!",
+          "status": "unavailable",
+          "type": "LoadflowNotConverged"
+        },
+        "matpower": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "flipped_rows": [],
+          "http": 422,
+          "max_own_state": {
+            "abs_delta": 3.844817797471478e-10,
+            "abs_delta_pu": 3.844817797471478e-12,
+            "bus": 1537,
+            "component": "P",
+            "reference": 38.900142336552534,
+            "reported": 38.900142336937016,
+            "row": 1741,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": null,
+          "native_shunts": [],
+          "reason": "Regulated bus 58 has no online generator",
+          "request_sha256": "a996b31f1258a16d99037f2830a566408da97f4aff6cb0449744f2a1741d4beb",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [
+            1899,
+            2108
+          ],
+          "decision": "indeterminate",
+          "failing_checks": null,
+          "flipped_rows": [
+            1867,
+            1868,
+            1869,
+            1872,
+            1873,
+            1878,
+            1879,
+            1883,
+            1884,
+            1885,
+            1886,
+            1887,
+            1888,
+            1890,
+            1891,
+            1897,
+            1898,
+            1900,
+            1901,
+            1902,
+            1904,
+            1912,
+            1913,
+            1915,
+            1918,
+            1919,
+            1922,
+            1923,
+            1924,
+            1925,
+            1926,
+            1927,
+            1928,
+            1929,
+            1940,
+            1941,
+            1945,
+            1946,
+            1947,
+            1949,
+            1952,
+            1955,
+            1956,
+            1958,
+            1959,
+            1960,
+            1961,
+            1962,
+            1965,
+            1968,
+            1969,
+            1970,
+            1971,
+            1973,
+            1975,
+            1982,
+            1983,
+            1984,
+            1986,
+            1987,
+            1990,
+            1992,
+            1993,
+            1996,
+            1997,
+            2001,
+            2002,
+            2008,
+            2009,
+            2010,
+            2013,
+            2014,
+            2016,
+            2017,
+            2018,
+            2025,
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2037,
+            2038,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2047,
+            2049,
+            2050,
+            2051,
+            2052,
+            2053,
+            2062,
+            2063,
+            2067,
+            2068,
+            2070,
+            2071,
+            2077,
+            2078,
+            2079,
+            2091,
+            2092,
+            2105,
+            2106,
+            2107,
+            2109,
+            2110,
+            2130,
+            2131,
+            2135,
+            2136,
+            2139,
+            2140,
+            2141,
+            2142,
+            2145,
+            2147,
+            2159,
+            2162,
+            2164,
+            2165,
+            2166,
+            2167,
+            2168,
+            2169,
+            2170,
+            2177,
+            2178,
+            2181,
+            2182,
+            2190,
+            2191,
+            2192,
+            2193,
+            2194,
+            2195,
+            2196,
+            2197,
+            2199,
+            2200,
+            2206,
+            2207,
+            2211,
+            2212,
+            2213,
+            2214,
+            2215,
+            2216,
+            2217,
+            2222,
+            2223,
+            2225,
+            2226,
+            2232,
+            2233,
+            2237,
+            2239,
+            2240,
+            2241
+          ],
+          "http": 422,
+          "max_own_state": {
+            "abs_delta": 0.7330100894141793,
+            "abs_delta_pu": 0.007330100894141794,
+            "bus": 431,
+            "component": "Q",
+            "reference": 94.9099054466256,
+            "reported": 95.64291553603978,
+            "row": 2108,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": null,
+          "native_shunts": [],
+          "reason": "Regulated bus 58 has no online generator",
+          "request_sha256": "3fe86248d4586f446030407c6285565936c1e0cb00f6ba9ab22449a9a8228b1f",
+          "status": "assessed",
+          "versus_matpower": {
+            "bus": 973,
+            "eligible_terminal": null,
+            "max_vm_pu": 0.0010957144931005303,
+            "terminal": {
+              "abs_delta": 4.691461399899519,
+              "abs_delta_pu": 0.04691461399899519,
+              "bus": 1321,
+              "component": "Q",
+              "reference": 3.6061930000058715,
+              "reported": -1.0852683998936474,
+              "row": 1415,
+              "side": "from",
+              "unit": "MVAr"
+            }
+          }
+        },
+        "stock": {
+          "reason": "Power Flow nr did not converge after 50 iterations!",
+          "status": "unavailable",
+          "type": "LoadflowNotConverged"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            -0.07,
+            100,
+            100,
+            100,
+            0.93,
+            -9,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-01",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.127986593019159e-13,
+            "abs_delta_pu": 1.127986593019159e-15,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.9999999998628955,
+            "reported": -3.9999999998630082,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.486899575160351e-16,
+            "reported_terminal_powers_pu": 1.447730824111204e-15,
+            "scheduled_injections_pu": 1.3713652435853873e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.293155278066829,
+              "q_mvar_at_1pu": 4.046710602381778,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.186974911992276,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "e5fd138477a5f37da738912521568b1bb96c910d7e7a58244b4b98282b2c994b",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.127986593019159e-13,
+            "abs_delta_pu": 1.127986593019159e-15,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.9999999998628955,
+            "reported": -3.9999999998630082,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.486899575160351e-16,
+            "reported_terminal_powers_pu": 1.447730824111204e-15,
+            "scheduled_injections_pu": 1.3713652435853873e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.293155278066829,
+              "q_mvar_at_1pu": 4.046710602381778,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.186974911992276,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "e5fd138477a5f37da738912521568b1bb96c910d7e7a58244b4b98282b2c994b",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 9.636735853746359e-14,
+            "abs_delta_pu": 9.636735853746358e-16,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.9999999998628955,
+            "reported": -3.999999999862992,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.486899575160351e-16,
+            "reported_terminal_powers_pu": 1.283417816466681e-15,
+            "scheduled_injections_pu": 1.3713652435853873e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "1b67fe66f96607193f6ae9373b388a312136614437b567d784206ce5d8779e6a",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 9.636735853746359e-14,
+            "abs_delta_pu": 9.636735853746358e-16,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.9999999998628955,
+            "reported": -3.999999999862992,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.486899575160351e-16,
+            "reported_terminal_powers_pu": 1.283417816466681e-15,
+            "scheduled_injections_pu": 1.3713652435853873e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "1b67fe66f96607193f6ae9373b388a312136614437b567d784206ce5d8779e6a",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            0.11,
+            100,
+            100,
+            100,
+            0.93,
+            -9,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-02",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.900701818158268e-13,
+            "abs_delta_pu": 1.900701818158268e-15,
+            "bus": 7,
+            "component": "Q",
+            "reference": -9.145306819749344,
+            "reported": -9.145306819749534,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.0125233984581427e-15,
+            "reported_terminal_powers_pu": 1.9895196601282807e-15,
+            "scheduled_injections_pu": 4.272879827738052e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.746386865533586,
+              "q_mvar_at_1pu": -6.35911666088565,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.76087531519285,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "44faf4509855bfe423e92962c725750c2e13fc6ce1aeb168efd9e3864a872668",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.900701818158268e-13,
+            "abs_delta_pu": 1.900701818158268e-15,
+            "bus": 7,
+            "component": "Q",
+            "reference": -9.145306819749344,
+            "reported": -9.145306819749534,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.0125233984581427e-15,
+            "reported_terminal_powers_pu": 1.9895196601282807e-15,
+            "scheduled_injections_pu": 4.272879827738052e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.746386865533586,
+              "q_mvar_at_1pu": -6.35911666088565,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.76087531519285,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "44faf4509855bfe423e92962c725750c2e13fc6ce1aeb168efd9e3864a872668",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 13.49277373106716,
+            "abs_delta_pu": 0.1349277373106716,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.2985227448014385,
+            "reported": 17.7912964758686,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.13492773731067143,
+            "reported_terminal_powers_pu": 0.13492773731067143,
+            "scheduled_injections_pu": 0.13080435852480388,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "d69546541dff3a75b059cab7faa6a22c9379392aa2ea0aff708b54b21fc3790e",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 13.49277373106716,
+            "abs_delta_pu": 0.1349277373106716,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.2985227448014385,
+            "reported": 17.7912964758686,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.13492773731067143,
+            "reported_terminal_powers_pu": 0.13492773731067143,
+            "scheduled_injections_pu": 0.13080435852480388,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "d69546541dff3a75b059cab7faa6a22c9379392aa2ea0aff708b54b21fc3790e",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            -0.07,
+            100,
+            100,
+            100,
+            0.93,
+            13,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-03",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.6431300764452317e-13,
+            "abs_delta_pu": 1.6431300764452318e-15,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.9999999075481476,
+            "reported": -3.999999907548312,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 7.993605777301127e-16,
+            "reported_terminal_powers_pu": 8.926193117986258e-16,
+            "scheduled_injections_pu": 9.245177734484855e-10,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.293155278066829,
+              "q_mvar_at_1pu": 4.046710602381778,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.186974912926517,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "12841a49b2b5234ee127b8053e74e6430a6db47fa911d2743603e7038c1955bc",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.6431300764452317e-13,
+            "abs_delta_pu": 1.6431300764452318e-15,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.9999999075481476,
+            "reported": -3.999999907548312,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 7.993605777301127e-16,
+            "reported_terminal_powers_pu": 8.926193117986258e-16,
+            "scheduled_injections_pu": 9.245177734484855e-10,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.293155278066829,
+              "q_mvar_at_1pu": 4.046710602381778,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.186974912926517,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "12841a49b2b5234ee127b8053e74e6430a6db47fa911d2743603e7038c1955bc",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 3.552713678800501e-15,
+            "abs_delta_pu": 3.552713678800501e-17,
+            "bus": 23,
+            "component": "P",
+            "reference": -17.000000027915267,
+            "reported": -17.00000002791527,
+            "row": 1,
+            "side": "to",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 7.993605777301127e-16,
+            "reported_terminal_powers_pu": 7.993605777301127e-16,
+            "scheduled_injections_pu": 9.245177734484855e-10,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "f5e6982bc20b5ee1a4905c771a9cbb7da31edbdc9d4ba9a35702dae442567511",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 3.552713678800501e-15,
+            "abs_delta_pu": 3.552713678800501e-17,
+            "bus": 23,
+            "component": "P",
+            "reference": -17.000000027915267,
+            "reported": -17.00000002791527,
+            "row": 1,
+            "side": "to",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 7.993605777301127e-16,
+            "reported_terminal_powers_pu": 7.993605777301127e-16,
+            "scheduled_injections_pu": 9.245177734484855e-10,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "f5e6982bc20b5ee1a4905c771a9cbb7da31edbdc9d4ba9a35702dae442567511",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            0.11,
+            100,
+            100,
+            100,
+            0.93,
+            13,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-04",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.758593271006248e-13,
+            "abs_delta_pu": 1.758593271006248e-15,
+            "bus": 23,
+            "component": "Q",
+            "reference": -4.000000000000016,
+            "reported": -4.000000000000192,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 3.694822225952521e-15,
+            "reported_terminal_powers_pu": 2.7000623958883807e-15,
+            "scheduled_injections_pu": 7.815970093361102e-16,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.746386865533586,
+              "q_mvar_at_1pu": -6.35911666088565,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.760875315185167,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "e4f8c92483f87c0a1e5ca6acfc7b0583a965b62930e9bea8728ec85aad76cb41",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.758593271006248e-13,
+            "abs_delta_pu": 1.758593271006248e-15,
+            "bus": 23,
+            "component": "Q",
+            "reference": -4.000000000000016,
+            "reported": -4.000000000000192,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 3.694822225952521e-15,
+            "reported_terminal_powers_pu": 2.7000623958883807e-15,
+            "scheduled_injections_pu": 7.815970093361102e-16,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.746386865533586,
+              "q_mvar_at_1pu": -6.35911666088565,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.760875315185167,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "e4f8c92483f87c0a1e5ca6acfc7b0583a965b62930e9bea8728ec85aad76cb41",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 13.492773731067068,
+            "abs_delta_pu": 0.13492773731067068,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.298522667807674,
+            "reported": 17.791296398874742,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.13492773731067195,
+            "reported_terminal_powers_pu": 0.13492773731067195,
+            "scheduled_injections_pu": 0.13080435777820404,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "2af9003e0622a4ec13bd19b5b0dd030306f7e42db699549a1e7b16358ddea0f5",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 13.492773731067068,
+            "abs_delta_pu": 0.13492773731067068,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.298522667807674,
+            "reported": 17.791296398874742,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.13492773731067195,
+            "reported_terminal_powers_pu": 0.13492773731067195,
+            "scheduled_injections_pu": 0.13080435777820404,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "2af9003e0622a4ec13bd19b5b0dd030306f7e42db699549a1e7b16358ddea0f5",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            -0.07,
+            100,
+            100,
+            100,
+            1.08,
+            -9,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-05",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.7053025658242404e-13,
+            "abs_delta_pu": 1.7053025658242404e-15,
+            "bus": 7,
+            "component": "Q",
+            "reference": 10.84825828060883,
+            "reported": 10.848258280609,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.4210854715202004e-16,
+            "reported_terminal_powers_pu": 9.237055564881303e-16,
+            "scheduled_injections_pu": 3.5438318946035e-15,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.1834276406035666,
+              "q_mvar_at_1pu": 3.0006858710562416,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.0880945049454853,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "e893beadd47d3ed9d0a1911a55a7434c5d3874097b560c1f9789e426b3fff497",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.7053025658242404e-13,
+            "abs_delta_pu": 1.7053025658242404e-15,
+            "bus": 7,
+            "component": "Q",
+            "reference": 10.84825828060883,
+            "reported": 10.848258280609,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.4210854715202004e-16,
+            "reported_terminal_powers_pu": 9.237055564881303e-16,
+            "scheduled_injections_pu": 3.5438318946035e-15,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.1834276406035666,
+              "q_mvar_at_1pu": 3.0006858710562416,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.0880945049454853,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "e893beadd47d3ed9d0a1911a55a7434c5d3874097b560c1f9789e426b3fff497",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 9.237055564881302e-14,
+            "abs_delta_pu": 9.237055564881303e-16,
+            "bus": 7,
+            "component": "Q",
+            "reference": 10.84825828060883,
+            "reported": 10.848258280608922,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.4210854715202004e-16,
+            "reported_terminal_powers_pu": 7.460698725481052e-16,
+            "scheduled_injections_pu": 3.5438318946035e-15,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "e365235b253615d3332afb338114463d99f6c7f1bb21fa1e8e15b80caba71e63",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 9.237055564881302e-14,
+            "abs_delta_pu": 9.237055564881303e-16,
+            "bus": 7,
+            "component": "Q",
+            "reference": 10.84825828060883,
+            "reported": 10.848258280608922,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.4210854715202004e-16,
+            "reported_terminal_powers_pu": 7.460698725481052e-16,
+            "scheduled_injections_pu": 3.5438318946035e-15,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "e365235b253615d3332afb338114463d99f6c7f1bb21fa1e8e15b80caba71e63",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            0.11,
+            100,
+            100,
+            100,
+            1.08,
+            -9,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-06",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.4210854715202004e-14,
+            "abs_delta_pu": 1.4210854715202004e-16,
+            "bus": 7,
+            "component": "P",
+            "reference": 17.047972659588538,
+            "reported": 17.047972659588552,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 4.4408920985006264e-17,
+            "reported_terminal_powers_pu": 4.574118861455645e-16,
+            "scheduled_injections_pu": 1.114663916723657e-15,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.00252914951989,
+              "q_mvar_at_1pu": -4.715363511659808,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -4.986763424158289,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "105d484ae80019aab74aeacc30434525c6fb19e85199227d8b36aa16c4e3fd73",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.4210854715202004e-14,
+            "abs_delta_pu": 1.4210854715202004e-16,
+            "bus": 7,
+            "component": "P",
+            "reference": 17.047972659588538,
+            "reported": 17.047972659588552,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 4.4408920985006264e-17,
+            "reported_terminal_powers_pu": 4.574118861455645e-16,
+            "scheduled_injections_pu": 1.114663916723657e-15,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.00252914951989,
+              "q_mvar_at_1pu": -4.715363511659808,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -4.986763424158289,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "105d484ae80019aab74aeacc30434525c6fb19e85199227d8b36aa16c4e3fd73",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 10.005058299039701,
+            "abs_delta_pu": 0.10005058299039701,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.448574034233149,
+            "reported": 14.45363233327285,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.10005058299039714,
+            "reported_terminal_powers_pu": 0.10005058299039714,
+            "scheduled_injections_pu": 0.0964732116883559,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "5e25df02e95ba8018f98dc47335874910f14187b7403bddd4efc72b8ba0df0df",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 10.005058299039701,
+            "abs_delta_pu": 0.10005058299039701,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.448574034233149,
+            "reported": 14.45363233327285,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.10005058299039714,
+            "reported_terminal_powers_pu": 0.10005058299039714,
+            "scheduled_injections_pu": 0.0964732116883559,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "5e25df02e95ba8018f98dc47335874910f14187b7403bddd4efc72b8ba0df0df",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            -0.07,
+            100,
+            100,
+            100,
+            1.08,
+            13,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-07",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 7.061018436615996e-14,
+            "abs_delta_pu": 7.061018436615996e-16,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.999999999063113,
+            "reported": -3.9999999990630424,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.8118839761882555e-15,
+            "reported_terminal_powers_pu": 1.0302869668521452e-15,
+            "scheduled_injections_pu": 9.368714692925551e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.1834276406035666,
+              "q_mvar_at_1pu": 3.0006858710562416,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.0880945049556723,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "62069402f77016f80e394cc6b8fa7f2a0fe9da0254043253df60d345171248d8",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 7.061018436615996e-14,
+            "abs_delta_pu": 7.061018436615996e-16,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.999999999063113,
+            "reported": -3.9999999990630424,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.8118839761882555e-15,
+            "reported_terminal_powers_pu": 1.0302869668521452e-15,
+            "scheduled_injections_pu": 9.368714692925551e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.1834276406035666,
+              "q_mvar_at_1pu": 3.0006858710562416,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.0880945049556723,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "62069402f77016f80e394cc6b8fa7f2a0fe9da0254043253df60d345171248d8",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 9.237055564881302e-14,
+            "abs_delta_pu": 9.237055564881303e-16,
+            "bus": 7,
+            "component": "Q",
+            "reference": 10.84825827964415,
+            "reported": 10.848258279644057,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.8118839761882555e-15,
+            "reported_terminal_powers_pu": 1.8118839761882555e-15,
+            "scheduled_injections_pu": 9.368714692925551e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "089abbc55506d1925e454d9993963a7aee9fa686bf19a3addb67bc134ca83353",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 9.237055564881302e-14,
+            "abs_delta_pu": 9.237055564881303e-16,
+            "bus": 7,
+            "component": "Q",
+            "reference": 10.84825827964415,
+            "reported": 10.848258279644057,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.8118839761882555e-15,
+            "reported_terminal_powers_pu": 1.8118839761882555e-15,
+            "scheduled_injections_pu": 9.368714692925551e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "089abbc55506d1925e454d9993963a7aee9fa686bf19a3addb67bc134ca83353",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            0.11,
+            100,
+            100,
+            100,
+            1.08,
+            13,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-08",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.4210854715202004e-14,
+            "abs_delta_pu": 1.4210854715202004e-16,
+            "bus": 7,
+            "component": "P",
+            "reference": 17.04797265945195,
+            "reported": 17.047972659451936,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 9.325873406851315e-16,
+            "reported_terminal_powers_pu": 8.615330671091215e-16,
+            "scheduled_injections_pu": 8.406040308273078e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.00252914951989,
+              "q_mvar_at_1pu": -4.715363511659808,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -4.986763424172672,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "bb19cc89e08a70b0c0a33b8eebe408da152a285f8e2ad89364e585cf481b78d7",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.4210854715202004e-14,
+            "abs_delta_pu": 1.4210854715202004e-16,
+            "bus": 7,
+            "component": "P",
+            "reference": 17.04797265945195,
+            "reported": 17.047972659451936,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 9.325873406851315e-16,
+            "reported_terminal_powers_pu": 8.615330671091215e-16,
+            "scheduled_injections_pu": 8.406040308273078e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.00252914951989,
+              "q_mvar_at_1pu": -4.715363511659808,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -4.986763424172672,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "bb19cc89e08a70b0c0a33b8eebe408da152a285f8e2ad89364e585cf481b78d7",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 10.005058299039792,
+            "abs_delta_pu": 0.10005058299039792,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.448574033224555,
+            "reported": 14.453632332264348,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.10005058299039661,
+            "reported_terminal_powers_pu": 0.10005058299039661,
+            "scheduled_injections_pu": 0.09647321167891003,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "b5e15e52c9e202587f7b099f513ffd379be8401f981040d445120ccf256d4ea4",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 10.005058299039792,
+            "abs_delta_pu": 0.10005058299039792,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.448574033224555,
+            "reported": 14.453632332264348,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.10005058299039661,
+            "reported_terminal_powers_pu": 0.10005058299039661,
+            "scheduled_injections_pu": 0.09647321167891003,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "b5e15e52c9e202587f7b099f513ffd379be8401f981040d445120ccf256d4ea4",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            -0.07,
+            100,
+            100,
+            100,
+            0.93,
+            -9,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-09",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 3.872457909892546e-13,
+            "abs_delta_pu": 3.872457909892546e-15,
+            "bus": 7,
+            "component": "Q",
+            "reference": 12.926547823144162,
+            "reported": 12.92654782314455,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.3980817331903383e-15,
+            "reported_terminal_powers_pu": 2.6290081223123707e-15,
+            "scheduled_injections_pu": 1.3729906100934385e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.293155278066829,
+              "q_mvar_at_1pu": 4.046710602381778,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.1869749119922774,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "268a1046fd19113a252d9fd2631302783c70098f1636768664fc6354d99a6d74",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 227.56931652013344,
+            "abs_delta_pu": 2.2756931652013344,
+            "bus": 7,
+            "component": "P",
+            "reference": 244.61862987749222,
+            "reported": 17.04931335735879,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.2756931652013352,
+            "reported_terminal_powers_pu": 2.2756931652013352,
+            "scheduled_injections_pu": 2.1808777862752446,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.293155278066829,
+              "q_mvar_at_1pu": 4.046710602381778,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.1290611815473492,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "5d9ba4f5a119702a4555a9de425914ea10ec9bc79e9b83b1f309109c1a09d5fd",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 3.6415315207705135e-13,
+            "abs_delta_pu": 3.641531520770513e-15,
+            "bus": 7,
+            "component": "Q",
+            "reference": 12.926547823144162,
+            "reported": 12.926547823144526,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.3980817331903383e-15,
+            "reported_terminal_powers_pu": 2.3980817331903383e-15,
+            "scheduled_injections_pu": 1.3729906100934385e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "7be986a6e4d0e1e45f7b46291a42c5f8015f88c7a1ba8953e63bffabdab4e969",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 227.41639352715512,
+            "abs_delta_pu": 2.274163935271551,
+            "bus": 7,
+            "component": "P",
+            "reference": 244.46681307987913,
+            "reported": 17.050419552724005,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.274163935271551,
+            "reported_terminal_powers_pu": 2.274163935271551,
+            "scheduled_injections_pu": 2.17929522786503,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "9e9688e056af36e0320b216e9ea0aca21e65de7af7f08a0559d55c941513566c",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            0.11,
+            100,
+            100,
+            100,
+            0.93,
+            -9,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-10",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.758593271006248e-13,
+            "abs_delta_pu": 1.758593271006248e-15,
+            "bus": 7,
+            "component": "Q",
+            "reference": -9.145306819749344,
+            "reported": -9.145306819749168,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.829647544582258e-15,
+            "reported_terminal_powers_pu": 1.758593271006248e-15,
+            "scheduled_injections_pu": 4.272906473090643e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.746386865533586,
+              "q_mvar_at_1pu": -6.35911666088565,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.76087531519285,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "92e86f181a4d322250e7b73d89587c69c2918480760b4147521034d8d4f5dcaa",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 230.11763561029665,
+            "abs_delta_pu": 2.3011763561029666,
+            "bus": 7,
+            "component": "P",
+            "reference": 247.15874991268834,
+            "reported": 17.041114302391684,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.3011763561029674,
+            "reported_terminal_powers_pu": 2.3011763561029674,
+            "scheduled_injections_pu": 2.207257213617051,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.746386865533586,
+              "q_mvar_at_1pu": -6.35911666088565,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.034183470161544,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "a949a737e98af653d9936839a23f0d945ff85db9d49f8a2e60951b74a3922925",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 13.492773731067434,
+            "abs_delta_pu": 0.13492773731067434,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.2985227448014385,
+            "reported": 17.791296475868872,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.1349277373106742,
+            "reported_terminal_powers_pu": 0.1349277373106742,
+            "scheduled_injections_pu": 0.13080435852480385,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "6628d4897c2cd17ad347b3079b35bd25a3a3d28d7430fe6e01d20b84acd93e70",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 226.7719209138653,
+            "abs_delta_pu": 2.267719209138653,
+            "bus": 7,
+            "component": "P",
+            "reference": 243.82776607695263,
+            "reported": 17.055845163087337,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.2677192091386527,
+            "reported_terminal_powers_pu": 2.2677192091386527,
+            "scheduled_injections_pu": 2.1726263209414265,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "f4d6b2e6768540572ebdb4e05997a7e33bb3f3ad6365cc73c39c7e1a195343be",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            -0.07,
+            100,
+            100,
+            100,
+            0.93,
+            13,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-11",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.674216321134736e-13,
+            "abs_delta_pu": 1.674216321134736e-15,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.999999907548062,
+            "reported": -3.9999999075482293,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 3.552713678800501e-16,
+            "reported_terminal_powers_pu": 1.5853984791647235e-15,
+            "scheduled_injections_pu": 9.245192922335833e-10,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.293155278066829,
+              "q_mvar_at_1pu": 4.046710602381778,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.1869749129265195,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "c8872093d032b925705ff11c32c28f869444e79a77a486a8c30541aa5cb780e7",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 301.6283263020106,
+            "abs_delta_pu": 3.0162832630201057,
+            "bus": 23,
+            "component": "P",
+            "reference": 284.6283263020117,
+            "reported": -16.999999999998874,
+            "row": 1,
+            "side": "to",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.8733426098821075,
+            "reported_terminal_powers_pu": 3.0162832630201057,
+            "scheduled_injections_pu": 3.0162832630201173,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.293155278066829,
+              "q_mvar_at_1pu": 4.046710602381778,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.129061181547684,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "f91d7b48d6077ae68a29cf5ca5a60676d293b47613912d005bfdb1e22be6fd59",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.8829382497642655e-13,
+            "abs_delta_pu": 1.8829382497642656e-15,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.999999907548062,
+            "reported": -3.99999990754825,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 3.552713678800501e-16,
+            "reported_terminal_powers_pu": 1.794120407794253e-15,
+            "scheduled_injections_pu": 9.245192922335833e-10,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "276ec6a247d74b0f2aa2f4426900ff0f1e2bc0d3c529cd611177e5d1269f3539",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 301.418948434803,
+            "abs_delta_pu": 3.0141894843480297,
+            "bus": 23,
+            "component": "P",
+            "reference": 284.41894843480384,
+            "reported": -16.99999999999915,
+            "row": 1,
+            "side": "to",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.8711751336722746,
+            "reported_terminal_powers_pu": 3.0141894843480306,
+            "scheduled_injections_pu": 3.014189484348039,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "60aea6526d4be01f5fb67ff53ee7d8ea81d14ebc7689f3dc7f5358d299022cc4",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            0.11,
+            100,
+            100,
+            100,
+            0.93,
+            13,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-12",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 2.05613304160579e-13,
+            "abs_delta_pu": 2.05613304160579e-15,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.9999999999999702,
+            "reported": -4.000000000000176,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 5.151434834260726e-16,
+            "reported_terminal_powers_pu": 1.7053025658242404e-15,
+            "scheduled_injections_pu": 8.171241461241152e-16,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.746386865533586,
+              "q_mvar_at_1pu": -6.35911666088565,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.76087531518517,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "fd5b683ff6b0994c2bc58d17b63ac4b5e077e2878b6c677ab48c2f989b822654",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 305.1168704286642,
+            "abs_delta_pu": 3.051168704286642,
+            "bus": 23,
+            "component": "P",
+            "reference": 288.11687042866805,
+            "reported": -16.999999999996156,
+            "row": 1,
+            "side": "to",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.909479044058104,
+            "reported_terminal_powers_pu": 3.051168704286642,
+            "scheduled_injections_pu": 3.0511687042866806,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.746386865533586,
+              "q_mvar_at_1pu": -6.35911666088565,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.034183470161938,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "93b79539c034d73aeebce28299f3c07debfdd68c3a80511349d2d7fae7b8a70a",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 13.492773731066794,
+            "abs_delta_pu": 0.13492773731066796,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.298522667807583,
+            "reported": 17.791296398874376,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.13492773731066998,
+            "reported_terminal_powers_pu": 0.13492773731066998,
+            "scheduled_injections_pu": 0.13080435777820246,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "33c96825d57de84990346bda3738075f4c467d951a5006ceef37578a2961ef9c",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 300.53651412877485,
+            "abs_delta_pu": 3.0053651412877485,
+            "bus": 23,
+            "component": "P",
+            "reference": 283.5365141287748,
+            "reported": -17.000000000000068,
+            "row": 1,
+            "side": "to",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.862041910823417,
+            "reported_terminal_powers_pu": 3.005365141287748,
+            "scheduled_injections_pu": 3.0053651412877476,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "1749bfd8dcdc82c072f8bed2f4301b37ea3ed61668da90af61045d3f30b06e0c",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            -0.07,
+            100,
+            100,
+            100,
+            1.08,
+            -9,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-13",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.7053025658242404e-13,
+            "abs_delta_pu": 1.7053025658242404e-15,
+            "bus": 7,
+            "component": "Q",
+            "reference": 10.84825828060883,
+            "reported": 10.848258280609,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.0480505352461477e-15,
+            "reported_terminal_powers_pu": 1.3589129821411916e-15,
+            "scheduled_injections_pu": 3.5438318946035e-15,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.1834276406035666,
+              "q_mvar_at_1pu": 3.0006858710562416,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.0880945049454853,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "cdc33e3838901caa2c71bdb24aabf472a34fb817f50e8dbd5785dbd1a41c070c",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 206.29994741673298,
+            "abs_delta_pu": 2.06299947416733,
+            "bus": 7,
+            "component": "P",
+            "reference": 223.35182264311433,
+            "reported": 17.05187522638136,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.06299947416733,
+            "reported_terminal_powers_pu": 2.06299947416733,
+            "scheduled_injections_pu": 1.9722903740683089,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.1834276406035666,
+              "q_mvar_at_1pu": 3.0006858710562416,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.206483082769971,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "b3bd612872da97cee458da313c467387c2b8190ace8311672a45aae73384bf6f",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.829647544582258e-13,
+            "abs_delta_pu": 1.829647544582258e-15,
+            "bus": 7,
+            "component": "Q",
+            "reference": 10.84825828060883,
+            "reported": 10.848258280609013,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.0480505352461477e-15,
+            "reported_terminal_powers_pu": 1.0480505352461477e-15,
+            "scheduled_injections_pu": 3.5438318946035e-15,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "d4cd724a7824132bdeeac1a1a348945f7e34d6179b620bc6b6e0d2f86d4cf12a",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 206.48800809704406,
+            "abs_delta_pu": 2.0648800809704406,
+            "bus": 7,
+            "component": "P",
+            "reference": 223.53842765037555,
+            "reported": 17.050419553331494,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.064880080970441,
+            "reported_terminal_powers_pu": 2.064880080970441,
+            "scheduled_injections_pu": 1.973877593336422,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "e3199b329c069de920d33870aabd1bec0d522e87b8965868f83f7d1ffde617e8",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            0.11,
+            100,
+            100,
+            100,
+            1.08,
+            -9,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-14",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 2.4868995751603507e-14,
+            "abs_delta_pu": 2.486899575160351e-16,
+            "bus": 23,
+            "component": "P",
+            "reference": -17.000000000000025,
+            "reported": -17.0,
+            "row": 1,
+            "side": "to",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.0658141036401502e-16,
+            "reported_terminal_powers_pu": 4.085620730620576e-16,
+            "scheduled_injections_pu": 1.114663916723657e-15,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.00252914951989,
+              "q_mvar_at_1pu": -4.715363511659808,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -4.986763424158289,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "b2e2dfa1341abc9d8375d56be0aacd6c39b170c10176ad8869d43a153287d9dc",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 209.73975409331476,
+            "abs_delta_pu": 2.0973975409331476,
+            "bus": 7,
+            "component": "P",
+            "reference": 226.78163475431268,
+            "reported": 17.041880660997915,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.097397540933148,
+            "reported_terminal_powers_pu": 2.097397540933148,
+            "scheduled_injections_pu": 2.001283680830353,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.00252914951989,
+              "q_mvar_at_1pu": -4.715363511659808,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.823436496576285,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "d37176e713178c9f3d3a401c1c977131909d916e2e8160d92d6038a55b346aea",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 10.005058299039792,
+            "abs_delta_pu": 0.10005058299039792,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.44857403423324,
+            "reported": 14.453632333273033,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.10005058299039828,
+            "reported_terminal_powers_pu": 0.10005058299039828,
+            "scheduled_injections_pu": 0.09647321168835658,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "048141c1d2e40236c8cb2b7dac4f312e92363d7dc5d29da67bf4df552c350f22",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 205.8435354836288,
+            "abs_delta_pu": 2.058435354836288,
+            "bus": 7,
+            "component": "P",
+            "reference": 222.89938064719743,
+            "reported": 17.055845163568627,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.0584353548362877,
+            "reported_terminal_powers_pu": 2.0584353548362877,
+            "scheduled_injections_pu": 1.96843727866094,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "6f14b57e0a1921496181c7f72d067798dff8a8c8899554b2b0ed7be08351ba8e",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            -0.07,
+            100,
+            100,
+            100,
+            1.08,
+            13,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-15",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 2.611244553918368e-13,
+            "abs_delta_pu": 2.611244553918368e-15,
+            "bus": 7,
+            "component": "Q",
+            "reference": 10.848258279643874,
+            "reported": 10.848258279644135,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.0480505352461477e-15,
+            "reported_terminal_powers_pu": 9.059419880941278e-16,
+            "scheduled_injections_pu": 9.370557663146428e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.1834276406035666,
+              "q_mvar_at_1pu": 3.0006858710562416,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.0880945049556745,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "0280ed7e083383ecdbf15185ab6583d532211dce3771c627c57d148895458025",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 321.66732953422127,
+            "abs_delta_pu": 3.2166732953422126,
+            "bus": 23,
+            "component": "P",
+            "reference": 304.66732954114684,
+            "reported": -16.999999993074404,
+            "row": 1,
+            "side": "to",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 3.0777936453307655,
+            "reported_terminal_powers_pu": 3.216673295342213,
+            "scheduled_injections_pu": 3.216673295411469,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.1834276406035666,
+              "q_mvar_at_1pu": 3.0006858710562416,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 4.206483082894048,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "5555286b20974b8bb9d650cee34224855b984857432009f5257b1c30a12c5e8a",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 2.753353101070388e-13,
+            "abs_delta_pu": 2.7533531010703883e-15,
+            "bus": 7,
+            "component": "Q",
+            "reference": 10.848258279643874,
+            "reported": 10.84825827964415,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.0480505352461477e-15,
+            "reported_terminal_powers_pu": 1.0480505352461477e-15,
+            "scheduled_injections_pu": 9.370557663146428e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "fce7b1bea8339bf14d9dd10291456c287e98de28597e58855a987b3bab8267c7",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 321.96071189453255,
+            "abs_delta_pu": 3.2196071189453255,
+            "bus": 23,
+            "component": "P",
+            "reference": 304.96071190183653,
+            "reported": -16.999999992696015,
+            "row": 1,
+            "side": "to",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 3.080458988025218,
+            "reported_terminal_powers_pu": 3.2196071189453255,
+            "scheduled_injections_pu": 3.2196071190183653,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "84b396c122f9aec3f311738c6145cb3f699517e5570ab1a65457a4ceefd81a91",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            0.11,
+            100,
+            100,
+            100,
+            1.08,
+            13,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-16",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.900701818158268e-13,
+            "abs_delta_pu": 1.900701818158268e-15,
+            "bus": 7,
+            "component": "Q",
+            "reference": -5.50956597865438,
+            "reported": -5.50956597865419,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 6.750155989720952e-16,
+            "reported_terminal_powers_pu": 7.460698725481052e-16,
+            "scheduled_injections_pu": 8.405782736531364e-12,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.00252914951989,
+              "q_mvar_at_1pu": -4.715363511659808,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -4.986763424172672,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "bc6dc6c99373fef8946fe5bb8de58937b0c70b08163adbae2bee25d58978b3f2",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 327.03775896997126,
+            "abs_delta_pu": 3.2703775896997125,
+            "bus": 23,
+            "component": "P",
+            "reference": 310.03775898812864,
+            "reported": -16.999999981842638,
+            "row": 1,
+            "side": "to",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 3.126573648222829,
+            "reported_terminal_powers_pu": 3.270377589699714,
+            "scheduled_injections_pu": 3.2703775898812877,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.00252914951989,
+              "q_mvar_at_1pu": -4.715363511659808,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -6.82343649706627,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "bfd0167ad50d8bad1bc20194825f5d58a6d1a1c2eec4dbdae0841ebafc59dcdf",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 10.005058299039884,
+            "abs_delta_pu": 0.10005058299039885,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.448574033224738,
+            "reported": 14.453632332264624,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.10005058299039783,
+            "reported_terminal_powers_pu": 0.10005058299039783,
+            "scheduled_injections_pu": 0.09647321167891151,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "c11753740eef2959a2823ab533720e53bce3edca085a781a96fdb70b136421d3",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 320.9554183624988,
+            "abs_delta_pu": 3.209554183624988,
+            "bus": 23,
+            "component": "P",
+            "reference": 303.9554183685842,
+            "reported": -16.999999993914575,
+            "row": 1,
+            "side": "to",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 3.0713257651686763,
+            "reported_terminal_powers_pu": 3.209554183624988,
+            "scheduled_injections_pu": 3.2095541836858423,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "1a1a26232d6f38d941a1fbb3ccfffe23c659c1b0a3159359d4fb1952e5b3c442",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            0.11,
+            100,
+            100,
+            100,
+            0,
+            13,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-17",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 8.482103908136196e-14,
+            "abs_delta_pu": 8.482103908136196e-16,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.999999995386006,
+            "reported": -3.9999999953860907,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.652011860642233e-15,
+            "reported_terminal_powers_pu": 1.056932319443149e-15,
+            "scheduled_injections_pu": 4.6139154719071484e-11,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.83495,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.8337111000509765,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "3cc6673761f486a4a9c683416e0ea061796a45a206b0c92e7085928d348d0b0e",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 8.482103908136196e-14,
+            "abs_delta_pu": 8.482103908136196e-16,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.999999995386006,
+            "reported": -3.9999999953860907,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.652011860642233e-15,
+            "reported_terminal_powers_pu": 1.056932319443149e-15,
+            "scheduled_injections_pu": 4.6139154719071484e-11,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.83495,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": -5.8337111000509765,
+              "q_mvar_at_1pu": -5.5,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "3cc6673761f486a4a9c683416e0ea061796a45a206b0c92e7085928d348d0b0e",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 11.669899999999885,
+            "abs_delta_pu": 0.11669899999999885,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.366636603576549,
+            "reported": 16.036536603576433,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.11669900000000094,
+            "reported_terminal_powers_pu": 0.11669900000000094,
+            "scheduled_injections_pu": 0.11286269947425095,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "5b5bdfd273a60f0abca4de36304f0a2e21b21b36173057c0edd6ef5ca037f754",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 11.669899999999885,
+            "abs_delta_pu": 0.11669899999999885,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.366636603576549,
+            "reported": 16.036536603576433,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 0.11669900000000094,
+            "reported_terminal_powers_pu": 0.11669900000000094,
+            "scheduled_injections_pu": 0.11286269947425095,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "5b5bdfd273a60f0abca4de36304f0a2e21b21b36173057c0edd6ef5ca037f754",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            -0.07,
+            100,
+            100,
+            100,
+            0,
+            -9,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-18",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 3.730349362740526e-14,
+            "abs_delta_pu": 3.730349362740526e-16,
+            "bus": 7,
+            "component": "Q",
+            "reference": 11.830038751645372,
+            "reported": 11.830038751645334,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.900701818158268e-15,
+            "reported_terminal_powers_pu": 1.5454304502782179e-15,
+            "scheduled_injections_pu": 1.1368683772161603e-15,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.71315,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.612693224360787,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "10155533d8f44174b3663ba26a5e0ece170d170bd9fa18eb0f71f96aeb24e7ec",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 216.47805730712957,
+            "abs_delta_pu": 2.1647805730712957,
+            "bus": 7,
+            "component": "P",
+            "reference": 233.52847685985995,
+            "reported": 17.050419552730364,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.1647805730712957,
+            "reported_terminal_powers_pu": 2.1647805730712957,
+            "scheduled_injections_pu": 2.087249050663547,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [
+            {
+              "bus": 7,
+              "index": 0,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.71315,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "from"
+            },
+            {
+              "bus": 23,
+              "index": 1,
+              "native_p_mw": 0.0,
+              "native_q_mvar": 3.6126932243608927,
+              "q_mvar_at_1pu": 3.5000000000000004,
+              "row": 1,
+              "side": "to"
+            }
+          ],
+          "reason": null,
+          "request_sha256": "6ea64cd7dba93cac57339ea3e03a04166d56166b8d11d75ce78b88eee8bb6bd2",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 1.4210854715202004e-14,
+            "abs_delta_pu": 1.4210854715202004e-16,
+            "bus": 7,
+            "component": "P",
+            "reference": 17.05041955272834,
+            "reported": 17.050419552728354,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.900701818158268e-15,
+            "reported_terminal_powers_pu": 1.900701818158268e-15,
+            "scheduled_injections_pu": 1.1368683772161603e-15,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "c99043c12961055e3c25e238f778216243588adb99e60a93c6f9be5023e35498",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 216.47805730712957,
+            "abs_delta_pu": 2.1647805730712957,
+            "bus": 7,
+            "component": "P",
+            "reference": 233.52847685985995,
+            "reported": 17.050419552730364,
+            "row": 1,
+            "side": "from",
+            "unit": "MW"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 2.1647805730712957,
+            "reported_terminal_powers_pu": 2.1647805730712957,
+            "scheduled_injections_pu": 2.087249050663547,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "397f6fb83ee4bb63cfd7f273b1542965c6dbfe544f77534738aef174fd9f9e31",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            0,
+            100,
+            100,
+            100,
+            1.08,
+            0,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-19",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 8.393286066166183e-14,
+            "abs_delta_pu": 8.393286066166183e-16,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.999999999999932,
+            "reported": -4.000000000000016,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 7.993605777301127e-17,
+            "reported_terminal_powers_pu": 1.509903313490213e-16,
+            "scheduled_injections_pu": 3.108624468950438e-16,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "efbd883e0fa05285eb3589b692682e2222499cc4a3cdd2f6ca89f98135766e1c",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 8.393286066166183e-14,
+            "abs_delta_pu": 8.393286066166183e-16,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.999999999999932,
+            "reported": -4.000000000000016,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 7.993605777301127e-17,
+            "reported_terminal_powers_pu": 1.509903313490213e-16,
+            "scheduled_injections_pu": 3.108624468950438e-16,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "efbd883e0fa05285eb3589b692682e2222499cc4a3cdd2f6ca89f98135766e1c",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 8.393286066166183e-14,
+            "abs_delta_pu": 8.393286066166183e-16,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.999999999999932,
+            "reported": -4.000000000000016,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 7.993605777301127e-17,
+            "reported_terminal_powers_pu": 1.509903313490213e-16,
+            "scheduled_injections_pu": 3.108624468950438e-16,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "efbd883e0fa05285eb3589b692682e2222499cc4a3cdd2f6ca89f98135766e1c",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 8.393286066166183e-14,
+            "abs_delta_pu": 8.393286066166183e-16,
+            "bus": 23,
+            "component": "Q",
+            "reference": -3.999999999999932,
+            "reported": -4.000000000000016,
+            "row": 1,
+            "side": "to",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 7.993605777301127e-17,
+            "reported_terminal_powers_pu": 1.509903313490213e-16,
+            "scheduled_injections_pu": 3.108624468950438e-16,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "efbd883e0fa05285eb3589b692682e2222499cc4a3cdd2f6ca89f98135766e1c",
+          "status": "assessed"
+        }
+      }
+    },
+    {
+      "branches": 1,
+      "buses": 2,
+      "design": "constructed",
+      "fixture": {
+        "baseMVA": 100.0,
+        "branch": [
+          [
+            7,
+            23,
+            0.015,
+            0.15,
+            0,
+            100,
+            100,
+            100,
+            0.93,
+            0,
+            1,
+            -40,
+            70
+          ]
+        ],
+        "bus": [
+          [
+            7,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1.03,
+            0,
+            33,
+            1,
+            1.15,
+            0.85
+          ],
+          [
+            23,
+            1,
+            17,
+            4,
+            0,
+            0,
+            1,
+            1.0,
+            0,
+            132,
+            1,
+            1.15,
+            0.85
+          ]
+        ],
+        "gen": [
+          [
+            7,
+            0,
+            0,
+            500,
+            -500,
+            1.03,
+            100,
+            1,
+            500,
+            -500
+          ]
+        ],
+        "version": "2"
+      },
+      "name": "fixture-20",
+      "run": {
+        "candidate": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 9.14823772291129e-14,
+            "abs_delta_pu": 9.14823772291129e-16,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.378429917420754,
+            "reported": 4.378429917420846,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.1723955140041654e-15,
+            "reported_terminal_powers_pu": 1.1723955140041654e-15,
+            "scheduled_injections_pu": 3.730349362740526e-16,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "ab0df6296ab4939ace9372f752908365f697d9c67b3bfab80e13db387f4608cf",
+          "status": "assessed"
+        },
+        "charging_only": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 109.38336220025035,
+            "abs_delta_pu": 1.0938336220025036,
+            "bus": 7,
+            "component": "Q",
+            "reference": 113.82194369028097,
+            "reported": 4.438581490030631,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.0938336220025038,
+            "reported_terminal_powers_pu": 1.0938336220025038,
+            "scheduled_injections_pu": 0.9302152647390206,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "723beb1a95e0093cbe721364d14ee2fce7acbd388fab8195fb3273f583e8ea93",
+          "status": "assessed"
+        },
+        "series_only": {
+          "branch_rows_above_1e_6_pu": [],
+          "decision": "accepted",
+          "failing_checks": [],
+          "flipped_rows": [
+            1
+          ],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 9.14823772291129e-14,
+            "abs_delta_pu": 9.14823772291129e-16,
+            "bus": 7,
+            "component": "Q",
+            "reference": 4.378429917420754,
+            "reported": 4.378429917420846,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.1723955140041654e-15,
+            "reported_terminal_powers_pu": 1.1723955140041654e-15,
+            "scheduled_injections_pu": 3.730349362740526e-16,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "ab0df6296ab4939ace9372f752908365f697d9c67b3bfab80e13db387f4608cf",
+          "status": "assessed"
+        },
+        "stock": {
+          "branch_rows_above_1e_6_pu": [
+            1
+          ],
+          "decision": "inconsistent",
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "flipped_rows": [],
+          "http": 200,
+          "max_own_state": {
+            "abs_delta": 109.38336220025035,
+            "abs_delta_pu": 1.0938336220025036,
+            "bus": 7,
+            "component": "Q",
+            "reference": 113.82194369028097,
+            "reported": 4.438581490030631,
+            "row": 1,
+            "side": "from",
+            "unit": "MVAr"
+          },
+          "max_residuals": {
+            "reported_generation_pu": 1.0938336220025038,
+            "reported_terminal_powers_pu": 1.0938336220025038,
+            "scheduled_injections_pu": 0.9302152647390206,
+            "slack_angle_rad": 0.0,
+            "slack_voltage_pu": 0.0
+          },
+          "native_shunts": [],
+          "reason": null,
+          "request_sha256": "723beb1a95e0093cbe721364d14ee2fce7acbd388fab8195fb3273f583e8ea93",
+          "status": "assessed"
+        }
+      }
+    }
+  ],
+  "commit": "311b93dafe836b946a642e37e6c3436838730599",
+  "fixture_factors": [
+    [
+      "hl",
+      0.93,
+      -9,
+      -0.07
+    ],
+    [
+      "hl",
+      0.93,
+      -9,
+      0.11
+    ],
+    [
+      "hl",
+      0.93,
+      13,
+      -0.07
+    ],
+    [
+      "hl",
+      0.93,
+      13,
+      0.11
+    ],
+    [
+      "hl",
+      1.08,
+      -9,
+      -0.07
+    ],
+    [
+      "hl",
+      1.08,
+      -9,
+      0.11
+    ],
+    [
+      "hl",
+      1.08,
+      13,
+      -0.07
+    ],
+    [
+      "hl",
+      1.08,
+      13,
+      0.11
+    ],
+    [
+      "lh",
+      0.93,
+      -9,
+      -0.07
+    ],
+    [
+      "lh",
+      0.93,
+      -9,
+      0.11
+    ],
+    [
+      "lh",
+      0.93,
+      13,
+      -0.07
+    ],
+    [
+      "lh",
+      0.93,
+      13,
+      0.11
+    ],
+    [
+      "lh",
+      1.08,
+      -9,
+      -0.07
+    ],
+    [
+      "lh",
+      1.08,
+      -9,
+      0.11
+    ],
+    [
+      "lh",
+      1.08,
+      13,
+      -0.07
+    ],
+    [
+      "lh",
+      1.08,
+      13,
+      0.11
+    ],
+    [
+      "hl",
+      0,
+      13,
+      0.11
+    ],
+    [
+      "lh",
+      0,
+      -9,
+      -0.07
+    ],
+    [
+      "hl",
+      1.08,
+      0,
+      0
+    ],
+    [
+      "lh",
+      0.93,
+      0,
+      0
+    ]
+  ],
+  "pandapower": "3.5.6",
+  "pypower": "5.1.19"
+}
