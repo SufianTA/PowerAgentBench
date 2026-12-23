@@ -4,6 +4,7 @@ on:
     branches: [gridwork-acpf-solver-v1]
     paths:
       - gridwork-acpf/conformance/forensics/pandapower_fixture.py
+      - gridwork-acpf/conformance/forensics/powerio_pandapower_fixture.py
       - gridwork-acpf/conformance/forensics/unity-tap-*.json
       - .github/workflows/gridwork-native-pandapower.yml
   workflow_dispatch:
@@ -18,9 +19,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install pandapower==3.3.2
+      - run: python -m pip install pandapower==3.3.2 powerio==0.12.5
       - run: python gridwork-acpf/conformance/forensics/pandapower_fixture.py --out pandapower-native.json
+      - run: python gridwork-acpf/conformance/forensics/powerio_pandapower_fixture.py
       - uses: actions/upload-artifact@v4
         with:
           name: pandapower-native-fixture
-          path: pandapower-native.json
+          path: |
+            pandapower-native.json
+            powerio-pandapower.json
