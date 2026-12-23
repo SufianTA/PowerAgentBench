@@ -8,7 +8,7 @@ We uploaded the [official MATPOWER 8.1 IEEE RTS-24 case](https://github.com/MATP
 
 The largest bus-voltage difference between the default local pandapower conversion and hosted pandapower was **0.03853675 pu**, at bus 9. The tap-only correction reduced it to **6.66e-16 pu**. The largest terminal discrepancy was 22.5111 MVAr of reactive power at bus 7 on branch 7→8. After the correction, the maximum reactive-power difference over all terminals was 5.05e-12 MVAr, and the maximum active-power difference was 1.51e-12 MW. The hosted adapter already preserved the circuit in this test. We also submitted both hosted candidates, with all source element identities checked, to the repaired PowerGrid HTTP service. It accepted both and checked ten regulated buses each. This is an external numerical reference for the local correction. The new code still runs on the PowerGrid fork.
 
-[Independent comparison](hosted_rts/) · [PowerGrid HTTP receipts](hosted_rts/http_receipts.json) · [PowerGrid HTTP replay](hosted_rts/http_replay.py)
+[Independent comparison with per-element results](hosted_rts/OFFLINE_COMPARISON.md) · [PowerGrid HTTP receipts](hosted_rts/http_receipts.json) · [PowerGrid HTTP replay](hosted_rts/http_replay.py)
 
 ## Results
 
