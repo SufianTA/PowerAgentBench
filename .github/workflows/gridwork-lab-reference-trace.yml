@@ -1,0 +1,25 @@
+name: Trace native reference-bus changes on French panel case
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['.github/workflows/gridwork-lab-reference-trace.yml','gridwork-acpf/research/lab_program/panel/native_reference_trace.m']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  trace:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env: {OMP_NUM_THREADS: 1, OPENBLAS_NUM_THREADS: 1}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+      - run: |
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > octave-install.log
+          fi
+          MATPOWER_ROOT="$PWD/mp81" octave-cli --quiet gridwork-acpf/research/lab_program/panel/native_reference_trace.m
