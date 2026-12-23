@@ -1,5 +1,7 @@
 # Native transformer conversion and source-oriented power metering
 
+**Upstream comparison, December 23, 2026.** This study measured pandapower 3.5.6. The upstream transformer changes from November 13 already correct both orientation and charging. On the same 20 constructed fixtures the upstream build and the metered adapter each passed 20. On IEEE 300 their discrepancies were both near floating-point precision. The original measurements stand; they establish reproducibility on the older release and do not establish a new transformer fix or an accuracy advantage over corrected upstream. The follow-up isolates an independent generator-role issue. [Upstream change](https://github.com/e2nIEE/pandapower/pull/3330) · [Measured comparison](https://github.com/SufianTA/PowerAgentBench/actions/runs/51432162384) · [Follow-up research](https://github.com/SufianTA/PowerAgentBench/tree/gridwork-acpf-solver-v1/gridwork-acpf/research/generalization)
+
 A pandapower 3.5.6 adapter for conventional balanced AC power flow, evaluated against original MATPOWER 8.1 cases. It normalizes transformer orientation before import, meters each charging contribution with a native shunt, and projects native series and shunt results back to the original branch terminals. The unmodified source is used independently for admission. MATPOWER and the adapter receive the same public case. This implementation is opt-in.
 
 ## Which change made the difference?
