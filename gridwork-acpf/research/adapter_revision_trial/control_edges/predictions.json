@@ -1,0 +1,171 @@
+{
+  "protocol_version": 1,
+  "baseline": "2dc6b39608b7f18c47fadf83f1f0fa6696f9c941",
+  "independence": "Designed from public API & regulator auditor README without reading implementation or running any cases. Public baseline was identified before this manifest.",
+  "fixture": "Two-bus exact steady state: slack V=1 angle 0 at bus 101; PV at 211; lossless series reactance 0.25 pu on base 100; no charging/taps/shunts. For v=V211, terminal Q entering circuit is base*(1-v)/x and base*v*(v-1)/x. Choose Qload=Qgen−Qterminal; P zero. At fixed common angle this solves AC balance by construction. A second island variant uses V=1, same angle throughout. In baseline tests not explicitly specifying a different base or tolerance, use base=128, reactance=.25, tolerance=1e-6, voltage target 1 and excursion magnitude 1/64. Treat base-scaled pairs as 100→200 with x .25→.50.",
+  "acceptance": "Exact HTTP status 200 with expected accepted/inconsistent decision or 422 indeterminate for valid envelopes. Distances, when supplied, compared at max(1e−12,1e−8×expected) to analytical worst PV distance. '0' permits no PV witnesses on valid states. Additional named failure metrics may strengthen reporting but do not replace the expected decision. 27 purpose-built inputs are one deterministic functional suite, not a population sample. Any post-outcome fixes must retain the baseline and be evaluated separately.",
+  "rows": [
+    {
+      "id": "upper_at_low_voltage",
+      "decision": "accepted",
+      "prediction": "PV 211 holds Qmax=18 MVAr below target.",
+      "distance_pu": 0
+    },
+    {
+      "id": "lower_at_high_voltage",
+      "decision": "accepted",
+      "prediction": "PV 211 holds Qmin=4 MVAr above target.",
+      "distance_pu": 0
+    },
+    {
+      "id": "wrong_side_balanced",
+      "decision": "inconsistent",
+      "prediction": "PV 211 above target holds upper limit instead of lower.",
+      "distance_pu": 0.015625
+    },
+    {
+      "id": "zero_width_above",
+      "decision": "accepted",
+      "prediction": "PV 211 has Qmin=Qmax=8, V above target.",
+      "distance_pu": 0
+    },
+    {
+      "id": "zero_width_below",
+      "decision": "accepted",
+      "prediction": "The same fixed Q remains admissible below target.",
+      "distance_pu": 0
+    },
+    {
+      "id": "unlimited_upper_no_max_mode",
+      "decision": "inconsistent",
+      "prediction": "Qmax=+inf, V below target, Q above Qmin. No Qmax ray exists.",
+      "distance_pu": 0.015625
+    },
+    {
+      "id": "unlimited_upper_lower_mode",
+      "decision": "accepted",
+      "prediction": "Qmax=+inf, V above target and Q=Qmin.",
+      "distance_pu": 0
+    },
+    {
+      "id": "unlimited_lower_no_min_mode",
+      "decision": "inconsistent",
+      "prediction": "Qmin=-inf, V above target, Q below Qmax. No Qmin ray exists.",
+      "distance_pu": 0.015625
+    },
+    {
+      "id": "all_unbounded_target",
+      "decision": "accepted",
+      "prediction": "Both bounds absent, V at target, finite Q.",
+      "distance_pu": 0
+    },
+    {
+      "id": "tolerance_equality",
+      "decision": "accepted",
+      "prediction": "Voltage above target, Q−Qmin exactly base⋅2^−18, inclusive tolerance 2^−18.",
+      "distance_pu": 0.000003814697265625
+    },
+    {
+      "id": "tolerance_one_step_outside",
+      "decision": "inconsistent",
+      "prediction": "As equality, plus exactly base⋅2^−20 MVAr.",
+      "distance_pu": 0.00000476837158203125
+    },
+    {
+      "id": "same_mvar_100",
+      "decision": "inconsistent",
+      "prediction": "100 MVA base, source Q exceeds lower bound by 0.00015 MVAr, V 1/64 above target.",
+      "distance_pu": 0.0000015
+    },
+    {
+      "id": "same_mvar_200",
+      "decision": "accepted",
+      "prediction": "Same physical impedances, powers & limits, changed system base to 200, x doubles.",
+      "distance_pu": 7.5e-7
+    },
+    {
+      "id": "same_mvar_200_adjusted_tol",
+      "decision": "inconsistent",
+      "prediction": "Set tolerance to 0.5e−6 to preserve Q rounding allowance when doubling base.",
+      "distance_pu": 7.5e-7
+    },
+    {
+      "id": "offline_unit_ignored",
+      "decision": "accepted",
+      "prediction": "An offline co-located unit has a conflicting voltage and wide limits; only online resources control.",
+      "distance_pu": 0
+    },
+    {
+      "id": "online_incompatible_targets",
+      "decision": "indeterminate",
+      "prediction": "Turn that co-located unit online with an incompatible target.",
+      "distance_pu": null
+    },
+    {
+      "id": "islands_two_refs",
+      "decision": "accepted",
+      "prediction": "Two disconnected two-bus islands, each with one reference.",
+      "distance_pu": 0
+    },
+    {
+      "id": "island_reference_wrap",
+      "decision": "accepted",
+      "prediction": "On only island two, add 360° to all phasors; targets unchanged modulo 360°.",
+      "distance_pu": 0
+    },
+    {
+      "id": "island_reference_shift",
+      "decision": "inconsistent",
+      "prediction": "On only island two add 4° to its phasors without changing its reference.",
+      "distance_pu": null
+    },
+    {
+      "id": "islands_missing_ref",
+      "decision": "indeterminate",
+      "prediction": "Change the second reference to a PQ with same balanced state.",
+      "distance_pu": null
+    },
+    {
+      "id": "closed_tie_two_refs",
+      "decision": "indeterminate",
+      "prediction": "Close a previously inactive branch between the two references; two slacks share one energized component.",
+      "distance_pu": null
+    },
+    {
+      "id": "offline_bus_null_pair",
+      "decision": "accepted",
+      "prediction": "Retain a type-4 bus, no generator, null voltage pair and zero generation.",
+      "distance_pu": 0
+    },
+    {
+      "id": "offline_bus_phantom_output",
+      "decision": "inconsistent",
+      "prediction": "On that same generatorless out-of-service bus report [7,−3] MVA. Physical observations elsewhere remain identical.",
+      "distance_pu": null
+    },
+    {
+      "id": "offline_bus_half_null",
+      "decision": "indeterminate",
+      "prediction": "Only one of two voltage coordinates is omitted on a retained type-4 bus.",
+      "distance_pu": null
+    },
+    {
+      "id": "pq_bus_phantom_output",
+      "decision": "inconsistent",
+      "prediction": "Change generation at an energized generatorless PQ bus from [0,0] to [7,−3] MVA.",
+      "distance_pu": null
+    },
+    {
+      "id": "nonboolean_converged",
+      "decision": "indeterminate",
+      "prediction": "Replace converged:true with JSON string 'false'. Evidence supplies no valid true boolean.",
+      "distance_pu": null
+    },
+    {
+      "id": "reversed_bounds",
+      "decision": "indeterminate",
+      "prediction": "Source at PV 211 has Qmin greater than Qmax.",
+      "distance_pu": null
+    }
+  ]
+}
