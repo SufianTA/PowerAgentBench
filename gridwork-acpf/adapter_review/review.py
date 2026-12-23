@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from regulation_audit.check import audit_state, bus_id, finite
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 DEFAULT_TOL = 1e-6
 METHODS = ("convergence", "voltage", "physics_without_terminals", "physics")
 
@@ -248,6 +248,52 @@ def trial(path, tolerance, repeats):
             "batch_sha256": sha(raw), "rows": predictions}
 
 
+def explain_file(args):
+    from restoration import explain
+    row, report, files = observation(args.case, args.solution, args.profile, None, args.tolerance)
+    digest = sha(encode(row["case"]))
+    supplied = args.reference_case_sha256
+    if args.reference is not None:
+        try:
+            files["reference"] = args.reference.read_bytes()
+            ref_doc = json.loads(files["reference"])
+            row["reference"] = read_state(files["reference"], args.reference, files["case"], args.profile)
+            # A matched byte hash in a reference envelope also binds its source.
+            if supplied is None and ref_doc.get("input_sha256") == sha(files["case"]):
+                supplied = digest
+        except (TypeError, ValueError, OSError, AttributeError) as exc:
+            row["reference_error"] = str(exc)
+    row["reference_case_sha256"] = supplied
+    assessor = partial(physics_method, tol=args.tolerance, terminals=True)
+    answer = explain(row,args.tolerance,args.max_fields,assessor,digest,report["methods"]["physics"])
+    answer.update(product_version=VERSION,source_bytes_sha256=report["case_sha256"],
+                  candidate_bytes_sha256=report["state_sha256"],
+                  reference_bytes_sha256=sha(files["reference"]) if "reference" in files else None)
+    if args.bundle:
+        preserve(args.bundle,files,answer)
+    return answer
+
+
+def explain_trial(path,tolerance,limit):
+    from restoration import explain
+    raw = path.read_bytes()
+    rows = json.loads(raw)
+    if not isinstance(rows,list) or not rows:
+        raise ValueError("Expected a nonempty list of challenge inputs")
+    ids = [row["id"] for row in rows]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate challenge identifiers")
+    results = []
+    assessor = partial(physics_method,tol=tolerance,terminals=True)
+    for row in rows:
+        start = perf_counter_ns()
+        answer = explain(row,tolerance,limit,assessor,sha(encode(row["case"])))
+        answer.update(id=row["id"],elapsed_ns=perf_counter_ns()-start,input_sha256=sha(encode(row)))
+        results.append(answer)
+    return {"schema":"adapter-explanation-trial/v1","product_version":VERSION,
+            "input_sha256":sha(raw),"python":platform.python_version(),"rows":results}
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--version", action="version", version=VERSION)
@@ -274,13 +320,29 @@ def main(argv=None):
     batch = sub.add_parser("trial", help="Score an anonymous batch and record timings")
     batch.add_argument("inputs", type=Path)
     batch.add_argument("--repeats", type=int, default=11)
-    for sp in (one, diff, pair, batch):
+    explain_cmd = sub.add_parser("explain", help="Test bounded scalar restorations using an admitted, source-bound reference")
+    explain_cmd.add_argument("case",type=Path)
+    explain_cmd.add_argument("solution",type=Path)
+    explain_cmd.add_argument("--reference",type=Path)
+    explain_cmd.add_argument("--reference-case-sha256", help="Canonical SHA-256 of the original case for this reference")
+    explain_cmd.add_argument("--profile",choices=("basic","qlim"),required=True)
+    explain_cmd.add_argument("--bundle",type=Path)
+    explain_batch = sub.add_parser("explain-trial", help="Run the preregistered counterfactual comparison on a JSON batch")
+    explain_batch.add_argument("inputs",type=Path)
+    for sp in (explain_cmd,explain_batch):
+        sp.add_argument("--max-fields",type=int,default=12)
+    for sp in (one, diff, pair, batch, explain_cmd, explain_batch):
         sp.add_argument("--tolerance", type=float, default=DEFAULT_TOL)
     args = p.parse_args(argv)
     try:
         if not math.isfinite(args.tolerance) or args.tolerance <= 0:
             raise ValueError("Tolerance must be a positive finite number")
-        if args.action == "trial":
+        if args.action == "explain":
+            report = explain_file(args)
+            status = {"accepted":0,"inconsistent":2,"indeterminate":3}[report["decision"]]
+        elif args.action == "explain-trial":
+            report, status = explain_trial(args.inputs,args.tolerance,args.max_fields), 0
+        elif args.action == "trial":
             if not 1 <= args.repeats <= 1001:
                 raise ValueError("repeats must range from 1 to 1001")
             report = trial(args.inputs, args.tolerance, args.repeats)
