@@ -71,7 +71,7 @@ function showModel(data,name) {
   const sel=$("shunt-bus");const prev=sel.value;sel.replaceChildren();
   if(data){const ids=data.bus.filter(b=>+b[1]!==4).map(b=>String(b[0]));const opts=ids.map(id=>new Option(id,id));sel.replaceChildren(...opts);
     const pq=data.bus.find(b=>+b[1]===1&&Number(b[2])>0);sel.value=ids.includes(prev)?prev:String((pq||data.bus[0])[0]);}
-  $("case-badge").textContent=data?"System base "+data.baseMVA+" MVA":"";topology(data);availability();
+  $("case-badge").textContent=data?"System base "+data.baseMVA+" MVA":"";topology(data);previewInputs();availability();
 }
 async function selectCase() {
   const ticket=++generation, id=$("case").value;
@@ -85,6 +85,15 @@ async function selectCase() {
     showModel(d,name);$("title").value=(name+" demand sweep").slice(0,80);status("Ready to run.");
   }catch(e){if(ticket===generation){showModel(null,"Network unavailable");status(e.message,true);}}
   finally{if(ticket===generation){loading=false;availability();}}
+}
+function previewInputs(){
+  const box=$("planned");if(!box)return;box.replaceChildren();
+  if(!model)return;
+  const req=$("loads").value.split(",").map(x=>x.trim());
+  const loads=req.map(Number);if(req.some(x=>!x)||loads.length>32||loads.some(x=>!Number.isFinite(x)||x<0||x>3)||new Set(loads).size!==loads.length){box.append(node("p","Enter valid demand multipliers to preview the sweep.","help"));return;}
+  const buses=model.bus.filter(b=>Number(b[1])!==4);
+  const p=buses.reduce((sum,b)=>sum+Number(b[2]),0),q=buses.reduce((sum,b)=>sum+Number(b[3]),0);
+  box.append(makeTable(["Demand","Active demand (MW)","Reactive demand (MVAr)"],loads.sort((a,b)=>a-b).map(x=>[fmtLoad(x),format(x*p,1),format(x*q,1)])));
 }
 function requestFromForm(){
   const tokens=$("loads").value.split(",").map(x=>x.trim());
@@ -278,7 +287,7 @@ async function historyView(){
       }catch(e){$("history-note").textContent=e.message;}});line.append(button);list.append(line);}
   }catch(e){$("history-note").textContent="Could not read run history. "+e.message;}
 }
-$("case").addEventListener("change",selectCase);$("file").addEventListener("change",selectCase);$("setup").addEventListener("submit",run);
+$("loads").addEventListener("input",previewInputs);$("case").addEventListener("change",selectCase);$("file").addEventListener("change",selectCase);$("setup").addEventListener("submit",run);
 $("shunt").addEventListener("change",()=>{$("shunt-controls").hidden=!$("shunt").checked;});
 $("json").addEventListener("click",()=>{if(active)download(JSON.stringify(active,null,2),"powergrid-study.json","application/json");});
 $("csv").addEventListener("click",exportCsv);$("nav-history").addEventListener("click",historyView);
