@@ -50,7 +50,9 @@ def source_case(source):
             for i, x in enumerate(row):
                 if np.isfinite(x):
                     continue
-                if key == "gen" and ((i == 3 and x == np.inf) or (i == 4 and x == -np.inf)):
+                if key == "gen" and ((i in (3, 8) and x == np.inf) or (i in (4, 9) and x == -np.inf)):
+                    # JSON has no infinity token. Preserve open P and Q bounds
+                    # using the sign-bearing strings that round-trip to float.
                     row[i] = "+inf" if x > 0 else "-inf"
                 else:
                     raise ValueError(f"Cannot represent {key} column {i + 1} value {x}")

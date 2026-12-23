@@ -1,0 +1,85 @@
+"""Offline verifier for expanded native-source-panel receipts; standard library only."""
+import argparse
+import cmath
+import hashlib
+import json
+import math
+from pathlib import Path
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def digest(value):
+    raw = json.dumps(value, allow_nan=False, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(raw).hexdigest()
+
+
+def independent(case, state):
+    volts = {bus: cmath.rect(m, math.radians(a)) for bus, m, a in
+             zip(state["bus_ids"], state["vm_pu"], state["va_deg"], strict=True)}
+    for b in case["branch"]:
+        f, t, r, x, charging = b[:5]
+        if not b[10]:
+            yield [0., 0., 0., 0.]
+            continue
+        v, w = volts[f], volts[t]
+        tap = cmath.rect(b[8] or 1., math.radians(b[9]))
+        winding = v / tap
+        current = (winding - w) / complex(r, x)
+        source = case["baseMVA"] * winding * (current + 0.5j * charging * winding).conjugate()
+        sink = case["baseMVA"] * w * (-current + 0.5j * charging * w).conjugate()
+        yield [source.real, source.imag, sink.real, sink.imag]
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def verify(ledger):
+    summary = read(ledger / "summary.json")
+    panel = Path(__file__).with_name("panel.txt").read_text().split()
+    arms = ["matpower", "stock", "tap_only"]
+    require(summary["panel"] == panel, "Panel order differs from registration")
+    require([(r["case"], r["arm"]) for r in summary["rows"]] ==
+            [(c, a) for c in panel for a in arms], "Missing or duplicated study cells")
+    total = checked = 0
+    largest = 0.
+    for row in summary["rows"]:
+        name, arm = row["case"], row["arm"]
+        stem = f"{name}-{arm}"
+        if row["status"] != "assessed":
+            require(row.get("reason"), f"{stem}: missing reason for no admission")
+            continue
+        case = read(ledger / (name + "-source.json"))
+        state = read(ledger / (stem + "-state.json"))
+        require(summary["cases"][name]["case_sha256"] == digest(case), stem + ": source hash")
+        receipt = read(ledger / (stem + "-receipt.json"))
+        request = {"case": case, "solution": state, "profile": "basic", "tolerance": 1e-6}
+        require(row["request_sha256"] == receipt["request_sha256"] == digest(request), stem + ": request hash")
+        require(row["decision"] == receipt["decision"], stem + ": decision")
+        matrix = read(ledger / (stem + "-source-terminals.json"))["source"]
+        above = []
+        residuals = []
+        for i, (direct, sparse, left, right) in enumerate(zip(
+                independent(case, state), matrix, state["branch_from_mva"], state["branch_to_mva"], strict=True), 1):
+            diff = max(abs(a - b) for a, b in zip(direct, sparse, strict=True))
+            require(diff < 1e-6, f"{stem}: scalar and sparse reconstruction differ on row {i} by {diff}")
+            largest = max(largest, diff)
+            residuals.append(max(abs(a - b) for a, b in zip(sparse, left + right, strict=True)))
+            if residuals[-1] > case["baseMVA"] * 1e-6:
+                above.append(i)
+            total += 4
+        require(above == row["branch_rows_over_threshold"], stem + ": threshold classification")
+        require(max(residuals) == row["worst_source"]["abs_delta"], stem + ": maximum residual")
+        checked += 1
+    print(f"{len(summary['rows'])} registered cells; {checked} bound HTTP receipts; "
+          f"{total} terminal components checked; max scalar/sparse gap {largest:.12g} MW or MVAr")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ledger", type=Path)
+    verify(parser.parse_args().ledger)
