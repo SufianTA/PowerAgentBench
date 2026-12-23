@@ -1,0 +1,66 @@
+{
+  "native": [
+    {
+      "treatment": "basic",
+      "engine": "matpower",
+      "input_same": true,
+      "state_same": true,
+      "request_same": true
+    },
+    {
+      "treatment": "basic",
+      "engine": "powergrid",
+      "input_same": true,
+      "state_same": false,
+      "request_same": false
+    },
+    {
+      "treatment": "original_qlim",
+      "engine": "matpower",
+      "input_same": true,
+      "state_same": true,
+      "request_same": true
+    },
+    {
+      "treatment": "original_qlim",
+      "engine": "powergrid",
+      "input_same": true,
+      "state_same": false,
+      "request_same": false
+    },
+    {
+      "treatment": "widened_qlim",
+      "engine": "matpower",
+      "input_same": true,
+      "state_same": true,
+      "request_same": true
+    },
+    {
+      "treatment": "widened_qlim",
+      "engine": "powergrid",
+      "input_same": true,
+      "state_same": false,
+      "request_same": false
+    }
+  ],
+  "pairs": [
+    {
+      "treatment": "basic",
+      "max_voltage_gap_change_pu": 3.3306690738754696e-15,
+      "max_terminal_gap_change_pu": 2.3607782395695503e-14,
+      "same_materiality": true
+    },
+    {
+      "treatment": "original_qlim",
+      "max_voltage_gap_change_pu": 7.327471962526033e-15,
+      "max_terminal_gap_change_pu": 1.1304047975446707e-12,
+      "same_materiality": true
+    },
+    {
+      "treatment": "widened_qlim",
+      "max_voltage_gap_change_pu": 2.6645352591003757e-15,
+      "max_terminal_gap_change_pu": 2.2915003228924975e-15,
+      "same_materiality": true
+    }
+  ]
+}
