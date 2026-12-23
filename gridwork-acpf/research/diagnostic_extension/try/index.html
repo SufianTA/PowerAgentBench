@@ -31,7 +31,7 @@
 <table><thead><tr><th scope="col">Export</th><th scope="col">Archive label</th><th scope="col">Source review</th></tr></thead><tbody id="decisions"></tbody></table>
 <p id="witness"></p><details><summary>Inspect both review receipts</summary><pre id="receipts"></pre></details></section>
 </main>
-<footer><a href="https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-diagnostic-research-v1.0.0">Release and offline ZIP</a>
+<footer><a href="https://github.com/SufianTA/PowerAgentBench/releases/download/powergrid-diagnostic-research-v1.0.0/PowerArena_Source_Review.zip">Review your own export offline</a>
 <a href="https://github.com/SufianTA/PowerAgentBench/blob/67edb33b2dd07f4395a8a07b1b92cdcde889af7b/gridwork-acpf/research/diagnostic_extension/arena_bridge/README.md">Supported exports and measurements</a></footer>
 <script id="core" type="text/plain">
 import csv
@@ -130,7 +130,8 @@ ui.review.addEventListener("submit",async event=>{
     const w=second.source_review.witness;
     ui.witness.textContent=w ? `At ${w.location} the circuit predicts ${w.expected.toFixed(2)} ${w.unit}. The export reports ${w.observed.toFixed(2)} ${w.unit}, an absolute difference of ${w.absolute_residual.toFixed(2)} ${w.unit}.` : "Both exports satisfy the source checks at this adjustment.";
     ui.receipts.textContent=JSON.stringify({original:baseline,adjusted:changed},null,2);
-    ui.result.hidden=false;ui.status.textContent="Review complete.";
+    ui.result.hidden=false;
+    ui.status.textContent="Review complete. Original "+first.source_review.decision+". Adjusted "+second.source_review.decision+"."+(w ? " Difference "+w.absolute_residual.toFixed(2)+" "+w.unit+"." : "");
   } catch(err){ui.status.textContent="Review unavailable. "+err.message+" You can retry or use the offline ZIP.";}
   finally{ui.run.disabled=false;ui.delta.disabled=false;}
 });
