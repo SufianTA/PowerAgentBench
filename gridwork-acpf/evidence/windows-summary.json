@@ -96,5 +96,6 @@
     },
     "alternate_reference_matched": true
   },
-  "interpretation": "A numerical failure does not determine feasibility. The cold-start reference time on the largest grid is time to failure, not a successful-solve speed comparison. Benchmark results apply to the solver source digest above. Rerun benchmark.py to generate every raw row and its solver digest for the current checkout."
+  "interpretation": "A numerical failure does not determine feasibility. The cold-start reference time on the largest grid is time to failure, not a successful-solve speed comparison. Benchmark results apply to the solver source digest above. Rerun benchmark.py to generate every raw row and its solver digest for the current checkout.",
+  "initialization_protocol": "“Same start” in this preserved record means identical case arrays at input. The Windows candidate internally used a DC angle estimate for uniform starting angles. PYPOWER directly used the supplied bus state and generator voltage targets. The separately identified alternate-reference check changed only PYPOWER's initial bus guess on the same physical case."
 }
