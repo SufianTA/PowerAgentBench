@@ -1,0 +1,72 @@
+{
+  "baseline": "2dc6b39608b7f18c47fadf83f1f0fa6696f9c941",
+  "question": "Can an audit pass identify a unique state, bound voltage error, or certify existence near the voltage-collapse fold of a passive two-bus AC network?",
+  "inputs": "MATPOWER two buses. Bus 101 slack V=1, angle=0, bus 211 constant-PQ load. x=1/4, base=128. For V=a+jb at bus 211, P_into_line=B*b/x, Q_into_line=B*(a^2+b^2-a)/x. Take b=-1/8, Pload=64 MW. Qload=88 MVAr gives a=1/4 and 3/4. Qload=120 is the fold at a=1/2. Qload>120 has negative discriminant (no real AC solution). All branch flows and slack output reported from the proposed phasors, PQ generation zero. Set source voltage limits .1 to 1.2. Angles in degrees. Any claimed AC nonexistence assumes this declared slack and constant-power model.",
+  "timing": "Public API and the preceding 27-case results had been seen. These new exact algebraic predictions were specified before executing any of these new cases. No prior 27-row predictions were changed.",
+  "metrics": "Require published HTTP decision and status. Independently report distance to nearest exact complex voltage when real roots exist, discriminant and prescribed normalized mismatch in Q. Relative error claims and topology robustness beyond these cases are outside this experiment.",
+  "rows": [
+    {
+      "id": "normal_lower",
+      "a": 0.25,
+      "load_mvar": 88,
+      "tolerance": 0.000001,
+      "decision": "accepted"
+    },
+    {
+      "id": "normal_upper",
+      "a": 0.75,
+      "load_mvar": 88,
+      "tolerance": 0.000001,
+      "decision": "accepted"
+    },
+    {
+      "id": "normal_midpoint",
+      "a": 0.5,
+      "load_mvar": 88,
+      "tolerance": 0.000001,
+      "decision": "inconsistent"
+    },
+    {
+      "id": "fold_exact",
+      "a": 0.5,
+      "load_mvar": 120,
+      "tolerance": 0.000001,
+      "decision": "accepted"
+    },
+    {
+      "id": "fold_loose",
+      "a": 0.500244140625,
+      "load_mvar": 120,
+      "tolerance": 0.000001,
+      "decision": "accepted"
+    },
+    {
+      "id": "fold_tight",
+      "a": 0.500244140625,
+      "load_mvar": 120,
+      "tolerance": 1e-8,
+      "decision": "inconsistent"
+    },
+    {
+      "id": "beyond_loose",
+      "a": 0.5,
+      "load_mvar": 120.00006103515625,
+      "tolerance": 0.000001,
+      "decision": "accepted"
+    },
+    {
+      "id": "beyond_tight",
+      "a": 0.5,
+      "load_mvar": 120.00006103515625,
+      "tolerance": 1e-8,
+      "decision": "inconsistent"
+    },
+    {
+      "id": "beyond_farther",
+      "a": 0.5,
+      "load_mvar": 120.0009765625,
+      "tolerance": 0.000001,
+      "decision": "inconsistent"
+    }
+  ]
+}
