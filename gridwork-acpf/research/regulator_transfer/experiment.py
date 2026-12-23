@@ -88,7 +88,7 @@ def scenario(source, load, width):
     return case
 
 
-def independent(case, state, controls):
+def independent(case, state, controls, mask):
     audit = evaluate(case, state, enforce_q_limits=True, tolerance=AUDIT_TOL)
     q = {r["bus"]:r["qg_mvar"] for r in audit["generation_by_bus"]}
     v = dict(zip(state["bus_ids"], state["vm_pu"]))
@@ -102,7 +102,9 @@ def independent(case, state, controls):
                 or v[bus] < target-AUDIT_TOL and abs(q[bus]-hi) > gap):
             wrong.append(bus)
     errors = audit["max_errors"]
-    return {"passed": audit["passed"], "electrical_passed": all(value <= AUDIT_TOL
+    errors["fixed_pv_q_pu"] = max((abs(q[bus]-controls[bus][2 if side=="hi" else 1])
+                                   /case["baseMVA"] for bus,side in mask.items()), default=0.)
+    return {"passed": audit["passed"] and errors["fixed_pv_q_pu"] <= AUDIT_TOL, "electrical_passed": all(value <= AUDIT_TOL
             for key,value in errors.items() if key != "q_bound_pu"), "max_errors":errors,
             "wrong_direction_buses":wrong, "outside_q_bounds":bound}
 
@@ -144,7 +146,7 @@ def arm(case, basic, controls, release, newton_budget=NEWTON_BUDGET, mask_budget
         return {"status":status,"incremental_newton_updates":spend,
                 "incremental_linear_solves":solves,"mask_solves":len(trace),"trace":trace,
                 "final_mask":sorted((b,k) for b,k in mask.items()),
-                "audit":independent(case,state,controls) if status == "converged" else None}
+                "audit":independent(case,state,controls,mask) if status == "converged" else None}
     while True:
         additions = {}
         removals = []
