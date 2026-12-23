@@ -1,0 +1,848 @@
+{
+  "schema": "powerio-pandapower-fixture-v1",
+  "versions": {
+    "powerio": "0.12.5",
+    "pandapower": "3.3.2",
+    "numpy": "2.5.5",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3"
+  },
+  "runs": [
+    {
+      "source_taps": [
+        0,
+        1
+      ],
+      "native_branches": [
+        {
+          "source_uid": "1-2",
+          "kind": "line",
+          "native_index": 0,
+          "from_mw_mvar": [
+            60.95807407913954,
+            14.546995656167038
+          ],
+          "to_mw_mvar": [
+            -60.370853546452494,
+            -19.74634926392239
+          ]
+        },
+        {
+          "source_uid": "1-2-2",
+          "kind": "trafo",
+          "native_index": 0,
+          "from_mw_mvar": [
+            60.958074079139536,
+            20.91239565616703
+          ],
+          "to_mw_mvar": [
+            -60.37085354645249,
+            -13.865749263922433
+          ]
+        }
+      ],
+      "native_shunts": [
+        {
+          "index": 0,
+          "bus": 0,
+          "name": "trafo charging",
+          "nominal_mvar": -6,
+          "solved_mw_mvar": [
+            0,
+            -6.365399999999999
+          ]
+        },
+        {
+          "index": 1,
+          "bus": 1,
+          "name": "trafo charging",
+          "nominal_mvar": -6,
+          "solved_mw_mvar": [
+            0,
+            -5.880600000000001
+          ]
+        }
+      ],
+      "native_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.9900000000000001
+        ],
+        "va_deg": [
+          0,
+          -5.999999999999992
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815827907,
+            29.093991312333895
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.95807407913954,
+            14.546995656167038
+          ],
+          [
+            60.958074079139536,
+            20.91239565616703
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.370853546452494,
+            -19.74634926392239
+          ],
+          [
+            -60.37085354645249,
+            -13.865749263922433
+          ]
+        ]
+      },
+      "raw_grade": {
+        "passed": false,
+        "failed_metrics": [
+          "angle_deg",
+          "branch_terminal_pu"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 1.1102230246251565e-16,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 30,
+            "at": 1
+          },
+          "branch_terminal_pu": {
+            "error": 0.06365399999999895,
+            "at": {
+              "source_row": 1,
+              "target_rows": [
+                1
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 3.730349362740526e-15,
+            "at": 1
+          }
+        }
+      },
+      "gauge_only_grade": {
+        "passed": false,
+        "failed_metrics": [
+          "branch_terminal_pu"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 1.1102230246251565e-16,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 7.105427357601002e-15,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 0.06365399999999895,
+            "at": {
+              "source_row": 1,
+              "target_rows": [
+                1
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 3.730349362740526e-15,
+            "at": 1
+          }
+        }
+      },
+      "absolute_slack_shift_deg": -30,
+      "reassembled_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.9900000000000001
+        ],
+        "va_deg": [
+          0,
+          -5.999999999999992
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815827907,
+            29.093991312333895
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.95807407913954,
+            14.546995656167038
+          ],
+          [
+            60.958074079139536,
+            14.546995656167029
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.370853546452494,
+            -19.74634926392239
+          ],
+          [
+            -60.37085354645249,
+            -19.746349263922433
+          ]
+        ]
+      },
+      "reassembled_gauge_aligned_grade": {
+        "passed": true,
+        "failed_metrics": [],
+        "worst": {
+          "vm_pu": {
+            "error": 1.1102230246251565e-16,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 7.105427357601002e-15,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 1.3855583347321954e-15,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_to_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 3.730349362740526e-15,
+            "at": 1
+          }
+        }
+      },
+      "converter": {
+        "source_sha256": "b51dbc3e18ca3b0a125fd1e860cd58d0581b88fb170fa4efd850da48367ff3a4",
+        "json_sha256": "614e6488432f5dde33f0d8e4248a8535c3f859721bb1868562ae85704802c927",
+        "id_map": {
+          "format": "pandapower-json",
+          "powerio": "0.12.5",
+          "bus": {
+            "1": {
+              "table": "bus",
+              "index": 0,
+              "key": "0"
+            },
+            "2": {
+              "table": "bus",
+              "index": 1,
+              "key": "1"
+            }
+          },
+          "branch": {
+            "1-2": {
+              "table": "line",
+              "index": 0,
+              "flip": false
+            },
+            "1-2-2": {
+              "table": "trafo",
+              "index": 0,
+              "flip": false
+            }
+          },
+          "gen": {
+            "bus-1": {
+              "table": "gen",
+              "index": 0
+            }
+          }
+        },
+        "diagnostics": [
+          {
+            "code": "EMIT.PANDAPOWER.FIELD_DROPPED",
+            "severity": "warning",
+            "message": "2 branch rate_b/rate_c value set(s) dropped: pandapower carries one loading limit",
+            "target": null
+          },
+          {
+            "code": "EMIT.PANDAPOWER.VALUE_COLLAPSED",
+            "severity": "warning",
+            "message": "2 transformer terminal charging shunt(s) written into `shunt`: pandapower's trafo magnetizing model is inductive only, so MATPOWER transformer line charging b rides as bus shunts (Y_bus exact)",
+            "target": null
+          }
+        ]
+      }
+    },
+    {
+      "source_taps": [
+        1,
+        0
+      ],
+      "native_branches": [
+        {
+          "source_uid": "1-2",
+          "kind": "trafo",
+          "native_index": 0,
+          "from_mw_mvar": [
+            60.958074079139536,
+            20.91239565616703
+          ],
+          "to_mw_mvar": [
+            -60.37085354645249,
+            -13.865749263922433
+          ]
+        },
+        {
+          "source_uid": "1-2-2",
+          "kind": "line",
+          "native_index": 0,
+          "from_mw_mvar": [
+            60.95807407913954,
+            14.546995656167038
+          ],
+          "to_mw_mvar": [
+            -60.370853546452494,
+            -19.74634926392239
+          ]
+        }
+      ],
+      "native_shunts": [
+        {
+          "index": 0,
+          "bus": 0,
+          "name": "trafo charging",
+          "nominal_mvar": -6,
+          "solved_mw_mvar": [
+            0,
+            -6.365399999999999
+          ]
+        },
+        {
+          "index": 1,
+          "bus": 1,
+          "name": "trafo charging",
+          "nominal_mvar": -6,
+          "solved_mw_mvar": [
+            0,
+            -5.880600000000001
+          ]
+        }
+      ],
+      "native_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.9900000000000001
+        ],
+        "va_deg": [
+          0,
+          -5.999999999999992
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815827907,
+            29.093991312333895
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.958074079139536,
+            20.91239565616703
+          ],
+          [
+            60.95807407913954,
+            14.546995656167038
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.37085354645249,
+            -13.865749263922433
+          ],
+          [
+            -60.370853546452494,
+            -19.74634926392239
+          ]
+        ]
+      },
+      "raw_grade": {
+        "passed": false,
+        "failed_metrics": [
+          "angle_deg",
+          "branch_terminal_pu"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 1.1102230246251565e-16,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 30,
+            "at": 1
+          },
+          "branch_terminal_pu": {
+            "error": 0.06365399999999895,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 3.730349362740526e-15,
+            "at": 1
+          }
+        }
+      },
+      "gauge_only_grade": {
+        "passed": false,
+        "failed_metrics": [
+          "branch_terminal_pu"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 1.1102230246251565e-16,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 7.105427357601002e-15,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 0.06365399999999895,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_from_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 3.730349362740526e-15,
+            "at": 1
+          }
+        }
+      },
+      "absolute_slack_shift_deg": -30,
+      "reassembled_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.9900000000000001
+        ],
+        "va_deg": [
+          0,
+          -5.999999999999992
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815827907,
+            29.093991312333895
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.958074079139536,
+            14.546995656167029
+          ],
+          [
+            60.95807407913954,
+            14.546995656167038
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.37085354645249,
+            -19.746349263922433
+          ],
+          [
+            -60.370853546452494,
+            -19.74634926392239
+          ]
+        ]
+      },
+      "reassembled_gauge_aligned_grade": {
+        "passed": true,
+        "failed_metrics": [],
+        "worst": {
+          "vm_pu": {
+            "error": 1.1102230246251565e-16,
+            "at": 2
+          },
+          "angle_deg": {
+            "error": 7.105427357601002e-15,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 1.3855583347321954e-15,
+            "at": {
+              "source_row": 1,
+              "target_rows": [
+                1
+              ],
+              "terminal": "branch_to_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 3.730349362740526e-15,
+            "at": 1
+          }
+        }
+      },
+      "converter": {
+        "source_sha256": "828158e66bd3ae3fbe414a7b2a4053936e9b65dd0ab5ea4a78bcd65e8cd95e41",
+        "json_sha256": "614e6488432f5dde33f0d8e4248a8535c3f859721bb1868562ae85704802c927",
+        "id_map": {
+          "format": "pandapower-json",
+          "powerio": "0.12.5",
+          "bus": {
+            "1": {
+              "table": "bus",
+              "index": 0,
+              "key": "0"
+            },
+            "2": {
+              "table": "bus",
+              "index": 1,
+              "key": "1"
+            }
+          },
+          "branch": {
+            "1-2": {
+              "table": "trafo",
+              "index": 0,
+              "flip": false
+            },
+            "1-2-2": {
+              "table": "line",
+              "index": 0,
+              "flip": false
+            }
+          },
+          "gen": {
+            "bus-1": {
+              "table": "gen",
+              "index": 0
+            }
+          }
+        },
+        "diagnostics": [
+          {
+            "code": "EMIT.PANDAPOWER.FIELD_DROPPED",
+            "severity": "warning",
+            "message": "2 branch rate_b/rate_c value set(s) dropped: pandapower carries one loading limit",
+            "target": null
+          },
+          {
+            "code": "EMIT.PANDAPOWER.VALUE_COLLAPSED",
+            "severity": "warning",
+            "message": "2 transformer terminal charging shunt(s) written into `shunt`: pandapower's trafo magnetizing model is inductive only, so MATPOWER transformer line charging b rides as bus shunts (Y_bus exact)",
+            "target": null
+          }
+        ]
+      }
+    },
+    {
+      "source_taps": [
+        0,
+        0
+      ],
+      "native_branches": [
+        {
+          "source_uid": "1-2",
+          "kind": "line",
+          "native_index": 0,
+          "from_mw_mvar": [
+            60.95807407913954,
+            14.54699565616713
+          ],
+          "to_mw_mvar": [
+            -60.37085354645249,
+            -19.74634926392248
+          ]
+        },
+        {
+          "source_uid": "1-2-2",
+          "kind": "line",
+          "native_index": 1,
+          "from_mw_mvar": [
+            60.95807407913954,
+            14.54699565616713
+          ],
+          "to_mw_mvar": [
+            -60.37085354645249,
+            -19.74634926392248
+          ]
+        }
+      ],
+      "native_shunts": [],
+      "native_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.99
+        ],
+        "va_deg": [
+          0,
+          -5.999999999999992
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815827909,
+            29.09399131233426
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.95807407913954,
+            14.54699565616713
+          ],
+          [
+            60.95807407913954,
+            14.54699565616713
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.37085354645249,
+            -19.74634926392248
+          ],
+          [
+            -60.37085354645249,
+            -19.74634926392248
+          ]
+        ]
+      },
+      "raw_grade": {
+        "passed": false,
+        "failed_metrics": [
+          "angle_deg"
+        ],
+        "worst": {
+          "vm_pu": {
+            "error": 0,
+            "at": 1
+          },
+          "angle_deg": {
+            "error": 30,
+            "at": 1
+          },
+          "branch_terminal_pu": {
+            "error": 4.973799150320702e-16,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_to_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 7.105427357601002e-17,
+            "at": 1
+          }
+        }
+      },
+      "gauge_only_grade": {
+        "passed": true,
+        "failed_metrics": [],
+        "worst": {
+          "vm_pu": {
+            "error": 0,
+            "at": 1
+          },
+          "angle_deg": {
+            "error": 7.105427357601002e-15,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 4.973799150320702e-16,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_to_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 7.105427357601002e-17,
+            "at": 1
+          }
+        }
+      },
+      "absolute_slack_shift_deg": -30,
+      "reassembled_result": {
+        "converged": true,
+        "bus_ids": [
+          1,
+          2
+        ],
+        "vm_pu": [
+          1.03,
+          0.99
+        ],
+        "va_deg": [
+          0,
+          -5.999999999999992
+        ],
+        "generation_by_bus_mva": [
+          [
+            121.91614815827909,
+            29.09399131233426
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "branch_from_mva": [
+          [
+            60.95807407913954,
+            14.54699565616713
+          ],
+          [
+            60.95807407913954,
+            14.54699565616713
+          ]
+        ],
+        "branch_to_mva": [
+          [
+            -60.37085354645249,
+            -19.74634926392248
+          ],
+          [
+            -60.37085354645249,
+            -19.74634926392248
+          ]
+        ]
+      },
+      "reassembled_gauge_aligned_grade": {
+        "passed": true,
+        "failed_metrics": [],
+        "worst": {
+          "vm_pu": {
+            "error": 0,
+            "at": 1
+          },
+          "angle_deg": {
+            "error": 7.105427357601002e-15,
+            "at": 2
+          },
+          "branch_terminal_pu": {
+            "error": 4.973799150320702e-16,
+            "at": {
+              "source_row": 0,
+              "target_rows": [
+                0
+              ],
+              "terminal": "branch_to_mva"
+            }
+          },
+          "generation_pu": {
+            "error": 7.105427357601002e-17,
+            "at": 1
+          }
+        }
+      },
+      "converter": {
+        "source_sha256": "ba7162708331804dbf1f1a0752b4befa320a4e0c5485f89379c5e952ae032c68",
+        "json_sha256": "1ce6a0dd6fc66f9a651f63782caff924ae220750bbe8c603ec13e846ae56f7a1",
+        "id_map": {
+          "format": "pandapower-json",
+          "powerio": "0.12.5",
+          "bus": {
+            "1": {
+              "table": "bus",
+              "index": 0,
+              "key": "0"
+            },
+            "2": {
+              "table": "bus",
+              "index": 1,
+              "key": "1"
+            }
+          },
+          "branch": {
+            "1-2": {
+              "table": "line",
+              "index": 0,
+              "flip": false
+            },
+            "1-2-2": {
+              "table": "line",
+              "index": 1,
+              "flip": false
+            }
+          },
+          "gen": {
+            "bus-1": {
+              "table": "gen",
+              "index": 0
+            }
+          }
+        },
+        "diagnostics": [
+          {
+            "code": "EMIT.PANDAPOWER.FIELD_DROPPED",
+            "severity": "warning",
+            "message": "2 branch rate_b/rate_c value set(s) dropped: pandapower carries one loading limit",
+            "target": null
+          }
+        ]
+      }
+    }
+  ],
+  "evidence_run": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51264561206",
+  "evaluated_code": "949330c7b20504a082888d5ed4f2523cd7b875cf"
+}
