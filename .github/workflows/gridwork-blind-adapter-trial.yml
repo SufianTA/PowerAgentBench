@@ -1,0 +1,52 @@
+name: AC adapter revision challenge
+on:
+  push:
+    paths:
+      - '.github/workflows/gridwork-blind-adapter-trial.yml'
+      - 'gridwork-acpf/research/adapter_revision_trial/challenge/product-revision.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: pin
+        shell: bash
+        run: |
+          read -r sha < gridwork-acpf/research/adapter_revision_trial/challenge/product-revision.txt
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pin.outputs.sha }}
+          path: tested-product
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Run frozen trials against pinned service
+        run: |
+          python gridwork-acpf/research/adapter_revision_trial/challenge/challenge.py \
+            --server-dir tested-product/gridwork-acpf --product-sha "${{ steps.pin.outputs.sha }}" \
+            --out challenge-results.json
+      - name: Archive raw HTTP receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: challenge-receipts-${{ steps.pin.outputs.sha }}
+          path: challenge-results.json
+          if-no-files-found: error
+      - name: Print transport copy of receipts
+        if: always()
+        run: |
+          python - <<'PY'
+          import base64, gzip
+          from pathlib import Path
+          raw = Path("challenge-results.json").read_bytes()
+          data = base64.b64encode(gzip.compress(raw, mtime=0)).decode("ascii")
+          for offset in range(0, len(data), 1600):
+              print(f"CHALLENGE_DATA {offset:08d} {data[offset:offset+1600]}")
+          PY
