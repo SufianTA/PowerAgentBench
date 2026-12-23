@@ -75,14 +75,28 @@ def voltage_method(row, tol):
 
 def physics_method(row, tol, terminals):
     worst = None
+    by_check = {}
 
     def observe(location, quantity, unit, expected, observed, scale):
         nonlocal worst
         distance = abs(expected - observed) / scale
-        if distance > tol and (worst is None or distance > worst["normalized_residual"]):
-            worst = {"location": location, "quantity": quantity, "unit": unit,
-                     "expected": expected, "observed": observed, "absolute_residual": abs(expected-observed),
-                     "threshold": tol*scale, "normalized_residual": distance}
+        if distance <= tol:
+            return
+        group = quantity.split("_")[0]
+        if group == "unowned":
+            group = "reported"
+        if group in by_check and distance <= by_check[group]["normalized_residual"]:
+            return
+        item = {"location": location, "quantity": quantity, "unit": unit,
+                "expected": expected, "observed": observed, "absolute_residual": abs(expected-observed),
+                "threshold": tol*scale, "normalized_residual": distance}
+        if location.startswith("branch:"):
+            i = int(location.split(":")[1]) - 1
+            branch = row["case"]["branch"][i]
+            item["source_buses"] = [bus_id(branch[0]), bus_id(branch[1])]
+        by_check[group] = item
+        if worst is None or distance > worst["normalized_residual"]:
+            worst = item
 
     profile = row.get("profile")
     report = audit_state(row.get("case"), row.get("solution"), profile, tol,
@@ -109,10 +123,7 @@ def physics_method(row, tol, terminals):
                      worst if decision == "inconsistent" else None)
     output.update(failing_checks=report["failing_checks"], max_residuals=report["max_residuals"],
                   pv_checked=report["pv_checked"])
-    if worst and worst["location"].startswith("branch:"):
-        i = int(worst["location"].split(":")[1]) - 1
-        branch = row["case"]["branch"][i]
-        worst["source_buses"] = [bus_id(branch[0]), bus_id(branch[1])]
+    output["worst_by_check"] = by_check
     return output
 
 
@@ -122,8 +133,8 @@ def methods(tol):
             "physics": partial(physics_method, tol=tol, terminals=True)}
 
 
-def read_state(path, case_bytes, profile):
-    doc = json.loads(path.read_bytes())
+def read_state(raw, path, case_bytes, profile):
+    doc = json.loads(raw)
     if not isinstance(doc, dict):
         raise ValueError(f"{path.name} must be a JSON object")
     digest = doc.get("input_sha256")
@@ -136,15 +147,29 @@ def read_state(path, case_bytes, profile):
 
 def observation(case_path, state_path, profile, ref_path, tol):
     case_bytes = case_path.read_bytes()
-    row = {"case": json.loads(case_bytes), "profile": profile}
-    state = read_state(state_path, case_bytes, profile)
-    row["solution"] = state
+    state_bytes = state_path.read_bytes()
+    files = {"case": case_bytes, "solution": state_bytes}
     if ref_path:
-        row["reference"] = read_state(ref_path, case_bytes, profile)
-    assessments = {name: fn(row) for name, fn in methods(tol).items() if name != "voltage" or ref_path}
-    return row, {"profile": profile, "case_sha256": sha(case_bytes),
-                 "state_sha256": sha(state_path.read_bytes()), "reference_sha256": sha(ref_path.read_bytes()) if ref_path else None,
-                 "methods": assessments, "decision": assessments["physics"]["decision"]}
+        files["reference"] = ref_path.read_bytes()
+    row = {"case": {}, "solution": {}, "profile": profile}
+    try:
+        row["case"] = json.loads(case_bytes)
+        if not isinstance(row["case"], dict):
+            raise ValueError("Source case must be a JSON object")
+        row["solution"] = read_state(state_bytes, state_path, case_bytes, profile)
+        assessments = {name: fn(row) for name, fn in methods(tol).items() if name != "voltage"}
+    except (TypeError, ValueError) as exc:
+        row["case"] = row["case"] if isinstance(row["case"], dict) else {}
+        assessments = {name: verdict("indeterminate", str(exc)) for name in METHODS if name != "voltage"}
+    if ref_path:
+        try:
+            row["reference"] = read_state(files["reference"], ref_path, case_bytes, profile)
+            assessments["voltage"] = voltage_method(row, tol)
+        except (TypeError, ValueError) as exc:
+            assessments["voltage"] = verdict("indeterminate", str(exc))
+    return row, {"profile": profile, "case_sha256": sha(case_bytes), "state_sha256": sha(state_bytes),
+                 "reference_sha256": sha(files["reference"]) if ref_path else None,
+                 "methods": assessments, "decision": assessments["physics"]["decision"]}, files
 
 
 def changed_fields(first, second):
@@ -153,8 +178,8 @@ def changed_fields(first, second):
 
 
 def run_diff(args):
-    old, a = observation(args.old_case, args.old_solution, args.old_profile, None, args.tolerance)
-    new, b = observation(args.new_case, args.new_solution, args.new_profile, None, args.tolerance)
+    old, a, old_files = observation(args.old_case, args.old_solution, args.old_profile, None, args.tolerance)
+    new, b, new_files = observation(args.new_case, args.new_solution, args.new_profile, None, args.tolerance)
     case_changes = changed_fields(old["case"], new["case"])
     comparison = voltage_method({**new, "reference": old["solution"]}, args.tolerance)
     changes = []
@@ -168,9 +193,11 @@ def run_diff(args):
         changes.append("A reported state violates a checked constraint; inspect its physical witness")
     if "indeterminate" in (a["decision"], b["decision"]):
         changes.append("Available evidence cannot grade at least one state")
+    files = {label+"_"+name: raw for label, members in (("old",old_files),("new",new_files))
+             for name,raw in members.items()}
     return {"old": a, "new": b, "source_fields_changed": case_changes,
             "magnitude_comparison": comparison, "interpretation": changes, "decision": b["decision"],
-            "old_revision": args.old_revision, "new_revision": args.new_revision}
+            "old_revision": args.old_revision, "new_revision": args.new_revision}, files
 
 
 def preserve(destination, files, report):
@@ -181,9 +208,9 @@ def preserve(destination, files, report):
     stage = Path(tempfile.mkdtemp(prefix=".adapter-review-", dir=destination.parent))
     try:
         ledger = {}
-        for name, path in files.items():
-            shutil.copyfile(path, stage/name)
-            ledger[name] = sha((stage/name).read_bytes())
+        for name, raw in files.items():
+            (stage/(name+".json")).write_bytes(raw)
+            ledger[name+".json"] = sha(raw)
         (stage/"input-digests.json").write_text(json.dumps(ledger, indent=2) + "\n")
         (stage/"review.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
         stage.rename(destination)
@@ -231,17 +258,23 @@ def main(argv=None):
     one.add_argument("--reference", type=Path)
     one.add_argument("--profile", choices=("basic","qlim"), required=True)
     diff = sub.add_parser("diff", help="Grade two revisions separately, then compare")
+    pair = sub.add_parser("pair", help="Compare two revisions using one source and one profile")
+    pair.add_argument("case", type=Path)
+    pair.add_argument("old_solution", type=Path)
+    pair.add_argument("new_solution", type=Path)
+    pair.add_argument("--profile", choices=("basic","qlim"), required=True)
     for prefix in ("old", "new"):
         diff.add_argument(prefix + "_case", type=Path)
         diff.add_argument(prefix + "_solution", type=Path)
         diff.add_argument("--" + prefix + "-profile", choices=("basic","qlim"), required=True)
-        diff.add_argument("--" + prefix + "-revision", help="Caller-supplied revision label")
-    for sp in (one, diff):
+        for sp in (diff, pair):
+            sp.add_argument("--" + prefix + "-revision", help="Caller-supplied revision label")
+    for sp in (one, diff, pair):
         sp.add_argument("--bundle", type=Path, help="New directory for original inputs, checksums and review")
     batch = sub.add_parser("trial", help="Score an anonymous batch and record timings")
     batch.add_argument("inputs", type=Path)
     batch.add_argument("--repeats", type=int, default=11)
-    for sp in (one, diff, batch):
+    for sp in (one, diff, pair, batch):
         sp.add_argument("--tolerance", type=float, default=DEFAULT_TOL)
     args = p.parse_args(argv)
     try:
@@ -254,13 +287,12 @@ def main(argv=None):
             status = 0
         else:
             if args.action == "one":
-                _, report = observation(args.case, args.solution, args.profile, args.reference, args.tolerance)
-                files = {"case.json": args.case, "solution.json": args.solution}
-                if args.reference:
-                    files["reference.json"] = args.reference
+                _, report, files = observation(args.case, args.solution, args.profile, args.reference, args.tolerance)
             else:
-                report = run_diff(args)
-                files = {k+".json":getattr(args,k) for k in ("old_case","new_case","old_solution","new_solution")}
+                if args.action == "pair":
+                    args.old_case = args.new_case = args.case
+                    args.old_profile = args.new_profile = args.profile
+                report, files = run_diff(args)
             report.update(schema="adapter-review/v1", product_version=VERSION, tolerance=args.tolerance)
             if args.bundle:
                 preserve(args.bundle, files, report)
