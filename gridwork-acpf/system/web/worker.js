@@ -1,9 +1,13 @@
 /* Run the same Python solver and independent audit as the local API in a dedicated worker. */
-const distribution = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+const publicDistribution = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 let runtimePromise;
 function status(message) { self.postMessage({type: 'progress', message}); }
 async function initialize() {
   status('Loading the browser computation engine…');
+  const offline = new URL('vendor/pyodide/', self.location.href).href;
+  const hasLocalRuntime = await fetch(offline + 'ready.json').then(async r =>
+    r.ok && (await r.json()).version === '0.27.7').catch(() => false);
+  const distribution = hasLocalRuntime ? offline : publicDistribution;
   importScripts(distribution + 'pyodide.js');
   const py = await loadPyodide({indexURL: distribution});
   status('Loading sparse numerical libraries…');
