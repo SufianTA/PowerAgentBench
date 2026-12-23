@@ -52,6 +52,9 @@ for reversed=[0,1]
                 rec=struct('status','assessed','bus_ids',r.bus(:,1)','vm_pu',r.bus(:,8)', ...
                     'terminal_mw_mvar',r.branch(:,14:17),'q_mvar',sum(r.gen(rows101,3)));
                 rec.units=units;
+                rec.all_generator_columns={\'source_row\',\'representation_row\',\'bus\',\'pg_mw\',\'qg_mvar\',\'qmax_mvar\',\'qmin_mvar\',\'vg_pu\',\'status\'};
+                rec.all_generators=[source_rows (1:size(r.gen,1))\' r.gen(:,[1 2 3 4 5 6 8])];
+                save(\'-mat7-binary\',fullfile(folder,sprintf(\'%d-%d-native-result.mat\',reversed,enforce)),\'r\',\'source_rows\');
             end
         catch err
             rec.reason=err.message;
