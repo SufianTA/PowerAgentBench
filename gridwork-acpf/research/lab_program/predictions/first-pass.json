@@ -1,0 +1,1379 @@
+{
+  "schema": "adapter-review-trial/v1",
+  "product_version": "1.0.0",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "tolerance": 1e-06,
+  "repeats": 11,
+  "batch_sha256": "c7ab19baff89cc0c219cdebb4b170931dd07cb7dd271675437f23fc8676cb3b4",
+  "rows": [
+    {
+      "id": "C01",
+      "input_sha256": "638216d1ef31092429410fdd70daf2e3952874a8d1d879ac86dfb5c906735553",
+      "methods": {
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 1832,
+          "median_ns": 231
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 20220,
+          "median_ns": 4607
+        },
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 2.842170943040401e-17,
+            "reported_generation_pu": 2.842170943040401e-17,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 0.0
+          },
+          "pv_checked": 0,
+          "elapsed_ns": 113999,
+          "median_ns": 35543
+        },
+        "physics": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 2.842170943040401e-17,
+            "reported_generation_pu": 2.842170943040401e-17,
+            "reported_terminal_powers_pu": 2.842170943040401e-17,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 0.0
+          },
+          "pv_checked": 0,
+          "elapsed_ns": 61381,
+          "median_ns": 35082
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "input_sha256": "45bbf22f80fbae6e4d17038173257709cf80fa5b10d665b36210a0c8253d7c1a",
+      "methods": {
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 10736,
+          "median_ns": 5438
+        },
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.4210854715202004e-18,
+            "reported_generation_pu": 2.2737367544323207e-17,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 79408,
+          "median_ns": 48112
+        },
+        "physics": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.4210854715202004e-18,
+            "reported_generation_pu": 2.2737367544323207e-17,
+            "reported_terminal_powers_pu": 4.5474735088646414e-17,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 136482,
+          "median_ns": 52979
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 861,
+          "median_ns": 221
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "input_sha256": "7d94b54a04ea75f5de476702f9927680955422b0b0205686be6bc198131623b5",
+      "methods": {
+        "physics_without_terminals": {
+          "decision": "indeterminate",
+          "reason": "Expected a finite numeric value",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 52368,
+          "median_ns": 6409
+        },
+        "physics": {
+          "decision": "indeterminate",
+          "reason": "Expected a finite numeric value",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 6680,
+          "median_ns": 6280
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 651,
+          "median_ns": 230
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 10125,
+          "median_ns": 5358
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "input_sha256": "9e766394e48db870ba49d62bf4bb316540b2c350b8900f5f3e2349db2980656d",
+      "methods": {
+        "physics": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 5.684341886080802e-17,
+            "reported_generation_pu": 2.842170943040401e-17,
+            "reported_terminal_powers_pu": 5.684341886080802e-17,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 0.0
+          },
+          "pv_checked": 0,
+          "elapsed_ns": 48312,
+          "median_ns": 29965
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 611,
+          "median_ns": 211
+        },
+        "voltage": {
+          "decision": "inconsistent",
+          "reason": "Candidate and reference voltage magnitudes differ",
+          "location": "bus:55",
+          "witness": {
+            "location": "bus:55",
+            "quantity": "reference_voltage_magnitude",
+            "unit": "pu",
+            "expected": 0.7566372975210778,
+            "observed": 0.2692582403567252,
+            "absolute_residual": 0.4873790571643526,
+            "threshold": 1e-06,
+            "normalized_residual": 0.4873790571643526
+          },
+          "elapsed_ns": 8522,
+          "median_ns": 4597
+        },
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 5.684341886080802e-17,
+            "reported_generation_pu": 2.842170943040401e-17,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 0.0
+          },
+          "pv_checked": 0,
+          "elapsed_ns": 29234,
+          "median_ns": 24967
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "input_sha256": "08ccb01aeec6e9e4052d4edc996628eae95bb6c65dfb12da4d90bc799e4bfa26",
+      "methods": {
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 661,
+          "median_ns": 220
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 8052,
+          "median_ns": 5228
+        },
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 56594,
+          "median_ns": 44766
+        },
+        "physics": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "reported_terminal_powers_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 88872,
+          "median_ns": 54621
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "input_sha256": "db4513d0ec74472edc56ca78906fca7023483ab51fd743959c09f7ed17ca2025",
+      "methods": {
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 8713,
+          "median_ns": 5188
+        },
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 51115,
+          "median_ns": 43474
+        },
+        "physics": {
+          "decision": "indeterminate",
+          "reason": "Incomplete branch_to_mva",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 24947,
+          "median_ns": 21622
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 581,
+          "median_ns": 221
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "input_sha256": "f9d6acb95c2becc23dccbfa667cc4e83150b1f3d9d169f0013f02f6f683d3139",
+      "methods": {
+        "physics_without_terminals": {
+          "decision": "indeterminate",
+          "reason": "Active MATPOWER dcline at row 1 needs DC converter terminal accounting",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 12309,
+          "median_ns": 7681
+        },
+        "physics": {
+          "decision": "indeterminate",
+          "reason": "Active MATPOWER dcline at row 1 needs DC converter terminal accounting",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 7871,
+          "median_ns": 7561
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 440,
+          "median_ns": 211
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 8323,
+          "median_ns": 4287
+        }
+      }
+    },
+    {
+      "id": "C08",
+      "input_sha256": "e87319e73fd4f8cbff700ef5e6756c7c271cdc17f5b8fe85507f718d15fe9a16",
+      "methods": {
+        "physics": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "reported_terminal_powers_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 70024,
+          "median_ns": 53670
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 621,
+          "median_ns": 211
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 7921,
+          "median_ns": 5368
+        },
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 45277,
+          "median_ns": 44156
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "input_sha256": "83d6bc36d04c4fcfee895ef5753c9891b2df0871c4efa05c012060b998c50c3a",
+      "methods": {
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 711,
+          "median_ns": 211
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 7541,
+          "median_ns": 5208
+        },
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 49233,
+          "median_ns": 42804
+        },
+        "physics": {
+          "decision": "inconsistent",
+          "reason": "reported_terminal_powers_pu",
+          "location": "branch:1:from",
+          "witness": {
+            "location": "branch:1:from",
+            "quantity": "terminal_P",
+            "unit": "MW",
+            "expected": 51.03036830447655,
+            "observed": 31.527829746206965,
+            "absolute_residual": 19.50253855826959,
+            "threshold": 0.000125,
+            "normalized_residual": 0.1560203084661567,
+            "source_buses": [
+              41,
+              17
+            ]
+          },
+          "failing_checks": [
+            "reported_terminal_powers_pu"
+          ],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "reported_terminal_powers_pu": 0.1560203084661567,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 62393,
+          "median_ns": 55322
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "input_sha256": "b466d01f120e54c9ef07e457cc659d30573079df2f0dcd67f891740d09d5bb8d",
+      "methods": {
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 8232,
+          "median_ns": 4316
+        },
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 2.842170943040401e-17,
+            "reported_generation_pu": 2.842170943040401e-17,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 0.0
+          },
+          "pv_checked": 0,
+          "elapsed_ns": 36715,
+          "median_ns": 25738
+        },
+        "physics": {
+          "decision": "inconsistent",
+          "reason": "reported_terminal_powers_pu",
+          "location": "branch:1:to",
+          "witness": {
+            "location": "branch:1:to",
+            "quantity": "terminal_Q",
+            "unit": "MVAr",
+            "expected": -44.375,
+            "observed": 44.375,
+            "absolute_residual": 88.75,
+            "threshold": 0.000125,
+            "normalized_residual": 0.71,
+            "source_buses": [
+              91,
+              55
+            ]
+          },
+          "failing_checks": [
+            "reported_terminal_powers_pu"
+          ],
+          "max_residuals": {
+            "scheduled_injections_pu": 2.842170943040401e-17,
+            "reported_generation_pu": 2.842170943040401e-17,
+            "reported_terminal_powers_pu": 0.71,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 0.0
+          },
+          "pv_checked": 0,
+          "elapsed_ns": 60450,
+          "median_ns": 29254
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 701,
+          "median_ns": 211
+        }
+      }
+    },
+    {
+      "id": "C11",
+      "input_sha256": "b7d08d9c39d9a489eeb6cbd2938c7aa586febc50e839608be810062cfb139391",
+      "methods": {
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 55933,
+          "median_ns": 44847
+        },
+        "physics": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "reported_terminal_powers_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 54721,
+          "median_ns": 53340
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 671,
+          "median_ns": 211
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 8041,
+          "median_ns": 5268
+        }
+      }
+    },
+    {
+      "id": "C12",
+      "input_sha256": "4f586f801582ba5146086670e0ad6c9bf0703a3abf7b2036a8cd399061ccb65a",
+      "methods": {
+        "physics": {
+          "decision": "inconsistent",
+          "reason": "reported_terminal_powers_pu",
+          "location": "branch:4:from",
+          "witness": {
+            "location": "branch:4:from",
+            "quantity": "terminal_P",
+            "unit": "MW",
+            "expected": 0.0,
+            "observed": -2.0,
+            "absolute_residual": 2.0,
+            "threshold": 0.000125,
+            "normalized_residual": 0.016,
+            "source_buses": [
+              98,
+              41
+            ]
+          },
+          "failing_checks": [
+            "reported_terminal_powers_pu"
+          ],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "reported_terminal_powers_pu": 0.016,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 64556,
+          "median_ns": 56244
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 671,
+          "median_ns": 231
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 7271,
+          "median_ns": 5278
+        },
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 45968,
+          "median_ns": 41982
+        }
+      }
+    },
+    {
+      "id": "C13",
+      "input_sha256": "81e277b515569b86f3573862ce0d4b39a96c8da2b83c22d48402fa4a9cc946e1",
+      "methods": {
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 561,
+          "median_ns": 220
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 7070,
+          "median_ns": 5288
+        },
+        "physics_without_terminals": {
+          "decision": "inconsistent",
+          "reason": "local_pv_control",
+          "location": "bus:17",
+          "witness": {
+            "location": "bus:17",
+            "quantity": "regulator_Q:target",
+            "unit": "MVAr",
+            "expected": -14.397758790065986,
+            "observed": -8.397758790065986,
+            "absolute_residual": 6.0,
+            "threshold": 0.000125,
+            "normalized_residual": 0.048
+          },
+          "failing_checks": [
+            "local_pv_control"
+          ],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 55803,
+          "median_ns": 44265
+        },
+        "physics": {
+          "decision": "inconsistent",
+          "reason": "local_pv_control",
+          "location": "bus:17",
+          "witness": {
+            "location": "bus:17",
+            "quantity": "regulator_Q:target",
+            "unit": "MVAr",
+            "expected": -14.397758790065986,
+            "observed": -8.397758790065986,
+            "absolute_residual": 6.0,
+            "threshold": 0.000125,
+            "normalized_residual": 0.048
+          },
+          "failing_checks": [
+            "local_pv_control"
+          ],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "reported_terminal_powers_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 75152,
+          "median_ns": 52477
+        }
+      }
+    },
+    {
+      "id": "C14",
+      "input_sha256": "4ae1ad8858fdfd9e41ac94b5375d74dbf1d7f78d8384e6be5876f12440bfb8db",
+      "methods": {
+        "voltage": {
+          "decision": "inconsistent",
+          "reason": "Candidate and reference voltage magnitudes differ",
+          "location": "bus:55",
+          "witness": {
+            "location": "bus:55",
+            "quantity": "reference_voltage_magnitude",
+            "unit": "pu",
+            "expected": 0.7566372975210778,
+            "observed": 0.7966372975210778,
+            "absolute_residual": 0.040000000000000036,
+            "threshold": 1e-06,
+            "normalized_residual": 0.040000000000000036
+          },
+          "elapsed_ns": 8002,
+          "median_ns": 4667
+        },
+        "physics_without_terminals": {
+          "decision": "inconsistent",
+          "reason": "scheduled_injections_pu, reported_generation_pu",
+          "location": "bus:91",
+          "witness": {
+            "location": "bus:91",
+            "quantity": "reported_Qg",
+            "unit": "MVAr",
+            "expected": 52.58772099317366,
+            "observed": 62.5,
+            "absolute_residual": 9.912279006826338,
+            "threshold": 0.000125,
+            "normalized_residual": 0.0792982320546107
+          },
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu"
+          ],
+          "max_residuals": {
+            "scheduled_injections_pu": 0.04496373554876163,
+            "reported_generation_pu": 0.0792982320546107,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 0.0
+          },
+          "pv_checked": 0,
+          "elapsed_ns": 57776,
+          "median_ns": 26289
+        },
+        "physics": {
+          "decision": "inconsistent",
+          "reason": "scheduled_injections_pu, reported_generation_pu, reported_terminal_powers_pu",
+          "location": "branch:1:from",
+          "witness": {
+            "location": "branch:1:from",
+            "quantity": "terminal_Q",
+            "unit": "MVAr",
+            "expected": 52.58772099317366,
+            "observed": 62.5,
+            "absolute_residual": 9.912279006826338,
+            "threshold": 0.000125,
+            "normalized_residual": 0.0792982320546107,
+            "source_buses": [
+              91,
+              55
+            ]
+          },
+          "failing_checks": [
+            "scheduled_injections_pu",
+            "reported_generation_pu",
+            "reported_terminal_powers_pu"
+          ],
+          "max_residuals": {
+            "scheduled_injections_pu": 0.04496373554876163,
+            "reported_generation_pu": 0.0792982320546107,
+            "reported_terminal_powers_pu": 0.0792982320546107,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 0.0
+          },
+          "pv_checked": 0,
+          "elapsed_ns": 49193,
+          "median_ns": 29824
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 732,
+          "median_ns": 221
+        }
+      }
+    },
+    {
+      "id": "C15",
+      "input_sha256": "5a6f85c35eb8ae494f68e683099f47f50ae990f03e7447087d34b2a92732640e",
+      "methods": {
+        "physics_without_terminals": {
+          "decision": "indeterminate",
+          "reason": "Incompatible local generator voltage targets at bus 17",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 26750,
+          "median_ns": 20110
+        },
+        "physics": {
+          "decision": "indeterminate",
+          "reason": "Incompatible local generator voltage targets at bus 17",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 20350,
+          "median_ns": 20020
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 530,
+          "median_ns": 220
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 9244,
+          "median_ns": 5268
+        }
+      }
+    },
+    {
+      "id": "C16",
+      "input_sha256": "2a0c65d23fdd469d73c132149a7ae9574bb001a4ee39025e2644cb97f07f6f0f",
+      "methods": {
+        "physics": {
+          "decision": "indeterminate",
+          "reason": "Unsupported ideal branch or negative tap",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 12728,
+          "median_ns": 7882
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 491,
+          "median_ns": 220
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 6950,
+          "median_ns": 4317
+        },
+        "physics_without_terminals": {
+          "decision": "indeterminate",
+          "reason": "Unsupported ideal branch or negative tap",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 8993,
+          "median_ns": 7892
+        }
+      }
+    },
+    {
+      "id": "C17",
+      "input_sha256": "8b498320ef04a20fb0a1a0825bf87eb615ee1ab7722374261ca0dabdeffc8a27",
+      "methods": {
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 400,
+          "median_ns": 230
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 6870,
+          "median_ns": 5188
+        },
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 105536,
+          "median_ns": 43214
+        },
+        "physics": {
+          "decision": "inconsistent",
+          "reason": "reported_terminal_powers_pu",
+          "location": "branch:3:from",
+          "witness": {
+            "location": "branch:3:from",
+            "quantity": "terminal_Q",
+            "unit": "MVAr",
+            "expected": 2.6304287397923636,
+            "observed": 26.705524432599844,
+            "absolute_residual": 24.07509569280748,
+            "threshold": 0.000125,
+            "normalized_residual": 0.19260076554245983,
+            "source_buses": [
+              17,
+              98
+            ]
+          },
+          "failing_checks": [
+            "reported_terminal_powers_pu"
+          ],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "reported_terminal_powers_pu": 0.19260076554245983,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 83233,
+          "median_ns": 54832
+        }
+      }
+    },
+    {
+      "id": "C18",
+      "input_sha256": "8ffad468f08cea7f2c93c40391bc4d5aaa1734a500dbf1c86d7534a24b4bbf98",
+      "methods": {
+        "voltage": {
+          "decision": "indeterminate",
+          "reason": "A converged state is required for the voltage comparison",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 6599,
+          "median_ns": 2844
+        },
+        "physics_without_terminals": {
+          "decision": "indeterminate",
+          "reason": "Converged state required",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 1913,
+          "median_ns": 981
+        },
+        "physics": {
+          "decision": "indeterminate",
+          "reason": "Converged state required",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 1141,
+          "median_ns": 941
+        },
+        "convergence": {
+          "decision": "indeterminate",
+          "reason": "A converged candidate is required",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 581,
+          "median_ns": 211
+        }
+      }
+    },
+    {
+      "id": "C19",
+      "input_sha256": "6754b6c56f2f1504c1b1b2def930b98554253391c1eb27f38cd0254860276bbf",
+      "methods": {
+        "physics_without_terminals": {
+          "decision": "inconsistent",
+          "reason": "reported_generation_pu",
+          "location": "bus:55",
+          "witness": {
+            "location": "bus:55",
+            "quantity": "unowned_Qg",
+            "unit": "MVAr",
+            "expected": 0.0,
+            "observed": 4.5,
+            "absolute_residual": 4.5,
+            "threshold": 0.000125,
+            "normalized_residual": 0.036
+          },
+          "failing_checks": [
+            "reported_generation_pu"
+          ],
+          "max_residuals": {
+            "scheduled_injections_pu": 2.842170943040401e-17,
+            "reported_generation_pu": 0.036,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 0.0
+          },
+          "pv_checked": 0,
+          "elapsed_ns": 36964,
+          "median_ns": 26850
+        },
+        "physics": {
+          "decision": "inconsistent",
+          "reason": "reported_generation_pu",
+          "location": "bus:55",
+          "witness": {
+            "location": "bus:55",
+            "quantity": "unowned_Qg",
+            "unit": "MVAr",
+            "expected": 0.0,
+            "observed": 4.5,
+            "absolute_residual": 4.5,
+            "threshold": 0.000125,
+            "normalized_residual": 0.036
+          },
+          "failing_checks": [
+            "reported_generation_pu"
+          ],
+          "max_residuals": {
+            "scheduled_injections_pu": 2.842170943040401e-17,
+            "reported_generation_pu": 0.036,
+            "reported_terminal_powers_pu": 2.842170943040401e-17,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 0.0
+          },
+          "pv_checked": 0,
+          "elapsed_ns": 30055,
+          "median_ns": 28061
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 641,
+          "median_ns": 231
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 6830,
+          "median_ns": 4406
+        }
+      }
+    },
+    {
+      "id": "C20",
+      "input_sha256": "3951d504167c3fbf3f2a902130bfb4737b50e912e13acc5addd7edaf340348f3",
+      "methods": {
+        "physics": {
+          "decision": "indeterminate",
+          "reason": "Duplicate, missing, or extra solution bus ID",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 25027,
+          "median_ns": 19018
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 451,
+          "median_ns": 220
+        },
+        "voltage": {
+          "decision": "indeterminate",
+          "reason": "Ambiguous bus identifiers or magnitude row count",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 5688,
+          "median_ns": 3936
+        },
+        "physics_without_terminals": {
+          "decision": "indeterminate",
+          "reason": "Duplicate, missing, or extra solution bus ID",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 20390,
+          "median_ns": 19118
+        }
+      }
+    },
+    {
+      "id": "C21",
+      "input_sha256": "d30ca7616ad508fd94be21c631cd6f8a1a7c9792de87c4bd622702e3e8e18d01",
+      "methods": {
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 391,
+          "median_ns": 231
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 6129,
+          "median_ns": 4436
+        },
+        "physics_without_terminals": {
+          "decision": "indeterminate",
+          "reason": "Each energized component requires exactly one fixed slack",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 11137,
+          "median_ns": 8533
+        },
+        "physics": {
+          "decision": "indeterminate",
+          "reason": "Each energized component requires exactly one fixed slack",
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 8723,
+          "median_ns": 8402
+        }
+      }
+    },
+    {
+      "id": "C22",
+      "input_sha256": "2bfde248d2cd82536bc4f03c566aef78abc92d9dabe5f81aaccb579db4a38e73",
+      "methods": {
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 6960,
+          "median_ns": 5178
+        },
+        "physics_without_terminals": {
+          "decision": "inconsistent",
+          "reason": "reported_generation_pu",
+          "location": "bus:17",
+          "witness": {
+            "location": "bus:17",
+            "quantity": "reported_Pg",
+            "unit": "MW",
+            "expected": 54.82868585940467,
+            "observed": 66.82868585940469,
+            "absolute_residual": 12.000000000000014,
+            "threshold": 0.000125,
+            "normalized_residual": 0.09600000000000011
+          },
+          "failing_checks": [
+            "reported_generation_pu"
+          ],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 0.09600000000000011,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 63494,
+          "median_ns": 43635
+        },
+        "physics": {
+          "decision": "inconsistent",
+          "reason": "reported_generation_pu",
+          "location": "bus:17",
+          "witness": {
+            "location": "bus:17",
+            "quantity": "reported_Pg",
+            "unit": "MW",
+            "expected": 54.82868585940467,
+            "observed": 66.82868585940469,
+            "absolute_residual": 12.000000000000014,
+            "threshold": 0.000125,
+            "normalized_residual": 0.09600000000000011
+          },
+          "failing_checks": [
+            "reported_generation_pu"
+          ],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 0.09600000000000011,
+            "reported_terminal_powers_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 80870,
+          "median_ns": 51917
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 851,
+          "median_ns": 210
+        }
+      }
+    },
+    {
+      "id": "C23",
+      "input_sha256": "b4b6f89551a13ec949436d9cf0f8b718d139f563a87a62b896437d422f9e6052",
+      "methods": {
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 47991,
+          "median_ns": 54551
+        },
+        "physics": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "reported_terminal_powers_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 70975,
+          "median_ns": 56724
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 992,
+          "median_ns": 211
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 9214,
+          "median_ns": 5208
+        }
+      }
+    },
+    {
+      "id": "C24",
+      "input_sha256": "427237f233c8a23e4bff1d55e865f8af713e6d2de32cf665da21eb0e481388d8",
+      "methods": {
+        "physics": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "reported_terminal_powers_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 108961,
+          "median_ns": 59068
+        },
+        "convergence": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 701,
+          "median_ns": 211
+        },
+        "voltage": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "elapsed_ns": 8482,
+          "median_ns": 5318
+        },
+        "physics_without_terminals": {
+          "decision": "accepted",
+          "reason": null,
+          "location": null,
+          "witness": null,
+          "failing_checks": [],
+          "max_residuals": {
+            "scheduled_injections_pu": 1.1368683772161603e-16,
+            "reported_generation_pu": 1.1368683772161603e-16,
+            "slack_voltage_pu": 0.0,
+            "slack_angle_rad": 1.3877787807814457e-17
+          },
+          "pv_checked": 1,
+          "elapsed_ns": 51166,
+          "median_ns": 43334
+        }
+      }
+    }
+  ],
+  "methods_commit": "fc4e63fe91d6e4c38e934ef823050451664a0e35",
+  "protocol_commit": "deaa297bad30e8e8c06efd5de1e83096e3f0490e",
+  "design": "first pass, prior to label release"
+}
