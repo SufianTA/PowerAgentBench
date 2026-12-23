@@ -46,6 +46,13 @@ jobs:
           MATPOWER_ROOT="$PWD/mp81" TRIAL_MODE=snapshot octave-cli --quiet "$trial/run_native.m"
           MATPOWER_ROOT="$PWD/mp71" TRIAL_VERSION=7.1 octave-cli --quiet "$trial/run_native.m"
           MATPOWER_ROOT="$PWD/mp81" TRIAL_VERSION=8.1 octave-cli --quiet "$trial/run_native.m"
+          MATPOWER_ROOT="$PWD/mp81" octave-cli --quiet "$trial/native_dcline.m"
+          REQUIRE_DC_SCOPE=0 python "$trial/grade_dcline.py"
+          python "$trial/grade.py"
+          mkdir trial-out/reference
+          mv trial-out/*.receipt.json trial-out/*summary.json trial-out/reference/
+          export AUDITOR_ROOT="$PWD/gridwork-acpf" SERVICE_REVISION="$GITHUB_SHA"
+          REQUIRE_DC_SCOPE=1 python "$trial/grade_dcline.py"
           python "$trial/grade.py"
       - uses: actions/upload-artifact@v4
         if: always()
