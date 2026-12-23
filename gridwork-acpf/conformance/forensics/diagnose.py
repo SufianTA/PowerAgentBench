@@ -10,6 +10,7 @@ ARENA = Path(__file__).resolve().parents[2]/"arena"
 sys.path.insert(0,str(ARENA))
 from replay import read_case, fetch_bundle, COLUMNS
 from identity import branch_ids, generator_ids
+from diagnostics.diagnose import align, compare_fields
 
 TOL = 1e-4
 CASES = {"case118": [("pypsa","pf-basic-v1"), ("lightsim2grid","pf-basic-v1"),
@@ -150,6 +151,8 @@ def diagnose(pins):
     results = []
     for name, targets in CASES.items():
         case, provenance = read_case(name)
+        gen_map = {uid:{'bus':int(case['gen'][i][0]),'online':case['gen'][i][7]>0}
+                   for i,uid in generator_ids(case).items()}
         snapshots = {}
         for solver, profile in targets:
             for eid in ("matpower",solver):
@@ -165,10 +168,27 @@ def diagnose(pins):
             trial,hashes = snapshots[solver,profile]
             rec = {"case":name,"solver":solver,"profile":profile,"source_sha256":provenance["sha256"],
                    "candidate_hashes":hashes,"reference_hashes":ref_hashes}
+            ref_bybus = align(ref,gen_map)[0]
+            candidate_bybus = align(trial,gen_map)[0]
+            raw = compare_fields(ref_bybus,candidate_bybus,case["baseMVA"])
+            rec["raw_same_profile_comparison"] = {"match":raw["match"],"complete":raw["complete"],
+                                                 "full_fields":{k:{"count":v["count"],"max":v["max"]}
+                                                                for k,v in raw["fields"].items()}}
             if solver == "pypsa":
                 rec["gauge"] = gauge(case,ref,trial)
+                g = rec["gauge"]
+                rec["angle_offset_hypothesis_supported"] = (g["raw_angle_failures"]==g["bus_count"] and
+                    g["anchored_failures"]==0 and g["max_branch_angle_drop_difference_rad"]<=TOL and
+                    g["negative_control"]["detected"])
             else:
                 rec["charging"] = charging(name,case,ref,trial)
+                c = rec["charging"]
+                rec["terminal_charging_hypothesis_supported"] = (c["sets_identical"] and
+                    all(x["models_within_tolerance"] == ["omit_both"] for x in c["affected_terminals"]) and
+                    all(x["models_within_tolerance"] == ["full_pi"] for x in c["other_charged_circuit_controls"]) and
+                    c["max_affected_matpower_full_pi_residual_pu"]<=TOL and
+                    c["trial_bus_q_balance"]["after_adding_predicted_missing_terminal_charging"]["max_abs_pu"]<=TOL and
+                    c["matpower_bus_q_balance"]["after_adding_predicted_missing_terminal_charging"]["max_abs_pu"]>TOL)
             results.append(rec)
     return {"schema":"gridwork-release-forensics-v1","publisher_harness":"745ce61","input":"MATPOWER 8.0",
             "powerio":"0.12.5","threshold_pu_or_angle_rad":TOL,"records":results}
