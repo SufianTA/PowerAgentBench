@@ -14,8 +14,14 @@ def to_arrays(text):
     # PowerIO emits literal numeric matrices. No MATLAB code is executed.
     text = re.sub(r"%[^\n]*", "", text)
     case = {"version": "2", "baseMVA": float(re.search(r"mpc\.baseMVA\s*=\s*([.\dEe+-]+)", text)[1])}
-    for field in ("bus", "gen", "branch"):
-        matrix = re.search(rf"mpc\.{field}\s*=\s*\[(.*?)\]", text, re.S)[1]
+    fields = ["bus", "gen", "branch"]
+    if re.search(r"\bmpc\.dcline\s*=", text):
+        fields.append("dcline")
+    for field in fields:
+        literal = re.search(rf"\bmpc\.{field}\s*=\s*\[(.*?)\]", text, re.S)
+        if literal is None:
+            raise ValueError(f"Expected an emitted literal MATPOWER {field} matrix")
+        matrix = literal[1]
         rows = [[float(n) for n in row.replace(",", " ").split()] for row in matrix.split(";") if row.strip()]
         # Strict JSON represents unbounded input columns as numeric strings.
         case[field] = [[x if math.isfinite(x) else str(x) for x in row] for row in rows]
