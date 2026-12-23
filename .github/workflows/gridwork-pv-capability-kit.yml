@@ -1,0 +1,64 @@
+name: Downloadable PV capability driver
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - 'gridwork-acpf/research/continued/aggregate/build_kit.py'
+      - 'gridwork-acpf/research/continued/aggregate/equivalent.py'
+      - 'gridwork-acpf/research/continued/aggregate/pv_groups.py'
+      - 'gridwork-acpf/research/continued/aggregate/example.json'
+      - '.github/workflows/gridwork-pv-capability-kit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      STUDY: gridwork-acpf/research/continued/aggregate
+      PIN: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: ${{ env.PIN }}
+          path: upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rebuild, extract and test actual bytes in isolation
+        run: |
+          set -euo pipefail
+          python "$STUDY/build_kit.py" PowerGrid_PV_Capability_Kit.zip
+          python "$STUDY/build_kit.py" rebuild.zip
+          cmp PowerGrid_PV_Capability_Kit.zip rebuild.zip
+          sha256sum PowerGrid_PV_Capability_Kit.zip
+          python -m pip install ./upstream
+          python -m zipfile -e PowerGrid_PV_Capability_Kit.zip "$RUNNER_TEMP/pv-kit"
+          cd "$RUNNER_TEMP/pv-kit"
+          sha256sum -c SHA256SUMS.txt
+          python -m unittest discover -v
+          python pv_groups.py example.json --limits > limited.json
+          python pv_groups.py example.json > basic.json
+          python - <<'PY'
+          import json
+          import math
+          for file, mode, voltage in (("limited.json","upper_limit",1.03164077451535),("basic.json","at_target",1.04)):
+              r=json.load(open(file))
+              ctrl,=r["pv_controls"]
+              assert ctrl["mode"]==mode and abs(ctrl["vm_pu"]-voltage)<1e-9
+              assert len(r["state"]["branch_from_mva"])==len(r["state"]["branch_to_mva"])==1
+              a,b=r["source_generators"][1:]
+              assert [a["source_row_1based"],b["source_row_1based"]]==[2,3]
+              assert math.isclose(b["q_mvar"],8*a["q_mvar"],abs_tol=1e-8)
+              assert abs(a["q_mvar"]+b["q_mvar"]-ctrl["q_mvar"])<1e-9
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pv-capability-driver
+          path: PowerGrid_PV_Capability_Kit.zip
