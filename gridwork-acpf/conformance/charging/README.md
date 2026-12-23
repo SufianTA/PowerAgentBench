@@ -23,6 +23,8 @@ python source_terminal_flows.py converted-results.json > source-results.json
 python -m unittest discover -v
 ```
 
+A converter that emits explicit source-terminal entries may supply its complete map under `powerio_id_map` in place of `ownership`. Each `branch[circuit_id].terminal_charging[end]` entry carries `table`, `key` and `index`. A `shunt` table row with label `k` must use `shunt_id = "shunt:k"` in the solved inventory. The native positional index is cross-checked when that inventory also supplies `native_index`. Old maps without these charging entries fail on declared, unassigned generated shunts. Call `ownership_from_powerio_id_map(id_map)` to use the same translation from Python.
+
 The CLI also accepts JSON on stdin. In Python, call `source_terminal_flows(branches, shunts, ownership)`. Malformed ownership, duplicate identities, missing endpoint evidence and nonfinite input powers raise `ValueError`. The CLI returns exit code 2 before emitting rows in those cases.
 
 ## Measured conversion example
