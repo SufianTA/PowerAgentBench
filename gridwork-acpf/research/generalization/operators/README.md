@@ -2,6 +2,12 @@
 
 A solved voltage state gives only one input to a branch current model. This command instead sends two algebraic voltage inputs to a software current evaluator and recovers the coefficients for every identified branch terminal. A third input checks prediction. This applies to a fixed, local, two-terminal complex-linear operator in a balanced AC network. These probes are numerical test vectors. They do not require dispatching a physical grid or solving a load flow.
 
+## Run the portable kit
+
+Download the PowerGrid_Branch_Operator_Kit.zip asset from the generalization research release and extract it. The source-agnostic CLI, controls and measurement-uncertainty reviewer run on the standard Python library. For the pinned pandapower integration install the included requirements in a Python 3.12 virtual environment, then run `python native_operator.py case.json --arm stock --check-solved`. Without `--check-solved` it performs only numerical operator evaluations. Use `--arm metered` to test the archived contributor adapter.
+
+If the provider can bound the absolute error in each measured complex terminal current, supply that bound to the optional robust reviewer: `python uncertainty.py review demo/source.json demo/measurements.json --current-error-pu 1e-8`. Its conclusion is conditional on that error model, branch identity, and a fixed linear response. [Derivation and falsification tests](UNCERTAINTY.md).
+
 ## Reproduce the parallel-branch counterexample
 
 From this directory (Python 3.10+):

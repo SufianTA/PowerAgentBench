@@ -24,8 +24,26 @@ jobs:
           python-version: '3.12'
       - name: Install frozen native engine
         run: python -m pip install -r gridwork-acpf/research/source_validation/transformer/requirements.txt
-      - name: Test independent probing and numerical controls
-        run: python -m unittest discover -s "$STUDY" -v
+      - name: Rebuild and exercise the extracted operator kit
+        run: |
+          set -euo pipefail
+          python "$STUDY/build.py" /tmp/packed.zip
+          cmp /tmp/packed.zip "$STUDY/PowerGrid_Branch_Operator_Kit.zip"
+          unzip -q /tmp/packed.zip -d /tmp/probe
+          (cd /tmp/probe && sha256sum -c SHA256SUMS.txt && python -m unittest discover -v && python controls.py demo)
+          cd /tmp/probe
+          python operators.py plan demo/source.json -o plan.json
+          set +e
+          python operators.py review demo/source.json demo/measurements.json > ordinary.json
+          rc=$?
+          python uncertainty.py review demo/source.json demo/measurements.json --current-error-pu 1e-8 > bounded.json
+          rb=$?
+          set -e
+          test "$rc" = 1 && test "$rb" = 1
+          python -c 'import json;assert json.load(open("ordinary.json"))["mismatched_rows"]==2;assert json.load(open("bounded.json"))["status"]=="different_under_assumptions"'
+          tar -xJO -f "$GITHUB_WORKSPACE/gridwork-acpf/research/source_validation/native/native-receipts.tar.xz" ledger/case300-source.json > case300.json
+          python native_operator.py case300.json --arm stock --check-solved > case300-review.json
+          python -c 'import json;d=json.load(open("case300-review.json"));assert d["mismatched_rows"]==16 and d["native_direct_vs_recovered_pu"]<1e-8 and d["separate_solved_run"]["operator_vs_native_max_mva"]<1e-6' 
       - name: Recompile and measure all declared sources
         run: python "$STUDY/study.py" gridwork-acpf/research/source_validation/native/native-receipts.tar.xz /tmp/operator-ledger.json
       - name: Preserve full case receipt
