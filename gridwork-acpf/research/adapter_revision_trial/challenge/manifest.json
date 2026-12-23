@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "scope": "Controlled independent logical adapter revisions, not vendor releases or population prevalence. Built using only the public request/response contract before exercising the auditor. Deliberate challenge points are paired with valid equivalent inputs.",
+  "network": {
+    "baseMVA": 137.5,
+    "source_bus_order": [
+      407,
+      901,
+      32,
+      8888
+    ],
+    "bus_roles": [
+      "REF",
+      "PV",
+      "PQ",
+      "off"
+    ],
+    "vm_pu": [
+      1.03,
+      1.01,
+      0.976,
+      null
+    ],
+    "va_deg": [
+      15,
+      8,
+      2,
+      null
+    ],
+    "base_kv": [
+      230,
+      115,
+      115,
+      115
+    ],
+    "branches": "407→901 ordinary line (r=.012,x=.12,b=.032); 407→901 transformer (.022,.18,.045, tap=1.05, shift=+8°); 901→32 line (.016,.14,.023); 407→8888 offline circuit (.02,.21,.01). Physical shunts in source MW/MVAr. Two online PV generators and one offline with conflicting setpoint and large headroom. Infer original PQ demand and online schedules from independently evaluated pi-circuit currents using the selected phasors; hold them exact across mutations unless specified.",
+    "model": "All terminals report power entering circuit. Defaults Q-limits profile, tolerance=1e-6. Statuses accepted/inconsistent expect 200; indeterminate expects 422. Additional witness requirement: A06,A08,A09 must name bus 901. Verify returned exact request SHA-256 when supplied by contract. Distinguish wrong status, unsuccessful HTTP response, and missing expected witness."
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "revision": "nominal",
+      "expected": "accepted",
+      "hypothesis": "Original Q-limited case, one interior PV bus, exact manufactured phasors and terminal powers."
+    },
+    {
+      "id": "A02",
+      "revision": "reorder_bus_outputs",
+      "expected": "accepted",
+      "hypothesis": "Return all bus arrays in order [32,8888,407,901], preserving every ID association."
+    },
+    {
+      "id": "A03",
+      "revision": "wrapped_angles",
+      "expected": "accepted",
+      "hypothesis": "Represent each energized angle with +360 or -360 degrees; represented phasors and fixed reference are unchanged."
+    },
+    {
+      "id": "A04",
+      "revision": "base_conversion",
+      "expected": "accepted",
+      "hypothesis": "Double 137.5 MVA system base, double branch per-unit R and X, halve per-unit B. MW, MVAr, physical shunts and all candidate rows stay fixed."
+    },
+    {
+      "id": "A05",
+      "revision": "upper_bound_voltage_below_target",
+      "expected": "accepted",
+      "hypothesis": "Put aggregate PV output exactly at upper Q, set both active PV targets to Vm+0.012. Thermal ratings and offline headroom do not enter this check."
+    },
+    {
+      "id": "A06",
+      "revision": "wrong_upper_bound",
+      "expected": "inconsistent",
+      "hypothesis": "Same upper bound as A05, now target Vm-0.012. Bus 901 is 0.012 pu above target while held at upper Q."
+    },
+    {
+      "id": "A07",
+      "revision": "basic_outside_q_range",
+      "expected": "accepted",
+      "hypothesis": "At exact V target, shift aggregate upper Q to Qactual-13.75 MVAr. Basic profile permits unrestricted Q."
+    },
+    {
+      "id": "A08",
+      "revision": "qlim_outside_q_range",
+      "expected": "inconsistent",
+      "hypothesis": "Identical A07 data in Q-limited profile. Bus 901 exceeds Qmax by 13.75 MVAr (0.1 pu)."
+    },
+    {
+      "id": "A09",
+      "revision": "unbounded_upper_wrong_voltage",
+      "expected": "inconsistent",
+      "hypothesis": "Set upper capability of one active unit to +inf and raise active unit targets by 0.012 pu. Output below target cannot use a missing upper bound. Witness bus 901."
+    },
+    {
+      "id": "A10",
+      "revision": "contains_conflicting_setpoints",
+      "expected": "indeterminate",
+      "hypothesis": "Raise just one of the two active PV setpoints by 0.02 pu. Unsupported source control at bus 901."
+    },
+    {
+      "id": "A11",
+      "revision": "missing_pq_bus_voltage_row",
+      "expected": "indeterminate",
+      "hypothesis": "Remove source bus 32 and its associated rows from result; identity evidence incomplete."
+    },
+    {
+      "id": "A12",
+      "revision": "duplicate_bus_id",
+      "expected": "indeterminate",
+      "hypothesis": "Label output for PQ bus 32 as 901, yielding duplicate PV ID and missing PQ ID."
+    },
+    {
+      "id": "A13",
+      "revision": "swap_parallel_terminal_rows",
+      "expected": "inconsistent",
+      "hypothesis": "Swap both terminal power pairs of the 407→901 parallel branches. Nodal sums stay unchanged; source circuit powers are wrong."
+    },
+    {
+      "id": "A14",
+      "revision": "receive_end_sign_error",
+      "expected": "inconsistent",
+      "hypothesis": "Negate only receiving-end reactive power on branch 901→32. Candidate voltage and generation stay intact."
+    },
+    {
+      "id": "A15",
+      "revision": "offline_branch_leak",
+      "expected": "inconsistent",
+      "hypothesis": "Write 1.375 MW at the from terminal of the last, offline branch. Source branch has exactly zero terminal power there."
+    },
+    {
+      "id": "A16",
+      "revision": "omitted_transformer_phase",
+      "expected": "inconsistent",
+      "hypothesis": "Replace source transformer phase shift of +8 degrees by zero but return old candidate. Source terminal powers/flows must fail."
+    },
+    {
+      "id": "A17",
+      "revision": "fictitious_pq_generation",
+      "expected": "inconsistent",
+      "hypothesis": "Report 13.75 MVAr at bus 32, which has no generator, with phasors, loads and branch powers unchanged. This violates explicit zero-generation reporting contract."
+    },
+    {
+      "id": "A18",
+      "revision": "fixed_slack_offset",
+      "expected": "inconsistent",
+      "hypothesis": "Rotate all energized candidate phasors by +7 degrees while leaving the original fixed-slack source angle unchanged. Physical powers remain identical."
+    },
+    {
+      "id": "A19",
+      "revision": "near_tolerance_power",
+      "expected": "accepted",
+      "hypothesis": "Add +0.5×10⁻⁶ pu converted to MVAr on the receiving end of the first parallel branch under 10⁻⁶ tolerance."
+    },
+    {
+      "id": "A20",
+      "revision": "above_tolerance_power",
+      "expected": "inconsistent",
+      "hypothesis": "Same row and sign as A19 with +2×10⁻⁶ pu. This exceeds the 10⁻⁶ tolerance."
+    }
+  ]
+}
