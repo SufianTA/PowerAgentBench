@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Run the published PowerGrid reviewer on a two-bus AC power-flow result directly in your browser.">
+<title>PowerGrid · Source review</title>
+<style>
+  :root{font:17px/1.52 system-ui,-apple-system,sans-serif;color:#192b35;background:#f4f6f4}
+  *{box-sizing:border-box}body{max-width:830px;margin:auto;padding:clamp(20px,6vw,66px) 20px}
+  header,main,footer{margin-bottom:26px}h1{line-height:1.09;font-size:clamp(2rem,4.8vw,3.3rem);letter-spacing:-.046em;margin:.15em 0 .34em}
+  h2{font-size:1.22em;margin:0 0 .65em}.lead{max-width:65ch;color:#415761}
+  section{padding:clamp(18px,4vw,32px);background:white;border:1px solid #cfd9d4;border-radius:14px;margin-top:16px}
+  label{display:block;font-weight:650;margin-bottom:8px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  input,button{font:inherit;border:1px solid #8b9b9b;border-radius:7px;padding:9px 13px}
+  input{width:84px}button{background:#075f50;color:white;border-color:#075f50;cursor:pointer;font-weight:650}button:disabled{opacity:.56;cursor:progress}
+  a{color:#035b85}p{margin:.5em 0 1em}#status{min-height:1.5em;margin-bottom:0}
+  table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:9px 7px;border-bottom:1px solid #e1e7e3;vertical-align:top}
+  thead{color:#415761}th{font-size:.92em}code{font-size:.9em}pre{overflow:auto;max-height:340px;background:#f4f6f4;padding:12px}
+  details{margin-top:14px}summary{cursor:pointer}footer{font-size:.87em;display:flex;flex-wrap:wrap;gap:15px}
+  [hidden]{display:none!important}
+</style>
+<header><h1>Check an AC power-flow export</h1>
+<p class="lead">Change the reactive power reported at one branch terminal. The released PowerGrid reviewer compares the export with the original circuit and shows whether the reported value is physically consistent.</p></header>
+<main>
+<section aria-labelledby="case-title"><h2 id="case-title">Two-bus teaching case</h2>
+<p>The source circuit puts −1 MVAr at the sending end of the first branch from bus 42 to bus 7. Both synthetic exports carry a verified label. The adjustment changes one exported number.</p>
+<form id="review"><label for="delta">Adjustment to reported reactive power (MVAr)</label>
+<div class="row"><input id="delta" type="number" min="-6" max="6" step="1" value="4" required><button id="run" type="submit">Run source review</button></div></form>
+<p id="status" role="status" aria-live="polite">The first run downloads Python and a 94 kB reviewer. All case calculations run in this tab.</p></section>
+<section id="result" aria-labelledby="result-title" hidden><h2 id="result-title">Review results</h2>
+<table><thead><tr><th scope="col">Export</th><th scope="col">Archive label</th><th scope="col">Source review</th></tr></thead><tbody id="decisions"></tbody></table>
+<p id="witness"></p><details><summary>Inspect both review receipts</summary><pre id="receipts"></pre></details></section>
+</main>
+<footer><a href="https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-diagnostic-research-v1.0.0">Release and offline ZIP</a>
+<a href="https://github.com/SufianTA/PowerAgentBench/blob/67edb33b2dd07f4395a8a07b1b92cdcde889af7b/gridwork-acpf/research/diagnostic_extension/arena_bridge/README.md">Supported exports and measurements</a></footer>
+<script id="core" type="text/plain">
+import csv
+import hashlib
+import importlib.util
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+from zipfile import ZipFile
+
+PACKAGE_SHA256 = "46ee57302bb9466caea05e6b2f20ab2ae2b5e6a5cf0a5651d0d307fddf1c5c8a"
+PACKAGE_URL = (
+    "https://raw.githubusercontent.com/SufianTA/PowerAgentBench/"
+    "67edb33b2dd07f4395a8a07b1b92cdcde889af7b/"
+    "gridwork-acpf/research/diagnostic_extension/arena_bridge/PowerArena_Source_Review.zip"
+)
+
+
+def load_reviewer(package_bytes):
+    if hashlib.sha256(package_bytes).hexdigest() != PACKAGE_SHA256:
+        raise ValueError("The downloaded reviewer differs from the recorded release.")
+    scratch = tempfile.TemporaryDirectory()
+    root = Path(scratch.name)
+    with ZipFile(io.BytesIO(package_bytes)) as archive:
+        archive.extractall(root)
+    folder = root / "gridwork-acpf/research/diagnostic_extension/arena_bridge"
+    sys.path.insert(0, str(folder))
+
+    def load_file(name):
+        spec = importlib.util.spec_from_file_location("powergrid_demo_" + name, folder / (name + ".py"))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    bridge, teaching = load_file("bridge"), load_file("example")
+
+    def run(delta):
+        if not isinstance(delta, int) or abs(delta) > 6:
+            raise ValueError("Choose an integer adjustment from -6 through 6 MVAr.")
+        with tempfile.TemporaryDirectory(dir=scratch.name) as trial:
+            here = Path(trial)
+            source = here / "teaching.m"
+            source.write_bytes(teaching.SOURCE)
+            members = teaching.bundle()
+            key = "reference/branch.csv"
+            rows = list(csv.DictReader(io.StringIO(members[key])))
+            target, = [row for row in rows if row["branch"] == "42-7"]
+            target["q_from_mvar"] = str(float(target["q_from_mvar"]) + delta)
+            table = io.StringIO(newline="")
+            writer = csv.DictWriter(table, fieldnames=list(rows[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+            members[key] = table.getvalue()
+            output = here / "results.zip"
+            teaching.write(output, members)
+            return bridge.measure(output, source)
+
+    return run
+
+</script>
+<script>
+const ui = Object.fromEntries(["review","delta","run","status","result","decisions","witness","receipts"].map(k=>[k,document.getElementById(k)]));
+const pythonBase = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
+const packageUrl = "https://raw.githubusercontent.com/SufianTA/PowerAgentBench/67edb33b2dd07f4395a8a07b1b92cdcde889af7b/gridwork-acpf/research/diagnostic_extension/arena_bridge/PowerArena_Source_Review.zip";
+let ready;
+async function initialize(){
+  if (!window.loadPyodide) {
+    await new Promise((resolve,reject)=>{
+      const script=document.createElement("script"); script.src=pythonBase+"pyodide.js";
+      script.onload=resolve; script.onerror=()=>{script.remove();reject(new Error("Python runtime download failed."))};
+      document.head.appendChild(script);
+    });
+  }
+  const [py,response]=await Promise.all([loadPyodide({indexURL:pythonBase}),fetch(packageUrl,{credentials:"omit"})]);
+  if(!response.ok) throw new Error("The published reviewer could not be downloaded. HTTP "+response.status);
+  py.FS.writeFile("/tmp/powergrid-review.zip",new Uint8Array(await response.arrayBuffer()));
+  py.runPython(document.getElementById("core").textContent);
+  py.runPython('run_review = load_reviewer(Path("/tmp/powergrid-review.zip").read_bytes())');
+  return py;
+}
+ui.review.addEventListener("submit",async event=>{
+  event.preventDefault();const delta=Number(ui.delta.value);if(!Number.isInteger(delta)||Math.abs(delta)>6)return;
+  ui.run.disabled=true;ui.delta.disabled=true;ui.result.hidden=true;
+  ui.status.textContent=ready?"Checking the two exports…":"Loading Python and checking the published reviewer…";
+  try{
+    ready ||= initialize().catch(err=>{ready=null;throw err;});const py=await ready;
+    py.globals.set("delta_input",delta);
+    const [baseline,changed]=JSON.parse(py.runPython('json.dumps([run_review(0),run_review(delta_input)])'));
+    const first=baseline.solvers.reference, second=changed.solvers.reference;
+    ui.decisions.replaceChildren();
+    for(const [name,record] of [["Original",first],["Adjusted",second]]){
+      const row=ui.decisions.insertRow();for(const value of [name,record.hosted_manifest.status,record.source_review.decision])row.insertCell().textContent=value;
+    }
+    const w=second.source_review.witness;
+    ui.witness.textContent=w ? `At ${w.location} the circuit predicts ${w.expected.toFixed(2)} ${w.unit}. The export reports ${w.observed.toFixed(2)} ${w.unit}, an absolute difference of ${w.absolute_residual.toFixed(2)} ${w.unit}.` : "Both exports satisfy the source checks at this adjustment.";
+    ui.receipts.textContent=JSON.stringify({original:baseline,adjusted:changed},null,2);
+    ui.result.hidden=false;ui.status.textContent="Review complete.";
+  } catch(err){ui.status.textContent="Review unavailable. "+err.message+" You can retry or use the offline ZIP.";}
+  finally{ui.run.disabled=false;ui.delta.disabled=false;}
+});
+</script></html>
