@@ -24,6 +24,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.2.6 scipy==1.15.3 PYPOWER==5.1.19
+      - id: profiles
+        continue-on-error: true
+        run: python profile_study.py
       - run: python -m unittest -v test_profiles
       - run: python run.py two_bus.json > example-result.json
       - run: python benchmark.py --large --fetch --repeats 3 --output benchmark_results.json
@@ -40,5 +43,9 @@ jobs:
         with:
           name: independent-acpf-evidence
           path: |
+            gridwork-acpf/profile-results.json
             gridwork-acpf/example-result.json
             gridwork-acpf/benchmark_results.json
+      - name: Require verified outcomes on all eight profile runs
+        if: steps.profiles.outcome != 'success'
+        run: exit 1
