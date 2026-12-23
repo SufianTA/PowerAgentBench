@@ -30,6 +30,12 @@ A separate pinned PYPOWER 5.1.19 Newton solver independently recovered the origi
 | A17–A18 | Report fictitious generation at the PQ bus, or rotate every voltage angle by seven degrees | Inconsistent with 0.100 pu generation error, or 0.122173 rad slack-angle error |
 | A19–A20 | Add 0.5 or 2 times the tolerance to the same receiving-end reactive report | Accepted at 0.5 times, inconsistent at 2 times |
 
+## Repaired-service regression check
+
+The unchanged client replayed the 20 frozen requests against service commit `c713b8196995238f1b4d701a84daa15c2115e1b0` after its DC-extension handling changed. All 20 outcomes, HTTP codes, request digests, and complete JSON response objects were identical to the first run. This comparison measures preservation of the AC-only behaviors in this fixture.
+
+[Post-repair HTTP receipts](postrepair-receipts.json) · [Post-repair CI run](https://github.com/SufianTA/PowerAgentBench/actions/runs/51278288893)
+
 ## Reproduce
 
 Keep the challenge checkout and the product checkout separate. From the challenge repository root, run the following with Python 3.12. The second checkout at `../baseline` should point to the exact product commit shown above.
