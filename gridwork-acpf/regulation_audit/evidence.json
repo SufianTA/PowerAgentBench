@@ -1,0 +1,117 @@
+{
+  "verified_commit": "124e874d9548f045017381a0c352889b7204d108",
+  "verified_ci_url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51270172688",
+  "runs": [
+    {
+      "schema": "local-pv-audit/v1",
+      "decision": "accepted",
+      "profile": "qlim",
+      "base_mva": 100,
+      "tolerance": 0.000001,
+      "failing_checks": [],
+      "max_residuals": {
+        "scheduled_injections_pu": 5.435296657196887e-13,
+        "reported_generation_pu": 3.709033080667723e-13,
+        "reported_terminal_powers_pu": 2.824407374646398e-13,
+        "slack_voltage_pu": 0,
+        "slack_angle_rad": 0
+      },
+      "pv_checked": 391,
+      "pv_violations": 0,
+      "run_id": "ACTIVSg2000.matpower.pf-qlim-v1",
+      "published_url": "https://powerarena.dev/files/ACTIVSg2000.matpower.pf-qlim-v1/",
+      "files_sha256": {
+        "summary.json": "54c889fd0caf533a9c31b5a784415f7d42bb28d1ce1580c26614b3355e2b0712",
+        "bus.parquet": "90e4b50b1c4acc4aa8a0b324d34373508644258695dc31fa169093384f7b8a78",
+        "gen.parquet": "8e061f2c95f46f53c74051e1382d9e8bd11315909a16c74f618234ef12145277",
+        "branch.parquet": "7ab1fc64eb93955c1d89882705e9c74e83183170a08f71dfa7967bad1ece7f7d"
+      },
+      "source_sha256": "8d00618de8fd10bf35a599f59d2deebfecd0d86e28fcff73219ad7c4ebab860b",
+      "source_url": "https://raw.githubusercontent.com/MATPOWER/matpower/8.0/data/case_ACTIVSg2000.m",
+      "counts_by_equal_pu_tolerance": {
+        "1e-06": 0,
+        "1e-05": 0,
+        "0.0001": 0,
+        "0.001": 0,
+        "0.01": 0
+      },
+      "largest_distance_pu": 3.709033080667723e-13,
+      "worst_pv": {
+        "bus": 7406,
+        "source_generator_rows_1based": [
+          483,
+          484
+        ],
+        "vm_pu": 1.0217909306063626,
+        "target_pu": 1.04,
+        "vm_minus_target_pu": -0.018209069393637423,
+        "q_reconstructed_mvar": 189.9099999999629,
+        "q_reported_mvar": 189.91,
+        "qmin_mvar": -41.41,
+        "qmax_mvar": 189.91,
+        "rule": "lower_voltage_requires_qmax",
+        "residual": 3.709033080667723e-13,
+        "residual_unit": "pu_power",
+        "nearest_admissible_mode": "at_qmax",
+        "control_distance_linf_pu": 3.709033080667723e-13,
+        "passes": true
+      }
+    },
+    {
+      "schema": "local-pv-audit/v1",
+      "decision": "inconsistent",
+      "profile": "qlim",
+      "base_mva": 100,
+      "tolerance": 0.000001,
+      "failing_checks": [
+        "local_pv_control"
+      ],
+      "max_residuals": {
+        "scheduled_injections_pu": 8.778802396136598e-10,
+        "reported_generation_pu": 7.878156793594826e-10,
+        "reported_terminal_powers_pu": 4.0330405681743285e-13,
+        "slack_voltage_pu": 2.220446049250313e-16,
+        "slack_angle_rad": 2.6294961477702737e-14
+      },
+      "pv_checked": 391,
+      "pv_violations": 32,
+      "run_id": "ACTIVSg2000.helmpy.pf-qlim-v1",
+      "published_url": "https://powerarena.dev/files/ACTIVSg2000.helmpy.pf-qlim-v1/",
+      "files_sha256": {
+        "summary.json": "7abfb6c9a89aff74abee0f58dccaf314f23bb49c056a037b4a26686e40d8d99e",
+        "bus.parquet": "9f9f69397f0ab51d1ccd0b91d9ea968a4997a9c4d26e511cfa3a141f4ab5e0bc",
+        "gen.parquet": "8bca7ad4a3591608bf80afa1f27dc362380ed7818cf2d69bbbcf82ce8e660a91",
+        "branch.parquet": "d18a8f71c757c8ccebb9663250f0fe850e889c513e3d2920ed934aa727085a4f"
+      },
+      "source_sha256": "8d00618de8fd10bf35a599f59d2deebfecd0d86e28fcff73219ad7c4ebab860b",
+      "source_url": "https://raw.githubusercontent.com/MATPOWER/matpower/8.0/data/case_ACTIVSg2000.m",
+      "counts_by_equal_pu_tolerance": {
+        "1e-06": 32,
+        "1e-05": 32,
+        "0.0001": 31,
+        "0.001": 27,
+        "0.01": 11
+      },
+      "largest_distance_pu": 0.030760444030743184,
+      "worst_pv": {
+        "bus": 1070,
+        "source_generator_rows_1based": [
+          25
+        ],
+        "vm_pu": 1.0707604440307432,
+        "target_pu": 1.04,
+        "vm_minus_target_pu": 0.030760444030743184,
+        "q_reconstructed_mvar": 34.189999999363714,
+        "q_reported_mvar": 34.189999999363444,
+        "qmin_mvar": -23.11,
+        "qmax_mvar": 34.19,
+        "rule": "upper_voltage_requires_qmin",
+        "residual": 0.5729999999936372,
+        "residual_unit": "pu_power",
+        "nearest_admissible_mode": "target",
+        "control_distance_linf_pu": 0.030760444030743184,
+        "passes": false
+      }
+    }
+  ]
+}
