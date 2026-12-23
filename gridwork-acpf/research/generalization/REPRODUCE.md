@@ -6,10 +6,12 @@ The numerical evidence archive is self-contained for the checks below. Unpack it
 python related/verify_comparison.py
 python roles/verify_evidence.py roles
 python thresholds.py
+python analytic/trial.py verify analytic/evidence.json
+python arena_hosted/verify.py
 python -m unittest discover -s operators -v
 ```
 
-The first command checks the 88 prior-art comparisons, including the matched revisions, negative controls and their original input identities. The second rebuilds the role-change endpoint table from four native result ledgers. Its output can be parsed as JSON and compared with `roles/endpoints.json`. The third derives `thresholds.csv` from the five-case prospective study. Its missing-data count includes every originally selected case lacking a native reference. The fourth exercises the independent branch-current checker on controlled cases.
+The first command checks the 88 prior-art comparisons, including the matched revisions, negative controls and their original input identities. The second rebuilds the role-change endpoint table from four native result ledgers. Its output can be parsed as JSON and compared with `roles/endpoints.json`. The third derives `thresholds.csv` from the five-case prospective study. Its missing-data count includes every originally selected case lacking a native reference. The fourth recomputes the intended and alternative closed-form two-bus solutions and checks the native voltages and four terminal powers. The fifth rebuilds both order comparisons and both inter-solver comparisons from sanitized hosted rows. The sixth exercises the independent branch-current checker on controlled cases.
 
 For a fresh native reproduction of the two upstream regressions, extract **PowerGrid_Converter_Regression_Kit.zip** from the same release and follow its README. This path installs a pinned pandapower checkout and verifies the expected behavior before and after applying the two code changes. The separate fixture correction is only needed for the complete upstream import test module. **PowerGrid_Branch_Operator_Kit.zip** has its own standalone example and native-evaluator instructions.
 

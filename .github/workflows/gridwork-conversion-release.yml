@@ -1,0 +1,65 @@
+name: Publish qualified conversion research release
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['gridwork-acpf/research/generalization/RELEASE.md']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'SufianTA/PowerAgentBench' && github.event.head_commit.message == 'Publish PowerGrid conversion generalization 1.1.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    env:
+      ROOT: gridwork-acpf/research/generalization
+      GH_TOKEN: ${{ github.token }}
+      TAG: powergrid-conversion-generalization-v1.1.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify original measurement ledgers and gates
+        run: |
+          set -euo pipefail
+          python "$ROOT/arena_hosted/verify.py"
+          python "$ROOT/related/verify_comparison.py"
+          python "$ROOT/analytic/trial.py" verify "$ROOT/analytic/evidence.json"
+          python "$ROOT/roles/verify_evidence.py" "$ROOT/roles" > /tmp/endpoints.json
+          python -c 'import json,os,pathlib; assert json.load(open("/tmp/endpoints.json"))==json.loads((pathlib.Path(os.environ["ROOT"])/"roles/endpoints.json").read_bytes())'
+          python "$ROOT/thresholds.py" > /tmp/thresholds.csv
+          cmp /tmp/thresholds.csv "$ROOT/thresholds.csv"
+          python -m unittest discover -s "$ROOT/operators" -v
+          for run in 51433603414 51434540572 51433654875 51434462136 51435476801 51436361863 51436288527; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+          done
+      - name: Assemble, publish and verify downloaded assets
+        run: |
+          set -euo pipefail
+          python "$ROOT/assemble_release.py" dist
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          python -m zipfile -e dist/PowerArena_Generator_Order_Cases.zip "$RUNNER_TEMP/cases"
+          (cd "$RUNNER_TEMP/cases" && sha256sum --quiet -c CASE_SHA256SUMS.txt && python hosted/verify.py)
+          python -m zipfile -e dist/PowerGrid_Generalization_Evidence.zip "$RUNNER_TEMP/evidence"
+          (
+            cd "$RUNNER_TEMP/evidence"
+            sha256sum --quiet -c EVIDENCE_SHA256SUMS.txt
+            python arena_hosted/verify.py
+            python related/verify_comparison.py
+            python roles/verify_evidence.py roles > /tmp/extracted-endpoints.json
+            cmp /tmp/endpoints.json /tmp/extracted-endpoints.json
+            python thresholds.py > /tmp/extracted-counts.csv
+            cmp thresholds.csv /tmp/extracted-counts.csv
+            python -m unittest discover -s operators -v
+          )
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG"; then
+            echo "Existing release tag left intact." >&2
+            exit 1
+          fi
+          gh release create "$TAG" dist/* --target "$GITHUB_SHA" --latest=false --title "PowerGrid conversion generalization 1.1.0" --notes-file "$ROOT/RELEASE.md"
+          gh release download "$TAG" --dir downloaded
+          (cd downloaded && sha256sum -c SHA256SUMS.txt)
+          diff -qr dist downloaded
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" = "$GITHUB_SHA"
