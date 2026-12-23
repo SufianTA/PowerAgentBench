@@ -1,0 +1,5 @@
+# Independent reviewer assignment
+
+Use the released quick start to compare the two basic-profile outputs for the supplied public case. Identify which candidate(s) you would admit, name the source record and physical quantity supporting your conclusion, and state what you can infer about cause. The source is identical for both. Start timing at the first read of the participant brief, stop after the initial written diagnosis, and record time separately for setup and analysis if available. Report any missing information and any point where an instruction was unclear. No contact with the implementation agent. The first response is retained. A later human evaluation uses a fresh unseen variant.
+
+The separate project lead prepared this assignment from a real native six-bus basic result. The agent rehearsal and its result will be marked as internal. The lead's answer and the exercise generator are held back until the first report. For a human test, give the participant only the input files, the quick start and this brief.
