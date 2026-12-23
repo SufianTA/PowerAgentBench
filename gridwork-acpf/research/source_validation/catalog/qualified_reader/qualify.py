@@ -19,7 +19,7 @@ from study import READER, DATA_TREE, MP, git, native_rows, blob
 from bus_names_v1 import parse_bus_names
 from arena.identity import branch_ids, generator_ids
 from example import SOURCE, bundle, csv_data
-from build_kit import BASE, BASE_SHA256, build
+from qualified_reader.build_kit import BASE, BASE_SHA256, build
 
 KIT = HERE / "PowerArena_Source_Review_Bus_Names_v1.1.0.zip"
 KIT_HASH = "2b3e422e5f3f69495e2dd651b202480adcec747155f49dbf307da93f97cffddf"
@@ -101,6 +101,26 @@ def fixture_checks(tmp, fresh, old):
     return records
 
 
+def check_import_isolation(fresh, fixture):
+    snippet = """
+import sys
+from pathlib import Path
+root, fixture = map(Path, sys.argv[1:3])
+sys.path[:0] = [str(root / 'gridwork-acpf/research/source_validation/catalog'),
+                str(root / 'gridwork-acpf/research/diagnostic_extension/arena_bridge')]
+if sys.argv[3] == 'old-first':
+    import bridge
+import qualified_reader as qualified
+import bridge
+archive, source = fixture / 'results.zip', fixture / 'teaching.m'
+assert len(qualified.parse_source(source.read_bytes())['bus']) == 2
+assert qualified.measure(archive, source)['solvers']['reference']['source_review']['decision'] == 'accepted'
+assert bridge.measure(archive, source)['bridge_status'] == 'indeterminate'
+"""
+    for order in ("old-first", "new-first"):
+        subprocess.run([sys.executable, "-c", snippet, fresh, fixture, order], check=True)
+
+
 def native_members(raw, name, tmp):
     model = parse_bus_names(raw)
     meta = json.loads((tmp / f"{name}.json").read_text())
@@ -141,6 +161,7 @@ def qualify(mp, *, fixture_only=False, base=BASE):
                     sha, member = line.split("  ", 1)
                     assert digest(z.read(member)) == sha
         records = fixture_checks(tmp, fresh, old)
+        check_import_isolation(fresh, tmp / "labels-pf-basic-v1")
         if not fixture_only:
             assert git(mp, "rev-parse", "HEAD") == MP and git(mp, "rev-parse", "HEAD:data") == DATA_TREE
             for name in NAMES:
@@ -162,6 +183,7 @@ def qualify(mp, *, fixture_only=False, base=BASE):
                 assert "counts" not in record["reason"].lower() and record["binding"] == "unconfirmed"
                 records.append(record)
     return {"schema":"qualified-bus-name-reviewer/v1", "kit_sha256":KIT_HASH, "base_sha256":BASE_SHA256,
+            "public_api_import_orders_checked":["base_first","qualified_first"],
             "input_origin":"Local PowerArena-format ZIPs; native MATPOWER solves for five stock cases.",
             "matpower_commit":MP, "outcomes":dict(Counter(r["decision"] for r in records)), "trials":records}
 
