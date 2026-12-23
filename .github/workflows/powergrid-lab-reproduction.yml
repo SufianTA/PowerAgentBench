@@ -1,0 +1,22 @@
+name: PowerGrid reviewer clean reproduction
+on:
+  workflow_dispatch:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths:
+      - '.github/workflows/powergrid-lab-reproduction.yml'
+      - 'gridwork-acpf/research/lab_program/contribution/**'
+      - 'gridwork-acpf/research/lab_program/defense/whiteboard.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python gridwork-acpf/research/lab_program/contribution/rts24.py
+      - run: python gridwork-acpf/research/lab_program/defense/whiteboard.py --tap 1.08
+      - run: python gridwork-acpf/research/lab_program/defense/whiteboard.py --tap 1
