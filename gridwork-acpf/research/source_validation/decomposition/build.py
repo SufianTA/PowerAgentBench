@@ -8,7 +8,7 @@ HERE=Path(__file__).resolve().parent
 MDIR="gridwork-acpf/research/source_validation/decomposition"
 BRIDGE_KIT="gridwork-acpf/research/diagnostic_extension/arena_bridge/PowerArena_Source_Review.zip"
 BRIDGE_SHA="9f57ce5d3c4d1d3072c8c623ab481793280a72d82cebba807ab55dd4763157bc"
-PROGRAMS=("decompose.py","arena_pair.py","make_pair.py","test_decompose.py","test_arena_pair.py")
+PROGRAMS=("decompose.py","arena_pair.py","make_pair.py","test_decompose.py","test_arena_pair.py","precision.py","test_precision.py")
 ENTRIES={"compare-export.py":"arena_pair.py","compare-states.py":"decompose.py","make-example.py":"make_pair.py"}
 
 
@@ -20,6 +20,7 @@ def build(root,output):
         files={n:z.read(n) for n in z.namelist() if n.startswith("gridwork-acpf/") or n=="LICENSE"}
     for name in PROGRAMS:
         files[MDIR+"/"+name]=(HERE/name).read_bytes().replace(b"\r\n",b"\n")
+    files["PRECISION.md"]=(HERE/"PRECISION.md").read_bytes().replace(b"\r\n",b"\n")
     files["README.md"]=(HERE/"README.md").read_bytes().replace(b"\r\n",b"\n")
     for name,mod in ENTRIES.items():
         files[name]=("import runpy, sys\nfrom pathlib import Path\n"

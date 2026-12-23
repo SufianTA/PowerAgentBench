@@ -6,14 +6,14 @@ import sys
 from pathlib import Path
 from zipfile import ZipFile
 
-from decompose import SCHEMA, Unavailable, decompose, write_new
+from decompose import SCHEMA, Unavailable, decompose, write_new, add_precision_options
 
 BRIDGE = Path(__file__).resolve().parents[2] / "diagnostic_extension" / "arena_bridge"
 sys.path.insert(0,str(BRIDGE))
 import bridge
 
 
-def compare(archive, source, left, right, rows=False):
+def compare(archive, source, left, right, rows=False, left_resolution=None, right_resolution=None):
     require=bridge.require
     require(left != right, "Two distinct solver names are required")
     raw=source.read_bytes()
@@ -36,7 +36,7 @@ def compare(archive, source, left, right, rows=False):
                 review=bridge.inspect_solver(z,name,meta,run,case,desc,profile,1e-6)
                 decisions[name]=review["decision"]
                 states.append(bridge.source_state(z,name,case))
-            result=decompose(case,*states,rows=rows)
+            result=decompose(case,*states,rows=rows,left_resolution=left_resolution,right_resolution=right_resolution)
     result.update(left=left,right=right,full_source_review=decisions,profile=profile,
                   source_sha256=hashlib.sha256(raw).hexdigest(),archive_sha256=h.hexdigest(),
                   alignment="PowerIO 0.12.5 original directed branch UIDs, bound to upload")
@@ -51,9 +51,10 @@ def main():
     parser.add_argument("right")
     parser.add_argument("--rows",action="store_true")
     parser.add_argument("--output",type=Path)
+    add_precision_options(parser)
     args=parser.parse_args()
     try:
-        result=compare(args.archive,args.source,args.left,args.right,args.rows)
+        result=compare(args.archive,args.source,args.left,args.right,args.rows,args.left_resolution,args.right_resolution)
     except (OSError,ArithmeticError,Unavailable)+bridge.FORMAT_ERRORS as exc:
         reason = str(exc) if isinstance(exc,Unavailable) else bridge.problem(exc)
         result={"schema":SCHEMA,"status":"unavailable","reason":reason}

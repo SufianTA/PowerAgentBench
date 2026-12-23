@@ -1,0 +1,167 @@
+{
+  "schema": "powergrid.terminal-precision-control.v1",
+  "study": "case2848rte nominal basic MATPOWER",
+  "source_archive_sha256": "f1900c0904185144b3d715b8a7fa7474a25e7d043ef95175cc51968722badaac",
+  "canonical_case_sha256": "287b1ea7eada6c766e866156d32f948b78b272462408f105c6da6a541365631a",
+  "original_state_sha256": "e106abd4260e67e36ee965f2419cb83dba094656adf336efe32f010850e33443",
+  "rounded_state_sha256": "766c2e087a14a56751281b1917c20ecca2a40d5351d7aa677117452680d93fb1",
+  "offset_state_sha256": "b6e659b1075010ca200b9228d338d98c89395423cd8e2a861b790434174e12a7",
+  "branches": 3776,
+  "components": 15104,
+  "unmodified_control": {
+    "schema": "powergrid.terminal-rounding-envelope.v1",
+    "status": "compared",
+    "assumption": "Independent scalar rounding to nearest within half the declared step; fixed source branch model and aligned terminal rows.",
+    "interpretation": "Resolved means the absolute reconstruction residual exceeds the declared rounding envelope, numeric allowance and comparison threshold. Compatibility is a componentwise outer bound. Neither classification identifies cause.",
+    "resolutions": {
+      "vm_step_pu": 0,
+      "va_step_deg": 0,
+      "p_step_mw": 0,
+      "q_step_mvar": 0
+    },
+    "threshold_MW_or_MVAr": 0.001,
+    "by_unit": {
+      "MW": {
+        "components": 7552,
+        "raw_above_threshold": 0,
+        "compatible_with_precision_or_tolerance": 7552,
+        "resolved_above_threshold": 0,
+        "max_abs_residual": 1.7357315584831667e-10,
+        "max_rounding_envelope": 0.0,
+        "max_numeric_allowance": 2.9802322387695312e-08,
+        "max_abs_residual_lower_bound": 0.0
+      },
+      "MVAr": {
+        "components": 7552,
+        "raw_above_threshold": 0,
+        "compatible_with_precision_or_tolerance": 7552,
+        "resolved_above_threshold": 0,
+        "max_abs_residual": 3.793729774770327e-10,
+        "max_rounding_envelope": 0.0,
+        "max_numeric_allowance": 2.9802322387695312e-08,
+        "max_abs_residual_lower_bound": 0.0
+      }
+    }
+  },
+  "voltage_rounding_only": {
+    "pair_vs_original_max_abs": {
+      "reported_gap": 0.0,
+      "state_term": 24.346708477553364,
+      "left_export_residual": 3.793729774770327e-10,
+      "right_export_residual": 24.346708477553364,
+      "closure_error": 1.7763568394002505e-15
+    },
+    "precision": {
+      "schema": "powergrid.terminal-rounding-envelope.v1",
+      "status": "compared",
+      "assumption": "Independent scalar rounding to nearest within half the declared step; fixed source branch model and aligned terminal rows.",
+      "interpretation": "Resolved means the absolute reconstruction residual exceeds the declared rounding envelope, numeric allowance and comparison threshold. Compatibility is a componentwise outer bound. Neither classification identifies cause.",
+      "resolutions": {
+        "vm_step_pu": 1e-06,
+        "va_step_deg": 0.001,
+        "p_step_mw": 0.0,
+        "q_step_mvar": 0.0
+      },
+      "threshold_MW_or_MVAr": 0.001,
+      "by_unit": {
+        "MW": {
+          "components": 7552,
+          "raw_above_threshold": 6952,
+          "compatible_with_precision_or_tolerance": 7552,
+          "resolved_above_threshold": 0,
+          "max_abs_residual": 24.346708477553364,
+          "max_rounding_envelope": 34.96699079935098,
+          "max_numeric_allowance": 2.9802322387695312e-08,
+          "max_abs_residual_lower_bound": 0.0
+        },
+        "MVAr": {
+          "components": 7552,
+          "raw_above_threshold": 5524,
+          "compatible_with_precision_or_tolerance": 7552,
+          "resolved_above_threshold": 0,
+          "max_abs_residual": 5.159245671270819,
+          "max_rounding_envelope": 11.224786705832658,
+          "max_numeric_allowance": 2.9802322387695312e-08,
+          "max_abs_residual_lower_bound": 0.0
+        }
+      }
+    },
+    "observed_envelope_looseness": {
+      "MW": {
+        "components_inside_rounding_envelope_plus_numeric_allowance_at_zero_tolerance": 7552,
+        "components_with_abs_residual_over_0p001": 6952,
+        "median_envelope_to_abs_residual_among_over_0p001": 3.27875781462621,
+        "maximum_abs_residual_to_envelope": 0.9734384600097649
+      },
+      "MVAr": {
+        "components_inside_rounding_envelope_plus_numeric_allowance_at_zero_tolerance": 7552,
+        "components_with_abs_residual_over_0p001": 5524,
+        "median_envelope_to_abs_residual_among_over_0p001": 4.6003644128831365,
+        "maximum_abs_residual_to_envelope": 0.8058472580605321
+      }
+    },
+    "peak_absolute_residual": {
+      "row": 3747,
+      "from_bus": 1001,
+      "to_bus": 2540,
+      "side": "from",
+      "unit": "MW",
+      "residual": 24.346708477553364,
+      "rounding_envelope": 34.96699079935098,
+      "numeric_allowance": 2.9802322387695312e-08,
+      "abs_residual_lower_bound": 0.0,
+      "classification": "compatible_with_precision_or_tolerance"
+    }
+  },
+  "known_2p5_MW_offset_after_rounding": {
+    "precision": {
+      "schema": "powergrid.terminal-rounding-envelope.v1",
+      "status": "compared",
+      "assumption": "Independent scalar rounding to nearest within half the declared step; fixed source branch model and aligned terminal rows.",
+      "interpretation": "Resolved means the absolute reconstruction residual exceeds the declared rounding envelope, numeric allowance and comparison threshold. Compatibility is a componentwise outer bound. Neither classification identifies cause.",
+      "resolutions": {
+        "vm_step_pu": 1e-06,
+        "va_step_deg": 0.001,
+        "p_step_mw": 0.0,
+        "q_step_mvar": 0.0
+      },
+      "threshold_MW_or_MVAr": 0.001,
+      "by_unit": {
+        "MW": {
+          "components": 7552,
+          "raw_above_threshold": 6952,
+          "compatible_with_precision_or_tolerance": 7551,
+          "resolved_above_threshold": 1,
+          "max_abs_residual": 24.346708477553364,
+          "max_rounding_envelope": 34.96699079935098,
+          "max_numeric_allowance": 2.9802322387695312e-08,
+          "max_abs_residual_lower_bound": 2.460320136932065
+        },
+        "MVAr": {
+          "components": 7552,
+          "raw_above_threshold": 5524,
+          "compatible_with_precision_or_tolerance": 7552,
+          "resolved_above_threshold": 0,
+          "max_abs_residual": 5.159245671270819,
+          "max_rounding_envelope": 11.224786705832658,
+          "max_numeric_allowance": 2.9802322387695312e-08,
+          "max_abs_residual_lower_bound": 0.0
+        }
+      }
+    },
+    "resolved_components": [
+      {
+        "row": 1,
+        "from_bus": 639,
+        "to_bus": 1,
+        "side": "from",
+        "unit": "MW",
+        "residual": 2.6098334387035678,
+        "rounding_envelope": 0.14951330153867223,
+        "numeric_allowance": 2.3283064365386963e-10,
+        "abs_residual_lower_bound": 2.460320136932065,
+        "classification": "resolved_above_threshold"
+      }
+    ]
+  }
+}

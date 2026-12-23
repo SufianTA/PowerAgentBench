@@ -42,3 +42,5 @@ jobs:
           python "$TRANSFER/restore_polish.py" /tmp/case2746wop.m /tmp/evidence/archives /tmp/restored
           python "$STUDY/study.py" /tmp/restored /tmp/evidence/archives --output /tmp/replay.json
           python "$STUDY/verify_replay.py" "$STUDY/ledger.json" /tmp/replay.json
+          python "$STUDY/precision_control.py" /tmp/evidence/archives/states-case2848rte-100.zip --output /tmp/precision.json
+          python "$STUDY/verify_replay.py" "$STUDY/precision-control.json" /tmp/precision.json

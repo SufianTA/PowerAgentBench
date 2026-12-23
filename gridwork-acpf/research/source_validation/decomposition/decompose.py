@@ -43,8 +43,13 @@ def case_model(case):
     base = scalar(case.get("baseMVA"), "baseMVA")
     if base <= 0:
         raise Unavailable("baseMVA must be positive")
-    ids = [bus_id(row[0]) for row in vector(case, "bus") if isinstance(row, list) and row]
-    if not ids or len(ids) != len(case["bus"]) or len(set(ids)) != len(ids):
+    bus_rows = vector(case, "bus")
+    if any(not isinstance(row,list) or len(row)<13 or type(row[1]) not in (int,float)
+           or row[1] not in (1,2,3,4) for row in bus_rows):
+        raise Unavailable("expected standard MATPOWER bus rows and types")
+    ids = [bus_id(row[0]) for row in bus_rows]
+    isolated = {i for i,row in zip(ids,bus_rows) if row[1]==4}
+    if not ids or len(set(ids)) != len(ids):
         raise Unavailable("expected unique source bus rows")
     buses = set(ids)
     branches = []
@@ -56,6 +61,8 @@ def case_model(case):
         tap, shift, status = (scalar(v, "branch tap/shift/status") for v in row[8:11])
         if start not in buses or end not in buses or tap < 0 or status not in (0, 1):
             raise Unavailable(f"unsupported endpoints, tap or status at branch row {number}")
+        if status and (start in isolated or end in isolated):
+            raise Unavailable(f"online branch row {number} touches a MATPOWER type-4 bus")
         if status and r == 0 and x == 0:
             raise Unavailable(f"online branch row {number} has zero impedance")
         if status:
@@ -97,7 +104,7 @@ def terminals(v, start, end, y, base):
             base * b * (y[2]*a + y[3]*b).conjugate())
 
 
-def decompose(case, left, right, threshold=0.001, rows=False):
+def decompose(case, left, right, threshold=0.001, rows=False, left_resolution=None, right_resolution=None):
     """Signed differences are left minus right. Counts and maxima are per P or Q scalar."""
     if scalar(threshold, "threshold") < 0:
         raise Unavailable("negative threshold")
@@ -136,7 +143,22 @@ def decompose(case, left, right, threshold=0.001, rows=False):
               "counts_above_threshold": counts}
     if rows:
         result["component_rows"] = details
+    if left_resolution is not None or right_resolution is not None:
+        from precision import precision_review
+        result["precision"] = {}
+        for name, state, steps in (("left",left,left_resolution),("right",right,right_resolution)):
+            if steps is not None:
+                if len(steps)!=4:
+                    raise Unavailable("expected VM, VA, P and Q rounding increments")
+                result["precision"][name] = precision_review(case,state,*steps,threshold=threshold,rows=rows)
     return result
+
+
+def add_precision_options(parser):
+    for side in ("left","right"):
+        parser.add_argument("--"+side+"-resolution", nargs=4, type=float,
+                            metavar=("VM_PU","VA_DEG","P_MW","Q_MVAR"),
+                            help="full nearest-rounding increments for the "+side+" export")
 
 
 def unambiguous_object(pairs):
@@ -160,10 +182,12 @@ def main():
     ap.add_argument("--rows", action="store_true", help="include every source branch component")
     ap.add_argument("--threshold", type=float, default=0.001, help="absolute MW or MVAr")
     ap.add_argument("--output", type=Path)
+    add_precision_options(ap)
     args = ap.parse_args()
     try:
         docs = [json.loads(p.read_text(encoding="utf-8"), object_pairs_hook=unambiguous_object) for p in (args.case, args.left, args.right)]
-        report = decompose(*docs, threshold=args.threshold, rows=args.rows)
+        report = decompose(*docs, threshold=args.threshold, rows=args.rows,
+                           left_resolution=args.left_resolution, right_resolution=args.right_resolution)
     except (OSError, ArithmeticError, ValueError) as exc:
         report = {"schema": SCHEMA, "status": "unavailable", "reason": str(exc)}
     payload = json.dumps(report, indent=2, allow_nan=False)+"\n"

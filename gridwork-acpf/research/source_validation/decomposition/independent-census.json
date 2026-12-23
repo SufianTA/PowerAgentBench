@@ -1,0 +1,911 @@
+{
+  "schema": "powergrid.independent-series-current-replay.v1",
+  "original_archive_bytes_matched": 11,
+  "archives": {
+    "polish-control-states.zip": {
+      "sha256": "e78547533b982507ebd669767b62fbd8f389a7539d86e701fa8989c1b4906b0f",
+      "matches_original_archive_bytes": true
+    },
+    "replay-case2848rte-100.zip": {
+      "sha256": "06a6eb58d59c3985f9c992a2c6c6cdb2e57d2d97b5a14593ef874656b5289b66",
+      "matches_original_archive_bytes": true
+    },
+    "states-case2746wop-100.zip": {
+      "sha256": "86c70d80365b76e4848e7a655ea56264f600f923e9c15a3ae199403e7429fecc",
+      "matches_original_archive_bytes": true
+    },
+    "states-case2746wop-102.zip": {
+      "sha256": "9f9727d1303b471bf521f0564085313488d8b150c63f676c926189952064af25",
+      "matches_original_archive_bytes": true
+    },
+    "states-case2746wop-98.zip": {
+      "sha256": "0f0a80a3c97e3ebaec2e58f550d70ea0f6170f55b682b521147b433fc8623daa",
+      "matches_original_archive_bytes": true
+    },
+    "states-case2848rte-100.zip": {
+      "sha256": "f1900c0904185144b3d715b8a7fa7474a25e7d043ef95175cc51968722badaac",
+      "matches_original_archive_bytes": true
+    },
+    "states-case2848rte-102.zip": {
+      "sha256": "24da6580e4b25ddcf91215414951b3fa146eaf70c1cb5d24e5cbd17552172dde",
+      "matches_original_archive_bytes": true
+    },
+    "states-case2848rte-98.zip": {
+      "sha256": "03a2322d9b918ddca93f62dacd21f2cd9ea6232302eea9d881f040e09f297c82",
+      "matches_original_archive_bytes": true
+    },
+    "states-case89pegase-100.zip": {
+      "sha256": "146002c9ddf569b2be3356848d6414dcd284139c6b69b10301c6ae3102b0dab3",
+      "matches_original_archive_bytes": true
+    },
+    "states-case89pegase-102.zip": {
+      "sha256": "026bd6af4e80fcf7561de7d96fbf21d27042b0d47ed864594ac64013547a7ede",
+      "matches_original_archive_bytes": true
+    },
+    "states-case89pegase-98.zip": {
+      "sha256": "affb3d0486b2ac7a67aefc6b526be130962d0460f33afc89aacb0b9ba7a3652a",
+      "matches_original_archive_bytes": true
+    }
+  },
+  "pairs_verified": 33,
+  "components_verified": 357480,
+  "maximum_abs_difference_from_stored_maxima": {
+    "reported_gap": 0.0,
+    "state_term": 3.9456793388126243e-10,
+    "left_export_residual": 5.066294050948272e-10,
+    "right_export_residual": 5.248583789807526e-10
+  },
+  "summary": {
+    "primary": {
+      "pairs": 27,
+      "components": 270000,
+      "diagnostic_gap_pairs": 5,
+      "diagnostic_gap_components": 20724,
+      "historical_gap_pairs": 5,
+      "historical_gap_components": 1752
+    },
+    "exploratory": {
+      "pairs": 3,
+      "components": 42168,
+      "diagnostic_gap_pairs": 2,
+      "diagnostic_gap_components": 5069,
+      "historical_gap_pairs": 2,
+      "historical_gap_components": 517
+    },
+    "replay": {
+      "pairs": 3,
+      "components": 45312,
+      "diagnostic_gap_pairs": 1,
+      "diagnostic_gap_components": 6906,
+      "historical_gap_pairs": 1,
+      "historical_gap_components": 652
+    }
+  },
+  "pairs": [
+    {
+      "archive": "polish-control-states.zip",
+      "treatment": "original",
+      "stratum": "exploratory",
+      "components": 14056,
+      "max_abs": {
+        "reported_gap": 6.630355791262183,
+        "state_term": 6.630355791215081,
+        "left_export_residual": 3.3861746739916043e-10,
+        "right_export_residual": 7.828795389741572e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 2.6552982035354944e-11,
+        "left_export_residual": 5.5904336715428826e-11,
+        "right_export_residual": 1.963584850273037e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 3976,
+        "state_term": 3976,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 449
+    },
+    {
+      "archive": "polish-control-states.zip",
+      "treatment": "max199",
+      "stratum": "exploratory",
+      "components": 14056,
+      "max_abs": {
+        "reported_gap": 1.0062176289471516,
+        "state_term": 1.006217628679509,
+        "left_export_residual": 4.233626782479405e-10,
+        "right_export_residual": 1.5873879988248518e-09
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 1.617150857669003e-10,
+        "left_export_residual": 3.4274627580543893e-10,
+        "right_export_residual": 2.6560087462712545e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 1093,
+        "state_term": 1093,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 68
+    },
+    {
+      "archive": "polish-control-states.zip",
+      "treatment": "five_buses",
+      "stratum": "exploratory",
+      "components": 14056,
+      "max_abs": {
+        "reported_gap": 6.886698100672106e-08,
+        "state_term": 6.886766978908554e-08,
+        "left_export_residual": 3.155378180963453e-10,
+        "right_export_residual": 1.2581882202766792e-09
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 1.1102230246251565e-13,
+        "left_export_residual": 6.136158248182255e-11,
+        "right_export_residual": 3.083666655356865e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "replay-case2848rte-100.zip",
+      "treatment": "basic",
+      "stratum": "replay",
+      "components": 15104,
+      "max_abs": {
+        "reported_gap": 5.576076684832287e-07,
+        "state_term": 5.576067234613902e-07,
+        "left_export_residual": 3.5215919069742085e-10,
+        "right_export_residual": 5.213767195755281e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 2.7000623958883807e-13,
+        "left_export_residual": 2.7213786779611837e-11,
+        "right_export_residual": 8.858691558089049e-12
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "replay-case2848rte-100.zip",
+      "treatment": "original_qlim",
+      "stratum": "replay",
+      "components": 15104,
+      "max_abs": {
+        "reported_gap": 2.787793964277313,
+        "state_term": 2.7877939642616667,
+        "left_export_residual": 4.944595843880961e-10,
+        "right_export_residual": 5.072138264949899e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 1.8118839761882555e-12,
+        "left_export_residual": 6.431122301364667e-11,
+        "right_export_residual": 1.23321797218523e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 6906,
+        "state_term": 6906,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 652
+    },
+    {
+      "archive": "replay-case2848rte-100.zip",
+      "treatment": "widened_qlim",
+      "stratum": "replay",
+      "components": 15104,
+      "max_abs": {
+        "reported_gap": 6.38818690390508e-07,
+        "state_term": 6.388185997963092e-07,
+        "left_export_residual": 5.000091451989874e-10,
+        "right_export_residual": 5.072138264949899e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 4.085620730620576e-14,
+        "left_export_residual": 1.213367184504932e-10,
+        "right_export_residual": 1.23321797218523e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2746wop-100.zip",
+      "treatment": "basic",
+      "stratum": "primary",
+      "components": 14056,
+      "max_abs": {
+        "reported_gap": 1.2408810334818554e-07,
+        "state_term": 1.2414693628670648e-07,
+        "left_export_residual": 8.941452023236707e-10,
+        "right_export_residual": 4.731646185973659e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 1.233502189279534e-11,
+        "left_export_residual": 5.066294050948272e-10,
+        "right_export_residual": 1.0695799801396788e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2746wop-100.zip",
+      "treatment": "original_qlim",
+      "stratum": "primary",
+      "components": 14056,
+      "max_abs": {
+        "reported_gap": 2.0928686117471784e-08,
+        "state_term": 2.0928671684572464e-08,
+        "left_export_residual": 4.027640443382552e-10,
+        "right_export_residual": 8.523493022494222e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 3.930189507173054e-13,
+        "left_export_residual": 9.816858437261544e-11,
+        "right_export_residual": 6.540012975619902e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2746wop-100.zip",
+      "treatment": "widened_qlim",
+      "stratum": "primary",
+      "components": 14056,
+      "max_abs": {
+        "reported_gap": 2.0928686117471784e-08,
+        "state_term": 2.0928671684572464e-08,
+        "left_export_residual": 4.027640443382552e-10,
+        "right_export_residual": 8.523493022494222e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 3.930189507173054e-13,
+        "left_export_residual": 9.816858437261544e-11,
+        "right_export_residual": 6.540012975619902e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2746wop-102.zip",
+      "treatment": "basic",
+      "stratum": "primary",
+      "components": 14056,
+      "max_abs": {
+        "reported_gap": 1.3769079743042312e-07,
+        "state_term": 1.3771966678177705e-07,
+        "left_export_residual": 6.206156699661847e-10,
+        "right_export_residual": 5.487734711095982e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 4.050093593832571e-13,
+        "left_export_residual": 5.696021432299858e-11,
+        "right_export_residual": 1.2572698437907093e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2746wop-102.zip",
+      "treatment": "original_qlim",
+      "stratum": "primary",
+      "components": 14056,
+      "max_abs": {
+        "reported_gap": 6.630355791262183,
+        "state_term": 6.630355791215081,
+        "left_export_residual": 3.3861746739916043e-10,
+        "right_export_residual": 7.828795389741572e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 2.6552982035354944e-11,
+        "left_export_residual": 5.5904336715428826e-11,
+        "right_export_residual": 1.963584850273037e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 3976,
+        "state_term": 3976,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 449
+    },
+    {
+      "archive": "states-case2746wop-102.zip",
+      "treatment": "widened_qlim",
+      "stratum": "primary",
+      "components": 14056,
+      "max_abs": {
+        "reported_gap": 6.630355791262183,
+        "state_term": 6.630355791215081,
+        "left_export_residual": 3.3861746739916043e-10,
+        "right_export_residual": 7.828795389741572e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 2.6552982035354944e-11,
+        "left_export_residual": 5.5904336715428826e-11,
+        "right_export_residual": 1.963584850273037e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 3976,
+        "state_term": 3976,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 449
+    },
+    {
+      "archive": "states-case2746wop-98.zip",
+      "treatment": "basic",
+      "stratum": "primary",
+      "components": 14056,
+      "max_abs": {
+        "reported_gap": 1.1620522855082527e-07,
+        "state_term": 1.1622267948041554e-07,
+        "left_export_residual": 5.712941231195146e-10,
+        "right_export_residual": 1.0366623115487528e-09
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 1.1880274541908875e-11,
+        "left_export_residual": 1.97127647538764e-10,
+        "right_export_residual": 5.248583789807526e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2746wop-98.zip",
+      "treatment": "original_qlim",
+      "stratum": "primary",
+      "components": 14056,
+      "max_abs": {
+        "reported_gap": 1.5677201758990122e-09,
+        "state_term": 1.1670486799175706e-09,
+        "left_export_residual": 4.840003953177074e-10,
+        "right_export_residual": 4.882707571596256e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 3.9456793388126243e-10,
+        "left_export_residual": 1.0545164741415647e-10,
+        "right_export_residual": 9.221451380270196e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2746wop-98.zip",
+      "treatment": "widened_qlim",
+      "stratum": "primary",
+      "components": 14056,
+      "max_abs": {
+        "reported_gap": 1.5677201758990122e-09,
+        "state_term": 1.1670486799175706e-09,
+        "left_export_residual": 4.840003953177074e-10,
+        "right_export_residual": 4.882707571596256e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 3.9456793388126243e-10,
+        "left_export_residual": 1.0545164741415647e-10,
+        "right_export_residual": 9.221451380270196e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2848rte-100.zip",
+      "treatment": "basic",
+      "stratum": "primary",
+      "components": 15104,
+      "max_abs": {
+        "reported_gap": 5.576100292614683e-07,
+        "state_term": 5.576088106806765e-07,
+        "left_export_residual": 3.5215919069742085e-10,
+        "right_export_residual": 7.125890988390893e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 5.275779813018744e-13,
+        "left_export_residual": 2.7213786779611837e-11,
+        "right_export_residual": 3.267928150307853e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2848rte-100.zip",
+      "treatment": "original_qlim",
+      "stratum": "primary",
+      "components": 15104,
+      "max_abs": {
+        "reported_gap": 2.787793964390353,
+        "state_term": 2.787793964374764,
+        "left_export_residual": 4.944595843880961e-10,
+        "right_export_residual": 6.293205956353631e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 1.7550405573274475e-12,
+        "left_export_residual": 6.431122301364667e-11,
+        "right_export_residual": 1.0469847211425076e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 6906,
+        "state_term": 6906,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 652
+    },
+    {
+      "archive": "states-case2848rte-100.zip",
+      "treatment": "widened_qlim",
+      "stratum": "primary",
+      "components": 15104,
+      "max_abs": {
+        "reported_gap": 6.388189195405403e-07,
+        "state_term": 6.388188360517688e-07,
+        "left_export_residual": 5.000091451989874e-10,
+        "right_export_residual": 6.293205956353631e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 3.375077994860476e-14,
+        "left_export_residual": 1.213367184504932e-10,
+        "right_export_residual": 1.0469847211425076e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2848rte-102.zip",
+      "treatment": "basic",
+      "stratum": "primary",
+      "components": 15104,
+      "max_abs": {
+        "reported_gap": 7.907345889179851e-10,
+        "state_term": 8.866649636729562e-10,
+        "left_export_residual": 3.439266649252204e-10,
+        "right_export_residual": 7.560174708487466e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 2.6751934001367772e-11,
+        "left_export_residual": 1.538209559726056e-10,
+        "right_export_residual": 1.934444271434188e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2848rte-102.zip",
+      "treatment": "original_qlim",
+      "stratum": "primary",
+      "components": 15104,
+      "max_abs": {
+        "reported_gap": 0.27614486219145107,
+        "state_term": 0.27614486221251866,
+        "left_export_residual": 5.784848156054068e-10,
+        "right_export_residual": 5.784712708845063e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 9.038103598868474e-12,
+        "left_export_residual": 4.1582026710784703e-10,
+        "right_export_residual": 1.345157318866086e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 2871,
+        "state_term": 2871,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 108
+    },
+    {
+      "archive": "states-case2848rte-102.zip",
+      "treatment": "widened_qlim",
+      "stratum": "primary",
+      "components": 15104,
+      "max_abs": {
+        "reported_gap": 8.22691708535217e-07,
+        "state_term": 8.226917262987854e-07,
+        "left_export_residual": 5.003784053769778e-10,
+        "right_export_residual": 5.784712708845063e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 1.7763568394002505e-14,
+        "left_export_residual": 1.1973355640293448e-10,
+        "right_export_residual": 1.345157318866086e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2848rte-98.zip",
+      "treatment": "basic",
+      "stratum": "primary",
+      "components": 15104,
+      "max_abs": {
+        "reported_gap": 6.634763849433511e-10,
+        "state_term": 1.0858585142159427e-09,
+        "left_export_residual": 5.60476109967567e-10,
+        "right_export_residual": 5.694573701475747e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 7.695888371017645e-11,
+        "left_export_residual": 1.5914025652818964e-10,
+        "right_export_residual": 1.681243755777399e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case2848rte-98.zip",
+      "treatment": "original_qlim",
+      "stratum": "primary",
+      "components": 15104,
+      "max_abs": {
+        "reported_gap": 0.24955044680847038,
+        "state_term": 0.24955044681428973,
+        "left_export_residual": 6.452012257796014e-10,
+        "right_export_residual": 7.572680260636844e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 3.986144747614162e-12,
+        "left_export_residual": 6.915001904417295e-11,
+        "right_export_residual": 3.7213965242699487e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 2995,
+        "state_term": 2995,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 94
+    },
+    {
+      "archive": "states-case2848rte-98.zip",
+      "treatment": "widened_qlim",
+      "stratum": "primary",
+      "components": 15104,
+      "max_abs": {
+        "reported_gap": 9.348468665848486e-10,
+        "state_term": 1.1439738045737613e-09,
+        "left_export_residual": 4.625917426892556e-10,
+        "right_export_residual": 7.572680260636844e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 1.745092959026806e-11,
+        "left_export_residual": 9.644773868444645e-11,
+        "right_export_residual": 3.7213965242699487e-10
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case89pegase-100.zip",
+      "treatment": "basic",
+      "stratum": "primary",
+      "components": 840,
+      "max_abs": {
+        "reported_gap": 7.897999125816568e-07,
+        "state_term": 7.897979799054156e-07,
+        "left_export_residual": 1.5222667570924386e-10,
+        "right_export_residual": 2.4220980776590295e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 6.821210263296962e-13,
+        "left_export_residual": 5.686473514288082e-11,
+        "right_export_residual": 4.5986325858393684e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case89pegase-100.zip",
+      "treatment": "original_qlim",
+      "stratum": "primary",
+      "components": 840,
+      "max_abs": {
+        "reported_gap": 7.897999125816568e-07,
+        "state_term": 7.897979799054156e-07,
+        "left_export_residual": 1.5222667570924386e-10,
+        "right_export_residual": 2.4220980776590295e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 6.821210263296962e-13,
+        "left_export_residual": 5.686473514288082e-11,
+        "right_export_residual": 4.5986325858393684e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case89pegase-100.zip",
+      "treatment": "widened_qlim",
+      "stratum": "primary",
+      "components": 840,
+      "max_abs": {
+        "reported_gap": 7.897999125816568e-07,
+        "state_term": 7.897979799054156e-07,
+        "left_export_residual": 1.5222667570924386e-10,
+        "right_export_residual": 2.4220980776590295e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 6.821210263296962e-13,
+        "left_export_residual": 5.686473514288082e-11,
+        "right_export_residual": 4.5986325858393684e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case89pegase-102.zip",
+      "treatment": "basic",
+      "stratum": "primary",
+      "components": 840,
+      "max_abs": {
+        "reported_gap": 9.606137894024869e-07,
+        "state_term": 9.606144999452226e-07,
+        "left_export_residual": 7.025857673426117e-11,
+        "right_export_residual": 1.6046897144406103e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 6.821210263296962e-13,
+        "left_export_residual": 2.1365686997398825e-11,
+        "right_export_residual": 6.247091732802801e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case89pegase-102.zip",
+      "treatment": "original_qlim",
+      "stratum": "primary",
+      "components": 840,
+      "max_abs": {
+        "reported_gap": 2.849596114629094e-10,
+        "state_term": 2.0835244640693418e-10,
+        "left_export_residual": 1.1253575848968467e-10,
+        "right_export_residual": 1.1945289202230924e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 7.523226486227941e-11,
+        "left_export_residual": 7.555911452072905e-11,
+        "right_export_residual": 2.05595540592185e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case89pegase-102.zip",
+      "treatment": "widened_qlim",
+      "stratum": "primary",
+      "components": 840,
+      "max_abs": {
+        "reported_gap": 2.849596114629094e-10,
+        "state_term": 2.0835244640693418e-10,
+        "left_export_residual": 1.1253575848968467e-10,
+        "right_export_residual": 1.1945289202230924e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 7.523226486227941e-11,
+        "left_export_residual": 7.555911452072905e-11,
+        "right_export_residual": 2.05595540592185e-11
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case89pegase-98.zip",
+      "treatment": "basic",
+      "stratum": "primary",
+      "components": 840,
+      "max_abs": {
+        "reported_gap": 6.496917706044769e-07,
+        "state_term": 6.496886157947301e-07,
+        "left_export_residual": 1.6121504131660913e-10,
+        "right_export_residual": 2.851407998605282e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 1.4779288903810084e-12,
+        "left_export_residual": 6.706812882839586e-11,
+        "right_export_residual": 3.360867140145274e-12
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case89pegase-98.zip",
+      "treatment": "original_qlim",
+      "stratum": "primary",
+      "components": 840,
+      "max_abs": {
+        "reported_gap": 6.496917706044769e-07,
+        "state_term": 6.496886157947301e-07,
+        "left_export_residual": 1.6121504131660913e-10,
+        "right_export_residual": 2.851407998605282e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 1.4779288903810084e-12,
+        "left_export_residual": 6.706812882839586e-11,
+        "right_export_residual": 3.360867140145274e-12
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    },
+    {
+      "archive": "states-case89pegase-98.zip",
+      "treatment": "widened_qlim",
+      "stratum": "primary",
+      "components": 840,
+      "max_abs": {
+        "reported_gap": 6.496917706044769e-07,
+        "state_term": 6.496886157947301e-07,
+        "left_export_residual": 1.6121504131660913e-10,
+        "right_export_residual": 2.851407998605282e-10
+      },
+      "abs_diff_vs_stored_max": {
+        "reported_gap": 0.0,
+        "state_term": 1.4779288903810084e-12,
+        "left_export_residual": 6.706812882839586e-11,
+        "right_export_residual": 3.360867140145274e-12
+      },
+      "counts_above_0p001_MW_or_MVAr": {
+        "reported_gap": 0,
+        "state_term": 0,
+        "left_export_residual": 0,
+        "right_export_residual": 0
+      },
+      "reported_gaps_above_0p001_pu": 0
+    }
+  ]
+}

@@ -16,7 +16,7 @@ def branch(i, j, r=.01, x=.11, b=.023, tap=0, shift=0, on=1):
 
 
 def source():
-    return {"version":"2", "baseMVA":100, "bus":[[19],[4],[73]],
+    return {"version":"2", "baseMVA":100, "bus":[[i,t,0,0,0,0,1,1,0,110,1,1.1,.9] for i,t in ((19,3),(4,1),(73,1))],
             "branch":[branch(19,4,tap=1.075,shift=14),branch(4,19,x=.27,shift=-19),
                       branch(4,73,r=0,x=.07),branch(73,19,r=0,x=0,on=0)]}
 
@@ -89,6 +89,15 @@ class Attribution(unittest.TestCase):
         state["branch_from_mva"][3][0]=3.7
         p=decompose(self.case,state,self.a)["peak"]
         self.assertEqual((p["row"],p["unit"],p["left_export_residual"]),(4,"MW",3.7))
+
+    def test_isolated_bus_and_explicitly_offline_branch(self):
+        c=copy.deepcopy(self.case)
+        c["bus"][2][1]=4
+        with self.assertRaisesRegex(Unavailable,"type-4"):
+            decompose(c,self.a,self.b)
+        c["branch"][2][10]=0
+        a=polar_state(c,[1.,.98,0.],[0,-2,0])
+        self.assertLess(decompose(c,a,a)["max_abs"]["left_export_residual"],1e-10)
 
     def test_preserves_parallel_row_order(self):
         self.case["branch"].insert(1,self.case["branch"][0])

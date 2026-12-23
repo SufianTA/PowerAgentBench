@@ -23,6 +23,16 @@ class HostedPair(unittest.TestCase):
         self.assertAlmostEqual(p["reported_gap"],-2.5)
         self.assertAlmostEqual(p["state_term"],0.)
 
+    def test_declared_precision_used_on_requested_side(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/"s.m"
+            source.write_bytes(example.SOURCE)
+            archive=Path(tmp)/"r.zip"
+            example.write(archive,members())
+            r=compare(archive,source,"reference","altered-export",right_resolution=(0,0,0,.1))
+            self.assertEqual(set(r["precision"]),{"right"})
+            self.assertEqual(r["precision"]["right"]["by_unit"]["MVAr"]["resolved_above_threshold"],1)
+
     def test_archive_binding_rejections(self):
         with self.assertRaises(bridge.Unsupported):
             self.run_pair(members(),example.SOURCE+b" ")
