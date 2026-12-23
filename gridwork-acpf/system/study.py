@@ -67,6 +67,8 @@ def _read_case(case):
         used = {k: _json_ready(case[k]) for k in ("baseMVA", "bus", "gen", "branch")}
     except KeyError as exc:
         raise ValueError(f"Missing MATPOWER field {exc.args[0]}") from exc
+    if "dcline" in case:
+        used["dcline"] = _json_ready(case["dcline"])
     for name, width in (("bus", 13), ("gen", 8), ("branch", 11)):
         if not isinstance(used[name], list) or any(not isinstance(row, list) or len(row) < width
                                                   for row in used[name]):
