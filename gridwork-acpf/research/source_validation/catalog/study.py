@@ -145,7 +145,7 @@ def native_grade(case, name, info, tmp):
             "residuals": grade.get("max_residuals"), "pv_checked": grade.get("pv_checked")}
 
 
-def census(mp, reader=parse_source):
+def census(mp, reader=parse_source, *, solve_all=False):
     for path, sha in LOCK.items():
         if blob(path.read_bytes()) != sha:
             raise ValueError(f"Released implementation changed: {path.name}")
@@ -154,6 +154,8 @@ def census(mp, reader=parse_source):
     eligible = sorted((r for r in models if r.get("source_gate") == "eligible"),
                       key=lambda r: (r["size"]["bus"], r["name"]))
     selected = sorted({eligible[i]["name"] for i in (0, (len(eligible)-1)//2, -1)}) if eligible else []
+    if solve_all:
+        selected = sorted(r["name"] for r in eligible)
     with tempfile.TemporaryDirectory() as directory:
         tmp = Path(directory)
         for filename, names in [("cases", [r["name"] for r in models]), ("selected", selected)]:

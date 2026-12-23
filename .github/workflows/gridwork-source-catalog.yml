@@ -32,7 +32,13 @@ jobs:
           fi
       - name: Census and native comparison on original files
         run: python "$STUDY/study.py" matpower-source catalog.json
+      - name: Test and measure the separate terminal-label candidate
+        run: |
+          python -m unittest discover -s "$STUDY" -p test_bus_names.py -v
+          python "$STUDY/explore.py" matpower-source catalog.json exploratory.json
       - uses: actions/upload-artifact@v4
         with:
           name: matpower-8.1-source-catalog
-          path: catalog.json
+          path: |
+            catalog.json
+            exploratory.json
