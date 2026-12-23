@@ -32,6 +32,9 @@ jobs:
           cargo test --locked -p powerio-tx --lib writer_maps_parallel_transformer_charging_to_source_ends -- --nocapture | tee ../regression.log
           grep -q '1 passed' ../regression.log
           cargo test --locked -p powerio-core --lib element_map
+      - name: Check byte-identical native JSON and warnings against the unmodified tag
+        working-directory: upstream
+        run: python ../gridwork-acpf/conformance/charging/powerio-native-parity.py | tee ../native-parity.log
       - name: Verify actual sidecar and physical shunt exclusion
         run: |
           python - <<'PY'
@@ -40,9 +43,15 @@ jobs:
           data=json.loads(line.split("=",1)[1])
           refs=[(uid,side,int(row['key'])) for uid,b in data['branch'].items() for side,row in b['terminal_charging'].items()]
           assert refs==[('tx-east','from',1),('tx-east','to',2),('tx-west','from',3),('tx-west','to',4)],refs
+          parity=next(x for x in pathlib.Path('native-parity.log').read_text().splitlines() if x.startswith('OWNERSHIP_PARITY='))
+          comparison=json.loads(parity.split('=',1)[1])
+          assert comparison['patched_map']==data
+          pathlib.Path('native-parity.json').write_text(json.dumps(comparison,indent=2)+'\n')
           pathlib.Path('parallel-transformer-map.json').write_text(json.dumps(data,indent=2)+'\n')
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: powerio-parallel-ownership
-          path: parallel-transformer-map.json
+          path: |
+            parallel-transformer-map.json
+            native-parity.json
