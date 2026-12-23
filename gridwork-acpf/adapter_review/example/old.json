@@ -1,0 +1,45 @@
+{
+  "converged": true,
+  "bus_ids": [
+    11,
+    27
+  ],
+  "vm_pu": [
+    1,
+    1
+  ],
+  "va_deg": [
+    0,
+    0
+  ],
+  "generation_by_bus_mva": [
+    [
+      0,
+      -3
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "branch_from_mva": [
+    [
+      0,
+      -2
+    ],
+    [
+      0,
+      -1
+    ]
+  ],
+  "branch_to_mva": [
+    [
+      0,
+      -2
+    ],
+    [
+      0,
+      -1
+    ]
+  ]
+}
