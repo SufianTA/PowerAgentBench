@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from pandapower.converter.pypower.to_ppc import to_ppc
 from pandapower.pypower.makeYbus import makeYbus
+from pandapower.pd2ppc import _pd2ppc
 
 from operators import assess, currents, make_plan, model, observations, probes, require
 
@@ -23,7 +24,9 @@ def compile_native(net):
     # to_ppc triggers the pinned pi-model compiler without Newton iterations. The full
     # native ppc retains external rows including out-of-service devices and asymmetries.
     to_ppc(net,calculate_voltage_angles=True,trafo_model="pi",init="flat",mode="pf")
-    compiled=net._ppc
+    # The public exporter trims asymmetric native columns. Recompile using the
+    # same initialized options to obtain the untrimmed engine matrices.
+    compiled,_=_pd2ppc(net)
     return compiled["bus"].copy(),compiled["branch"].copy()
 
 
