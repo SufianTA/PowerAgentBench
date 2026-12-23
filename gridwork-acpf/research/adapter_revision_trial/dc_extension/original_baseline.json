@@ -1,0 +1,255 @@
+{
+  "service_revision": "58e2639dfef0133f3791a5d728619751bc4c1359",
+  "matched": 8,
+  "planned": 20,
+  "rows": [
+    {
+      "case": "absent",
+      "profile": "basic",
+      "expected": "accepted",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "0b289255d4a199edf031369e946b13870bc65ebcc120384868bb8546a29df2e1",
+      "receipt_match": true,
+      "matched": true
+    },
+    {
+      "case": "absent",
+      "profile": "qlim",
+      "expected": "accepted",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "c094180ee7a4466495904a7f0ace07860aa653adec76f97384d5908ebec26c3e",
+      "receipt_match": true,
+      "matched": true
+    },
+    {
+      "case": "empty",
+      "profile": "basic",
+      "expected": "accepted",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "c1f04da5451118f8f9af77c960a97f0faef3b0bf8cbd4abc56aa1a212ac9813f",
+      "receipt_match": true,
+      "matched": true
+    },
+    {
+      "case": "empty",
+      "profile": "qlim",
+      "expected": "accepted",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "b2cef6f6fef2c5772ff831800dd15824d3d583da2c575eef31d850041fdecc25",
+      "receipt_match": true,
+      "matched": true
+    },
+    {
+      "case": "offline",
+      "profile": "basic",
+      "expected": "accepted",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "734858827cadb4e67438eac86d975838853c369dfbfb9e4ace726b3e00d4e166",
+      "receipt_match": true,
+      "matched": true
+    },
+    {
+      "case": "offline",
+      "profile": "qlim",
+      "expected": "accepted",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "194d319c4f94d9adeee2e7fc28dc5cf0bbbcb603d9b000b5a8c7cd6c14ae7532",
+      "receipt_match": true,
+      "matched": true
+    },
+    {
+      "case": "offline_with_transfer",
+      "profile": "basic",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "reason": null,
+      "failing_checks": [
+        "reported_generation_pu"
+      ],
+      "http_status": 200,
+      "request_sha256": "72de61b784ed3444ddc3bbea354b95a36e2061a8dcff107b4a30bd17e585dc7b",
+      "receipt_match": true,
+      "matched": true
+    },
+    {
+      "case": "offline_with_transfer",
+      "profile": "qlim",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "reason": null,
+      "failing_checks": [
+        "reported_generation_pu"
+      ],
+      "http_status": 200,
+      "request_sha256": "c7a58fc933ef15929ecbcd658e43125a307c567357ced11c8602b05021b9697d",
+      "receipt_match": true,
+      "matched": true
+    },
+    {
+      "case": "online_transfer_omitted",
+      "profile": "basic",
+      "expected": "indeterminate",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "0aa9abc6511961f4579a89d69126f1e798abfc3172ee6fcc615a8c010b04d967",
+      "receipt_match": true,
+      "matched": false
+    },
+    {
+      "case": "online_transfer_omitted",
+      "profile": "qlim",
+      "expected": "indeterminate",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "baa760466b4576ee440685ae1c333816cb06eec8cf6e1e55d0087ec5fe10fdcb",
+      "receipt_match": true,
+      "matched": false
+    },
+    {
+      "case": "online_transfer_accounted",
+      "profile": "basic",
+      "expected": "indeterminate",
+      "observed": "inconsistent",
+      "reason": null,
+      "failing_checks": [
+        "reported_generation_pu"
+      ],
+      "http_status": 200,
+      "request_sha256": "0eb6f2d118925bf57c14de1d2060add9d360ffd463d8c4776adc65af478164d5",
+      "receipt_match": true,
+      "matched": false
+    },
+    {
+      "case": "online_transfer_accounted",
+      "profile": "qlim",
+      "expected": "indeterminate",
+      "observed": "inconsistent",
+      "reason": null,
+      "failing_checks": [
+        "reported_generation_pu"
+      ],
+      "http_status": 200,
+      "request_sha256": "1d6cea4682d43b7309f1b77479ce36d7af9ee435b6498cabe557637bddfdec16",
+      "receipt_match": true,
+      "matched": false
+    },
+    {
+      "case": "second_row_online",
+      "profile": "basic",
+      "expected": "indeterminate",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "78469ecdd7e99844772b76bf6410db81729be0f94ad4422a0383b2fbb558f01e",
+      "receipt_match": true,
+      "matched": false
+    },
+    {
+      "case": "second_row_online",
+      "profile": "qlim",
+      "expected": "indeterminate",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "b2e83a6f3bfbd8ee6127bbaf66e2d46aa10b14237302ff65aba7bac52d0220b3",
+      "receipt_match": true,
+      "matched": false
+    },
+    {
+      "case": "unknown_status",
+      "profile": "basic",
+      "expected": "indeterminate",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "ed0b3431da4cc8005292f34b9a1cd03b23fa3ce5e93b211f1360114b1ed8981e",
+      "receipt_match": true,
+      "matched": false
+    },
+    {
+      "case": "unknown_status",
+      "profile": "qlim",
+      "expected": "indeterminate",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "730e3ef1e4ea37f3c317d9b252a21266b5be9c150990be0fa2f0df30b9a0ed73",
+      "receipt_match": true,
+      "matched": false
+    },
+    {
+      "case": "truncated_row",
+      "profile": "basic",
+      "expected": "indeterminate",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "f5d2aa18aa4068a595c801291d51a53179db70b4c03d460408013807480daca0",
+      "receipt_match": true,
+      "matched": false
+    },
+    {
+      "case": "truncated_row",
+      "profile": "qlim",
+      "expected": "indeterminate",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "08101052096599f251088c2690cb98a484f1fefa71f5f41f6bb04e4e09516b22",
+      "receipt_match": true,
+      "matched": false
+    },
+    {
+      "case": "not_a_matrix",
+      "profile": "basic",
+      "expected": "indeterminate",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "21eaf74d4c9a9baf8ffc5226d135ee66d6f7c02d5c054c197e428b070b379ea6",
+      "receipt_match": true,
+      "matched": false
+    },
+    {
+      "case": "not_a_matrix",
+      "profile": "qlim",
+      "expected": "indeterminate",
+      "observed": "accepted",
+      "reason": null,
+      "failing_checks": [],
+      "http_status": 200,
+      "request_sha256": "371b59365bcc1e11398a6f5524d68121f803d8bb1d2944e51f32731cbbc4e78b",
+      "receipt_match": true,
+      "matched": false
+    }
+  ]
+}
