@@ -1,0 +1,49 @@
+name: Native charged transformer repair
+on:
+  push:
+    paths:
+      - 'gridwork-acpf/research/source_validation/transformer/trial.py'
+      - 'gridwork-acpf/research/source_validation/transformer/transformer.py'
+      - '.github/workflows/source-transformer-repair.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp81
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fixed native engines
+        run: |
+          python -m pip install numpy==2.2.6 scipy==1.15.3 pandas==2.3.3 PYPOWER==5.1.19 pandapower==3.5.6
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > /tmp/octave-install.log
+          fi
+      - name: Measure original branch boundaries
+        run: |
+          set -euo pipefail
+          study=gridwork-acpf/research/source_validation
+          export TRIAL_OUT="$PWD/measurements" PRODUCT="$PWD/gridwork-acpf" MATPOWER_ROOT="$PWD/mp81" PANEL_FILE="$PWD/$study/transformer/panel.txt"
+          mkdir "$TRIAL_OUT"
+          octave-cli --quiet "$study/native/run_matpower.m"
+          python "$study/transformer/trial.py"
+          python -c 'import base64,zlib,pathlib; d=zlib.compress(pathlib.Path("measurements/transformer-ledger.json").read_bytes(),9); print("METERED1 "+base64.b64encode(d).decode())'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: transformer-native-measurements
+          path: measurements/*
