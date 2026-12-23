@@ -24,6 +24,13 @@ jobs:
       - run: python -m unittest discover -v
       - run: python -m unittest -v system.test_server
       - run: python -m unittest discover -s regulation_audit -p test_check.py -v
+      - name: Check out original converter bridge
+        uses: actions/checkout@v4
+        with:
+          path: source-before
+          ref: c713b8196995238f1b4d701a84daa15c2115e1b0
+      - name: Record native conversion before repair
+        run: python research/adapter_revision_trial/entrypoints/powerio_probe.py --product ../source-before/gridwork-acpf --observe
       - name: Inspect native PowerIO input round-trip
         if: ${{ !cancelled() }}
         run: python research/adapter_revision_trial/entrypoints/powerio_probe.py
