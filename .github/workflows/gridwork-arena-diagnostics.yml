@@ -1,0 +1,25 @@
+name: PowerArena public release diagnostics
+on:
+  push:
+    branches: [gridwork-acpf-solver-v1]
+    paths: ['gridwork-acpf/arena/diagnostics/**', '.github/workflows/gridwork-arena-diagnostics.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: gridwork-acpf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python arena/diagnostics/inventory.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-release-evidence
+          path: gridwork-acpf/public-inventory.json
