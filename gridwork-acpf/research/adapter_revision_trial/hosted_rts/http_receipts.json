@@ -1,0 +1,71 @@
+{
+  "auditor_revision": "38b3da58e07adaf60fb34f596f50754d1227ddf8",
+  "profile": "pf-basic-v1",
+  "official_source_sha256": "a383a9001fd03ab54b2bc590364a71119fd07e82ab814adfd824ce08f9eb26ce",
+  "archived_case_equivalence": [
+    {
+      "key": "bus",
+      "width": 13,
+      "official_rows": 24,
+      "trial_rows": 24,
+      "differing_cells": 0,
+      "examples": []
+    },
+    {
+      "key": "gen",
+      "width": 10,
+      "official_rows": 33,
+      "trial_rows": 33,
+      "differing_cells": 0,
+      "examples": []
+    },
+    {
+      "key": "branch",
+      "width": 13,
+      "official_rows": 38,
+      "trial_rows": 38,
+      "differing_cells": 0,
+      "examples": []
+    }
+  ],
+  "profiles_compared": 1,
+  "host_solvers": {
+    "matpower": "8.1",
+    "pandapower": "3.5.6"
+  },
+  "host_verification": {
+    "both": "verified",
+    "iterations_each": 4,
+    "commercial_reference": false
+  },
+  "powergrid_http_receipts": {
+    "matpower": {
+      "http": 200,
+      "decision": "accepted",
+      "request_sha256": "14cd90e7f0ba5abf083b1b18b2feed35cd0f3af88e44c1e870aa51bd570d47a1",
+      "pv_checked": 10,
+      "failing_checks": [],
+      "max_residuals": {
+        "scheduled_injections_pu": 2.3086954570317176e-12,
+        "reported_generation_pu": 1.6257217794191092e-13,
+        "reported_terminal_powers_pu": 2.071232074740692e-14,
+        "slack_voltage_pu": 0,
+        "slack_angle_rad": 0
+      }
+    },
+    "pandapower": {
+      "http": 200,
+      "decision": "accepted",
+      "request_sha256": "a48c82794a0eb887081a5fda01454710f1e1b3c14f024f863bbe5469672f36c6",
+      "pv_checked": 10,
+      "failing_checks": [],
+      "max_residuals": {
+        "scheduled_injections_pu": 2.3101165425032378e-12,
+        "reported_generation_pu": 1.6143530956469475e-13,
+        "reported_terminal_powers_pu": 3.2969182939268646e-14,
+        "slack_voltage_pu": 0,
+        "slack_angle_rad": 0
+      }
+    }
+  }
+}
