@@ -2,6 +2,14 @@
 
 A solver can converge on the wrong circuit. This trial tests whether PowerGrid distinguishes an equivalent representation from a change to the physical model. It includes real releases, a numerical reference obtained outside PowerGrid, deliberately incorrect exports and explicit unsupported inputs. All voltage values are per unit. Power residuals in per unit are normalized by the input system MVA base.
 
+## Hosted RTS-24 result
+
+We uploaded the [official MATPOWER 8.1 IEEE RTS-24 case](https://github.com/MATPOWER/matpower/blob/8.1/data/case24_ieee_rts.m) to PowerArena and selected its installed MATPOWER 8.1 and pandapower 3.5.6 engines under the basic profile. The official MATPOWER and local PYPOWER source matrices have identical AC fields across 24 buses, 33 generator rows and 38 branches. Both hosted solvers converged in four iterations and passed PowerArena’s available verification. PowerArena supplied no commercial reference for the custom upload.
+
+The largest bus-voltage difference between the default local pandapower conversion and hosted pandapower was **0.03853675 pu**, at bus 9. The tap-only correction reduced it to **6.66e-16 pu**. The maximum terminal power-component difference fell from 22.5111 to 5.05e-12 in MW or MVAr. The hosted adapter already preserved the circuit in this test. We also submitted both hosted candidates, with all source element identities checked, to the repaired PowerGrid HTTP service. It accepted both and checked ten regulated buses each. This is an external numerical reference for the local correction. The new code still runs on the PowerGrid fork.
+
+[Independent comparison](hosted_rts/) · [PowerGrid HTTP receipts](hosted_rts/http_receipts.json) · [PowerGrid HTTP replay](hosted_rts/http_replay.py)
+
 ## Results
 
 | Experiment | Observation | Interpretation |
@@ -22,7 +30,7 @@ The [integrated contract regression](https://github.com/SufianTA/PowerAgentBench
 
 ## Inputs and reproduction
 
-* [Entry-point tests and preserved HTTP study receipts](entrypoints/), [PowerIO import and packaged CLI run](https://github.com/SufianTA/PowerAgentBench/actions/runs/51279590630), [executed CLI and persisted study comparison](https://github.com/SufianTA/PowerAgentBench/actions/runs/51279032009) and [native trials using the promoted adapter](https://github.com/SufianTA/PowerAgentBench/actions/runs/51279156933).
+* [Entry-point tests and preserved HTTP study receipts](entrypoints/), [PowerIO import and packaged CLI run](https://github.com/SufianTA/PowerAgentBench/actions/runs/51279691594), [executed CLI and persisted study comparison](https://github.com/SufianTA/PowerAgentBench/actions/runs/51279032009) and [native trials using the promoted adapter](https://github.com/SufianTA/PowerAgentBench/actions/runs/51279156933).
 * [Downloadable IEEE RTS-24 MATPOWER case](upstream/case24_ieee_rts_trial.m), [tested pandapower conversion module](../../regulation_audit/pandapower_adapter.py), [frozen native and mapping experiment](upstream/PROTOCOL.md), [crossed controls](upstream/CROSSED-CONTROLS.md) and [executed controls](https://github.com/SufianTA/PowerAgentBench/actions/runs/51278566146). The module defaults to tap normalization. Matching bus-aggregate regulation is explicitly opt-in.
 * [Prospective design and exact software pins](PROTOCOL.md), [native baseline](matpower/baseline.json), [repaired native results](matpower/repaired.json), [PowerGrid CLI comparisons](matpower/powergrid_cli.json), [native DC case](matpower/native_dc.json), and [complete native run on the shared solver repair](https://github.com/SufianTA/PowerAgentBench/actions/runs/51279097655).
 * [Adapter challenge, frozen decisions and reference calculations](challenge/), [control and voltage-fold study](control_edges/) and [two-island DC regression](dc_extension/). The reference auditor revision is `2dc6b39608b7f18c47fadf83f1f0fa6696f9c941`. The first audit repair is `c713b8196995238f1b4d701a84daa15c2115e1b0`.
@@ -33,4 +41,4 @@ These are project-run results, including internally blinded test design. They ap
 
 ## How this fits PowerArena
 
-PowerArena’s public upload page runs cases on the installed solver roster. The public adapter-review procedure describes providing a specific adapter revision, solver version and settings for maintainer review. The contribution available here is a portable cross-version check with a five-transformer reproducer and an explicit choice of generator policy. A maintainer can test the current adapter with the default tap-only correction and consult the individual branch and control residuals before changing policy. The recorded runs in this folder used the PowerGrid fork and GitHub-hosted runners. No PowerArena install, upstream acceptance, or lab affiliation is claimed. [Case upload](https://powerarena.dev/upload/) · [Adapter review](https://powerarena.dev/about/#adapter-review)
+PowerArena’s public upload page runs cases on the installed solver roster. The public adapter-review procedure describes providing a specific adapter revision, solver version and settings for maintainer review. The contribution available here is a portable cross-version check with a five-transformer reproducer and an explicit choice of generator policy. A maintainer can test the current adapter with the default tap-only correction and consult the individual branch and control residuals before changing policy. The offline trials used the PowerGrid fork and GitHub-hosted runners. The separate RTS-24 basic-profile run used the existing hosted PowerArena engines. No PowerArena install, upstream acceptance, or lab affiliation is claimed. [Case upload](https://powerarena.dev/upload/) · [Adapter review](https://powerarena.dev/about/#adapter-review)
