@@ -76,13 +76,12 @@ def describe(case):
 
 def scenario(source, load, width):
     case = deepcopy(source)
-    types = {int(b[0]): int(b[1]) for b in case["bus"]}
     for bus in case["bus"]:
         bus[2] *= load
         bus[3] *= load
     if width != 1.0:
         for g in case["gen"]:
-            if types[int(g[0])] == 2 and g[7] > 0:
+            if g[7] > 0 and all(v is not None and math.isfinite(v) for v in (g[4],g[3])):
                 center = 0.5 * (g[4] + g[3])
                 half = 0.5 * (g[3] - g[4]) * width
                 g[4], g[3] = center - half, center + half
@@ -169,7 +168,7 @@ def arm(case, basic, controls, release, newton_budget=NEWTON_BUDGET, mask_budget
         key = tuple(sorted(new_mask.items()))
         if key in seen:
             return record("active_set_cycle"), None
-        if len(trace) >= mask_budget:
+        if len(seen) >= mask_budget:
             return record("mask_budget"), None
         remaining = newton_budget - accepted(basic) - spend
         if remaining < 0:
