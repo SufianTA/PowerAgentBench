@@ -8,6 +8,7 @@ import argparse
 from copy import deepcopy
 import hashlib
 import importlib.metadata
+import inspect
 import json
 from pathlib import Path
 import sys
@@ -121,6 +122,12 @@ def run_suite(fixtures=None):
             folder = fixtures/name
             folder.mkdir(parents=True, exist_ok=True)
             emit(folder/"base.json",payload)
+            # Keep each original public test file, including its provenance and notices.
+            (folder/"source.py").write_bytes(Path(inspect.getfile(fn)).read_bytes())
+            distribution = importlib.metadata.distribution("PYPOWER")
+            for item in distribution.files or []:
+                if item.name.lower().startswith(("license", "copying", "notice")):
+                    (fixtures/f"PYPOWER-{item.name}").write_bytes(distribution.locate_file(item).read_bytes())
         sources[name] = hashlib.sha256(json.dumps(payload,sort_keys=True,separators=(",",":")).encode()).hexdigest()
         for engine in ("gridwork","pypower"):
             reference = run_engine(engine,case)
