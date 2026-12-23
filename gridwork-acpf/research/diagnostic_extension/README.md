@@ -4,7 +4,7 @@ PowerGrid v1.1 checks an AC power-flow export against the original circuit and c
 
 [Download the research release, both offline kits, the report and native data](https://github.com/SufianTA/PowerAgentBench/releases/tag/powergrid-diagnostic-research-v1.0.0) · [Download the v1.1.0 reviewer](https://github.com/SufianTA/PowerAgentBench/releases/download/powergrid-adapter-review-v1.1.0/powergrid-adapter-review-v1.1.0.zip) · [Original research program](../lab_program/README.md) · [Frozen extension objectives](DELIVERY.md)
 
-[Research addendum (PDF)](paper/restoration-study.pdf) · [Methods and reproduction](challenge/README.md)
+[Where to test the product](try/README.md) · [Launch qualification and seven upstream PRs](try/QUALIFICATION.md) · [Research addendum (PDF)](paper/restoration-study.pdf) · [Methods and reproduction](challenge/README.md)
 
 [Run the public two-bus browser trial](https://powergrid-source-review.steve-d-engineering.chatgpt.site/) · [Use the offline reviewer on your own export](https://github.com/SufianTA/PowerAgentBench/releases/download/powergrid-diagnostic-research-v1.0.0/PowerArena_Source_Review.zip)
 
