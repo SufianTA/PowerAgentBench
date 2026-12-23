@@ -2,10 +2,15 @@
 
 PowerArena already explains why several solvers disagree. A practical contribution is to turn those explanations into cases that an adapter maintainer can run before submitting a new version. The first acceptance criterion is concrete: a second person should be able to pass one small input through their own adapter and find which exported quantity accounts for a discrepancy. A longer-term milestone is to repeat this check when an adapter or input converter changes.
 
+## What was already in PowerGrid
+
+The previous PowerGrid Engineering Lab already implemented a polar PV/PQ power flow with clamp and release, a separately formulated rectangular SciPy check of voltage and reactive limits, discrete shunt studies, a Tellegen-versus-SciPy dispatch comparison, SQLite study replay, an API, an SDK and 11 MCP tools. Its public reviewer replayed recorded measurements, while its private runner computed new ones. The additions here are the versioned PowerArena v1 export and public comparison, the portable interface for new studies, the release-to-release audit, and executable diagnoses using published outputs and independently computed expected answers.
+
 ## Where this work fits
 
 | Project | What its public project already covers | What PowerGrid adds in this branch |
 | --- | --- | --- |
+| [PowerIO](https://github.com/eigenergy/powerio) and [Tellegen](https://github.com/eigenergy/tellegen) | Under the eigenergy organization, PowerIO converts and represents networks, and Tellegen solves and visualizes network studies. | The small fixture can be run before and after conversion. It identifies which reported quantities still refer to the original circuit. |
 | [PowerArena](https://powerarena.dev/about/) | Runs fixed analysis profiles, verifies solutions, compares simulator outputs, publishes settings, notes and downloadable results. Its methodology describes direct-reader comparison as a conversion check. | A replayable census, element-level diagnostics, equivalent-input fixtures, a two-bus analytic answer, and controlled experiments on divergent outputs. |
 | [PowerAgentBench](https://github.com/Power-Agent/PowerAgentBench) | Measures agent decisions in multi-step steady-state and dynamic tasks with defined observations, actions and scoring. | A potential future source of labeled cases in which a decision depends on whether a model output can be trusted. No new agent benchmark has been accepted. |
 | [PowerMCP](https://github.com/Power-Agent/PowerMCP) and [PowerSkills](https://github.com/Power-Agent/PowerSkills) | Provide simulator access and instructions for running power-system tasks. | The fixture and independent expected answer can validate output from a tool called by an agent. |
