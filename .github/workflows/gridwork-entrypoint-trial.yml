@@ -1,0 +1,49 @@
+name: Check DC declarations at CLI and study entry points
+on:
+  push:
+    paths:
+      - '.github/workflows/gridwork-entrypoint-trial.yml'
+      - 'gridwork-acpf/research/adapter_revision_trial/entrypoints/product-revision.txt'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read exact target
+        id: pin
+        run: |
+          read -r sha < gridwork-acpf/research/adapter_revision_trial/entrypoints/product-revision.txt
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pin.outputs.sha }}
+          path: product
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Test CLI and persistent study HTTP responses
+        run: |
+          observe=()
+          if [[ "${{ steps.pin.outputs.sha }}" == c713b8196995238f1b4d701a84daa15c2115e1b0 ]]; then observe+=(--observe); fi
+          python gridwork-acpf/research/adapter_revision_trial/entrypoints/trial.py --product product/gridwork-acpf --sha "${{ steps.pin.outputs.sha }}" --out entrypoints.json "${observe[@]}"
+      - name: Preserve responses
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dc-entrypoint-results
+          path: entrypoints.json
+      - name: Transfer exact receipt
+        if: always()
+        run: |
+          python - <<'PY'
+          import gzip, base64
+          from pathlib import Path
+          data = base64.b64encode(gzip.compress(Path('entrypoints.json').read_bytes(), mtime=0)).decode()
+          for n in range(0, len(data), 1600):
+              print(f"ENTRY_DATA {n:08d} {data[n:n+1600]}")
+          PY
