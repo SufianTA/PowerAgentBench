@@ -17,6 +17,16 @@ Pass a JSON object with `baseMVA`, `bus`, `gen` and `branch` matrices in MATPOWE
 
 The CLI requests a maximum mismatch of 1e−8 pu and sets the solver iteration parameter to 50. The basic profile holds PV voltage. The qlim profile requests reactive-limit enforcement. See the solver and run evidence for initialization and iteration accounting. The audit reconstructs both terminal currents from the pi circuit, transformer magnitude and phase, line charging, and bus shunts. It checks specified injections, controlled voltages, slack angles and PV reactive-limit complementarity at 1e−6. Generator totals in the audit are reconstructed at each bus. Thermal ratings, operational voltage bounds and dispatch optimization are separate engineering questions.
 
+## Use PowerIO networks
+
+The bridge reads balanced network files through PowerIO 0.12.5 and emits a conversion receipt with source identity, row mappings and diagnostics. It also accepts serialized PowerIO IR with `--ir`. Review any conversion warnings before accepting them. This bridge is for electrical case data; platform registration goes through the PowerArena maintainers.
+
+```sh
+python -m pip install powerio==0.12.5
+python powerio_input.py case.raw --receipt conversion.json > case.json
+python run.py case.json --profile qlim > solution.json
+```
+
 ## Reproduce the tests
 
 ```sh
