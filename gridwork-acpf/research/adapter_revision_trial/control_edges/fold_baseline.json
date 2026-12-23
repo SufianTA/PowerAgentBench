@@ -1,0 +1,128 @@
+{
+  "product_revision": "2dc6b39608b7f18c47fadf83f1f0fa6696f9c941",
+  "protocol_revision": "6f683e24568f6b324c3b731362b26987b0fed4f0",
+  "harness_revision": "1b6564c41103d23df7a7752b0601e80b0812995d",
+  "run_url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51278077179",
+  "runtime": {
+    "python": "3.11.18",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "os": "ubuntu-24.04"
+  },
+  "summary": {
+    "total": 9,
+    "agreement": 9,
+    "accepted": 5,
+    "inconsistent": 4
+  },
+  "rows": [
+    {
+      "id": "normal_lower",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "payload_sha256": "1041b6f67e5569a850e8d4cb66a838af7502b9b78707bef7812c51ddc2fb0856",
+      "source_discriminant_exact": "1/4",
+      "unique_exact_states": 2,
+      "cartesian_voltage_error_pu": 0,
+      "q_balance_mismatch_pu": 0,
+      "matches": true
+    },
+    {
+      "id": "normal_upper",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "payload_sha256": "9f658acd1372ad5ab6e169bd19f83193f821cd6eadb3733a7ad3484d78435e07",
+      "source_discriminant_exact": "1/4",
+      "unique_exact_states": 2,
+      "cartesian_voltage_error_pu": 0,
+      "q_balance_mismatch_pu": 0,
+      "matches": true
+    },
+    {
+      "id": "normal_midpoint",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "payload_sha256": "4910a032b6bb737332cfa189d44f0ce4b9f1474df16f39e8f6a9b2d1defd4e3a",
+      "source_discriminant_exact": "1/4",
+      "unique_exact_states": 2,
+      "cartesian_voltage_error_pu": 0.25,
+      "q_balance_mismatch_pu": 0.25,
+      "matches": true
+    },
+    {
+      "id": "fold_exact",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "payload_sha256": "a7001723129370a315c1886ae9b516ff3d77db527f4f5f2a0e42a046cca8be0a",
+      "source_discriminant_exact": "0",
+      "unique_exact_states": 1,
+      "cartesian_voltage_error_pu": 0,
+      "q_balance_mismatch_pu": 0,
+      "matches": true
+    },
+    {
+      "id": "fold_loose",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "payload_sha256": "eb4f21b0b1730435086c8c86ecd1f55d623e34f3f60a7bc0ed5227d4d60e1b88",
+      "source_discriminant_exact": "0",
+      "unique_exact_states": 1,
+      "cartesian_voltage_error_pu": 0.000244140625,
+      "q_balance_mismatch_pu": 2.384185791015625e-7,
+      "matches": true
+    },
+    {
+      "id": "fold_tight",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "payload_sha256": "1b33fbc35646a0a8595f574df601dc8de435fdcce2cff97143d82691b0c57d3c",
+      "source_discriminant_exact": "0",
+      "unique_exact_states": 1,
+      "cartesian_voltage_error_pu": 0.000244140625,
+      "q_balance_mismatch_pu": 2.384185791015625e-7,
+      "matches": true
+    },
+    {
+      "id": "beyond_loose",
+      "expected": "accepted",
+      "observed": "accepted",
+      "status": 200,
+      "payload_sha256": "a5e7d6f8ea635aaed97b7592a77c5613f545d880d725ecb2fd2761a808c3c483",
+      "source_discriminant_exact": "-1/2097152",
+      "unique_exact_states": 0,
+      "cartesian_voltage_error_pu": null,
+      "q_balance_mismatch_pu": 4.76837158203125e-7,
+      "matches": true
+    },
+    {
+      "id": "beyond_tight",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "payload_sha256": "a72d1618d453290064ee69c69d82291f84d8afbd15a9d22167788c357547ba8b",
+      "source_discriminant_exact": "-1/2097152",
+      "unique_exact_states": 0,
+      "cartesian_voltage_error_pu": null,
+      "q_balance_mismatch_pu": 4.76837158203125e-7,
+      "matches": true
+    },
+    {
+      "id": "beyond_farther",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "status": 200,
+      "payload_sha256": "60a268b4e58436bc5a2f502dd85afab947843e2e761ba8ed053e631fc7998287",
+      "source_discriminant_exact": "-1/131072",
+      "unique_exact_states": 0,
+      "cartesian_voltage_error_pu": null,
+      "q_balance_mismatch_pu": 0.00000762939453125,
+      "matches": true
+    }
+  ]
+}
