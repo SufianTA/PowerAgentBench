@@ -32,7 +32,11 @@ The [auditor](../../regulation_audit/) reconstructs the electrical state and ass
 
 In this offline evaluation, always running both policies used 279 Newton linear solves on comparable cases, versus 221 for running freeze-only and requesting release-aware only on failed audit. Running release-aware directly used 203. Across all attempted inputs the respective counts are 860, 802 and 688. These count linear solves of different dimensions and exclude stopwatch speed claims. Directly running the release-aware policy costs less here when the engine is under the evaluator's control. An independent post-solve audit is useful when an external candidate has already arrived.
 
+The production service separately supports explicitly unbounded controls in JSON via the documented signed bound strings. A [native MATPOWER basic-profile run on PEGASE 1354](https://github.com/SufianTA/PowerAgentBench/actions/runs/51272034379) exercised 259 PV buses and preserved the distinction between missing data and unlimited capability. This product test leaves every frozen research denominator unchanged.
+
 ## Reproduce and interpret
+
+A [fresh full rerun](https://github.com/SufianTA/PowerAgentBench/actions/runs/51272091209) re-evaluated the public source files and verified all 88 primary and development rows, including case identity, switching masks, labels, predictions, numerical differences and confusion matrices, against the original receipts. The independent complementarity step also passed.
 
 [Reproduction commands and data](REPRODUCE.md) · [Original protocol](PROTOCOL.md) · [Scorer](score.py) · [Development table](results/development.csv) · [Auditor CLI and JSON contract](../../regulation_audit/README.md)
 
