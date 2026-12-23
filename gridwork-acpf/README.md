@@ -6,6 +6,8 @@ This folder contains an independent balanced, steady-state AC power-flow solver 
 
 The [prospective control-policy study](research/regulator_transfer/README.md) tests when fixed and reversible reactive limits disagree. It includes an exact counterexample, independent root calculations, a native-capability replication, all failed attempts, and an [auditor](regulation_audit/README.md) for externally supplied AC states.
 
+The [AC adapter revision trial](research/adapter_revision_trial/) compares the shipped PowerGrid solver and HTTP checker against pinned native MATPOWER and pandapower releases. It includes before-and-after results for a source model that declares DC transmission and independently derived tests of tolerance near a voltage-collapse point.
+
 ## Review and use the system
 
 [PowerArena contribution and evidence](POWERARENA_CONTRIBUTION.md) maps the public projects to this implementation and links the seven existing upstream draft PRs. The [PowerGrid study workspace](system/README.md) runs locally and offline. The [solver-neutral fixtures and grader](conformance/README.md) and [two-bus converter comparison](conformance/forensics/README.md) can be used with another adapter.
