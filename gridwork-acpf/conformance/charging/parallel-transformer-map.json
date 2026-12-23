@@ -1,0 +1,53 @@
+{
+  "format": "pandapower-json",
+  "powerio": "0.12.5",
+  "bus": {
+    "1": {
+      "table": "bus",
+      "index": 0,
+      "key": "0"
+    },
+    "2": {
+      "table": "bus",
+      "index": 1,
+      "key": "1"
+    }
+  },
+  "branch": {
+    "tx-east": {
+      "table": "trafo",
+      "index": 0,
+      "flip": false,
+      "terminal_charging": {
+        "from": {
+          "table": "shunt",
+          "index": 1,
+          "key": "1"
+        },
+        "to": {
+          "table": "shunt",
+          "index": 2,
+          "key": "2"
+        }
+      }
+    },
+    "tx-west": {
+      "table": "trafo",
+      "index": 1,
+      "flip": false,
+      "terminal_charging": {
+        "from": {
+          "table": "shunt",
+          "index": 3,
+          "key": "3"
+        },
+        "to": {
+          "table": "shunt",
+          "index": 4,
+          "key": "4"
+        }
+      }
+    }
+  },
+  "gen": {}
+}
