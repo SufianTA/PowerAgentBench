@@ -1,11 +1,11 @@
 diff --git a/pandapower/converter/pypower/from_ppc.py b/pandapower/converter/pypower/from_ppc.py
+index 644adf13cd452c6641f2613211c362b2707a55a6..3880212b49523354be7eee60a9a8c388061d98a9 100644
 --- a/pandapower/converter/pypower/from_ppc.py
 +++ b/pandapower/converter/pypower/from_ppc.py
-@@ -650,15 +650,20 @@
-         )
+@@ -651,14 +651,19 @@ def _from_ppc_gencost(net: pandapowerNet, ppc, gen_lookup, check=True):
  
  
--def _validate_diff_res(diff_res, max_diff_values):
+ def _validate_diff_res(diff_res, max_diff_values):
 -    val = True
 -    for et_val in ["gen_q_mvar", "branch_p_mw", "branch_q_mvar", "gen_p_mw", "bus_va_degree", "bus_vm_pu"]:
 -        if max_diff_values[et_val] is not None:
@@ -14,7 +14,6 @@ diff --git a/pandapower/converter/pypower/from_ppc.py b/pandapower/converter/pyp
 -            i_col = _log_dict(log_key)[0]
 -            val &= bool(np.max(abs(diff_res[log_key][:, i_col])) < max_diff_values[et_val])
 -    return val
-+def _validate_diff_res(diff_res, max_diff_values):
 +    quantities = (
 +        ("bus_vm_pu", "bus", 0),
 +        ("bus_va_degree", "bus", 1),
@@ -33,28 +32,37 @@ diff --git a/pandapower/converter/pypower/from_ppc.py b/pandapower/converter/pyp
  def _gen_q_per_bus_sum(q_array, ppc):
 diff --git a/test/converter/test_from_ppc_validation_units.py b/test/converter/test_from_ppc_validation_units.py
 new file mode 100644
+index 0000000000000000000000000000000000000000..1502b264cf46cbf9499fd87473fe1fc1c7dfb783
 --- /dev/null
 +++ b/test/converter/test_from_ppc_validation_units.py
-@@ -0,0 +1,27 @@
+@@ -0,0 +1,35 @@
 +"""A tolerance applies to the physical quantity named by its public key."""
++
 +import numpy as np
 +import pytest
 +
 +from pandapower.converter.pypower.from_ppc import _validate_diff_res
 +
-+
 +QUANTITIES = [
-+    ("bus_vm_pu", "bus", 0), ("bus_va_degree", "bus", 1),
-+    ("branch_p_mw", "branch", 0), ("branch_q_mvar", "branch", 1),
-+    ("branch_p_mw", "branch", 2), ("branch_q_mvar", "branch", 3),
-+    ("gen_p_mw", "gen_p", 0), ("gen_q_mvar", "gen_q_sum_per_bus", 0),
++    ("bus_vm_pu", "bus", 0),
++    ("bus_va_degree", "bus", 1),
++    ("branch_p_mw", "branch", 0),
++    ("branch_q_mvar", "branch", 1),
++    ("branch_p_mw", "branch", 2),
++    ("branch_q_mvar", "branch", 3),
++    ("gen_p_mw", "gen_p", 0),
++    ("gen_q_mvar", "gen_q_sum_per_bus", 0),
 +]
 +
 +
 +@pytest.mark.parametrize("quantity, table, column", QUANTITIES)
 +def test_enabled_quantity_uses_only_its_columns(quantity, table, column):
-+    actual = {"bus": np.zeros((2, 2)), "branch": np.zeros((2, 4)),
-+              "gen_p": np.zeros((2, 1)), "gen_q_sum_per_bus": np.zeros((2, 1))}
++    actual = {
++        "bus": np.zeros((2, 2)),
++        "branch": np.zeros((2, 4)),
++        "gen_p": np.zeros((2, 1)),
++        "gen_q_sum_per_bus": np.zeros((2, 1)),
++    }
 +    limits = {name: 1e-6 for name, _, _ in QUANTITIES}
 +    limits[quantity] = 1e-3
 +    actual[table][0, column] = -5e-4
