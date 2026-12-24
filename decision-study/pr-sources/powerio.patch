@@ -1,0 +1,256 @@
+From 386f2bfd7e0f95e75c61de109f4815ea56872a07 Mon Sep 17 00:00:00 2001
+From: SufianTA via Codex <SufianTA@users.noreply.github.com>
+Date: Thu, 24 Dec 2026 00:51:49 -0800
+Subject: [PATCH] Map generated transformer charging shunts to source branch
+ terminals
+
+Retain source branch and endpoint ownership when the pandapower writer emits a shunt for transformer end charging. Exercise parallel transformers and a physical bus shunt to distinguish generated and independent devices.
+---
+ powerio-core/src/element_map.rs     |  40 ++++++++++-
+ powerio-tx/src/format/pandapower.rs | 107 ++++++++++++++++++++++------
+ 2 files changed, 125 insertions(+), 22 deletions(-)
+
+diff --git a/powerio-core/src/element_map.rs b/powerio-core/src/element_map.rs
+index cda14601d815fc39477a8ffd059c9cce90567120..1edaf64acc438478191c9a5a06be579a15bf4d55 100644
+--- a/powerio-core/src/element_map.rs
++++ b/powerio-core/src/element_map.rs
+@@ -31,6 +31,7 @@ pub struct RowRef {
+     /// `bus0`, ...) is the element's `to` bus. `None` for buses and
+     /// generators.
+     pub flip: Option<bool>,
++    terminal_charging: Option<Box<[Option<RowRef>; 2]>>,
+ }
+ 
+ impl RowRef {
+@@ -42,9 +43,27 @@ impl RowRef {
+             index,
+             key: None,
+             flip: None,
++            terminal_charging: None,
+         }
+     }
+ 
++    /// Attach auxiliary charging rows to the original branch's from/to ends.
++    #[must_use]
++    pub fn with_terminal_charging(mut self, from: Option<Self>, to: Option<Self>) -> Self {
++        if from.is_some() || to.is_some() {
++            self.terminal_charging = Some(Box::new([from, to]));
++        }
++        self
++    }
++
++    /// The generated from/to charging rows, independent of target orientation.
++    #[must_use]
++    pub fn terminal_charging(&self) -> (Option<&Self>, Option<&Self>) {
++        self.terminal_charging
++            .as_deref()
++            .map_or((None, None), |rows| (rows[0].as_ref(), rows[1].as_ref()))
++    }
++
+     /// The same row with the target's own key for it.
+     #[must_use]
+     pub fn with_key(mut self, key: impl Into<String>) -> Self {
+@@ -125,6 +144,19 @@ fn entries(
+ struct JsonMap<'a>(&'a ElementMap);
+ struct JsonSection<'a>(&'a [(String, Option<RowRef>)]);
+ struct JsonRow<'a>(&'a RowRef);
++struct JsonCharging<'a>(&'a [Option<RowRef>; 2]);
++
++impl Serialize for JsonCharging<'_> {
++    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
++        let mut map = serializer.serialize_map(Some(self.0.iter().flatten().count()))?;
++        for (end, row) in ["from", "to"].into_iter().zip(self.0.iter()) {
++            if let Some(row) = row {
++                map.serialize_entry(end, &JsonRow(row))?;
++            }
++        }
++        map.end()
++    }
++}
+ 
+ impl Serialize for JsonMap<'_> {
+     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+@@ -151,7 +183,10 @@ impl Serialize for JsonSection<'_> {
+ impl Serialize for JsonRow<'_> {
+     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+         let row = self.0;
+-        let fields = 2 + usize::from(row.key.is_some()) + usize::from(row.flip.is_some());
++        let fields = 2
++            + usize::from(row.key.is_some())
++            + usize::from(row.flip.is_some())
++            + usize::from(row.terminal_charging.is_some());
+         let mut map = serializer.serialize_map(Some(fields))?;
+         map.serialize_entry("table", &row.table)?;
+         map.serialize_entry("index", &row.index)?;
+@@ -161,6 +196,9 @@ impl Serialize for JsonRow<'_> {
+         if let Some(flip) = row.flip {
+             map.serialize_entry("flip", &flip)?;
+         }
++        if let Some(charging) = row.terminal_charging.as_deref() {
++            map.serialize_entry("terminal_charging", &JsonCharging(charging))?;
++        }
+         map.end()
+     }
+ }
+diff --git a/powerio-tx/src/format/pandapower.rs b/powerio-tx/src/format/pandapower.rs
+index 2f770aad31f2b0108f6338432586f3d9dd3a5095..94e9ea4fec7d423f4759750b8a556ec0b4ec22fb 100644
+--- a/powerio-tx/src/format/pandapower.rs
++++ b/powerio-tx/src/format/pandapower.rs
+@@ -1426,9 +1426,17 @@ fn load_frame(net: &BalancedNetwork, warnings: &mut Diagnostics) -> Value {
+     frame("load", &columns, index, data, warnings)
+ }
+ 
++struct ChargingShunt {
++    label: usize,
++    bus: BusId,
++    g_pu: f64,
++    b_pu: f64,
++    in_service: bool,
++}
++
+ fn shunt_frame(
+     net: &BalancedNetwork,
+-    charging: &[(BusId, f64, f64, bool)],
++    charging: &[ChargingShunt],
+     kv_of: &HashMap<BusId, f64>,
+     warnings: &mut Diagnostics,
+ ) -> Value {
+@@ -1457,17 +1465,17 @@ fn shunt_frame(
+             Value::Bool(s.in_service),
+         ]);
+     }
+-    for (bus, g_pu, b_pu, in_service) in charging {
+-        index.push(Value::from(data.len() as u64));
++    for shunt in charging {
++        index.push(Value::from(shunt.label as u64));
+         data.push(vec![
+-            pp_bus(*bus),
++            pp_bus(shunt.bus),
+             Value::String("trafo charging".into()),
+-            jnum(-b_pu * net.base_mva()),
+-            jnum(g_pu * net.base_mva()),
+-            jnum(*kv_of.get(bus).unwrap_or(&1.0)),
++            jnum(-shunt.b_pu * net.base_mva()),
++            jnum(shunt.g_pu * net.base_mva()),
++            jnum(*kv_of.get(&shunt.bus).unwrap_or(&1.0)),
+             Value::from(1_u64),
+             Value::from(1_u64),
+-            Value::Bool(*in_service),
++            Value::Bool(shunt.in_service),
+         ]);
+     }
+     frame("shunt", &columns, index, data, warnings)
+@@ -1536,7 +1544,7 @@ fn branch_frames(
+     kv_of: &HashMap<BusId, f64>,
+     map: &mut ElementMapBuilder,
+     warnings: &mut Diagnostics,
+-) -> (Value, Value, Vec<(BusId, f64, f64, bool)>) {
++) -> (Value, Value, Vec<ChargingShunt>) {
+     let line_columns = [
+         "name",
+         "std_type",
+@@ -1621,17 +1629,27 @@ fn branch_frames(
+             // bus shunt at each terminal instead (the from-side half sits
+             // behind the tap in MATPOWER's model, hence the tap² rebase).
+             let terminal = br.calc_terminal_charging();
+-            if terminal.g_fr != 0.0 || terminal.b_fr != 0.0 {
+-                charging.push((
+-                    br.from,
+-                    terminal.g_fr / (tap * tap),
+-                    terminal.b_fr / (tap * tap),
+-                    br.in_service,
+-                ));
+-            }
+-            if terminal.g_to != 0.0 || terminal.b_to != 0.0 {
+-                charging.push((br.to, terminal.g_to, terminal.b_to, br.in_service));
+-            }
++            let mut add_terminal = |bus, g_pu, b_pu| {
++                if g_pu == 0.0 && b_pu == 0.0 {
++                    return None;
++                }
++                // The same label goes into the native table and the sidecar.
++                let label = net.shunts().len() + charging.len();
++                charging.push(ChargingShunt {
++                    label,
++                    bus,
++                    g_pu,
++                    b_pu,
++                    in_service: br.in_service,
++                });
++                Some(RowRef::new("shunt", label).with_key(label.to_string()))
++            };
++            let from = add_terminal(
++                br.from,
++                terminal.g_fr / (tap * tap),
++                terminal.b_fr / (tap * tap),
++            );
++            let to = add_terminal(br.to, terminal.g_to, terminal.b_to);
+             // A series capacitive branch states x < 0, which `vk_percent` — a
+             // magnitude in pandapower proper — cannot carry. The sign rides on
+             // vk_percent, the same signed spelling the reader takes it back
+@@ -1644,7 +1662,8 @@ fn branch_frames(
+             }
+             // hv_bus is always the branch's from end, whichever side has the
+             // higher voltage, so the row never flips.
+-            map.branch(position, RowRef::new("trafo", trafo_data.len()), false);
++            let row = RowRef::new("trafo", trafo_data.len()).with_terminal_charging(from, to);
++            map.branch(position, row, false);
+             trafo_index.push(Value::from(trafo_data.len() as u64));
+             trafo_data.push(vec![
+                 Value::Null,
+@@ -4531,6 +4550,52 @@ mod tests {
+         assert_eq!(rt.network.branches()[0].b, 0.0);
+     }
+ 
++    #[test]
++    fn writer_maps_parallel_transformer_charging_to_source_ends() {
++        let mut net = test_net(vec![test_bus(1, BusType::Ref), test_bus(2, BusType::Pq)]);
++        net.buses_mut()[0].base_kv = 138.0;
++        net.buses_mut()[1].base_kv = 230.0;
++        net.shunts_mut().push(Shunt::new(BusId(1), 0.0, 2.5));
++        for (uid, charging) in [("tx-east", 0.12), ("tx-west", 0.08)] {
++            let mut branch = test_branch(1, 2, 1.0);
++            branch.uid = Some(uid.to_owned());
++            branch.b = charging;
++            net.branches_mut().push(branch);
++        }
++        let emitted = write_pandapower_json(&net);
++        let frame = written_frame(&emitted.text, "shunt");
++        assert_eq!(
++            col(&frame, "q_mvar"),
++            vec![
++                json!(-2.5),
++                json!(-6.0),
++                json!(-6.0),
++                json!(-4.0),
++                json!(-4.0)
++            ]
++        );
++        assert_eq!(
++            col(&frame, "bus"),
++            vec![json!(0), json!(0), json!(1), json!(0), json!(1)]
++        );
++        let map = element_map::finish(emitted.element_map, &mut Vec::new())
++            .unwrap()
++            .unwrap();
++        let json: Value = serde_json::from_str(&map.to_json()).unwrap();
++        for (uid, from, to) in [("tx-east", 1, 2), ("tx-west", 3, 4)] {
++            let row = &json["branch"][uid];
++            assert_eq!(row["flip"], json!(false));
++            assert_eq!(
++                row["terminal_charging"],
++                json!({
++                    "from": {"table": "shunt", "index": from, "key": from.to_string()},
++                    "to": {"table": "shunt", "index": to, "key": to.to_string()}
++                })
++            );
++        }
++        println!("POWERIO_PARALLEL_MAP={}", map.to_json());
++    }
++
+     #[test]
+     fn writer_substitutes_one_kv_for_zero_base_kv() {
+         let mut net = test_net(vec![test_bus(1, BusType::Ref), test_bus(2, BusType::Pq)]);
+-- 
+2.50.0.windows.1
+

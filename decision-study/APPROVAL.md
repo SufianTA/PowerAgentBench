@@ -1,7 +1,7 @@
 # Proposed PRs against the original projects
 December 24, 2026 · Awaiting Sufian's approval
 
-**Decision requested now: open drafts 1 and 2 only.** They are independently useful and have clean comparisons against their original main branches. The seven later proposals have separate review or interface dependencies. No new original-repository PR, issue or comment has been created for this plan. [Measured results](RESULTS.md) · [Detailed ownership and overlap audit](UPSTREAM_PLAN.md)
+**Decision requested now: open drafts 1 and 2 only.** They are independently useful and have clean comparisons against their original main branches. The seven later proposals have separate review or interface dependencies. No new original-repository PR, issue or comment has been created for this plan. [Proposed text for the two drafts](FIRST_TWO_DRAFTS.md) · [Measured results](RESULTS.md) · [Detailed ownership and overlap audit](UPSTREAM_PLAN.md)
 
 | Order | Original target | Proposed PR | Review evidence and dependency |
 |---|---|---|---|
