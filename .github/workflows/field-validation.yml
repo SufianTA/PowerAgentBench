@@ -1,0 +1,65 @@
+name: Reproduce registered ratings and independently verify terminal controls
+on:
+  push:
+    branches: [study/field-validation-dec24]
+    paths: ['decision-study/field-trial/*.py', 'decision-study/field-trial/*.m', '.github/workflows/field-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  field:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MATPOWER_DIR: ${{ github.workspace }}/mp
+      PYTHONPATH: ${{ github.workspace }}/feature/benchmarks/steady/contingency_overload_decision
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with:
+          ref: f5352a38dd26ddd84655dfcb17e57228f721fb00
+          path: feature
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: power-grid-lib/pglib-opf
+          ref: dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3
+          path: pglib
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Public trial, both directional controls, and budget-matched policies
+        run: |
+          set -euo pipefail
+          python -m pip install -r "$PYTHONPATH/requirements.txt"
+          python decision-study/field-trial/source_trial.py pglib decision-study/participant/policy.py public-trial
+          python "$PYTHONPATH/replay.py" --check "$PYTHONPATH/baseline_summary.json" --out calibration
+          python decision-study/field-trial/export_controls.py calibration/terminal-controls public-trial/native-inputs.json native-inputs.json
+      - name: Independent Octave/MATPOWER and signed terminal comparison
+        run: |
+          set -euo pipefail
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave > /tmp/octave-install.log
+          fi
+          export CASE_INPUTS="$PWD/native-inputs.json" NATIVE_OUTPUT="$PWD/native-results.json"
+          octave-cli --quiet decision-study/field-trial/native_trial.m
+          python decision-study/field-trial/verify_native.py native-inputs.json native-results.json native-summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: field-validation-receipts
+          path: |
+            public-trial/
+            native-results.json
+            native-summary.json
+            calibration/terminal-controls/

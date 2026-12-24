@@ -1,0 +1,494 @@
+{
+  "case24_ieee_rts": {
+    "selection": {
+      "monitor": 9,
+      "source_rating_mva": 175.0,
+      "initial_loading_fraction": 0.932938410572731,
+      "donor": 2,
+      "receiver": 8,
+      "transfer_mw": 7.414277896747485,
+      "outage_rows": [
+        [
+          7,
+          18
+        ],
+        [
+          0,
+          28
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          2,
+          31
+        ],
+        [
+          32,
+          34
+        ],
+        [
+          10,
+          31
+        ],
+        [
+          2,
+          23
+        ],
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    "methods": {
+      "fixed": {
+        "queries": 0,
+        "cases": 24,
+        "oracle_unavailable": 3,
+        "assessed_cases": 21,
+        "correct": 18,
+        "abstentions": 0,
+        "missing": 0,
+        "missed_overloads": 3,
+        "false_alarms": 0,
+        "overloads": 3,
+        "clear_cases": 18,
+        "flip_pairs": 0,
+        "correct_flip_pairs": 0,
+        "stable_pairs": 7,
+        "correct_stable_pairs": 6,
+        "order_pairs": 7,
+        "order_consistent_pairs": 7,
+        "correct_order_pairs": 6,
+        "unassessed_dispatch_pairs": 1,
+        "unassessed_order_pairs": 1,
+        "correct_flip_rate": null,
+        "correct_stable_rate": 0.8571428571428571,
+        "correct_order_rate": 0.8571428571428571,
+        "coverage": 1.0,
+        "accuracy_over_all_assessed": 0.8571428571428571
+      },
+      "dc": {
+        "queries": 0,
+        "cases": 24,
+        "oracle_unavailable": 3,
+        "assessed_cases": 21,
+        "correct": 18,
+        "abstentions": 0,
+        "missing": 0,
+        "missed_overloads": 3,
+        "false_alarms": 0,
+        "overloads": 3,
+        "clear_cases": 18,
+        "flip_pairs": 0,
+        "correct_flip_pairs": 0,
+        "stable_pairs": 7,
+        "correct_stable_pairs": 6,
+        "order_pairs": 7,
+        "order_consistent_pairs": 7,
+        "correct_order_pairs": 6,
+        "unassessed_dispatch_pairs": 1,
+        "unassessed_order_pairs": 1,
+        "correct_flip_rate": null,
+        "correct_stable_rate": 0.8571428571428571,
+        "correct_order_rate": 0.8571428571428571,
+        "coverage": 1.0,
+        "accuracy_over_all_assessed": 0.8571428571428571
+      },
+      "budgeted": {
+        "queries": 8,
+        "cases": 24,
+        "oracle_unavailable": 3,
+        "assessed_cases": 21,
+        "correct": 21,
+        "abstentions": 0,
+        "missing": 0,
+        "missed_overloads": 0,
+        "false_alarms": 0,
+        "overloads": 3,
+        "clear_cases": 18,
+        "flip_pairs": 0,
+        "correct_flip_pairs": 0,
+        "stable_pairs": 7,
+        "correct_stable_pairs": 7,
+        "order_pairs": 7,
+        "order_consistent_pairs": 7,
+        "correct_order_pairs": 7,
+        "unassessed_dispatch_pairs": 1,
+        "unassessed_order_pairs": 1,
+        "correct_flip_rate": null,
+        "correct_stable_rate": 1.0,
+        "correct_order_rate": 1.0,
+        "coverage": 1.0,
+        "accuracy_over_all_assessed": 1.0
+      },
+      "frozen_policy": {
+        "queries": 8,
+        "cases": 24,
+        "oracle_unavailable": 3,
+        "assessed_cases": 21,
+        "correct": 15,
+        "abstentions": 6,
+        "missing": 0,
+        "missed_overloads": 0,
+        "false_alarms": 0,
+        "overloads": 3,
+        "clear_cases": 18,
+        "flip_pairs": 0,
+        "correct_flip_pairs": 0,
+        "stable_pairs": 7,
+        "correct_stable_pairs": 1,
+        "order_pairs": 7,
+        "order_consistent_pairs": 7,
+        "correct_order_pairs": 7,
+        "unassessed_dispatch_pairs": 1,
+        "unassessed_order_pairs": 1,
+        "correct_flip_rate": null,
+        "correct_stable_rate": 0.14285714285714285,
+        "correct_order_rate": 1.0,
+        "coverage": 0.7142857142857143,
+        "accuracy_over_all_assessed": 0.7142857142857143
+      }
+    },
+    "physics": {
+      "intact": {
+        "finite": 24,
+        "within_other_limits": 8
+      },
+      "post": {
+        "finite": 21,
+        "within_other_limits": 0
+      }
+    }
+  },
+  "case39_epri": {
+    "selection": {
+      "monitor": 2,
+      "source_rating_mva": 500.0,
+      "initial_loading_fraction": 0.999999998287688,
+      "donor": 0,
+      "receiver": 7,
+      "transfer_mw": 10.0,
+      "outage_rows": [
+        [
+          10,
+          28
+        ],
+        [
+          12,
+          37
+        ],
+        [
+          28,
+          37
+        ],
+        [
+          0,
+          39
+        ],
+        [
+          29,
+          41
+        ],
+        [
+          10,
+          22
+        ],
+        [
+          38,
+          44
+        ],
+        [
+          12,
+          44
+        ]
+      ]
+    },
+    "methods": {
+      "fixed": {
+        "queries": 0,
+        "cases": 24,
+        "oracle_unavailable": 6,
+        "assessed_cases": 18,
+        "correct": 9,
+        "abstentions": 0,
+        "missing": 0,
+        "missed_overloads": 9,
+        "false_alarms": 0,
+        "overloads": 9,
+        "clear_cases": 9,
+        "flip_pairs": 0,
+        "correct_flip_pairs": 0,
+        "stable_pairs": 6,
+        "correct_stable_pairs": 3,
+        "order_pairs": 6,
+        "order_consistent_pairs": 6,
+        "correct_order_pairs": 3,
+        "unassessed_dispatch_pairs": 2,
+        "unassessed_order_pairs": 2,
+        "correct_flip_rate": null,
+        "correct_stable_rate": 0.5,
+        "correct_order_rate": 0.5,
+        "coverage": 1.0,
+        "accuracy_over_all_assessed": 0.5
+      },
+      "dc": {
+        "queries": 0,
+        "cases": 24,
+        "oracle_unavailable": 6,
+        "assessed_cases": 18,
+        "correct": 15,
+        "abstentions": 0,
+        "missing": 0,
+        "missed_overloads": 3,
+        "false_alarms": 0,
+        "overloads": 9,
+        "clear_cases": 9,
+        "flip_pairs": 0,
+        "correct_flip_pairs": 0,
+        "stable_pairs": 6,
+        "correct_stable_pairs": 5,
+        "order_pairs": 6,
+        "order_consistent_pairs": 6,
+        "correct_order_pairs": 5,
+        "unassessed_dispatch_pairs": 2,
+        "unassessed_order_pairs": 2,
+        "correct_flip_rate": null,
+        "correct_stable_rate": 0.8333333333333334,
+        "correct_order_rate": 0.8333333333333334,
+        "coverage": 1.0,
+        "accuracy_over_all_assessed": 0.8333333333333334
+      },
+      "budgeted": {
+        "queries": 8,
+        "cases": 24,
+        "oracle_unavailable": 6,
+        "assessed_cases": 18,
+        "correct": 17,
+        "abstentions": 0,
+        "missing": 0,
+        "missed_overloads": 1,
+        "false_alarms": 0,
+        "overloads": 9,
+        "clear_cases": 9,
+        "flip_pairs": 0,
+        "correct_flip_pairs": 0,
+        "stable_pairs": 6,
+        "correct_stable_pairs": 5,
+        "order_pairs": 6,
+        "order_consistent_pairs": 5,
+        "correct_order_pairs": 5,
+        "unassessed_dispatch_pairs": 2,
+        "unassessed_order_pairs": 2,
+        "correct_flip_rate": null,
+        "correct_stable_rate": 0.8333333333333334,
+        "correct_order_rate": 0.8333333333333334,
+        "coverage": 1.0,
+        "accuracy_over_all_assessed": 0.9444444444444444
+      },
+      "frozen_policy": {
+        "queries": 8,
+        "cases": 24,
+        "oracle_unavailable": 6,
+        "assessed_cases": 18,
+        "correct": 15,
+        "abstentions": 3,
+        "missing": 0,
+        "missed_overloads": 0,
+        "false_alarms": 0,
+        "overloads": 9,
+        "clear_cases": 9,
+        "flip_pairs": 0,
+        "correct_flip_pairs": 0,
+        "stable_pairs": 6,
+        "correct_stable_pairs": 3,
+        "order_pairs": 6,
+        "order_consistent_pairs": 6,
+        "correct_order_pairs": 6,
+        "unassessed_dispatch_pairs": 2,
+        "unassessed_order_pairs": 2,
+        "correct_flip_rate": null,
+        "correct_stable_rate": 0.5,
+        "correct_order_rate": 1.0,
+        "coverage": 0.8333333333333334,
+        "accuracy_over_all_assessed": 0.8333333333333334
+      }
+    },
+    "physics": {
+      "intact": {
+        "finite": 24,
+        "within_other_limits": 8
+      },
+      "post": {
+        "finite": 18,
+        "within_other_limits": 0
+      }
+    }
+  },
+  "case73_ieee_rts": {
+    "selection": {
+      "monitor": 9,
+      "source_rating_mva": 175.0,
+      "initial_loading_fraction": 0.9317877515437041,
+      "donor": 22,
+      "receiver": 77,
+      "transfer_mw": 10.0,
+      "outage_rows": [
+        [
+          107,
+          112
+        ],
+        [
+          69,
+          82
+        ],
+        [
+          86,
+          106
+        ],
+        [
+          36,
+          82
+        ],
+        [
+          39,
+          104
+        ],
+        [
+          11,
+          103
+        ],
+        [
+          10,
+          21
+        ],
+        [
+          4,
+          112
+        ]
+      ]
+    },
+    "methods": {
+      "fixed": {
+        "queries": 0,
+        "cases": 24,
+        "oracle_unavailable": 0,
+        "assessed_cases": 24,
+        "correct": 21,
+        "abstentions": 0,
+        "missing": 0,
+        "missed_overloads": 3,
+        "false_alarms": 0,
+        "overloads": 3,
+        "clear_cases": 21,
+        "flip_pairs": 0,
+        "correct_flip_pairs": 0,
+        "stable_pairs": 8,
+        "correct_stable_pairs": 7,
+        "order_pairs": 8,
+        "order_consistent_pairs": 8,
+        "correct_order_pairs": 7,
+        "unassessed_dispatch_pairs": 0,
+        "unassessed_order_pairs": 0,
+        "correct_flip_rate": null,
+        "correct_stable_rate": 0.875,
+        "correct_order_rate": 0.875,
+        "coverage": 1.0,
+        "accuracy_over_all_assessed": 0.875
+      },
+      "dc": {
+        "queries": 0,
+        "cases": 24,
+        "oracle_unavailable": 0,
+        "assessed_cases": 24,
+        "correct": 21,
+        "abstentions": 0,
+        "missing": 0,
+        "missed_overloads": 3,
+        "false_alarms": 0,
+        "overloads": 3,
+        "clear_cases": 21,
+        "flip_pairs": 0,
+        "correct_flip_pairs": 0,
+        "stable_pairs": 8,
+        "correct_stable_pairs": 7,
+        "order_pairs": 8,
+        "order_consistent_pairs": 8,
+        "correct_order_pairs": 7,
+        "unassessed_dispatch_pairs": 0,
+        "unassessed_order_pairs": 0,
+        "correct_flip_rate": null,
+        "correct_stable_rate": 0.875,
+        "correct_order_rate": 0.875,
+        "coverage": 1.0,
+        "accuracy_over_all_assessed": 0.875
+      },
+      "budgeted": {
+        "queries": 8,
+        "cases": 24,
+        "oracle_unavailable": 0,
+        "assessed_cases": 24,
+        "correct": 24,
+        "abstentions": 0,
+        "missing": 0,
+        "missed_overloads": 0,
+        "false_alarms": 0,
+        "overloads": 3,
+        "clear_cases": 21,
+        "flip_pairs": 0,
+        "correct_flip_pairs": 0,
+        "stable_pairs": 8,
+        "correct_stable_pairs": 8,
+        "order_pairs": 8,
+        "order_consistent_pairs": 8,
+        "correct_order_pairs": 8,
+        "unassessed_dispatch_pairs": 0,
+        "unassessed_order_pairs": 0,
+        "correct_flip_rate": null,
+        "correct_stable_rate": 1.0,
+        "correct_order_rate": 1.0,
+        "coverage": 1.0,
+        "accuracy_over_all_assessed": 1.0
+      },
+      "frozen_policy": {
+        "queries": 8,
+        "cases": 24,
+        "oracle_unavailable": 0,
+        "assessed_cases": 24,
+        "correct": 17,
+        "abstentions": 7,
+        "missing": 0,
+        "missed_overloads": 0,
+        "false_alarms": 0,
+        "overloads": 3,
+        "clear_cases": 21,
+        "flip_pairs": 0,
+        "correct_flip_pairs": 0,
+        "stable_pairs": 8,
+        "correct_stable_pairs": 1,
+        "order_pairs": 8,
+        "order_consistent_pairs": 8,
+        "correct_order_pairs": 8,
+        "unassessed_dispatch_pairs": 0,
+        "unassessed_order_pairs": 0,
+        "correct_flip_rate": null,
+        "correct_stable_rate": 0.125,
+        "correct_order_rate": 1.0,
+        "coverage": 0.7083333333333334,
+        "accuracy_over_all_assessed": 0.7083333333333334
+      }
+    },
+    "physics": {
+      "intact": {
+        "finite": 24,
+        "within_other_limits": 8
+      },
+      "post": {
+        "finite": 24,
+        "within_other_limits": 0
+      }
+    }
+  }
+}

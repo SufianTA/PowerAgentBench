@@ -1,0 +1,26 @@
+{
+  "from_only": {
+    "cases": 6,
+    "correct": 5,
+    "missed_overloads": 1,
+    "false_alarms": 0,
+    "missing": 0,
+    "abstained": 0
+  },
+  "to_only": {
+    "cases": 6,
+    "correct": 5,
+    "missed_overloads": 1,
+    "false_alarms": 0,
+    "missing": 0,
+    "abstained": 0
+  },
+  "both_ends": {
+    "cases": 6,
+    "correct": 6,
+    "missed_overloads": 0,
+    "false_alarms": 0,
+    "missing": 0,
+    "abstained": 0
+  }
+}
