@@ -1,0 +1,78 @@
+name: Model regression control and importer attribution
+on:
+  push:
+    branches: [qualify/integration-controls]
+    paths: ['.github/workflows/integration-controls.yml','decision-study/integration/**']
+permissions:
+  contents: read
+jobs:
+  source-and-wire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerMCP
+          ref: 92252f964f7219f0c8a8d9f95e4885ddf679ba24
+          path: seeded
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerMCP
+          ref: dafb6cb79f823452cbc9735933bf81faf203ad8e
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerWF
+          ref: 98a0ac0256424fd49d0506db470acf39e8b264a4
+          path: workflow
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+          path: develop
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Power-Agent/PowerSkills
+          ref: 636102954ff9522e7b161cbb2e3863746afa78cc
+          path: skills-code
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ./candidate PYPOWER==5.1.21 pandapower==3.5.6
+      - name: Detect seeded loss of line charging on identical native bytes
+        run: PYTHONPATH="$PWD/workflow" python decision-study/integration/seeded_replay.py "$PWD/seeded/pandapower/panda_mcp.py" "$PWD/candidate/pandapower/panda_mcp.py"
+      - name: Compare stock release and upstream develop on equal source PPC arrays
+        run: |
+          set -euo pipefail
+          python decision-study/integration/converter_route.py > released-route.json
+          PYTHONPATH="$PWD/develop" python decision-study/integration/converter_route.py > develop-route.json
+          python - <<'PY'
+          import json
+          a,b=[json.load(open(x)) for x in ('released-route.json','develop-route.json')]
+          assert '/develop/' in b['package'] and '/site-packages/' in a['package']
+          for x,y in zip(a['results'],b['results'],strict=True):
+              assert x['outages']==y['outages'] and x['expected']==y['expected']
+              assert x['max_error']>9 and y['max_error']<1e-6
+              print(x['outages'],x['tap'],x['max_error'],y['max_error'])
+          PY
+      - name: Apply the expanded guide and replay its original case
+        run: |
+          git -C skills-code apply --check "$PWD/decision-study/integration/powerskills-thermal.patch"
+          git -C skills-code apply "$PWD/decision-study/integration/powerskills-thermal.patch"
+          python decision-study/powerskills-upstream/replay.py skills-code case39-receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seeded-and-source-controls
+          path: |
+            seeded-receipt.json
+            *-route.json
+            case39-receipt.json
