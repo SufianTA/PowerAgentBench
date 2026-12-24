@@ -1,5 +1,7 @@
 # Proposed first submissions
 
+The [fork approval plan](../approval/README.md) supersedes this earlier assessment. Upstream PR 3412 already covers measured generator MW. The standalone converter submission now addresses quantity-specific tolerances.
+
 Prepare drafts in the original repositories only after Sufian approves the submission. The three items can be reviewed independently. Six original base branches and the heads of the seven earlier drafts were [rechecked](repository-status.json). Recheck the original base again immediately before submission.
 
 ## 1. Power-Agent/PowerAgentBench

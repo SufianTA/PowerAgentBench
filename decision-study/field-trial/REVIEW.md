@@ -1,5 +1,7 @@
 # PowerGrid upstream review packet
 
+The [fork approval plan](../approval/README.md) supersedes this earlier assessment. Upstream PR 3412 already covers measured generator MW. The standalone converter submission now addresses quantity-specific tolerances.
+
 December 24, 2026. Nine new proposals and seven existing upstream drafts were evaluated on contributor forks. The new benchmark and PowerMCP tool are independent first submissions. The measured-generator fix is the next independent submission. Sufian's approval precedes creating any new upstream PR. The earlier seven PR heads remained open drafts at their verified original revisions.
 
 ## Portfolio rating
