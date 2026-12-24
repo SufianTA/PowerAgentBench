@@ -2,6 +2,10 @@
 
 December 24, 2026. Nine new proposals and seven existing upstream drafts were evaluated on contributor forks. The new benchmark and PowerMCP tool are independent first submissions. The measured-generator fix is the next independent submission. Sufian's approval precedes creating any new upstream PR. The earlier seven PR heads remained open drafts at their verified original revisions.
 
+## Portfolio rating
+
+**8.5/10**, up from 8.0 under the same four equal-weight criteria. Practical usefulness 9.0, validation 9.5, incremental upstream contribution 8.5, and evidence that impact generalizes 7.0. These are engineering judgments informed by baseline comparisons. Maintainer consent, an outside human-held trial and upstream adoption remain pending. The mean of the individual PR ratings answers a different question because several PRs are dependent parts of one contribution.
+
 ## Nine candidate changes
 
 Scores describe demonstrated value for each intended repository. They reward a reproducible change to a user-visible decision, scientific or engineering significance, independent verification where available, and usefulness relative to the original project. A dependent guide or an unapproved public schema can be well implemented while earning a lower practical-impact score.
@@ -37,6 +41,19 @@ The three clean fork branches compare to their original bases with respectively 
 Before scoring, the models, outage sampling, transfer, ratings, evaluator budgets and reporting rules were [registered](PROTOCOL.md). The three PGLib systems were RTS-24, EPRI-39 and RTS-73. The two RTS systems share lineage. All 72 observations were retained. Sixty-three were numerically assessable and nine were explicitly unavailable. The simple budgeted numerical method got 62/63 and missed one overload. The frozen AI-authored policy got 47/63 with 16 abstentions, zero explicit false clearances and zero false alarms. Both used 24 evaluator inspections across the three panels. No sampled dispatch pair changed the correct answer. None of the 63 post-outage results satisfied all the other operating limits in the stricter private curator profile. These are named-line diagnostics, not whole-grid clearance statistics.
 
 Native MATPOWER independently reproduced all 78 outcomes across the 72 public-source observations and six directional controls: 69 numerical cases agreed on the verdict and signed terminal components, and nine unavailable statuses agreed. [Linux and native replay](https://github.com/SufianTA/PowerAgentBench/actions/runs/51555899740) · [Windows counts](windows-source-summary.json)
+
+## Blinded internal synthetic study
+
+A separate curator designed ten fictional topology families, assigned entire families to development or holdout, and froze 400 candidate groups before solving them. The ordinary cohort used equipment ratings fixed by a specified planning rule before outage selection. The stress cohort used a predeclared DC-based rating rule that deliberately favors sensitivity. Applying the existing AC admission rules retained 164 groups and quarantined 236. Each admitted group contains two physical dispatches and a representation-only repeat. Native MATPOWER independently reproduced all 492 labels and all four signed terminal power components within tolerance. The worst absolute component difference was 8.91 × 10⁻¹³ MW or MVAr. [Curator protocol and code](https://github.com/SufianTA/PowerAgentBench/tree/35ba6c508699ac028240471fd63d5ede08fdeece/work/curator) · [Admission and exclusions](https://github.com/SufianTA/PowerAgentBench/actions/runs/51558811279) · [Native verification](https://github.com/SufianTA/PowerAgentBench/actions/runs/51560634486)
+
+| Cohort | Attempted groups | Admitted groups | Changed verdict | Individual observations |
+|---|---:|---:|---:|---:|
+| Ordinary development | 72 | 37 | 0 | 111 |
+| Ordinary holdout | 168 | 95 | 2 | 285 |
+| Stress development | 48 | 7 | 1 | 21 |
+| Stress holdout | 112 | 25 | 7 | 75 |
+
+Frozen participants A and B ran in nonroot, read-only, network-disabled containers. Only their public case input and permitted evaluator observations were passed to each process. On each official holdout, plain post-outage DC without AC inspections, the budgeted numerical baseline and both participants all scored **285/285 ordinary and 75/75 stress**. Always predicting clear scored 283/285 and 62/75 respectively. The blind trial demonstrates correct recognition of these selected reversals and independently reproducible grading. It provides no evidence of superior AI performance over plain DC on these admitted synthetic cases. The 95 and 25 denominators are counts of related case groups; the families and stress selection determine which conclusions transfer. Internal evaluator custody is distinct from a separately operated outside trial. [Frozen second participant](https://github.com/SufianTA/PowerAgentBench/blob/dc20e7f1415c226c42875648e582b5f5935d2c79/decision-study/frozen-participant/submission.py) · [Isolated original-panel run](https://github.com/SufianTA/PowerAgentBench/actions/runs/51561530370)
 
 ## Upstream approval order
 

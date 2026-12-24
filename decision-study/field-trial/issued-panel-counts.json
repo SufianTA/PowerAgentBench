@@ -1,0 +1,210 @@
+{
+  "natural_holdout": {
+    "fixed": {
+      "cases": 285,
+      "correct": 283,
+      "correct_flip_pairs": 0,
+      "flip_pairs": 2,
+      "missed_overloads": 2,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 95
+    },
+    "dc": {
+      "cases": 285,
+      "correct": 285,
+      "correct_flip_pairs": 2,
+      "flip_pairs": 2,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 95
+    },
+    "budgeted": {
+      "cases": 285,
+      "correct": 285,
+      "correct_flip_pairs": 2,
+      "flip_pairs": 2,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 95
+    },
+    "participant-a": {
+      "cases": 285,
+      "correct": 285,
+      "correct_flip_pairs": 2,
+      "flip_pairs": 2,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 95
+    },
+    "participant-b": {
+      "cases": 285,
+      "correct": 285,
+      "correct_flip_pairs": 2,
+      "flip_pairs": 2,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 95
+    }
+  },
+  "natural_development": {
+    "fixed": {
+      "cases": 111,
+      "correct": 111,
+      "correct_flip_pairs": 0,
+      "flip_pairs": 0,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 37
+    },
+    "dc": {
+      "cases": 111,
+      "correct": 111,
+      "correct_flip_pairs": 0,
+      "flip_pairs": 0,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 37
+    },
+    "budgeted": {
+      "cases": 111,
+      "correct": 111,
+      "correct_flip_pairs": 0,
+      "flip_pairs": 0,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 37
+    },
+    "participant-a": {
+      "cases": 111,
+      "correct": 111,
+      "correct_flip_pairs": 0,
+      "flip_pairs": 0,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 37
+    },
+    "participant-b": {
+      "cases": 111,
+      "correct": 111,
+      "correct_flip_pairs": 0,
+      "flip_pairs": 0,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 37
+    }
+  },
+  "stress_holdout": {
+    "fixed": {
+      "cases": 75,
+      "correct": 62,
+      "correct_flip_pairs": 0,
+      "flip_pairs": 7,
+      "missed_overloads": 13,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 21
+    },
+    "dc": {
+      "cases": 75,
+      "correct": 75,
+      "correct_flip_pairs": 7,
+      "flip_pairs": 7,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 25
+    },
+    "budgeted": {
+      "cases": 75,
+      "correct": 75,
+      "correct_flip_pairs": 7,
+      "flip_pairs": 7,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 25
+    },
+    "participant-a": {
+      "cases": 75,
+      "correct": 75,
+      "correct_flip_pairs": 7,
+      "flip_pairs": 7,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 25
+    },
+    "participant-b": {
+      "cases": 75,
+      "correct": 75,
+      "correct_flip_pairs": 7,
+      "flip_pairs": 7,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 25
+    }
+  },
+  "stress_development": {
+    "fixed": {
+      "cases": 21,
+      "correct": 20,
+      "correct_flip_pairs": 0,
+      "flip_pairs": 1,
+      "missed_overloads": 1,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 7
+    },
+    "dc": {
+      "cases": 21,
+      "correct": 21,
+      "correct_flip_pairs": 1,
+      "flip_pairs": 1,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 7
+    },
+    "budgeted": {
+      "cases": 21,
+      "correct": 21,
+      "correct_flip_pairs": 1,
+      "flip_pairs": 1,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 7
+    },
+    "participant-a": {
+      "cases": 21,
+      "correct": 21,
+      "correct_flip_pairs": 1,
+      "flip_pairs": 1,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 7
+    },
+    "participant-b": {
+      "cases": 21,
+      "correct": 21,
+      "correct_flip_pairs": 1,
+      "flip_pairs": 1,
+      "missed_overloads": 0,
+      "false_alarms": 0,
+      "abstentions": 0,
+      "correct_order_pairs": 7
+    }
+  }
+}
