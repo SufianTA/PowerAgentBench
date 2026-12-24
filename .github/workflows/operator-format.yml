@@ -1,0 +1,56 @@
+name: Format-controlled operator sensitivity study
+on:
+  push:
+    branches: [study/field-validation-dec24]
+    paths: ['decision-study/field-trial/operator-format/**','.github/workflows/operator-format.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: Fetch frozen public GGUF and pinned inference runtime
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o llama.zip https://github.com/ggml-org/llama.cpp/releases/download/b4514/llama-b4514-bin-ubuntu-x64.zip
+          unzip -q llama.zip -d llama
+          python - <<'PY'
+          import hashlib, json, urllib.request, subprocess
+          repo="Qwen/Qwen2.5-1.5B-Instruct-GGUF"; rev="91cad51170dc346986eccefdc2dd33a9da36ead9"
+          with urllib.request.urlopen(f"https://huggingface.co/api/models/{repo}/tree/{rev}?expand=true", timeout=40) as f:
+              row,=[r for r in json.load(f) if r['path'].lower().endswith('q4_k_m.gguf')]
+          subprocess.run(["curl","-fsSL","--retry","3","-o","model.gguf",f"https://huggingface.co/{repo}/resolve/{rev}/{row['path']}"],check=True)
+          with open("model.gguf","rb") as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          assert digest==row['lfs']['oid']
+          print(repo,rev,row['path'],digest)
+          PY
+      - name: Run four separate model conversations and score frozen outputs
+        run: |
+          set -euo pipefail
+          bin=$(find "$RUNNER_TEMP/llama" -name llama-server -type f -print -quit)
+          libs=$(find "$RUNNER_TEMP/llama" -name '*.so*' -printf '%h\n' | sort -u | paste -sd:)
+          export LD_LIBRARY_PATH="$(dirname "$bin"):$libs:${LD_LIBRARY_PATH:-}"
+          if [ -z "$bin" ] || ! "$bin" --version; then
+            git clone --quiet --depth 1 --branch b4514 https://github.com/ggml-org/llama.cpp "$RUNNER_TEMP/llama-src"
+            cmake -S "$RUNNER_TEMP/llama-src" -B "$RUNNER_TEMP/build-llama" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF
+            cmake --build "$RUNNER_TEMP/build-llama" --config Release -j 4 --target llama-server
+            bin="$RUNNER_TEMP/build-llama/bin/llama-server"
+          fi
+          "$bin" --version
+          "$bin" -m "$RUNNER_TEMP/model.gguf" -t 4 -c 8192 --host 127.0.0.1 --port 8188 >"$RUNNER_TEMP/operator-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          sleep 2
+          if ! kill -0 "$server"; then cat "$RUNNER_TEMP/operator-server.log"; exit 1; fi
+          python decision-study/field-trial/operator-format/format_trial.py decision-study/field-trial/operator operator-results || { tail -80 "$RUNNER_TEMP/operator-server.log"; exit 1; }
+          cat operator-results/scored.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: format-controlled-operator-transcripts
+          path: operator-results
