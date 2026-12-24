@@ -58,6 +58,10 @@ def branch_study():
     assert verdict["effective"] == 20 and max_error < 1e-6
     return {"case": "case39", "dispatch_seed": 1000, "connected_pairs": len(ranks["raw"]),
             "top20_overlap": verdict, "max_effective_flow_error_mw": max_error,
+            "top20_missing_from_raw": [{"source_branch_rows":p, "reference_rank":ranks["reference"].index(p)+1,
+                                         "raw_rank":ranks["raw"].index(p)+1} for p in ranks["reference"][:20] if p not in ranks["raw"][:20]],
+            "top20_added_by_raw": [{"source_branch_rows":p, "reference_rank":ranks["reference"].index(p)+1,
+                                    "raw_rank":ranks["raw"].index(p)+1} for p in ranks["raw"][:20] if p not in targets],
             "reference_rank20_severity": values["reference"][ranks["reference"][19]],
             "reference_rank21_severity": values["reference"][ranks["reference"][20]],
             "top20_largest_raw_rank_displacement": {"source_branch_rows": worst,
