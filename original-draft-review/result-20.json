@@ -1,0 +1,57 @@
+{
+  "case": "case39",
+  "dispatch_seed": 1000,
+  "connected_pairs": 562,
+  "top20_overlap": {
+    "raw": 18,
+    "effective": 20,
+    "reference": 20
+  },
+  "max_effective_flow_error_mw": 8.86757334228605e-12,
+  "top20_missing_from_raw": [
+    {
+      "source_branch_rows": [
+        0,
+        11
+      ],
+      "reference_rank": 15,
+      "raw_rank": 22
+    },
+    {
+      "source_branch_rows": [
+        7,
+        11
+      ],
+      "reference_rank": 20,
+      "raw_rank": 25
+    }
+  ],
+  "top20_added_by_raw": [
+    {
+      "source_branch_rows": [
+        15,
+        26
+      ],
+      "reference_rank": 22,
+      "raw_rank": 18
+    },
+    {
+      "source_branch_rows": [
+        0,
+        30
+      ],
+      "reference_rank": 25,
+      "raw_rank": 20
+    }
+  ],
+  "reference_rank20_severity": 2.1962160886561577,
+  "reference_rank21_severity": 2.168350592772285,
+  "top20_largest_raw_rank_displacement": {
+    "source_branch_rows": [
+      16,
+      26
+    ],
+    "raw_rank": 17,
+    "reference_rank": 9
+  }
+}

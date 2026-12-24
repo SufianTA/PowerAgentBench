@@ -1,0 +1,42 @@
+{
+  "upstream_base": "1118954a3816b73cda9c861f3f7f179af090c4fc",
+  "qualified": [
+    {
+      "upstream_draft": "https://github.com/Power-Agent/PowerAgentBench/pull/20",
+      "draft_head": "58ee87abe2cd09086d2049211d80f5bddcb5e55a",
+      "test_source": "fe12b88f78ba4fea8c930022374eea318e26ec4a",
+      "run": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51555814943",
+      "artifact_zip_digest": "sha256:d269fa965a1def3b262561f44add53f727f5d6b1095a15a2fd82403911255d84",
+      "receipt": "result-20.json"
+    },
+    {
+      "upstream_draft": "https://github.com/Power-Agent/PowerAgentBench/pull/21",
+      "draft_head": "f8b859fe1daae4acab79c5c6bd38a7e2935e0c0b",
+      "test_source": "9e613258d5f6ec1e5d0c3c0985d0b7cf8e55d8ce",
+      "run": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51555294137",
+      "artifact_zip_digest": "sha256:c5ae721b5af8dc9c7753e8bc1cfe56d577586cab23f5d1b2186e44459680ecc6",
+      "receipt": "result-21.json"
+    },
+    {
+      "upstream_draft": "https://github.com/Power-Agent/PowerAgentBench/pull/22",
+      "draft_head": "895396f53b2a41b250a86e50e5835d658917cf82",
+      "test_source": "c0228b267ad6e988bd058faddfcb71e700d9a1d9",
+      "run": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51555584697",
+      "artifact_zip_digest": "sha256:f10a360a4a2f7cb235ab633c6556ed9f3f9decd3b3950731acc6dba882109554",
+      "receipt": "result-22.json"
+    },
+    {
+      "upstream_draft": "https://github.com/Power-Agent/PowerAgentBench/pull/24",
+      "draft_head": "35d5b300e3c419852241b9cb282ffb6d8dd70644",
+      "test_source": "346795c94ffd525e151c70fcd0353bfaf272432e",
+      "run": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51555493389",
+      "artifact_zip_digest": "sha256:ae3e303913b924ff5f1188e3ce7815a8ff58c306ff0feec11de642db7e839254",
+      "receipt": "result-24.json"
+    }
+  ],
+  "full_integration": {
+    "tree": "d7f22f960c6d138e8a71f4dd1aaa9f6249089530",
+    "run": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51556021024"
+  },
+  "archive_run": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51556141394"
+}

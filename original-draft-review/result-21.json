@@ -1,0 +1,250 @@
+{
+  "load_fraction": 0.7,
+  "intact_admission": {
+    "score": 0,
+    "max_line_loading_pct": 94.745555001098,
+    "min_voltage_pu": 0.9982572797356625,
+    "max_voltage_pu": 1.059432450578934,
+    "slack_mw": 391.12706703637133,
+    "max_residual_pu_100mva": 6.538791052007501e-10
+  },
+  "shared_model": "PyPSA admittance and action inputs; independent SciPy nonlinear residual and score",
+  "states_compared": 20,
+  "menus": {
+    "g7_fixed": {
+      "best_plans": [
+        "hold"
+      ],
+      "clear_plans": [
+        "hold"
+      ],
+      "always_clear_false": 2
+    },
+    "g7_available": {
+      "best_plans": [
+        "hold"
+      ],
+      "clear_plans": [
+        "hold"
+      ],
+      "always_clear_false": 4
+    }
+  },
+  "plans": {
+    "hold": {
+      "score": 0,
+      "cost": 0,
+      "clear": true,
+      "states": {
+        "base_case": {
+          "score": 0,
+          "max_line_loading_pct": 94.745555001098,
+          "min_voltage_pu": 0.9982572797356625,
+          "max_voltage_pu": 1.059432450578934,
+          "slack_mw": 391.12706703637133,
+          "max_residual_pu_100mva": 6.538791052007501e-10,
+          "above_p_max_mw": {}
+        },
+        "L7_outage": {
+          "score": 0,
+          "max_line_loading_pct": 96.84371197372352,
+          "min_voltage_pu": 0.9983379952615798,
+          "max_voltage_pu": 1.059580666549205,
+          "slack_mw": 391.71247860872904,
+          "max_residual_pu_100mva": 1.4478701241892873e-10,
+          "above_p_max_mw": {}
+        },
+        "L12_outage": {
+          "score": 0,
+          "max_line_loading_pct": 92.99954870409718,
+          "min_voltage_pu": 0.9982166841721686,
+          "max_voltage_pu": 1.0593579060750697,
+          "slack_mw": 391.6154888833498,
+          "max_residual_pu_100mva": 8.104429861788455e-10,
+          "above_p_max_mw": {}
+        },
+        "L20_outage": {
+          "score": 0,
+          "max_line_loading_pct": 94.53006207638191,
+          "min_voltage_pu": 0.9978754610872553,
+          "max_voltage_pu": 1.0587313315734577,
+          "slack_mw": 391.18932405703873,
+          "max_residual_pu_100mva": 1.0521741194150322e-9,
+          "above_p_max_mw": {}
+        }
+      }
+    },
+    "g9": {
+      "score": 0.012351472878136746,
+      "cost": 240,
+      "clear": false,
+      "states": {
+        "base_case": {
+          "score": 0.012351472878136746,
+          "max_line_loading_pct": 101.23514728781367,
+          "min_voltage_pu": 0.9982654614258749,
+          "max_voltage_pu": 1.059447474400394,
+          "slack_mw": 290.671377372456,
+          "max_residual_pu_100mva": 5.587259320637816e-10,
+          "above_p_max_mw": {}
+        },
+        "L7_outage": {
+          "score": 0,
+          "max_line_loading_pct": 103.28964175134533,
+          "min_voltage_pu": 0.9983504402211286,
+          "max_voltage_pu": 1.0596035189630617,
+          "slack_mw": 291.2238002741562,
+          "max_residual_pu_100mva": 1.371433475182579e-10,
+          "above_p_max_mw": {}
+        },
+        "L12_outage": {
+          "score": 0,
+          "max_line_loading_pct": 99.86172515877294,
+          "min_voltage_pu": 0.9982335832289332,
+          "max_voltage_pu": 1.0593889373301453,
+          "slack_mw": 290.9701857002901,
+          "max_residual_pu_100mva": 7.33437613879314e-10,
+          "above_p_max_mw": {}
+        },
+        "L20_outage": {
+          "score": 0,
+          "max_line_loading_pct": 101.17478572391045,
+          "min_voltage_pu": 0.9978986619354985,
+          "max_voltage_pu": 1.0587739341518176,
+          "slack_mw": 290.7030382067236,
+          "max_residual_pu_100mva": 8.02414499573134e-10,
+          "above_p_max_mw": {}
+        }
+      }
+    },
+    "g8_g9": {
+      "score": 0.03890341783470788,
+      "cost": 360,
+      "clear": false,
+      "states": {
+        "base_case": {
+          "score": 0.03890341783470788,
+          "max_line_loading_pct": 103.89034178347079,
+          "min_voltage_pu": 0.9982041250170473,
+          "max_voltage_pu": 1.0593348440676924,
+          "slack_mw": 242.0477028135057,
+          "max_residual_pu_100mva": 1.0179739402753208e-9,
+          "above_p_max_mw": {}
+        },
+        "L7_outage": {
+          "score": 0,
+          "max_line_loading_pct": 105.95276872963696,
+          "min_voltage_pu": 0.998296131697022,
+          "max_voltage_pu": 1.059503793447076,
+          "slack_mw": 242.6423819979318,
+          "max_residual_pu_100mva": 1.8707749037862923e-10,
+          "above_p_max_mw": {}
+        },
+        "L12_outage": {
+          "score": 0,
+          "max_line_loading_pct": 102.58547763648465,
+          "min_voltage_pu": 0.9981745060658315,
+          "max_voltage_pu": 1.059280455697412,
+          "slack_mw": 242.3194416346404,
+          "max_residual_pu_100mva": 1.0746288880846208e-9,
+          "above_p_max_mw": {}
+        },
+        "L20_outage": {
+          "score": 0,
+          "max_line_loading_pct": 104.04071292407026,
+          "min_voltage_pu": 0.9978835396386616,
+          "max_voltage_pu": 1.058746165816883,
+          "slack_mw": 242.05722069945165,
+          "max_residual_pu_100mva": 8.683883688898042e-10,
+          "above_p_max_mw": {}
+        }
+      }
+    },
+    "g7_g8_g9": {
+      "score": 0.06029746720093883,
+      "cost": 410,
+      "clear": false,
+      "states": {
+        "base_case": {
+          "score": 0.06029746720093883,
+          "max_line_loading_pct": 106.02974672009388,
+          "min_voltage_pu": 0.9981774193853887,
+          "max_voltage_pu": 1.059285805334274,
+          "slack_mw": 222.52892181354082,
+          "max_residual_pu_100mva": 1.1488982091634825e-9,
+          "above_p_max_mw": {}
+        },
+        "L7_outage": {
+          "score": 0,
+          "max_line_loading_pct": 108.07647434530347,
+          "min_voltage_pu": 0.9982729878501025,
+          "max_voltage_pu": 1.0594612949781532,
+          "slack_mw": 223.13719192318428,
+          "max_residual_pu_100mva": 1.887947344386151e-10,
+          "above_p_max_mw": {}
+        },
+        "L12_outage": {
+          "score": 0,
+          "max_line_loading_pct": 104.75610217168665,
+          "min_voltage_pu": 0.9981487041540165,
+          "max_voltage_pu": 1.0592330764827373,
+          "slack_mw": 222.78950359457272,
+          "max_residual_pu_100mva": 1.1864156586758696e-9,
+          "above_p_max_mw": {}
+        },
+        "L20_outage": {
+          "score": 0,
+          "max_line_loading_pct": 106.24487615164202,
+          "min_voltage_pu": 0.9978737853960769,
+          "max_voltage_pu": 1.0587282545851722,
+          "slack_mw": 222.54404091402935,
+          "max_residual_pu_100mva": 1.0165631417856937e-9,
+          "above_p_max_mw": {}
+        }
+      }
+    },
+    "with_avr": {
+      "score": 0.0873189816191028,
+      "cost": 430,
+      "clear": false,
+      "states": {
+        "base_case": {
+          "score": 0.0873189816191028,
+          "max_line_loading_pct": 106.14627101491833,
+          "min_voltage_pu": 0.9985729293271689,
+          "max_voltage_pu": 1.0625735545976247,
+          "slack_mw": 222.19530303823618,
+          "max_residual_pu_100mva": 2.065151876185656e-9,
+          "above_p_max_mw": {}
+        },
+        "L7_outage": {
+          "score": 0,
+          "max_line_loading_pct": 108.22216875938695,
+          "min_voltage_pu": 0.998654296696735,
+          "max_voltage_pu": 1.0622214344952776,
+          "slack_mw": 222.81469272588228,
+          "max_residual_pu_100mva": 2.3503572294688347e-10,
+          "above_p_max_mw": {}
+        },
+        "L12_outage": {
+          "score": 0,
+          "max_line_loading_pct": 104.87089570811652,
+          "min_voltage_pu": 0.9985420241081875,
+          "max_voltage_pu": 1.0625192613992422,
+          "slack_mw": 222.4556045827156,
+          "max_residual_pu_100mva": 2.0919098117521433e-9,
+          "above_p_max_mw": {}
+        },
+        "L20_outage": {
+          "score": 0,
+          "max_line_loading_pct": 106.33892900194269,
+          "min_voltage_pu": 0.9980102265389779,
+          "max_voltage_pu": 1.0639067557997368,
+          "slack_mw": 222.22007416320676,
+          "max_residual_pu_100mva": 1.6839787982152483e-9,
+          "above_p_max_mw": {}
+        }
+      }
+    }
+  }
+}

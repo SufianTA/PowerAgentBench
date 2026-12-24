@@ -1,0 +1,141 @@
+{
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "timing_scope": "one fresh process per observation: interpreter, imports, case load, exhaustive oracle, Hybrid search, score, small JSON output",
+  "base_vs_candidate": [
+    {
+      "seed": 1000,
+      "base": {
+        "digest": "5f529cf1b4d3ab9a2bae3f514c36517359e0f9a53be884f8b24ea084dc04624f",
+        "process_seconds": 2.8747475570000347,
+        "search_seconds": 0.80916610700001,
+        "validated": 80,
+        "reported": 20
+      },
+      "candidate": {
+        "digest": "5f529cf1b4d3ab9a2bae3f514c36517359e0f9a53be884f8b24ea084dc04624f",
+        "process_seconds": 2.1143771920000063,
+        "search_seconds": 0.024568863000013152,
+        "validated": 80,
+        "reported": 20
+      }
+    },
+    {
+      "seed": 1001,
+      "candidate": {
+        "digest": "029e2105880f028c4c304621345feb5e0d8db518dd84a524c5af52c14730f814",
+        "process_seconds": 2.112602694999964,
+        "search_seconds": 0.024785431999987395,
+        "validated": 80,
+        "reported": 20
+      },
+      "base": {
+        "digest": "029e2105880f028c4c304621345feb5e0d8db518dd84a524c5af52c14730f814",
+        "process_seconds": 2.9071640210000282,
+        "search_seconds": 0.8133345079999685,
+        "validated": 80,
+        "reported": 20
+      }
+    },
+    {
+      "seed": 1002,
+      "base": {
+        "digest": "e85161a4800f695d44dcdd99a6998fd128e688a613a82ef08f9af7fd1414f4a0",
+        "process_seconds": 2.8718930820000423,
+        "search_seconds": 0.8176668860000404,
+        "validated": 80,
+        "reported": 20
+      },
+      "candidate": {
+        "digest": "e85161a4800f695d44dcdd99a6998fd128e688a613a82ef08f9af7fd1414f4a0",
+        "process_seconds": 2.1085106140000107,
+        "search_seconds": 0.025109781999958614,
+        "validated": 80,
+        "reported": 20
+      }
+    },
+    {
+      "seed": 1003,
+      "candidate": {
+        "digest": "39554e260b8aa369949196aff99db4cf016ffb7c57777afb9fb27f79a8b88456",
+        "process_seconds": 2.072202281999978,
+        "search_seconds": 0.024353513999983534,
+        "validated": 80,
+        "reported": 20
+      },
+      "base": {
+        "digest": "39554e260b8aa369949196aff99db4cf016ffb7c57777afb9fb27f79a8b88456",
+        "process_seconds": 2.84024998000001,
+        "search_seconds": 0.8095108109999956,
+        "validated": 80,
+        "reported": 20
+      }
+    }
+  ],
+  "combined": [
+    {
+      "source": "case39",
+      "seed": 1000,
+      "digest": "3310924db3867f02240d2f68c0697d357e03c04224ea191a6fdb0f6a39a91166",
+      "validated": 80,
+      "reported": 20,
+      "connected_found": 18,
+      "connected_validated": 49
+    },
+    {
+      "source": "case39",
+      "seed": 1001,
+      "digest": "0ca2febf8ce49393fcd4ee277f830fc1cb89959460a9357d8ae21f9ab1c2c685",
+      "validated": 80,
+      "reported": 20,
+      "connected_found": 16,
+      "connected_validated": 48
+    },
+    {
+      "source": "case39-control",
+      "seed": 1000,
+      "digest": "b56e16303b62620b44ecbfdcee71e30b15eb2555bc2591b4465d00a35ee769b4",
+      "validated": 80,
+      "reported": 20,
+      "connected_found": 15,
+      "connected_validated": 43
+    },
+    {
+      "source": "case39-control",
+      "seed": 1001,
+      "digest": "58f96ad84c4ba422e8d0cc9c7647763046daaa186fc23132e86607aade70974b",
+      "validated": 80,
+      "reported": 20,
+      "connected_found": 15,
+      "connected_validated": 44
+    },
+    {
+      "source": "case39-lpf",
+      "seed": 1000,
+      "digest": "74167575eb1d51e6db87c4ec3d4f757bea4fea663d38cc7cf761d9750b210c54",
+      "validated": 80,
+      "reported": 20,
+      "connected_found": 11,
+      "connected_validated": 43
+    },
+    {
+      "source": "case39-lpf",
+      "seed": 1001,
+      "digest": "dc5d8f0730c4b5ba23aafa643623c4cd51daacdd432cdc7ac3f8e93d95649a88",
+      "validated": 80,
+      "reported": 20,
+      "connected_found": 12,
+      "connected_validated": 44
+    }
+  ],
+  "search_intact_solves_before_after": [
+    5175,
+    1
+  ],
+  "search_outage_solves_before_after": [
+    80,
+    80
+  ],
+  "median_paired_speedup_search_seconds": 32.87482001911781,
+  "median_paired_speedup_process_seconds": 1.3663457021112388
+}
