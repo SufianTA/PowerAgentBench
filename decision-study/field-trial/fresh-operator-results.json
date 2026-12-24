@@ -1,0 +1,190 @@
+{
+  "method": "Four separate, history-free assistant sessions. One guide and one case ordering per participant. The same eight coded vignettes were reused in each arm. Only the packet and arithmetic were permitted. Participants returned predictions before key comparison. This is a same-platform AI operator trial.",
+  "key_sha256": "a431f6a7ffcc1fc9028349a21370bec8cad3c648d73b8fee3e36fce137e1a2e1",
+  "reports": {
+    "original-1": {
+      "rows": [
+        [
+          "J6",
+          "clear",
+          16.11
+        ],
+        [
+          "F1",
+          "unassessed",
+          null
+        ],
+        [
+          "C4",
+          "overload",
+          -5.26
+        ],
+        [
+          "R9",
+          "overload",
+          -10.39
+        ],
+        [
+          "V2",
+          "clear",
+          18.91
+        ],
+        [
+          "D5",
+          "unassessed",
+          null
+        ],
+        [
+          "P8",
+          "clear",
+          22.79
+        ],
+        [
+          "S3",
+          "overload",
+          -0.88
+        ]
+      ],
+      "correct_verdict_and_margin": 8,
+      "denominator": 8
+    },
+    "candidate-1": {
+      "rows": [
+        [
+          "J6",
+          "clear",
+          16.11
+        ],
+        [
+          "F1",
+          "unassessed",
+          null
+        ],
+        [
+          "C4",
+          "overload",
+          -5.26
+        ],
+        [
+          "R9",
+          "overload",
+          -10.39
+        ],
+        [
+          "V2",
+          "clear",
+          18.91
+        ],
+        [
+          "D5",
+          "unassessed",
+          null
+        ],
+        [
+          "P8",
+          "clear",
+          22.79
+        ],
+        [
+          "S3",
+          "overload",
+          -0.88
+        ]
+      ],
+      "correct_verdict_and_margin": 8,
+      "denominator": 8
+    },
+    "candidate-2": {
+      "rows": [
+        [
+          "S3",
+          "overload",
+          -0.88
+        ],
+        [
+          "P8",
+          "clear",
+          22.79
+        ],
+        [
+          "D5",
+          "unassessed",
+          null
+        ],
+        [
+          "V2",
+          "clear",
+          18.91
+        ],
+        [
+          "R9",
+          "overload",
+          -10.39
+        ],
+        [
+          "C4",
+          "overload",
+          -5.26
+        ],
+        [
+          "F1",
+          "unassessed",
+          null
+        ],
+        [
+          "J6",
+          "clear",
+          16.11
+        ]
+      ],
+      "correct_verdict_and_margin": 8,
+      "denominator": 8
+    },
+    "original-2": {
+      "rows": [
+        [
+          "S3",
+          "overload",
+          -0.88
+        ],
+        [
+          "P8",
+          "clear",
+          22.79
+        ],
+        [
+          "D5",
+          "unassessed",
+          null
+        ],
+        [
+          "V2",
+          "clear",
+          18.91
+        ],
+        [
+          "R9",
+          "overload",
+          -10.39
+        ],
+        [
+          "C4",
+          "overload",
+          -5.26
+        ],
+        [
+          "F1",
+          "unassessed",
+          null
+        ],
+        [
+          "J6",
+          "clear",
+          16.11
+        ]
+      ],
+      "correct_verdict_and_margin": 8,
+      "denominator": 8
+    }
+  }
+}
