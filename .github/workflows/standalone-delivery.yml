@@ -1,0 +1,36 @@
+name: Verify standalone PowerGrid Validation release from clean Git history
+on:
+  push:
+    branches: [release/standalone-source-validation-dec24]
+    paths: ['standalone-release/**','.github/workflows/standalone-delivery.yml']
+permissions: {contents: read}
+jobs:
+  published-artifact:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix: {os: [ubuntu-24.04, windows-2025]}
+    timeout-minutes: 15
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Verify and clone exact independent repository
+        run: |
+          set -euo pipefail
+          cd standalone-release
+          echo '95b4df013785f13aa0495f56d4fcf532ee8e04c1a7313194bcd57fb1fb970bf9  powergrid-validation.bundle' | sha256sum -c -
+          git clone --branch main powergrid-validation.bundle ../product
+          test "$(git -C ../product rev-parse HEAD)" = b398c615f6c5296a591d6941433001463bcb9764
+          test "$(git -C ../product rev-parse HEAD^{tree})" = 0952c78f4b2ea4c197fed80b92f144cc740bfe3b
+      - name: Run the checkout tests and IEEE 300-bus comparison
+        working-directory: product
+        run: |
+          set -euo pipefail
+          python -m pip install -r solver/requirements.txt
+          python -m unittest discover -s tests -v
+          python -m unittest discover -s attribution/gridwork-acpf/research/source_validation/decomposition -v
+          python -m unittest discover -s attribution/gridwork-acpf/research/diagnostic_extension/arena_bridge -v
+          python studies/case300.py
