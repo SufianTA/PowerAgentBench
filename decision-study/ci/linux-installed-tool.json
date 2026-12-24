@@ -1,0 +1,1301 @@
+{
+  "exchange_sha256": "04cc1714b6d3701e24573a220ec95f1d0c7298b7602186d7abd56d1bb9939eab",
+  "public_input_panel_sha256": "853f5e365f224753cce9363b1e1a4382f69525096361cf324878cdc5a9dd0126",
+  "python": "3.12.16",
+  "operating_system": "Linux",
+  "versions": {
+    "powermcp": "0.5.1",
+    "pandapower": "3.5.6",
+    "mcp": "2.4.1",
+    "powerio": "0.12.8",
+    "numpy": "2.4.6",
+    "scipy": "1.18.1",
+    "pandas": "2.3.3"
+  },
+  "server_source_sha256": {
+    "panda_mcp.py": "53d740564a37cf450562dfd04ecc70724c405bd694f74c8131314cd021d806e3",
+    "security_assessment.py": "e2ba3a57601c315173a1b93761ae9b555201dcb09a864190c19fed0c88fa8cec"
+  },
+  "tolerance_mw_or_mvar": 0.0001,
+  "counts": {
+    "unavailable": 24,
+    "assessed": 24
+  },
+  "label_agreements": 24,
+  "max_terminal_gap_mw_or_mvar": 1.260935462710222e-07,
+  "pass": true,
+  "rows": [
+    {
+      "id": "case14-0-base",
+      "network_input_sha256": "00a42622154cb32301b8cda4451e0d61692987575bf79315fbfce9038f39f8ad",
+      "source_outage_rows": [
+        14,
+        18
+      ],
+      "source_monitor_row": 9,
+      "limit_mva": 42,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": 52.277195657555644,
+        "q_from_mvar": 14.717837792296557,
+        "p_to_mw": -52.27719565755563,
+        "q_to_mvar": -8.260700598121982
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case14-0-changed",
+      "network_input_sha256": "ca7f686ebdaba1881becc66d8d38a9796b5b698396b287585d0377fec8589e90",
+      "source_outage_rows": [
+        14,
+        18
+      ],
+      "source_monitor_row": 9,
+      "limit_mva": 42,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": 42.33293546753152,
+        "q_from_mvar": 14.653486738535534,
+        "p_to_mw": -42.3329354675315,
+        "q_to_mvar": -10.278874529578927
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case14-0-permuted",
+      "network_input_sha256": "fe431233f1ae3808149b720112e299a120105f02d0eab74330f14a42e25b0c14",
+      "source_outage_rows": [
+        14,
+        18
+      ],
+      "source_monitor_row": 9,
+      "limit_mva": 42,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": 42.33293546753152,
+        "q_from_mvar": 14.653486738535534,
+        "p_to_mw": -42.3329354675315,
+        "q_to_mvar": -10.278874529578927
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case14-1-base",
+      "network_input_sha256": "94024973731057dd4d269b69718cde6aad74a9ab5d20b07032bbfdf3d4ea945d",
+      "source_outage_rows": [
+        3,
+        8
+      ],
+      "source_monitor_row": 2,
+      "limit_mva": 65,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": 58.28850939447371,
+        "q_from_mvar": 0.5849096925066757,
+        "p_to_mw": -56.76708793349825,
+        "q_to_mvar": 1.3330785608630866
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case14-1-changed",
+      "network_input_sha256": "f2d39fd82dfb1308c4aff0d4744142db93f328d102e811aab80a753b1f2446e9",
+      "source_outage_rows": [
+        3,
+        8
+      ],
+      "source_monitor_row": 2,
+      "limit_mva": 65,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": 71.01584906180331,
+        "q_from_mvar": -0.8062827619358177,
+        "p_to_mw": -68.76201487815902,
+        "q_to_mvar": 5.809943428728555
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case14-1-permuted",
+      "network_input_sha256": "072f6f5562428a473aca40cd3ff7eabb8d04dc0e063ee6e98b9d46e3e293f6bb",
+      "source_outage_rows": [
+        3,
+        8
+      ],
+      "source_monitor_row": 2,
+      "limit_mva": 65,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": 71.01584906180331,
+        "q_from_mvar": -0.8062827619358177,
+        "p_to_mw": -68.76201487815902,
+        "q_to_mvar": 5.809943428728555
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case14-2-base",
+      "network_input_sha256": "e4cac9692e2c38c7f7e6402647857d17308ac51dbcb51ae8280c809cf1f7ceda",
+      "source_outage_rows": [
+        3,
+        12
+      ],
+      "source_monitor_row": 2,
+      "limit_mva": 65,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": 71.97325317397807,
+        "q_from_mvar": -0.8977185511374686,
+        "p_to_mw": -69.65838474967427,
+        "q_to_mvar": 6.158517941560119
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case14-2-changed",
+      "network_input_sha256": "a1d9fa3262628cbddba143b5cb05d91acb59def334fdcd81845f636371317e03",
+      "source_outage_rows": [
+        3,
+        12
+      ],
+      "source_monitor_row": 2,
+      "limit_mva": 65,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": 59.22888751349578,
+        "q_from_mvar": 0.4709081158131213,
+        "p_to_mw": -57.65838901288335,
+        "q_to_mvar": 1.6538428857356728
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case14-2-permuted",
+      "network_input_sha256": "c84e95738e798de076f45d157a64274bd35e5a94e6aa83401e62519746322af6",
+      "source_outage_rows": [
+        3,
+        12
+      ],
+      "source_monitor_row": 2,
+      "limit_mva": 65,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": 59.22888751349578,
+        "q_from_mvar": 0.4709081158131213,
+        "p_to_mw": -57.65838901288335,
+        "q_to_mvar": 1.6538428857356728
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case14-3-base",
+      "network_input_sha256": "28939ac497e27a9876a3d573bc2de82fe71934b1811aa00c505949c6263cac8f",
+      "source_outage_rows": [
+        8,
+        10
+      ],
+      "source_monitor_row": 7,
+      "limit_mva": 40,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": 36.62590776857955,
+        "q_from_mvar": 0.6363156529938901,
+        "p_to_mw": -36.62590776857955,
+        "q_to_mvar": 2.0564771839868365
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case14-3-changed",
+      "network_input_sha256": "4002178b9a3c0f5058794093c2c709dcdcb7e20646a8463600f5e29ef5e7d6b5",
+      "source_outage_rows": [
+        8,
+        10
+      ],
+      "source_monitor_row": 7,
+      "limit_mva": 40,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": 25.584184584538107,
+        "q_from_mvar": 0.17554722692457234,
+        "p_to_mw": -25.58418458453812,
+        "q_to_mvar": 1.1314628407497833
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case14-3-permuted",
+      "network_input_sha256": "43b29f34e4c4667c470218800f1062d53be5295210b92c37b9392e1af392d1e9",
+      "source_outage_rows": [
+        8,
+        10
+      ],
+      "source_monitor_row": 7,
+      "limit_mva": 40,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": 25.584184584538107,
+        "q_from_mvar": 0.17554722692457234,
+        "p_to_mw": -25.58418458453812,
+        "q_to_mvar": 1.1314628407497833
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case30-4-base",
+      "network_input_sha256": "ea421d3bec1cbaa5928b2d72de71a0025656e8b818455f8fd83e4a4d2b825525",
+      "source_outage_rows": [
+        29,
+        34
+      ],
+      "source_monitor_row": 31,
+      "limit_mva": 11,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": 20.077620000000017,
+        "q_from_mvar": -1.0250771266368979,
+        "p_to_mw": -19.57626860597706,
+        "q_to_mvar": 2.066345406530742
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        29,
+        34,
+        31
+      ],
+      "measured_terminals": {
+        "p_from_mw": 20.07762000248663,
+        "q_from_mvar": -1.0250771313867915,
+        "p_to_mw": -19.576268608327723,
+        "q_to_mvar": 2.0663454115629736
+      },
+      "measured_overload": true,
+      "max_terminal_gap_mw_or_mvar": 5.032231520374353e-09,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case30-4-changed",
+      "network_input_sha256": "7fe196e0a716d58fbda2a36d3bb4bfe3d38b70c901d7270d8f3b97bb59c65258",
+      "source_outage_rows": [
+        29,
+        34
+      ],
+      "source_monitor_row": 31,
+      "limit_mva": 11,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": 13.077620000000042,
+        "q_from_mvar": 2.2721839809351834,
+        "p_to_mw": -12.859064900453104,
+        "q_to_mvar": -1.8182618511069277
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        29,
+        34,
+        31
+      ],
+      "measured_terminals": {
+        "p_from_mw": 13.077620000126828,
+        "q_from_mvar": 2.2721839803047863,
+        "p_to_mw": -12.859064900579328,
+        "q_to_mvar": -1.818261850475368
+      },
+      "measured_overload": true,
+      "max_terminal_gap_mw_or_mvar": 6.315596934314271e-10,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case30-4-permuted",
+      "network_input_sha256": "a2c0b58c146469af842ed0506758488bd65a8aa6b4595ecb588c420a146037f3",
+      "source_outage_rows": [
+        29,
+        34
+      ],
+      "source_monitor_row": 31,
+      "limit_mva": 11,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": 13.077620000000042,
+        "q_from_mvar": 2.2721839809351834,
+        "p_to_mw": -12.859064900453104,
+        "q_to_mvar": -1.8182618511069277
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        29,
+        34,
+        31
+      ],
+      "measured_terminals": {
+        "p_from_mw": 13.077620000126828,
+        "q_from_mvar": 2.2721839803047863,
+        "p_to_mw": -12.859064900579328,
+        "q_to_mvar": -1.818261850475368
+      },
+      "measured_overload": true,
+      "max_terminal_gap_mw_or_mvar": 6.315596934314271e-10,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case30-5-base",
+      "network_input_sha256": "c48af84913ae7978a0475473432ab94f91308865e855a943978d55ceea9f2b85",
+      "source_outage_rows": [
+        13,
+        30
+      ],
+      "source_monitor_row": 29,
+      "limit_mva": 20.0,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": -14.343280643213957,
+        "q_from_mvar": -0.6900256867486104,
+        "p_to_mw": 14.546333921458517,
+        "q_to_mvar": 1.096132243237731
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        13,
+        30,
+        29
+      ],
+      "measured_terminals": {
+        "p_from_mw": -14.343280667771358,
+        "q_from_mvar": -0.6900256222436753,
+        "p_to_mw": 14.546333946580752,
+        "q_to_mvar": 1.0961321798624606
+      },
+      "measured_overload": false,
+      "max_terminal_gap_mw_or_mvar": 6.450493517107247e-08,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case30-5-changed",
+      "network_input_sha256": "fe45ed0b1066befd787c49d3ca71e28f10d78478c4698daab455ad916c0d5d40",
+      "source_outage_rows": [
+        13,
+        30
+      ],
+      "source_monitor_row": 29,
+      "limit_mva": 20.0,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": -22.187862167836183,
+        "q_from_mvar": 3.2612488380777434,
+        "p_to_mw": 22.68376846179265,
+        "q_to_mvar": -2.269436250164802
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        13,
+        30,
+        29
+      ],
+      "measured_terminals": {
+        "p_from_mw": -22.187862189912117,
+        "q_from_mvar": 3.2612489397064444,
+        "p_to_mw": 22.68376848531448,
+        "q_to_mvar": -2.269436348901711
+      },
+      "measured_overload": true,
+      "max_terminal_gap_mw_or_mvar": 1.016287010102701e-07,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case30-5-permuted",
+      "network_input_sha256": "dd191d01acd73e920af95b2c856035bddd2c409eef1c6f19e2c029987dcd302e",
+      "source_outage_rows": [
+        13,
+        30
+      ],
+      "source_monitor_row": 29,
+      "limit_mva": 20.0,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": -22.187862167836183,
+        "q_from_mvar": 3.2612488380777434,
+        "p_to_mw": 22.68376846179265,
+        "q_to_mvar": -2.269436250164802
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        13,
+        30,
+        29
+      ],
+      "measured_terminals": {
+        "p_from_mw": -22.187862189912117,
+        "q_from_mvar": 3.2612489397064444,
+        "p_to_mw": 22.68376848531448,
+        "q_to_mvar": -2.269436348901711
+      },
+      "measured_overload": true,
+      "max_terminal_gap_mw_or_mvar": 1.016287010102701e-07,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case30-6-base",
+      "network_input_sha256": "8feac7c8dc857e8828e7d7e732282517545bd58e3216195c663fe713f21eb54e",
+      "source_outage_rows": [
+        10,
+        30
+      ],
+      "source_monitor_row": 29,
+      "limit_mva": 17.5,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": -19.846217315848687,
+        "q_from_mvar": 2.080190669104787,
+        "p_to_mw": 20.2386659954646,
+        "q_to_mvar": -1.2952933098729624
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        10,
+        30,
+        29
+      ],
+      "measured_terminals": {
+        "p_from_mw": -19.846217338123274,
+        "q_from_mvar": 2.0801907533957156,
+        "p_to_mw": 20.238666018845134,
+        "q_to_mvar": -1.295293391952004
+      },
+      "measured_overload": true,
+      "max_terminal_gap_mw_or_mvar": 8.429092845929631e-08,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case30-6-changed",
+      "network_input_sha256": "2808641df770ecc5de11e06b05a2a6136c51440fdf404497f621a6a55d185d43",
+      "source_outage_rows": [
+        10,
+        30
+      ],
+      "source_monitor_row": 29,
+      "limit_mva": 17.5,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": -14.343280643213932,
+        "q_from_mvar": -0.6900256867485354,
+        "p_to_mw": 14.54633392145849,
+        "q_to_mvar": 1.096132243237654
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        10,
+        30,
+        29
+      ],
+      "measured_terminals": {
+        "p_from_mw": -14.343280667771433,
+        "q_from_mvar": -0.6900256222437131,
+        "p_to_mw": 14.54633394658083,
+        "q_to_mvar": 1.0961321798625028
+      },
+      "measured_overload": false,
+      "max_terminal_gap_mw_or_mvar": 6.450482226139087e-08,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case30-6-permuted",
+      "network_input_sha256": "c8c121d3724471e0a317c6508b73e2e2fc3981212a891816171d7aac8fce5d20",
+      "source_outage_rows": [
+        10,
+        30
+      ],
+      "source_monitor_row": 29,
+      "limit_mva": 17.5,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": -14.343280643213932,
+        "q_from_mvar": -0.6900256867485354,
+        "p_to_mw": 14.54633392145849,
+        "q_to_mvar": 1.096132243237654
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        10,
+        30,
+        29
+      ],
+      "measured_terminals": {
+        "p_from_mw": -14.343280667771433,
+        "q_from_mvar": -0.6900256222437131,
+        "p_to_mw": 14.54633394658083,
+        "q_to_mvar": 1.0961321798625028
+      },
+      "measured_overload": false,
+      "max_terminal_gap_mw_or_mvar": 6.450482226139087e-08,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case30-7-base",
+      "network_input_sha256": "24552c8d9f63e8bc932d57080f47a9533b7d0c60fad10833e279f347f15a3664",
+      "source_outage_rows": [
+        28,
+        30
+      ],
+      "source_monitor_row": 29,
+      "limit_mva": 25,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": -19.344172906565046,
+        "q_from_mvar": -1.3191089697151837,
+        "p_to_mw": 19.719304478238897,
+        "q_to_mvar": 2.0693721130628875
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        28,
+        30,
+        29
+      ],
+      "measured_terminals": {
+        "p_from_mw": -19.344172920725107,
+        "q_from_mvar": -1.3191088436216374,
+        "p_to_mw": 19.719304492435537,
+        "q_to_mvar": 2.06937198704249
+      },
+      "measured_overload": false,
+      "max_terminal_gap_mw_or_mvar": 1.260935462710222e-07,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case30-7-changed",
+      "network_input_sha256": "1077eeaffdefcc99803b488b04900b729f2f0ced75f7a3e5ff548a41852d4d86",
+      "source_outage_rows": [
+        28,
+        30
+      ],
+      "source_monitor_row": 29,
+      "limit_mva": 25,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": -14.022908779825771,
+        "q_from_mvar": -4.052831026015394,
+        "p_to_mw": 14.235409228351905,
+        "q_to_mvar": 4.477831923067658
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        28,
+        30,
+        29
+      ],
+      "measured_terminals": {
+        "p_from_mw": -14.022908797247174,
+        "q_from_mvar": -4.052830909609257,
+        "p_to_mw": 14.23540924522769,
+        "q_to_mvar": 4.477831805570288
+      },
+      "measured_overload": false,
+      "max_terminal_gap_mw_or_mvar": 1.1749737005573024e-07,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case30-7-permuted",
+      "network_input_sha256": "da8f71304c75c4131840ff0fb51a0be2af48e4fe72a4683a98ee8b015f53ad6b",
+      "source_outage_rows": [
+        28,
+        30
+      ],
+      "source_monitor_row": 29,
+      "limit_mva": 25,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": -14.022908779825771,
+        "q_from_mvar": -4.052831026015394,
+        "p_to_mw": 14.235409228351905,
+        "q_to_mvar": 4.477831923067658
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        28,
+        30,
+        29
+      ],
+      "measured_terminals": {
+        "p_from_mw": -14.022908797247174,
+        "q_from_mvar": -4.052830909609257,
+        "p_to_mw": 14.23540924522769,
+        "q_to_mvar": 4.477831805570288
+      },
+      "measured_overload": false,
+      "max_terminal_gap_mw_or_mvar": 1.1749737005573024e-07,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case57-8-base",
+      "network_input_sha256": "b34ee0175d5504c44903b6e14fb8bafff61d1818a89d75ac2c55bbfd71b7ca5e",
+      "source_outage_rows": [
+        6,
+        12
+      ],
+      "source_monitor_row": 21,
+      "limit_mva": 87.5,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": -109.9756755259921,
+        "q_from_mvar": -5.415067522137038,
+        "p_to_mw": 111.59064023159173,
+        "q_to_mvar": 11.622983366826626
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case57-8-changed",
+      "network_input_sha256": "99ab90e5f545237fe98111e9ee75b5d7bdc4125627c905e14daec63b7521d8cc",
+      "source_outage_rows": [
+        6,
+        12
+      ],
+      "source_monitor_row": 21,
+      "limit_mva": 87.5,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": -89.00613719184493,
+        "q_from_mvar": -9.91960229202167,
+        "p_to_mw": 90.07130343054953,
+        "q_to_mvar": 13.30983050005532
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case57-8-permuted",
+      "network_input_sha256": "49f2f7bf69e7dd379e4b4c714809ce019500b8ceed2e880acfab8dd530891259",
+      "source_outage_rows": [
+        6,
+        12
+      ],
+      "source_monitor_row": 21,
+      "limit_mva": 87.5,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": -89.00613719184493,
+        "q_from_mvar": -9.91960229202167,
+        "p_to_mw": 90.07130343054953,
+        "q_to_mvar": 13.30983050005532
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case57-9-base",
+      "network_input_sha256": "2ee30f4883d8d01fe958a6d39536e33c78d60ea347a8eebc212e7e11fce2b8c5",
+      "source_outage_rows": [
+        11,
+        25
+      ],
+      "source_monitor_row": 23,
+      "limit_mva": 30,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": 24.276501583012042,
+        "q_from_mvar": 3.0885022809083384,
+        "p_to_mw": -24.13568268199051,
+        "q_to_mvar": -4.4129100110567885
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case57-9-changed",
+      "network_input_sha256": "2f2ac5ceb1d8ec8904cc8a6c5965bfa74e00cf5784a6bf52fbca25e95191f15d",
+      "source_outage_rows": [
+        11,
+        25
+      ],
+      "source_monitor_row": 23,
+      "limit_mva": 30,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": 35.35537579539057,
+        "q_from_mvar": -0.4808299908422148,
+        "p_to_mw": -35.06422089942588,
+        "q_to_mvar": -0.34892797551419386
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case57-9-permuted",
+      "network_input_sha256": "6d78a1082064872296dd5cde4f433fdad1c9e938c82ae281a21d2bb3c31ae363",
+      "source_outage_rows": [
+        11,
+        25
+      ],
+      "source_monitor_row": 23,
+      "limit_mva": 30,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": 35.35537579539057,
+        "q_from_mvar": -0.4808299908422148,
+        "p_to_mw": -35.06422089942588,
+        "q_to_mvar": -0.34892797551419386
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case57-10-base",
+      "network_input_sha256": "bde2f2a84a4d26bd276a32c12fdc93b7ae2f9d0892563b013f2d074a0273909e",
+      "source_outage_rows": [
+        11,
+        33
+      ],
+      "source_monitor_row": 23,
+      "limit_mva": 30,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": 36.23806674808206,
+        "q_from_mvar": -0.6979781929640805,
+        "p_to_mw": -35.93216780520721,
+        "q_to_mvar": -0.0830064359296277
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case57-10-changed",
+      "network_input_sha256": "2f85d1d32618ee4d42812d794779a21ac1bf9b5395da15341174147c84dfe08c",
+      "source_outage_rows": [
+        11,
+        33
+      ],
+      "source_monitor_row": 23,
+      "limit_mva": 30,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": 24.7729616410234,
+        "q_from_mvar": 3.0341376379667704,
+        "p_to_mw": -24.626536762068586,
+        "q_to_mvar": -4.339517193799043
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case57-10-permuted",
+      "network_input_sha256": "5762e45b44b6f525d56001f1ece0de5cc609f26b318fe1065baf057def7211b4",
+      "source_outage_rows": [
+        11,
+        33
+      ],
+      "source_monitor_row": 23,
+      "limit_mva": 30,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": 24.7729616410234,
+        "q_from_mvar": 3.0341376379667704,
+        "p_to_mw": -24.626536762068586,
+        "q_to_mvar": -4.339517193799043
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case57-11-base",
+      "network_input_sha256": "d2925d05c9d8b6a9f8a39cb6b862ef2155866d2a2d7cbe69c00b125bcbacf07b",
+      "source_outage_rows": [
+        11,
+        74
+      ],
+      "source_monitor_row": 23,
+      "limit_mva": 40,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": 35.98822425615833,
+        "q_from_mvar": -0.370621838552445,
+        "p_to_mw": -35.68664352340784,
+        "q_to_mvar": -0.4251992083980957
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case57-11-changed",
+      "network_input_sha256": "377fe6e2ed1c4fb5e039c6be7381f3481829f7de8ab5100299b39508d9a05e13",
+      "source_outage_rows": [
+        11,
+        74
+      ],
+      "source_monitor_row": 23,
+      "limit_mva": 40,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": 24.88682718119363,
+        "q_from_mvar": 3.152222552180887,
+        "p_to_mw": -24.7389472004296,
+        "q_to_mvar": -4.453608568607631
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case57-11-permuted",
+      "network_input_sha256": "77ac05a42eeaf80579cc2f7a5fe8bc66d665ec0b6d8bafaf47e98f3c0b31e9b4",
+      "source_outage_rows": [
+        11,
+        74
+      ],
+      "source_monitor_row": 23,
+      "limit_mva": 40,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": 24.88682718119363,
+        "q_from_mvar": 3.152222552180887,
+        "p_to_mw": -24.7389472004296,
+        "q_to_mvar": -4.453608568607631
+      },
+      "status": "unavailable",
+      "reason": "missing_source_nominal_bus_kv"
+    },
+    {
+      "id": "case118-12-base",
+      "network_input_sha256": "0cc4dfe689d79305474a24f46d3cda4c72bcf351f5c8ab4c16e0c961008f120b",
+      "source_outage_rows": [
+        17,
+        97
+      ],
+      "source_monitor_row": 98,
+      "limit_mva": 157.5,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": -183.77619224934574,
+        "q_from_mvar": 37.250131138201176,
+        "p_to_mw": 189.57263710309712,
+        "q_to_mvar": -10.400920611854168
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        16,
+        91,
+        92
+      ],
+      "measured_terminals": {
+        "p_from_mw": -183.77619224934568,
+        "q_from_mvar": 37.25013113820091,
+        "p_to_mw": 189.572637103097,
+        "q_to_mvar": -10.400920611853937
+      },
+      "measured_overload": true,
+      "max_terminal_gap_mw_or_mvar": 2.6290081223123707e-13,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case118-12-changed",
+      "network_input_sha256": "14d4e771b1cee2fa09a6a75f82ecacae920bfcfaab3fc0c34d6a3688047c9e9c",
+      "source_outage_rows": [
+        17,
+        97
+      ],
+      "source_monitor_row": 98,
+      "limit_mva": 157.5,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": -156.56597217829102,
+        "q_from_mvar": 27.601615732823788,
+        "p_to_mw": 160.73304859249868,
+        "q_to_mvar": -9.071236295035755
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        16,
+        91,
+        92
+      ],
+      "measured_terminals": {
+        "p_from_mw": -156.56597217829088,
+        "q_from_mvar": 27.60161573282377,
+        "p_to_mw": 160.73304859249853,
+        "q_to_mvar": -9.071236295035783
+      },
+      "measured_overload": true,
+      "max_terminal_gap_mw_or_mvar": 1.4210854715202004e-13,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case118-12-permuted",
+      "network_input_sha256": "d1486e134c063e90951439b2d91ac59741a79c341b95c868cc75e30e8b59adae",
+      "source_outage_rows": [
+        17,
+        97
+      ],
+      "source_monitor_row": 98,
+      "limit_mva": 157.5,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": -156.56597217829102,
+        "q_from_mvar": 27.601615732823788,
+        "p_to_mw": 160.73304859249868,
+        "q_to_mvar": -9.071236295035755
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        16,
+        91,
+        92
+      ],
+      "measured_terminals": {
+        "p_from_mw": -156.56597217829088,
+        "q_from_mvar": 27.60161573282377,
+        "p_to_mw": 160.73304859249853,
+        "q_to_mvar": -9.071236295035783
+      },
+      "measured_overload": true,
+      "max_terminal_gap_mw_or_mvar": 1.4210854715202004e-13,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case118-13-base",
+      "network_input_sha256": "86bd8fbba3584e8eb331e4fdfb1bf75087a6abc25e00b6d7913aced0caf83f92",
+      "source_outage_rows": [
+        63,
+        103
+      ],
+      "source_monitor_row": 64,
+      "limit_mva": 30,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": -19.180684570629563,
+        "q_from_mvar": -3.1470386314371006,
+        "p_to_mw": 19.2463756219083,
+        "q_to_mvar": 1.6137654525036733
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        59,
+        96,
+        60
+      ],
+      "measured_terminals": {
+        "p_from_mw": -19.180684570629992,
+        "q_from_mvar": -3.147038631436532,
+        "p_to_mw": 19.246375621908683,
+        "q_to_mvar": 1.613765452503119
+      },
+      "measured_overload": false,
+      "max_terminal_gap_mw_or_mvar": 5.684341886080801e-13,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case118-13-changed",
+      "network_input_sha256": "9710b3e5ed76543798d34f809d7a551c417ac3fdac46ebfc4e999f29dd6bcc55",
+      "source_outage_rows": [
+        63,
+        103
+      ],
+      "source_monitor_row": 64,
+      "limit_mva": 30,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": -45.582306500939765,
+        "q_from_mvar": 7.035012038086243,
+        "p_to_mw": 45.958478641507476,
+        "q_to_mvar": -7.553876817005281
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        59,
+        96,
+        60
+      ],
+      "measured_terminals": {
+        "p_from_mw": -45.582306500939495,
+        "q_from_mvar": 7.0350120380860774,
+        "p_to_mw": 45.95847864150719,
+        "q_to_mvar": -7.553876817005131
+      },
+      "measured_overload": true,
+      "max_terminal_gap_mw_or_mvar": 2.8421709430404007e-13,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case118-13-permuted",
+      "network_input_sha256": "9c8c70587676cfa8954dee70d89f6e1266392e25e81b99fa5a4c1ff5b324b63d",
+      "source_outage_rows": [
+        63,
+        103
+      ],
+      "source_monitor_row": 64,
+      "limit_mva": 30,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": -45.582306500939765,
+        "q_from_mvar": 7.035012038086243,
+        "p_to_mw": 45.958478641507476,
+        "q_to_mvar": -7.553876817005281
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        59,
+        96,
+        60
+      ],
+      "measured_terminals": {
+        "p_from_mw": -45.582306500939495,
+        "q_from_mvar": 7.0350120380860774,
+        "p_to_mw": 45.95847864150719,
+        "q_to_mvar": -7.553876817005131
+      },
+      "measured_overload": true,
+      "max_terminal_gap_mw_or_mvar": 2.8421709430404007e-13,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case118-14-base",
+      "network_input_sha256": "4a3860b05706ff700fb757a8beabedd569485b6fe7865c199d23a1df099d11ed",
+      "source_outage_rows": [
+        98,
+        178
+      ],
+      "source_monitor_row": 97,
+      "limit_mva": 170,
+      "expected_overload": true,
+      "expected_terminals": {
+        "p_from_mw": -186.12051066059107,
+        "q_from_mvar": 38.116600143244646,
+        "p_to_mw": 192.0706120310861,
+        "q_to_mvar": -10.482887734189577
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        92,
+        168,
+        91
+      ],
+      "measured_terminals": {
+        "p_from_mw": -186.12051066059138,
+        "q_from_mvar": 38.11660014324476,
+        "p_to_mw": 192.07061203108643,
+        "q_to_mvar": -10.482887734189594
+      },
+      "measured_overload": true,
+      "max_terminal_gap_mw_or_mvar": 3.126388037344441e-13,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case118-14-changed",
+      "network_input_sha256": "1f155e69c96f617905d2c0158e72ee4fb3c83de134253ad4177dabb60681f2c0",
+      "source_outage_rows": [
+        98,
+        178
+      ],
+      "source_monitor_row": 97,
+      "limit_mva": 170,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": -156.58393200845344,
+        "q_from_mvar": 27.607738397863514,
+        "p_to_mw": 160.75199116363498,
+        "q_to_mvar": -9.072341521436837
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        92,
+        168,
+        91
+      ],
+      "measured_terminals": {
+        "p_from_mw": -156.58393200845336,
+        "q_from_mvar": 27.60773839786316,
+        "p_to_mw": 160.75199116363493,
+        "q_to_mvar": -9.07234152143651
+      },
+      "measured_overload": false,
+      "max_terminal_gap_mw_or_mvar": 3.552713678800501e-13,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case118-14-permuted",
+      "network_input_sha256": "25247578b838aace2aaad488e4a84ba825becf69444ec77a0723c4fa53fca88f",
+      "source_outage_rows": [
+        98,
+        178
+      ],
+      "source_monitor_row": 97,
+      "limit_mva": 170,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": -156.58393200845344,
+        "q_from_mvar": 27.607738397863514,
+        "p_to_mw": 160.75199116363498,
+        "q_to_mvar": -9.072341521436837
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        92,
+        168,
+        91
+      ],
+      "measured_terminals": {
+        "p_from_mw": -156.58393200845336,
+        "q_from_mvar": 27.60773839786316,
+        "p_to_mw": 160.75199116363493,
+        "q_to_mvar": -9.07234152143651
+      },
+      "measured_overload": false,
+      "max_terminal_gap_mw_or_mvar": 3.552713678800501e-13,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case118-15-base",
+      "network_input_sha256": "f0607ff8499e988b452b9973e937bb24020759ad446ba55f0ef8367ad6f9536d",
+      "source_outage_rows": [
+        97,
+        104
+      ],
+      "source_monitor_row": 98,
+      "limit_mva": 220,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": -207.54912664569298,
+        "q_from_mvar": 46.29987364478451,
+        "p_to_mw": 215.00303478685922,
+        "q_to_mvar": -10.988392223247295
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        91,
+        97,
+        92
+      ],
+      "measured_terminals": {
+        "p_from_mw": -207.54912664569258,
+        "q_from_mvar": 46.29987364478445,
+        "p_to_mw": 215.00303478685882,
+        "q_to_mvar": -10.988392223247171
+      },
+      "measured_overload": false,
+      "max_terminal_gap_mw_or_mvar": 3.979039320256561e-13,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case118-15-changed",
+      "network_input_sha256": "7fdf584c88bd38bf3e2d77be9a078b249cdcb7781043cb5654ad20c28c80aaa6",
+      "source_outage_rows": [
+        97,
+        104
+      ],
+      "source_monitor_row": 98,
+      "limit_mva": 220,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": -175.81021320035023,
+        "q_from_mvar": 34.34785366550626,
+        "p_to_mw": 181.10037095958853,
+        "q_to_mvar": -10.083520027256485
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        91,
+        97,
+        92
+      ],
+      "measured_terminals": {
+        "p_from_mw": -175.81021320035023,
+        "q_from_mvar": 34.3478536655068,
+        "p_to_mw": 181.1003709595886,
+        "q_to_mvar": -10.083520027256817
+      },
+      "measured_overload": false,
+      "max_terminal_gap_mw_or_mvar": 5.400124791776761e-13,
+      "label_match": true,
+      "passes": true
+    },
+    {
+      "id": "case118-15-permuted",
+      "network_input_sha256": "029172056c425dbd1c649214d93dc2407ca5c2fbfd2c7a547caf08c54005a631",
+      "source_outage_rows": [
+        97,
+        104
+      ],
+      "source_monitor_row": 98,
+      "limit_mva": 220,
+      "expected_overload": false,
+      "expected_terminals": {
+        "p_from_mw": -175.81021320035023,
+        "q_from_mvar": 34.34785366550626,
+        "p_to_mw": 181.10037095958853,
+        "q_to_mvar": -10.083520027256485
+      },
+      "status": "assessed",
+      "profile": "basic-ac-flat-nr",
+      "native_ids": [
+        91,
+        97,
+        92
+      ],
+      "measured_terminals": {
+        "p_from_mw": -175.81021320035023,
+        "q_from_mvar": 34.3478536655068,
+        "p_to_mw": 181.1003709595886,
+        "q_to_mvar": -10.083520027256817
+      },
+      "measured_overload": false,
+      "max_terminal_gap_mw_or_mvar": 5.400124791776761e-13,
+      "label_match": true,
+      "passes": true
+    }
+  ]
+}

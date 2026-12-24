@@ -1,0 +1,297 @@
+{
+  "observed_date_pacific": "2026-12-24",
+  "repository": "SufianTA/PowerAgentBench",
+  "feature_revisions": [
+    {
+      "repo": "PowerAgentBench",
+      "base": "1118954a3816b73cda9c861f3f7f179af090c4fc",
+      "head": "3a2ed6b162eaad4bdac1edd1f6849d731e13eb07",
+      "ahead": 2,
+      "behind": 0,
+      "files": [
+        "README.md",
+        "benchmarks/steady/contingency_overload_decision/README.md",
+        "benchmarks/steady/contingency_overload_decision/actioncost.json",
+        "benchmarks/steady/contingency_overload_decision/actionspace.json",
+        "benchmarks/steady/contingency_overload_decision/baseline_summary.json",
+        "benchmarks/steady/contingency_overload_decision/benchmark.json",
+        "benchmarks/steady/contingency_overload_decision/evaluate.py",
+        "benchmarks/steady/contingency_overload_decision/oracle.py",
+        "benchmarks/steady/contingency_overload_decision/replay.py",
+        "benchmarks/steady/contingency_overload_decision/requirements.txt",
+        "benchmarks/steady/contingency_overload_decision/run_study.py",
+        "benchmarks/steady/contingency_overload_decision/solution_template.json",
+        "benchmarks/steady/contingency_overload_decision/tests/test_evaluate.py",
+        "benchmarks/steady/contingency_overload_decision/tests/test_oracle.py"
+      ]
+    },
+    {
+      "repo": "PowerMCP",
+      "base": "56279001264d8c589d9ee57e422ed19e64b4a8b5",
+      "head": "a5b863def281881e7d56cb22f41650ade10e06c5",
+      "ahead": 2,
+      "behind": 0,
+      "files": [
+        "pandapower/README.md",
+        "pandapower/panda_mcp.py",
+        "pandapower/security_assessment.py",
+        "tests/test_pandapower_line_mva.py"
+      ]
+    },
+    {
+      "repo": "PowerWF",
+      "base": "a3c437146e7263a45db940edc5e4c66a4cd170cf",
+      "head": "813fe9ff3d4373a6f6740ae2abaf75b42f7a6ad7",
+      "ahead": 3,
+      "behind": 0,
+      "files": [
+        "README.md",
+        "steady_line_comparison/README.md",
+        "steady_line_comparison/__init__.py",
+        "steady_line_comparison/__main__.py",
+        "steady_line_comparison/example_case.py",
+        "steady_line_comparison/workflow.py",
+        "tests/test_steady_line_comparison.py"
+      ]
+    }
+  ],
+  "qualification_commit": "4ffbcf81b719c511b5c182c48bfbfc551f1d93eb",
+  "workflow_runs": [
+    {
+      "id": 51548481471,
+      "jobs": [
+        {
+          "name": "structure check",
+          "status": "success",
+          "job_id": 159314387453
+        },
+        {
+          "name": "dynamic/fault_severity_prediction (py3.11)",
+          "status": "success",
+          "job_id": 159314510360
+        },
+        {
+          "name": "steady/n1_mitigation (py3.10)",
+          "status": "success",
+          "job_id": 159314510386
+        },
+        {
+          "name": "steady/contingency_overload_decision (py3.11)",
+          "status": "success",
+          "job_id": 159314510388
+        },
+        {
+          "name": "steady/n1_mitigation (py3.12)",
+          "status": "success",
+          "job_id": 159314510396
+        },
+        {
+          "name": "steady/n1_mitigation (py3.11)",
+          "status": "success",
+          "job_id": 159314510430
+        },
+        {
+          "name": "steady/contingency_overload_decision (py3.12)",
+          "status": "success",
+          "job_id": 159314510445
+        },
+        {
+          "name": "steady/n2_contingency_search (py3.11)",
+          "status": "success",
+          "job_id": 159314510472
+        },
+        {
+          "name": "steady/powerflow_restoration (py3.11)",
+          "status": "success",
+          "job_id": 159314510498
+        },
+        {
+          "name": "dynamic/fault_severity_prediction (py3.12)",
+          "status": "success",
+          "job_id": 159314510544
+        },
+        {
+          "name": "steady/n2_contingency_search (py3.12)",
+          "status": "success",
+          "job_id": 159314510559
+        }
+      ]
+    },
+    {
+      "id": 51548591302,
+      "jobs": [
+        {
+          "name": "participant (ubuntu-24.04)",
+          "status": "success",
+          "job_id": 159314743669
+        },
+        {
+          "name": "crossover",
+          "status": "success",
+          "job_id": 159314744035
+        },
+        {
+          "name": "participant (windows-2025)",
+          "status": "success",
+          "job_id": 159314744358
+        }
+      ]
+    },
+    {
+      "id": 51548591276,
+      "jobs": [
+        {
+          "name": "native",
+          "status": "success",
+          "job_id": 159314743834
+        }
+      ]
+    },
+    {
+      "id": 51546549809,
+      "jobs": [
+        {
+          "name": "pandapower / all",
+          "status": "success",
+          "job_id": 159308027133
+        },
+        {
+          "name": "PowerIO / full-tests",
+          "status": "success",
+          "job_id": 159308027478
+        },
+        {
+          "name": "PowerIO / c-api",
+          "status": "success",
+          "job_id": 159308027525
+        },
+        {
+          "name": "pandapower / 02-measured-generation",
+          "status": "success",
+          "job_id": 159308027574
+        },
+        {
+          "name": "PowerIO / fmt-clippy",
+          "status": "success",
+          "job_id": 159308027588
+        },
+        {
+          "name": "pandapower / 04-branch-service",
+          "status": "success",
+          "job_id": 159308027600
+        },
+        {
+          "name": "pandapower / 01-online-regulator",
+          "status": "success",
+          "job_id": 159308027656
+        },
+        {
+          "name": "PowerIO / native-ownership",
+          "status": "success",
+          "job_id": 159308027690
+        },
+        {
+          "name": "pandapower / 03-validation-units",
+          "status": "success",
+          "job_id": 159308027707
+        }
+      ]
+    },
+    {
+      "id": 51546800774,
+      "jobs": [
+        {
+          "name": "integration",
+          "status": "success",
+          "job_id": 159308852407
+        }
+      ]
+    },
+    {
+      "id": 51547759242,
+      "jobs": [
+        {
+          "name": "integration",
+          "status": "success",
+          "job_id": 159312003747
+        }
+      ]
+    },
+    {
+      "id": 51547221300,
+      "jobs": [
+        {
+          "name": "intake",
+          "status": "success",
+          "job_id": 159310228293
+        }
+      ]
+    },
+    {
+      "id": 51547549702,
+      "jobs": [
+        {
+          "name": "playbook",
+          "status": "success",
+          "job_id": 159311319844
+        }
+      ]
+    },
+    {
+      "id": 51545505927,
+      "jobs": [
+        {
+          "name": "draft n2_contingency_search 22",
+          "status": "success",
+          "job_id": 159304536981
+        },
+        {
+          "name": "draft mcp 172",
+          "status": "success",
+          "job_id": 159304537276
+        },
+        {
+          "name": "draft n1_mitigation 21",
+          "status": "success",
+          "job_id": 159304537286
+        },
+        {
+          "name": "draft n2_contingency_search 20",
+          "status": "success",
+          "job_id": 159304537288
+        },
+        {
+          "name": "draft mcp 171",
+          "status": "success",
+          "job_id": 159304537296
+        },
+        {
+          "name": "draft n2_contingency_search 24",
+          "status": "success",
+          "job_id": 159304537339
+        },
+        {
+          "name": "draft workflow 8",
+          "status": "success",
+          "job_id": 159304537411
+        }
+      ]
+    }
+  ],
+  "verified_zip_digests": [
+    {
+      "id": 17753380389,
+      "name": "installed-tool-cross-comparison",
+      "digest": "sha256:77a01d2a99094dcc5b09042e70200f7976f21f4e17c9d18be7029258d5321f20",
+      "expired": false
+    },
+    {
+      "id": 17753300458,
+      "name": "public-native-decision-receipt",
+      "digest": "sha256:8bddb0f42bc0a7e12189469906a89a0b724384acf01ef1bb4976e532fe3e9007",
+      "expired": false
+    }
+  ],
+  "native_summary_sha256": "ae7de90a9e7e884cd9daae743a26402a4c8a5ac7c4948131d0b1d9cbc6b4a473",
+  "linux_installed_tool_sha256": "b68af89b56e95dbe2e7ee3ba06890476a21c284d374d6103223d3bd3da94751b"
+}
