@@ -1,0 +1,36 @@
+name: Verify four original-draft evidence archives
+on:
+  push:
+    branches: [study/upstream-four-benchmark-reviews-20261224]
+    paths: ['.github/workflows/original-draft-evidence.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Retrieve the four contributor-fork measurements
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: SufianTA/PowerAgentBench
+        run: |
+          set -euo pipefail
+          for pair in 20:51555814943 21:51555294137 22:51555584697 24:51555493389; do
+            n="${pair%:*}"; run="${pair#*:}"
+            gh run download "$run" -R "$GH_REPO" -n "verified-draft-$n" -D evidence
+            test -s "evidence/result-$n.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in sorted(Path("evidence").glob("result-*.json")):
+              value=json.loads(path.read_text())
+              print("RESULT_FILE",path.name,json.dumps(value,allow_nan=False,separators=(",",":")))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-draft-measurements
+          path: evidence
+          if-no-files-found: error
