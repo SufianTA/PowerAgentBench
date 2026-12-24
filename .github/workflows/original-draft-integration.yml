@@ -1,0 +1,55 @@
+name: Verify all three complete N-2 diffs together
+on:
+  push:
+    branches: [study/upstream-four-benchmark-reviews-20261224]
+    paths: ['.github/workflows/original-draft-integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1118954a3816b73cda9c861f3f7f179af090c4fc
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply every file from each pinned draft
+        env:
+          BASE: 1118954a3816b73cda9c861f3f7f179af090c4fc
+        run: |
+          set -eo pipefail
+          for head in 58ee87abe2cd09086d2049211d80f5bddcb5e55a 895396f53b2a41b250a86e50e5835d658917cf82 35d5b300e3c419852241b9cb282ffb6d8dd70644; do
+            git fetch --no-tags --depth=1 origin "$head"
+            git diff --binary "$BASE" "$head" | git apply --index --3way
+          done
+          test -z "$(git ls-files -u)"
+          git diff --cached --check
+          echo "COMBINED_TREE=$(git write-tree)"
+          python tools/validate_benchmarks.py
+      - name: Test merged suite and normal user entry points
+        working-directory: benchmarks/steady/n2_contingency_search
+        run: |
+          python -m pip install -e '.[dev]'
+          python -m pytest -q
+          for source in case39-control case39-lpf; do
+            python scripts/run_steady_n2_baselines.py --case-source "$source" --connectivity-report --cases 1 --seed-start 1000 --budget 8 --report-k 4 --random-trials 0 --output-dir "$RUNNER_TEMP/merged-results"
+          done
+          python - <<'PY'
+          import csv, os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'],'merged-results')
+          outputs=sorted(root.rglob('connectivity_per_case.csv'))
+          assert {f.parent.name for f in outputs}=={'case39-control','case39-lpf'}, outputs
+          for f in outputs:
+              rows=list(csv.DictReader(f.open()))
+              assert len(rows)>=6 and all(int(r['connected_candidates'])==562 for r in rows)
+              print('MERGED_CLI',f.parent.name,len(rows),rows[0]['connected_candidates'])
+          PY
