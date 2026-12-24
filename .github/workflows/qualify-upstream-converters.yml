@@ -6,8 +6,10 @@ on:
     branches: [study/contingency-decision-qualification]
     paths:
       - '.github/workflows/qualify-upstream-converters.yml'
-      - 'decision-study/converter-upstream/**'
-      - 'decision-study/powerio-upstream/**'
+      - 'decision-study/converter-upstream/*.patch'
+      - 'decision-study/converter-upstream/qualify.py'
+      - 'decision-study/powerio-upstream/*.patch'
+      - 'decision-study/powerio-upstream/qualify.py'
 
 permissions:
   contents: read
@@ -41,8 +43,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -e ./native pytest pytest-timeout PYPOWER==5.1.19
+      - run: python -m pip install -e ./native pytest pytest-timeout PYPOWER==5.1.19 ruff==0.17.4
       - run: python candidate/decision-study/converter-upstream/qualify.py native "${{ matrix.slice }}" receipt.json
+      - name: Check touched files against original style rules
+        working-directory: native
+        run: |
+          python -m ruff format --check pandapower/converter/pypower/from_ppc.py test/converter/test_from_ppc*.py
+          python -m ruff check pandapower/converter/pypower/from_ppc.py test/converter/test_from_ppc*.py
       - uses: actions/upload-artifact@v4
         with:
           name: pandapower-${{ matrix.slice }}

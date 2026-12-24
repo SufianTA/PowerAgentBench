@@ -4,10 +4,10 @@
   "python": "3.12.10",
   "os": "Windows",
   "patch_sha256": {
-    "01-online-regulator": "690a8b29dcae769051b54eec2d206cd588ec59c43f5d64b3e41bae45f2a69e8c",
-    "02-measured-generation": "c0524fa9247865e0729c0f569d15971d727ead893535505fa36bbb7dd8ec3515",
-    "03-validation-units": "20182d56b72657774c3a72709a289700129ffe4ba88289ed218259efc4e11fd4",
-    "04-branch-service": "c53497b8075123cc1bda7fd7ed7ff2650f29ac7d43a3bac5f4f5bf95873ed176"
+    "01-online-regulator": "e69e1fd78622bdefda73c18acc6e2678f62e0b8f543339fe56e8140fbc4449c4",
+    "02-measured-generation": "824822035560c93352f2c28e60eddfa200e2da3d8fa5ee41c13d6d22fa4c7f0d",
+    "03-validation-units": "76b08bf8eea7904a1c6c419d5fb88d6f5b087def1aeff5a434ea0f8eb70cb0d8",
+    "04-branch-service": "3370db5e15d2c86be06f0628df9e3a26b7838c214cd911dcf5a09b04bd4c99ce"
   },
   "stock": [
     {
