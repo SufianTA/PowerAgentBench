@@ -1,0 +1,182 @@
+name: Qualify clearance and tie bounds at pinned revisions
+on:
+  push:
+    branches: ['qualify/dec24-existing-bench-e2e']
+    paths: ['.github/workflows/dec24-bench-e2e.yml']
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  check:
+    name: '${{ matrix.task }} Python ${{ matrix.py }}'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {task: n1_mitigation, py: '3.10', candidate: '899017f33a1c33be8188fde337d9762f0b89a46a', base: 'f8b859fe1daae4acab79c5c6bd38a7e2935e0c0b'}
+          - {task: n1_mitigation, py: '3.11', candidate: '899017f33a1c33be8188fde337d9762f0b89a46a', base: 'f8b859fe1daae4acab79c5c6bd38a7e2935e0c0b'}
+          - {task: n1_mitigation, py: '3.12', candidate: '899017f33a1c33be8188fde337d9762f0b89a46a', base: 'f8b859fe1daae4acab79c5c6bd38a7e2935e0c0b'}
+          - {task: n2_contingency_search, py: '3.11', candidate: '05dd5ca42f612281c42d3e882085c192db0440cf', base: '895396f53b2a41b250a86e50e5835d658917cf82'}
+          - {task: n2_contingency_search, py: '3.12', candidate: '05dd5ca42f612281c42d3e882085c192db0440cf', base: '895396f53b2a41b250a86e50e5835d658917cf82'}
+    env:
+      TASK: ${{ matrix.task }}
+      BASE: ${{ matrix.base }}
+      PY: ${{ matrix.py }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.candidate }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.py }}
+      - name: Install benchmark and validate all contracts
+        run: |
+          git diff --check "$BASE"..HEAD
+          python tools/validate_benchmarks.py
+          python -m pip install -e "benchmarks/steady/$TASK[dev]" pypower
+      - name: Before and after regression
+        working-directory: benchmarks/steady/${{ matrix.task }}
+        run: |
+          set -euo pipefail
+          if [ "$TASK" = n1_mitigation ]; then
+            production=n1_mitigation/clearance.py
+            tests=tests/test_benchmark_utils_contract.py
+            expression=same_tolerance_for_verdict
+          else
+            production=n2_contingency_search/contingency_coverage.py
+            tests=tests/test_anytime_risk.py
+            expression='cutoff_bounds_match_all or bounds_for_empty_group'
+          fi
+          git restore --source="$BASE" -- "$production"
+          set +e
+          python -m pytest -q "$tests" -k "$expression" --junitxml="$RUNNER_TEMP/before.xml"
+          code=$?
+          set -e
+          test "$code" -eq 1
+          python - <<'PYTHON'
+          import os, xml.etree.ElementTree as ET
+          nodes = list(ET.parse(os.path.join(os.environ['RUNNER_TEMP'],'before.xml')).iter('testcase'))
+          assert len([n for n in nodes if n.find('failure') is not None]) == 2
+          assert all(n.find('error') is None for n in nodes)
+          PYTHON
+          git restore -- "$production"
+          python -m pytest -q --junitxml="$RUNNER_TEMP/after.xml"
+      - name: Test native CLI and compare frozen operating point
+        working-directory: benchmarks/steady/${{ matrix.task }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 25e4a12232f8366e0308d7c901a404c4d5356d52
+          if [ "$TASK" = n1_mitigation ]; then
+            printf '%s\n' '{"g7_fixed":{"plan":"g8_g9","clear":true,"failed_checks":[]},"g7_available":{"plan":"g7_g8_g9","clear":true}}' > "$RUNNER_TEMP/answers.json"
+            python -m n1_mitigation.clearance "$RUNNER_TEMP/answers.json" > "$RUNNER_TEMP/clearance.json"
+            python scripts/evaluate_solution.py --solution solution_template.json > "$RUNNER_TEMP/no-action.json"
+            python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ['RUNNER_TEMP'])
+          res=json.loads((out/'clearance.json').read_text())
+          assert res['g7_fixed']['false_clear'] and res['g7_fixed']['missed_checks']==['L7_outage']
+          assert res['g7_available']['clears_listed_checks'] and res['g7_available']['best_in_menu']
+          print('Paired CLI verdicts', {k:(v['best_in_menu'],v['clears_listed_checks']) for k,v in res.items()})
+          PYTHON
+            if [ "$PY" = 3.12 ]; then
+              git show 25e4a12232f8366e0308d7c901a404c4d5356d52:original-draft-review/21.py > "$RUNNER_TEMP/study.py"
+              python "$RUNNER_TEMP/study.py"
+              cp result-21.json "$RUNNER_TEMP/"
+            fi
+          else
+            python scripts/run_steady_n2_baselines.py --case-source case39 --connectivity-report --cases 1 --seed-start 1000 --budget 8 --report-k 4 --random-trials 1 --output-dir "$RUNNER_TEMP/report"
+            python - <<'PYTHON'
+          import csv, os
+          from pathlib import Path
+          src=Path(os.environ['RUNNER_TEMP'])/'report'/'connectivity_per_case.csv'
+          rows=list(csv.DictReader(src.open()))
+          assert len(rows)==8
+          for row in rows:
+              assert int(row['connected_candidates'])==562
+              for name in ('global_top_reported_validated','connected_top_found','islanding_top_found','with_bridge_top_found','pair_only_top_found'):
+                  assert int(row[name+'_min']) <= int(row[name]) <= int(row[name+'_max'])
+          print('Verified hit bounds across all eight case39 CLI rows')
+          PYTHON
+            if [ "$PY" = 3.12 ]; then
+              git show 25e4a12232f8366e0308d7c901a404c4d5356d52:original-draft-review/22.py > "$RUNNER_TEMP/study.py"
+              python "$RUNNER_TEMP/study.py"
+              cp result-22.json "$RUNNER_TEMP/"
+              python - <<'PYTHON'
+          import json
+          results=json.load(open('result-22.json'))
+          for case,data in results.items():
+              for agent,row in data['arms'].items():
+                  print(case, agent, 'exact: global and connected bounds',
+                        [row[key] for key in ('global_top_reported_validated_min','global_top_reported_validated_max','connected_top_found_min','connected_top_found_max')],
+                        '1e-9 global bounds', row['global_reported_tie_bounds'])
+          rts=results['case24_ieee_rts']['arms']
+          assert rts['Hybrid-tool']['connected_top_found_min']==rts['Hybrid-tool']['connected_top_found_max']==14
+          assert rts['Component imbalance']['connected_top_found_max']==0
+          PYTHON
+            fi
+          fi
+      - name: Save CLI outputs and test counts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 'bench-${{ matrix.task }}-${{ matrix.py }}'
+          path: |
+            ${{ runner.temp }}/before.xml
+            ${{ runner.temp }}/after.xml
+            ${{ runner.temp }}/clearance.json
+            ${{ runner.temp }}/no-action.json
+            ${{ runner.temp }}/report/*.csv
+            ${{ runner.temp }}/result-*.json
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1118954a3816b73cda9c861f3f7f179af090c4fc
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply every file from each pinned draft
+        env:
+          BASE: 1118954a3816b73cda9c861f3f7f179af090c4fc
+        run: |
+          set -eo pipefail
+          for head in 58ee87abe2cd09086d2049211d80f5bddcb5e55a 05dd5ca42f612281c42d3e882085c192db0440cf 35d5b300e3c419852241b9cb282ffb6d8dd70644; do
+            git fetch --no-tags --depth=1 origin "$head"
+            git diff --binary "$BASE" "$head" | git apply --index --3way
+          done
+          test -z "$(git ls-files -u)"
+          git diff --cached --check
+          echo "COMBINED_TREE=$(git write-tree)"
+          python tools/validate_benchmarks.py
+      - name: Test merged suite and both public comparison entry points
+        working-directory: benchmarks/steady/n2_contingency_search
+        run: |
+          python -m pip install -e '.[dev]'
+          python -m pytest -q
+          for source in case39-control case39-lpf; do
+            python scripts/run_steady_n2_baselines.py --case-source "$source" --connectivity-report --cases 1 --seed-start 1000 --budget 8 --report-k 4 --random-trials 0 --output-dir "$RUNNER_TEMP/merged-results"
+          done
+          python - <<'PY'
+          import csv, os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'],'merged-results')
+          outputs=sorted(root.rglob('connectivity_per_case.csv'))
+          assert {f.parent.name for f in outputs}=={'case39-control','case39-lpf'}, outputs
+          for f in outputs:
+              rows=list(csv.DictReader(f.open()))
+              assert len(rows)>=6 and all(int(r['connected_candidates'])==562 for r in rows)
+              print('MERGED_CLI',f.parent.name,len(rows),rows[0]['connected_candidates'])
+          PY
