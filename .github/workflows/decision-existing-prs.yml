@@ -1,0 +1,80 @@
+name: Recheck seven existing upstream draft heads
+on:
+  push:
+    branches: [study/contingency-decision-qualification]
+    paths: ['.github/workflows/decision-existing-prs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pr: 20
+            repo: SufianTA/PowerAgentBench
+            sha: 58ee87abe2cd09086d2049211d80f5bddcb5e55a
+            component: n2_contingency_search
+          - pr: 21
+            repo: SufianTA/PowerAgentBench
+            sha: f8b859fe1daae4acab79c5c6bd38a7e2935e0c0b
+            component: n1_mitigation
+          - pr: 22
+            repo: SufianTA/PowerAgentBench
+            sha: 895396f53b2a41b250a86e50e5835d658917cf82
+            component: n2_contingency_search
+          - pr: 24
+            repo: SufianTA/PowerAgentBench
+            sha: 35d5b300e3c419852241b9cb282ffb6d8dd70644
+            component: n2_contingency_search
+          - pr: 171
+            repo: SufianTA/PowerMCP
+            sha: 82bdc7945337ecd6368bdce0a794e651ec22f1dd
+            component: mcp
+          - pr: 172
+            repo: SufianTA/PowerMCP
+            sha: ec919454fde3a015eaef6353477e249e6518138b
+            component: mcp
+          - pr: 8
+            repo: SufianTA/PowerWF
+            sha: 2f25b32ddb4b2af34f66d96d5787a62ec60b9529
+            component: workflow
+    name: draft ${{ matrix.component }} ${{ matrix.pr }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the submitted revision
+        env:
+          COMPONENT: ${{ matrix.component }}
+          PR: ${{ matrix.pr }}
+          EXPECTED_SHA: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          case "$COMPONENT" in
+            workflow)
+              python -m pip install pytest pytest-asyncio
+              python -m pytest tests/test_cross_engine_validation.py -q -ra ;;
+            mcp)
+              python -m pip install -e ".[genx]" pytest pytest-asyncio
+              if [ "$PR" = 171 ]; then
+                python -m pytest -q -ra tests/test_genx_resource_groups.py tests/test_genx_diurnal_weights.py tests/test_genx_server.py
+              else
+                python -m pip install opendssdirect.py
+                python -m pytest -q -ra tests/test_opendss_startup.py tests/test_opendss_case_files.py tests/test_sandbox.py tests/test_powerio_server.py -k 'opendss or sandbox'
+              fi ;;
+            *)
+              python tools/validate_benchmarks.py
+              cd "benchmarks/steady/$COMPONENT"
+              python -m pip install -e '.[dev]'
+              python -m pytest -q -ra ;;
+          esac
