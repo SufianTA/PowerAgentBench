@@ -1,0 +1,146 @@
+name: Reproduce four evidence-only draft updates
+on:
+  push:
+    branches: [review/approval-dec24]
+    paths: ['.github/workflows/approval-draft-evidence.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  ranking_20:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 25e4a12232f8366e0308d7c901a404c4d5356d52
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 58ee87abe2cd09086d2049211d80f5bddcb5e55a
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and check the original draft
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = "58ee87abe2cd09086d2049211d80f5bddcb5e55a"
+          python -m pip install -e 'candidate/benchmarks/steady/n2_contingency_search[dev]' 'PYPOWER==5.1.19'
+          (cd candidate/benchmarks/steady/n2_contingency_search && python -m pytest -q)
+      - name: Measure and verify
+        run: python original-draft-review/20.py 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-draft-20
+          path: result-20.json
+          if-no-files-found: error
+  ranking_24:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 25e4a12232f8366e0308d7c901a404c4d5356d52
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 35d5b300e3c419852241b9cb282ffb6d8dd70644
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 1118954a3816b73cda9c861f3f7f179af090c4fc
+          path: original
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 58ee87abe2cd09086d2049211d80f5bddcb5e55a
+          path: model
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 895396f53b2a41b250a86e50e5835d658917cf82
+          path: coverage
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and check the original draft
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = "35d5b300e3c419852241b9cb282ffb6d8dd70644"
+          python -m pip install -e 'candidate/benchmarks/steady/n2_contingency_search[dev]' 'PYPOWER==5.1.19'
+          (cd candidate/benchmarks/steady/n2_contingency_search && python -m pytest -q)
+      - name: Measure and verify
+        run: python original-draft-review/24.py 24
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-draft-24
+          path: result-24.json
+          if-no-files-found: error
+  opendss:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6bd0a99d04eae216ca6f063006149c5cb927680a
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerMCP
+          ref: ec919454fde3a015eaef6353477e249e6518138b
+          path: mcp
+          persist-credentials: false
+      - run: python -m pip install "./mcp[opendss]"
+      - run: python -u decision-study/integration/dss_replay.py
+  reports:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6bd0a99d04eae216ca6f063006149c5cb927680a
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerWF
+          ref: 2f25b32ddb4b2af34f66d96d5787a62ec60b9529
+          path: fixed
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Power-Agent/PowerWF
+          ref: a3c437146e7263a45db940edc5e4c66a4cd170cf
+          path: stock
+          persist-credentials: false
+      - run: python -m pip install pytest pytest-asyncio
+      - name: Require both new regression tests to fail on original and pass on candidate
+        run: |
+          PYTHONPATH="$PWD/stock" python decision-study/integration/snapshot_replay.py --expect overwritten
+          PYTHONPATH="$PWD/fixed" python decision-study/integration/snapshot_replay.py --expect preserved
+          cp fixed/tests/test_cross_engine_validation.py stock/tests/test_cross_engine_validation.py
+          cd stock
+          status=0
+          python -m pytest -q tests/test_cross_engine_validation.py -k 'comparison_is_a_snapshot or uncopyable_metric' --junitxml=before.xml || status=$?
+          test "$status" = 1
+          python -c "import xml.etree.ElementTree as X; r=X.parse('before.xml'); assert len(r.findall('.//testcase'))==len(r.findall('.//failure'))==2"
+          cd ../fixed
+          python -m pytest -q tests/test_cross_engine_validation.py
