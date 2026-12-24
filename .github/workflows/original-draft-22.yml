@@ -1,0 +1,40 @@
+name: Measure PowerAgentBench draft 22
+on:
+  push:
+    branches: [study/upstream-four-benchmark-reviews-20261224]
+    paths: ['original-draft-review/22.py', '.github/workflows/original-draft-22.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 895396f53b2a41b250a86e50e5835d658917cf82
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and check the original draft
+        run: |
+          test "$(git -C candidate rev-parse HEAD)" = "895396f53b2a41b250a86e50e5835d658917cf82"
+          python -m pip install -e 'candidate/benchmarks/steady/n2_contingency_search[dev]' 'PYPOWER==5.1.19'
+          (cd candidate/benchmarks/steady/n2_contingency_search && python -m pytest -q)
+      - name: Measure and verify
+        run: python original-draft-review/22.py 22
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-draft-22
+          path: result-22.json
+          if-no-files-found: error
