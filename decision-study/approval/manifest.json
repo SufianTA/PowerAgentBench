@@ -112,7 +112,8 @@
     "mcp_project_and_integration": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51646967844",
     "pandapower_full": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51647341717",
     "three_candidate_pipeline": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51647547484",
-    "five_benchmark_changes_and_powerwf": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51647818107"
+    "five_benchmark_changes_and_powerwf": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51647818107",
+    "pandapower_platforms": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51648692343"
   },
   "three_candidate_result": {
     "benchmark_cases": 12,
@@ -323,5 +324,196 @@
     ],
     "median_paired_speedup_search_seconds": 30.508796420056598,
     "median_paired_speedup_process_seconds": 1.256074711538818
-  }
+  },
+  "pandapower_result": {
+    "stock": {
+      "pass": 31305,
+      "failure": 0,
+      "error": 0,
+      "skipped": 248
+    },
+    "candidate": {
+      "pass": 31315,
+      "failure": 0,
+      "error": 0,
+      "skipped": 248
+    },
+    "common": 31553,
+    "missing": [],
+    "added": {
+      "pass": 10,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "regressions": {},
+    "failing_stock": [],
+    "failing_candidate": []
+  },
+  "original_prs_read_back": [
+    {
+      "pr": "https://github.com/Power-Agent/PowerAgentBench/pull/20",
+      "head_unchanged": true,
+      "description_unchanged": true,
+      "draft": true,
+      "open": true,
+      "updated_at": "2026-12-18T21:53:20Z"
+    },
+    {
+      "pr": "https://github.com/Power-Agent/PowerAgentBench/pull/21",
+      "head_unchanged": true,
+      "description_unchanged": true,
+      "draft": true,
+      "open": true,
+      "updated_at": "2026-12-18T21:54:19Z"
+    },
+    {
+      "pr": "https://github.com/Power-Agent/PowerAgentBench/pull/22",
+      "head_unchanged": true,
+      "description_unchanged": true,
+      "draft": true,
+      "open": true,
+      "updated_at": "2026-12-18T21:55:00Z"
+    },
+    {
+      "pr": "https://github.com/Power-Agent/PowerAgentBench/pull/24",
+      "head_unchanged": true,
+      "description_unchanged": true,
+      "draft": true,
+      "open": true,
+      "updated_at": "2026-12-18T21:52:11Z"
+    },
+    {
+      "pr": "https://github.com/Power-Agent/PowerMCP/pull/171",
+      "head_unchanged": true,
+      "description_unchanged": true,
+      "draft": true,
+      "open": true,
+      "updated_at": "2026-12-18T21:55:28Z"
+    },
+    {
+      "pr": "https://github.com/Power-Agent/PowerMCP/pull/172",
+      "head_unchanged": true,
+      "description_unchanged": true,
+      "draft": true,
+      "open": true,
+      "updated_at": "2026-12-18T21:55:52Z"
+    },
+    {
+      "pr": "https://github.com/Power-Agent/PowerWF/pull/8",
+      "head_unchanged": true,
+      "description_unchanged": true,
+      "draft": true,
+      "open": true,
+      "updated_at": "2026-12-18T21:56:24Z"
+    }
+  ],
+  "original_targets_read_back": [
+    {
+      "repository": "e2nIEE/pandapower",
+      "branch": "develop",
+      "commit": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+      "equals_tested": true
+    },
+    {
+      "repository": "Power-Agent/PowerMCP",
+      "branch": "main",
+      "commit": "56279001264d8c589d9ee57e422ed19e64b4a8b5",
+      "equals_tested": true
+    },
+    {
+      "repository": "Power-Agent/PowerAgentBench",
+      "branch": "main",
+      "commit": "1118954a3816b73cda9c861f3f7f179af090c4fc",
+      "equals_tested": true
+    },
+    {
+      "repository": "Power-Agent/PowerWF",
+      "branch": "main",
+      "commit": "a3c437146e7263a45db940edc5e4c66a4cd170cf",
+      "equals_tested": true
+    }
+  ],
+  "pandapower_bundle": {
+    "commit": "619eed789374c18dedd223a9894720b8ae8ad962",
+    "tree": "987d41bf87f76f1d14d91fdcbb89b7f5ca65129a",
+    "verified_text_patch_tree": "987d41bf87f76f1d14d91fdcbb89b7f5ca65129a",
+    "git_blob": "ecea8adf631e9582f545e132b4506df964283000",
+    "path": "pandapower/ppc-quantity-tolerances.bundle"
+  },
+  "combined_suite_results": {
+    "bench": {
+      "n1": 51,
+      "n2": 34,
+      "n2_subtests": 8,
+      "paired": 23,
+      "paired_subtests": 51
+    },
+    "mcp": {
+      "passed": 1180,
+      "skipped": 25,
+      "passing_subtests": 1806
+    },
+    "powerwf": {
+      "snapshot": 27,
+      "contingency": 14,
+      "transient": 36
+    }
+  },
+  "verified_workflow_runs": [
+    {
+      "name": "Reproduce four evidence-only draft updates",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51646543256",
+      "head_sha": "d8be904685cfb88160ebf5bfa8f4def334672a3e",
+      "conclusion": "success"
+    },
+    {
+      "name": "Qualify clearance and tie bounds at pinned revisions",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51646333870",
+      "head_sha": "ab55c256f9075a01e2720cc5b9bebcf663144495",
+      "conclusion": "success"
+    },
+    {
+      "name": "benchmarks",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51646297808",
+      "head_sha": "09d30963c6b8384020df5753fe79b703f70d69aa",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check final scorer against published ratings and native MATPOWER",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51646424151",
+      "head_sha": "77cd39db01c2d638d81a8c3ffd8c6c90c13ffcab",
+      "conclusion": "success"
+    },
+    {
+      "name": "PowerMCP approval candidate tests",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51646967844",
+      "head_sha": "3d001c38205dca70a709086521158749bfe4fd1a",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify standalone pandapower tolerance fix against the complete upstream test suite",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51647341717",
+      "head_sha": "e934fc4c66bbef978dcc6b6e9b1d049de3d2d0ef",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise three approval candidates across supported package environments",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51647547484",
+      "head_sha": "04ea76aa5a304ac36757e00f4fc60627a2280f72",
+      "conclusion": "success"
+    },
+    {
+      "name": "Check combined benchmark proposals and PowerWF consumer suites",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51647818107",
+      "head_sha": "598479ec9a529951a061af1cfa79d833bf5a7e5c",
+      "conclusion": "success"
+    },
+    {
+      "name": "Exercise the portable tolerance commit on supported Python versions and Windows",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51648692343",
+      "head_sha": "fdee0fd88d51ada4e29d9b449ebd6b0b27cb9289",
+      "conclusion": "success"
+    }
+  ]
 }
