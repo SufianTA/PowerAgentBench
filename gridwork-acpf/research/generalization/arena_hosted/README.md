@@ -1,5 +1,7 @@
 # Two new hosted PowerArena jobs on the three-bus PV fixture
 
+**Later hosted runs on December 23, Pacific.** Five additional uploads completed both reference-bus orders, both Q-limit orders, and the original-order RTS-73 redispatch. [Ten new hosted outputs, measurements and executable checks](2026-12-23-reference-capability/MEASUREMENTS.md)
+
 On December 23, 2026 at 20:59 UTC, PowerArena's anonymous custom runner executed two synthetic MATPOWER case files. Both files have the same PV bus and the same offline and online generators. One puts the offline generator first; the other swaps those two rows. The host verified both MATPOWER 8.1 and pandapower 3.5.6 on each file. For each solver, the row swap produced identical bus voltage magnitudes, angles and all four reported terminal components on all three branches. This is a negative result for the hosted PV path. [Sanitized numerical ledger](ledger.json) · [Versioned fixture and permutation code](https://github.com/SufianTA/PowerAgentBench/tree/e316e4f202f5b65aefc321db66ff56f38bbd1c79/gridwork-acpf/research/generalization/arena_path)
 
 | Comparison | Max voltage magnitude, pu | Max angle, degrees | Max terminal P, MW | Max terminal Q, MVAr |
