@@ -1,0 +1,25 @@
+{
+  "stock": {
+    "pass": 31306,
+    "failure": 0,
+    "error": 0,
+    "skipped": 247
+  },
+  "candidate": {
+    "pass": 31340,
+    "failure": 0,
+    "error": 0,
+    "skipped": 247
+  },
+  "common": 31553,
+  "missing": [],
+  "added": {
+    "pass": 34,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "regressions": {},
+  "failing_stock": [],
+  "failing_candidate": []
+}

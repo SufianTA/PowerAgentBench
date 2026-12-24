@@ -24,6 +24,8 @@ Scores describe demonstrated value for each intended repository. They reward a r
 
 The three clean fork branches compare to their original bases with respectively 16, four and seven changed files. The remaining six proposals are portable patches. The four pandapower changes have separate original-base diffs. [Converters on Linux](https://github.com/SufianTA/PowerAgentBench/actions/runs/51556134962) · [Complete stock-versus-candidate witnesses](https://github.com/SufianTA/PowerAgentBench/actions/runs/51555720739)
 
+The complete Linux pandapower collection ran on unmodified upstream and with the four patches applied together, including OPF and network-schema tests. All **31,553 pre-existing test identities** were present in both arms. All **34 added tests passed**, and no old passing test lost its pass. The candidate recorded 31,336 ordinary pytest passes plus four unexpected passes that JUnit counts as passes, giving 31,340 JUnit passes. Each arm had 247 grouped skip/expected-failure results and zero failures or errors. Numerical results cannot establish compatibility with untested environments or strict third-party readers. [Full collection and comparison](https://github.com/SufianTA/PowerAgentBench/actions/runs/51559920395) · [Machine-readable comparison](full-converter-status.json)
+
 ## Seven existing drafts
 
 | Original draft | Score | New fork evidence |
@@ -54,6 +56,10 @@ A separate curator designed ten fictional topology families, assigned entire fam
 | Stress holdout | 112 | 25 | 7 | 75 |
 
 Frozen participants A and B ran in nonroot, read-only, network-disabled containers. Only their public case input and permitted evaluator observations were passed to each process. On each official holdout, plain post-outage DC without AC inspections, the budgeted numerical baseline and both participants all scored **285/285 ordinary and 75/75 stress**. Always predicting clear scored 283/285 and 62/75 respectively. The blind trial demonstrates correct recognition of these selected reversals and independently reproducible grading. It provides no evidence of superior AI performance over plain DC on these admitted synthetic cases. The 95 and 25 denominators are counts of related case groups; the families and stress selection determine which conclusions transfer. Internal evaluator custody is distinct from a separately operated outside trial. [Frozen second participant](https://github.com/SufianTA/PowerAgentBench/blob/dc20e7f1415c226c42875648e582b5f5935d2c79/decision-study/frozen-participant/submission.py) · [Isolated original-panel run](https://github.com/SufianTA/PowerAgentBench/actions/runs/51561530370)
+
+An additional isolated replay reassigned opaque case IDs and resorted the public inputs before scoring. Group and individual counts agreed with the originally issued panel for every method in all four splits. [ID sensitivity run](https://github.com/SufianTA/PowerAgentBench/actions/runs/51562790947)
+
+A separate assistant reviewer scored the same four portfolio criteria at 9.0, 9.5, 8.0 and 6.5, for a mean of 8.25. That reviewer placed more weight on the lack of independently observed adoption and the four-way tie on the synthetic tests. Both reviews use internal evidence and judgment. Neither represents a rating by upstream maintainers.
 
 ## Upstream approval order
 
