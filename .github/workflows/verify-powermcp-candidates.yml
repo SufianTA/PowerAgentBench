@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: SufianTA/PowerMCP
-          ref: ${{ matrix.arm == 'genx' && 'ef1cbf493d7f78a6943a57eff8af17ccd4c09d40' || '184533621ae0b8597feb287c173dcd01a4141d2e' }}
+          ref: ${{ matrix.arm == 'genx' && 'ef1cbf493d7f78a6943a57eff8af17ccd4c09d40' || '482e586d426f8ce423a7a1896499aa2553221c74' }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with: {python-version: '${{ matrix.python }}'}
@@ -69,7 +69,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-        with: {repository: SufianTA/PowerMCP, ref: 184533621ae0b8597feb287c173dcd01a4141d2e, fetch-depth: 0, persist-credentials: false}
+        with: {repository: SufianTA/PowerMCP, ref: 482e586d426f8ce423a7a1896499aa2553221c74, fetch-depth: 0, persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: |
@@ -107,7 +107,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: SufianTA/PowerMCP
-          ref: 184533621ae0b8597feb287c173dcd01a4141d2e
+          ref: 482e586d426f8ce423a7a1896499aa2553221c74
           path: candidate
           persist-credentials: false
       - run: python -m pip install -e ./candidate PYPOWER pytest pytest-asyncio
@@ -120,6 +120,20 @@ jobs:
           for source in case30 rts24; do
             python -u decision-study/integration/rts_replay.py "$PWD/earlier/pandapower/panda_mcp.py" "$POWERWF_LINE_MCP_SERVER" "$source"
           done
+      - name: Cross-check the rounded public example with both measured MCP decisions
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          doc = Path('candidate/pandapower/README.md').read_text()
+          receipts = json.loads(Path('case30-receipt.json').read_text())
+          for row in receipts:
+              voltage = row['report']['after']['measurement']['max_terminal_mva']
+              margin = row['rating_mva'] - voltage
+              assert f'{voltage:.3f} MVA' in doc
+              assert f'{margin:+.3f} MVA'.replace('-', '−') in doc
+              assert (margin < 0) == row['mcp_overload']
+          PY
       - uses: actions/upload-artifact@v4
         if: success()
         with:
