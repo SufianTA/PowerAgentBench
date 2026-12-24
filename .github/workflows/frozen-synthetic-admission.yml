@@ -1,0 +1,66 @@
+name: Frozen synthetic curator admission
+on:
+  push:
+    branches:
+      - evidence/synthetic-grid-admission-v1
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 35ba6c508699ac028240471fd63d5ede08fdeece
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.9"
+      - name: Install pinned numeric stack
+        run: python -m pip install numpy==1.26.4 scipy==1.13.1 PYPOWER==5.1.19
+      - name: Verify pinned source and freeze all candidate inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "35ba6c508699ac028240471fd63d5ede08fdeece"
+          python work/curator/freeze.py
+          sha256sum work/curator/frozen/manifest.json
+      - name: Check full AC qualification and official split admission
+        run: python work/curator/admit.py
+      - name: Print split and family accounting
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+          data = json.loads(Path("work/curator/run/summary.json").read_text())
+          print("Environment", data["environment"])
+          for arm, result in data["arms"].items():
+              for level in ("splits", "families"):
+                  for name, counts in sorted(result[level].items()):
+                      fields = ["attempted", "admitted", "quarantined", "flipping", "stable"]
+                      print(arm, level, name, dict((k, counts[k]) for k in fields))
+                      print("First failures", counts["quarantine_first_failure"])
+      - name: Preserve admissions and public panels
+        uses: actions/upload-artifact@v4
+        with:
+          name: curator-admissions-and-public-panels
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            work/curator/frozen/manifest.json
+            work/curator/run/summary.json
+            work/curator/run/*_summary.json
+            work/curator/run/public/
+      - name: Preserve evaluator replay materials separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: curator-evaluator-replay
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            work/curator/frozen/
+            work/curator/run/private/
