@@ -39,6 +39,19 @@ def angle_difference(a, b):
     return abs(math.remainder(a - b, 360.0))
 
 
+def check_recomputed(now, stored, path="results"):
+    """Preserve discrete decisions; permit only last-place drift in derived floats."""
+    if isinstance(now, dict):
+        require(isinstance(stored,dict) and now.keys()==stored.keys(), f"Different fields at {path}")
+        for k in now:
+            check_recomputed(now[k],stored[k],f"{path}.{k}")
+    elif isinstance(now, float):
+        require(type(stored) in (int,float) and math.isclose(now,stored,rel_tol=1e-14,abs_tol=1e-12),
+                f"Different measurement at {path}")
+    else:
+        require(type(now) is type(stored) and now == stored, f"Different result at {path}")
+
+
 def extract(path):
     """Whitelist archive fields. Guest URLs and job identifiers stay in the private ZIP."""
     with ZipFile(path) as z:
@@ -87,13 +100,17 @@ def physical_units(name, gen):
             ids.reverse()
         return dict(zip(("offline", "online_ref", "online_pv"), [gen[k] for k in ids + ["bus-2-2"]], strict=True))
     if name.startswith("q30_"):
-        if set(gen) != {"bus-1","bus-2-2","bus-2-3"}:
+        # The hosted runner called the single bus-1 unit bus-1-2. The fixture
+        # has exactly one unit at that bus, so either observed/source spelling
+        # is unambiguous when both distinct bus-2 units are also present.
+        slack = set(gen) - {"bus-2-2","bus-2-3"}
+        if len(gen) != 3 or slack not in ({"bus-1"},{"bus-1-2"}):
             return None
         ids = ["bus-2-2", "bus-2-3"]
         if name == "q30_ba":
             ids.reverse()
         units = {a: gen[k] for a,k in zip(("A","B"),ids,strict=True)}
-        return {"slack": gen["bus-1"], **units}
+        return {"slack": gen[next(iter(slack))], **units}
     return gen
 
 
@@ -203,7 +220,7 @@ def main():
     else:
         data=json.loads(args.ledger.read_bytes())
         require(not args.archives or recs == data["records"], "Archived outputs differ from the ledger")
-        require({"records":data["records"], **outcomes(data["records"])} == data, "Recorded comparisons differ")
+        check_recomputed(outcomes(data["records"]),{k:v for k,v in data.items() if k!="records"})
         print(f"Checked {len(data['records'])} input-bound hosted receipts.")
 
 

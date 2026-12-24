@@ -1,0 +1,86 @@
+{
+  "matpower": {
+    "against_opf": {
+      "max_vm_pu": 2.220446049250313e-16,
+      "max_relative_angle_deg": 3.552713678800501e-15,
+      "max_assessed_terminal_mw_or_mvar": 2.8403945862010005e-12,
+      "max_bus_generation_mw_or_mvar": 2.68423477223223e-07,
+      "ambiguous_parallel_groups": [],
+      "compared_branch_rows": 120,
+      "electrical_match": true
+    },
+    "against_limited_matpower": {
+      "max_vm_pu": 7.685185821060259e-12,
+      "max_relative_angle_deg": 1.3983925128968622e-08,
+      "max_assessed_terminal_mw_or_mvar": 9.355957786283398e-08,
+      "max_bus_generation_mw_or_mvar": 1.9101409520771995e-07,
+      "ambiguous_parallel_groups": [],
+      "compared_branch_rows": 120,
+      "electrical_match": true
+    },
+    "bus123": {
+      "reported_unit_q_mvar": {
+        "bus-123": -5.233789510522937,
+        "bus-123-2": -5.233789510522935,
+        "bus-123-3": 35.2622064281422
+      },
+      "measured_bus_total_mvar": "24.794627407096328",
+      "source_row33_interval_mvar": [
+        "-25.0",
+        "124.794627407096328"
+      ],
+      "recorded_total_admits_unit_boxes": true,
+      "source_row33_q_mvar": null,
+      "identity_basis": "archive table lacks an independently authenticated source-row map",
+      "assignments_consistent_with_fixed_pg": 2,
+      "fixed_pg_tolerance_mw": 9.999999999999999e-05,
+      "row33_q_candidates_if_pg_schedule_preserved_mvar": [
+        35.2622064281422
+      ],
+      "native_opf_row33_q_mvar": 31.920083044703535,
+      "native_pf_row33_q_mvar": 35.262206424923086
+    }
+  },
+  "pandapower": {
+    "against_opf": {
+      "max_vm_pu": 2.220446049250313e-16,
+      "max_relative_angle_deg": 3.552713678800501e-15,
+      "max_assessed_terminal_mw_or_mvar": 3.197442310920451e-12,
+      "max_bus_generation_mw_or_mvar": 2.684230935301457e-07,
+      "ambiguous_parallel_groups": [],
+      "compared_branch_rows": 120,
+      "electrical_match": true
+    },
+    "against_limited_matpower": {
+      "max_vm_pu": 7.684963776455334e-12,
+      "max_relative_angle_deg": 1.3983925128968622e-08,
+      "max_assessed_terminal_mw_or_mvar": 9.355954944112455e-08,
+      "max_bus_generation_mw_or_mvar": 1.9101406678601052e-07,
+      "ambiguous_parallel_groups": [],
+      "compared_branch_rows": 120,
+      "electrical_match": true
+    },
+    "bus123": {
+      "reported_unit_q_mvar": {
+        "bus-123": -5.233789510523017,
+        "bus-123-2": -5.233789510523017,
+        "bus-123-3": 35.26220642814209
+      },
+      "measured_bus_total_mvar": "24.794627407096056",
+      "source_row33_interval_mvar": [
+        "-25.0",
+        "124.794627407096056"
+      ],
+      "recorded_total_admits_unit_boxes": true,
+      "source_row33_q_mvar": null,
+      "identity_basis": "archive table lacks an independently authenticated source-row map",
+      "assignments_consistent_with_fixed_pg": 2,
+      "fixed_pg_tolerance_mw": 9.999999999999999e-05,
+      "row33_q_candidates_if_pg_schedule_preserved_mvar": [
+        35.26220642814209
+      ],
+      "native_opf_row33_q_mvar": 31.920083044703535,
+      "native_pf_row33_q_mvar": 35.262206424923086
+    }
+  }
+}

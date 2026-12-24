@@ -1,5 +1,7 @@
 # Collect and check the December 23 PowerArena study
 
+**December 23 hosted results.** Five fresh guest uploads produced ten verified solver outputs. [Measured findings and scope](MEASUREMENTS.md) · [Sanitized numerical rows and archive digests](ledger.json) · [RTS-73 witness comparisons](rts73-measured.json)
+
 This directory provides a private-ZIP reader for the registered reference-bus, reactive-limit and RTS-73 inputs. The [earlier PV measurements](../README.md) and [December 23 session check](../2026-12-23-session-check/README.md) have their own records. A successful software test here supplies no additional hosted solver observation.
 
 ## Use a downloaded result

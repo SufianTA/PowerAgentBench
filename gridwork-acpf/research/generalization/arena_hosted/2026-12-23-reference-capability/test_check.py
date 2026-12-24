@@ -131,6 +131,14 @@ class Checks(unittest.TestCase):
         g["bus-2-3"]=g.pop("bus-2-2")
         self.assertIsNone(physical_units("ref_online_first",g))
 
+    def test_hosted_q30_unique_slack_spelling(self):
+        g=case()["engines"]["matpower"]["gen"]
+        original=physical_units("q30_ab",g)
+        g["bus-1-2"]=g.pop("bus-1")
+        self.assertEqual(physical_units("q30_ab",g),original)
+        g["bus-7"]=g.pop("bus-1-2")
+        self.assertIsNone(physical_units("q30_ab",g))
+
     def test_unrecognized_machine_namespace_abstains(self):
         r=case()
         g=r["engines"]["pandapower"]["gen"]
