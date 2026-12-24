@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import pandapower as pp
-from pandapower.converter import from_ppc
+from pandapower.converter.pypower.from_ppc import from_ppc
 from pypower.api import ppoption, runpf
 from pypower.case24_ieee_rts import case24_ieee_rts
 
@@ -56,6 +56,17 @@ async def main(before, after):
             receipts.append({"source_outage_rows":pair,"monitor_row":monitor,"rating_mva":limit,
                              "pypower_reference":terminals.tolist(),"reference_mva":apparent,
                              "overload":expected,"report":report})
+        bus = pp.create_bus(net, vn_kv=138, in_service=False)
+        pp.create_ext_grid(net, bus)
+        pp.to_json(net, str(path))
+        delta = await compare_revisions(path.read_bytes(), [native(i) for i in (3,4)], native(monitor), limit,
+            stdio_revision("earlier-working", sys.executable, before, 100),
+            stdio_revision("candidate", sys.executable, after, 100))
+        assert delta["before"]["measurement"]["status"] == "unavailable", delta
+        assert delta["after"]["measurement"]["overload"] is True, delta
+        assert abs(delta["after"]["measurement"]["max_terminal_mva"] - receipts[1]["reference_mva"]) < 1e-4
+        print("offline spare slack", delta["before"]["measurement"]["status"], delta["after"]["measurement"]["max_terminal_mva"])
+        Path("rts-offline-source.json").write_text(json.dumps(delta,indent=2))
     Path("rts-receipt.json").write_text(json.dumps(receipts,indent=2))
     for r in receipts:
         print({k:v for k,v in r.items() if k != "report"})

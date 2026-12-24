@@ -105,13 +105,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: SufianTA/PowerMCP
-          ref: fa1a0cdd8be7fbbcb310fef9ef7f56baa51252b7
+          ref: a5b863def281881e7d56cb22f41650ade10e06c5
           path: earlier
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: SufianTA/PowerMCP
-          ref: a5b863def281881e7d56cb22f41650ade10e06c5
+          ref: dafb6cb79f823452cbc9735933bf81faf203ad8e
           path: candidate
           persist-credentials: false
       - run: python -m pip install -e ./candidate PYPOWER pytest pytest-asyncio
@@ -120,9 +120,12 @@ jobs:
           export PYTHONPATH="$PWD/wf"
           export POWERWF_LINE_MCP_SERVER="$PWD/candidate/pandapower/panda_mcp.py"
           python -m pytest -q wf/tests
+          python -m pytest -q candidate/tests/test_pandapower_line_mva.py
           python -u decision-study/integration/rts_replay.py "$PWD/earlier/pandapower/panda_mcp.py" "$POWERWF_LINE_MCP_SERVER"
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: rts-rated-decisions
-          path: rts-receipt.json
+          path: |
+            rts-receipt.json
+            rts-offline-source.json
