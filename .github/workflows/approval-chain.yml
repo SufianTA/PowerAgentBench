@@ -1,0 +1,36 @@
+name: Exercise three approval candidates as a single installed pipeline
+on:
+  push:
+    branches: [review/approval-dec24]
+    paths: ['.github/workflows/approval-chain.yml','decision-study/approval/three_candidate_check.py']
+permissions: {contents: read}
+jobs:
+  installed_pipeline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env: {MPLBACKEND: Agg, OPENBLAS_NUM_THREADS: 1}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: evidence, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: e2nIEE/pandapower, ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183, path: native, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: SufianTA/PowerMCP, ref: 184533621ae0b8597feb287c173dcd01a4141d2e, path: mcp, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: SufianTA/PowerAgentBench, ref: 09d30963c6b8384020df5753fe79b703f70d69aa, path: bench, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install the three exact candidates in one environment
+        run: |
+          set -euo pipefail
+          git -C native fetch "$GITHUB_WORKSPACE/evidence/decision-study/approval/pandapower/ppc-quantity-tolerances.bundle" refs/heads/review/ppc-quantity-tolerances
+          git -C native switch --detach FETCH_HEAD
+          test "$(git -C native rev-parse HEAD)" = 45578bdcfc57c5e540a60338f99ca3f69c45c179
+          python -m pip install ./native ./mcp -r bench/benchmarks/steady/contingency_overload_decision/requirements.txt pytest
+          python -m pip check
+          python -m pytest -q native/test/converter/test_from_ppc_{terminal_tolerance,validation_units}.py --import-mode=importlib
+      - name: Prepare benchmark, run real stdio tools, and score results against benchmark oracle
+        run: python evidence/decision-study/approval/three_candidate_check.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with: {name: three-candidate-check, path: '*.json'}
