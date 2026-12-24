@@ -1,0 +1,44 @@
+name: Verify pandapower PR 3433
+on:
+  push:
+    branches: ["review/pandapower-pr3433-recheck"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  affected-converter:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/pandapower
+          ref: 1838989bfdcc6564583ecc8160b834a79978b1e0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+          enable-cache: false
+      - name: Verify exact published PR head and run the affected converter suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          git show --no-patch --format='PR head %H, tree %T, parents %P' HEAD
+          test "$(git rev-parse HEAD)" = 1838989bfdcc6564583ecc8160b834a79978b1e0
+          test "$(git rev-parse 'HEAD^{tree}')" = 987d41bf87f76f1d14d91fdcbb89b7f5ca65129a
+          uv sync --group test
+          uv run --no-sync python -m pytest -q test/converter/test_from_ppc{,_terminal_tolerance,_validation_units}.py --junitxml=affected.xml
+      - name: Retain per-test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pandapower-pr3433-${{ matrix.os }}-python3.12
+          path: affected.xml
+          if-no-files-found: error
