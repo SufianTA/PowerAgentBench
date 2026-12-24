@@ -1,0 +1,85 @@
+name: Qualify converter patches on original sources
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [study/contingency-decision-qualification]
+    paths:
+      - '.github/workflows/qualify-upstream-converters.yml'
+      - 'decision-study/converter-upstream/**'
+      - 'decision-study/powerio-upstream/**'
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_PROFILE_TEST_DEBUG: 0
+  CARGO_TERM_COLOR: never
+  OPENBLAS_NUM_THREADS: 1
+
+jobs:
+  pandapower:
+    name: pandapower / ${{ matrix.slice }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        slice: [01-online-regulator, 02-measured-generation, 03-validation-units, 04-branch-service, all]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+          path: native
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ./native pytest pytest-timeout PYPOWER==5.1.19
+      - run: python candidate/decision-study/converter-upstream/qualify.py native "${{ matrix.slice }}" receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pandapower-${{ matrix.slice }}
+          path: receipt.json
+          if-no-files-found: error
+
+  powerio:
+    name: PowerIO / ${{ matrix.check }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [native-ownership, fmt-clippy, full-tests, c-api]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: eigenergy/powerio
+          ref: 33533b1b697b36e6d905f1d9324c9fe2bb6a4b89
+          path: native
+          persist-credentials: false
+      - if: matrix.check == 'native-ownership'
+        run: python3 candidate/decision-study/powerio-upstream/qualify.py native
+      - if: matrix.check != 'native-ownership'
+        working-directory: native
+        run: git apply ../candidate/decision-study/powerio-upstream/terminal-ownership.patch
+      - if: matrix.check == 'fmt-clippy'
+        working-directory: native
+        run: |
+          cargo fmt --all --check
+          bash scripts/ci-clippy.sh
+      - if: matrix.check == 'full-tests'
+        working-directory: native
+        run: cargo test --locked
+      - if: matrix.check == 'c-api'
+        working-directory: native
+        run: cargo test --locked -p powerio-capi
