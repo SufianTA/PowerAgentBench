@@ -43,7 +43,7 @@ def main():
                 run(repo, "git", "apply", str(patch))
             run(repo, "git", "apply", "--exclude=test/*", str(patches[3]))
         xml = out / f"{stage}.xml"
-        args = [sys.executable, "-m", "pytest", "--noconftest", "-q", "--tb=short", "--junitxml", str(xml),
+        args = [sys.executable, "-m", "pytest", "--noconftest", "-q", "--tb=short", "--maxfail=0", "--junitxml", str(xml),
                 "test/converter/test_public_converter.py", "test/converter/test_from_ppc_service_state.py"]
         process = subprocess.run(args, cwd=repo)
         tests = ET.parse(xml).findall(".//testcase")
