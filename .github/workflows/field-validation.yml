@@ -1,8 +1,7 @@
-name: Reproduce registered ratings and independently verify terminal controls
+name: Check final scorer against published ratings and native MATPOWER
 on:
   push:
-    branches: [study/field-validation-dec24]
-    paths: ['decision-study/field-trial/*.py', 'decision-study/field-trial/*.m', '.github/workflows/field-validation.yml']
+    branches: [review/paired-overload-source-proof]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +19,7 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/checkout@v4
         with:
-          ref: f5352a38dd26ddd84655dfcb17e57228f721fb00
+          ref: 09d30963c6b8384020df5753fe79b703f70d69aa
           path: feature
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -42,6 +41,7 @@ jobs:
           set -euo pipefail
           python -m pip install -r "$PYTHONPATH/requirements.txt"
           python decision-study/field-trial/source_trial.py pglib decision-study/participant/policy.py public-trial
+          python decision-study/field-trial/verify_unavailable_responses.py public-trial "$PYTHONPATH"
           python "$PYTHONPATH/replay.py" --check "$PYTHONPATH/baseline_summary.json" --out calibration
           python decision-study/field-trial/export_controls.py calibration/terminal-controls public-trial/native-inputs.json native-inputs.json
       - name: Independent Octave/MATPOWER and signed terminal comparison
