@@ -1,0 +1,128 @@
+name: Independent source and installed client replays
+on:
+  push:
+    branches: [qualify/integration-replays]
+    paths: ['decision-study/integration/**', '.github/workflows/integration-replays.yml']
+permissions:
+  contents: read
+jobs:
+  genx:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerMCP
+          ref: 82bdc7945337ecd6368bdce0a794e651ec22f1dd
+          path: mcp
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: patrickbryant/GenX-Experiments
+          ref: 45bb92a332f13bec1b619baf4883ae24e6b9e92a
+          sparse-checkout: three_zones/results
+          path: thirdparty
+          persist-credentials: false
+      - run: python -m pip install pandas numpy matplotlib
+      - run: PYTHONPATH="$PWD/mcp" python decision-study/integration/genx_replay.py thirdparty/three_zones/results
+  opendss:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerMCP
+          ref: ec919454fde3a015eaef6353477e249e6518138b
+          path: mcp
+          persist-credentials: false
+      - run: python -m pip install "./mcp[opendss]"
+      - run: python -u decision-study/integration/dss_replay.py
+  reports:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerWF
+          ref: 2f25b32ddb4b2af34f66d96d5787a62ec60b9529
+          path: fixed
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Power-Agent/PowerWF
+          ref: a3c437146e7263a45db940edc5e4c66a4cd170cf
+          path: stock
+          persist-credentials: false
+      - run: python -m pip install pytest pytest-asyncio
+      - name: Require both new regression tests to fail on original and pass on candidate
+        run: |
+          cp fixed/tests/test_cross_engine_validation.py stock/tests/test_cross_engine_validation.py
+          cd stock
+          status=0
+          python -m pytest -q tests/test_cross_engine_validation.py -k 'comparison_is_a_snapshot or uncopyable_metric' --junitxml=before.xml || status=$?
+          test "$status" = 1
+          python -c "import xml.etree.ElementTree as X; r=X.parse('before.xml'); assert len(r.findall('.//testcase'))==len(r.findall('.//failure'))==2"
+          cd ../fixed
+          python -m pytest -q tests/test_cross_engine_validation.py
+  rts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerWF
+          ref: 98a0ac0256424fd49d0506db470acf39e8b264a4
+          path: wf
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerMCP
+          ref: fa1a0cdd8be7fbbcb310fef9ef7f56baa51252b7
+          path: earlier
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerMCP
+          ref: a5b863def281881e7d56cb22f41650ade10e06c5
+          path: candidate
+          persist-credentials: false
+      - run: python -m pip install -e ./candidate PYPOWER pytest pytest-asyncio
+      - name: Check both live stdio versions and source ratings at clear and overload conditions
+        run: |
+          export PYTHONPATH="$PWD/wf"
+          export POWERWF_LINE_MCP_SERVER="$PWD/candidate/pandapower/panda_mcp.py"
+          python -m pytest -q wf/tests
+          python -u decision-study/integration/rts_replay.py "$PWD/earlier/pandapower/panda_mcp.py" "$POWERWF_LINE_MCP_SERVER"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: rts-rated-decisions
+          path: rts-receipt.json
