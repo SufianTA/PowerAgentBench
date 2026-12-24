@@ -1,0 +1,47 @@
+name: Converter public API and source-end qualification
+on:
+  push:
+    branches: [study/converter-public-api-qualification]
+    paths:
+      - 'decision-study/converter-qualification-v2/**'
+      - '.github/workflows/decision-converter-public-api.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pandapower:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+          path: native
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ./native pytest pytest-timeout PYPOWER==5.1.19
+      - run: python decision-study/converter-qualification-v2/qualify_pandapower.py native qualification
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-converter-regressions
+          path: qualification/
+  powerio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: eigenergy/powerio
+          ref: 33533b1b697b36e6d905f1d9324c9fe2bb6a4b89
+          path: native
+      - run: python3 decision-study/converter-qualification-v2/qualify_powerio.py native qualification
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-and-sidecar-witnesses
+          path: qualification/
