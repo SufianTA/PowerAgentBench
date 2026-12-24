@@ -33,11 +33,21 @@ jobs:
         run: |
           set -euo pipefail
           bin=$(find "$RUNNER_TEMP/llama" -name llama-server -type f -print -quit)
-          export LD_LIBRARY_PATH="$(dirname "$bin"):${LD_LIBRARY_PATH:-}"
+          libs=$(find "$RUNNER_TEMP/llama" -name '*.so*' -printf '%h\n' | sort -u | paste -sd:)
+          export LD_LIBRARY_PATH="$(dirname "$bin"):$libs:${LD_LIBRARY_PATH:-}"
+          if [ -z "$bin" ] || ! "$bin" --version; then
+            git clone --quiet --depth 1 --branch b4514 https://github.com/ggml-org/llama.cpp "$RUNNER_TEMP/llama-src"
+            cmake -S "$RUNNER_TEMP/llama-src" -B "$RUNNER_TEMP/build-llama" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF
+            cmake --build "$RUNNER_TEMP/build-llama" --config Release -j 4 --target llama-server
+            bin="$RUNNER_TEMP/build-llama/bin/llama-server"
+          fi
+          "$bin" --version
           "$bin" -m "$RUNNER_TEMP/model.gguf" -t 4 -c 8192 --host 127.0.0.1 --port 8188 >"$RUNNER_TEMP/operator-server.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
-          python decision-study/field-trial/operator/operator_trial.py decision-study/field-trial/operator operator-results
+          sleep 2
+          if ! kill -0 "$server"; then cat "$RUNNER_TEMP/operator-server.log"; exit 1; fi
+          python decision-study/field-trial/operator/operator_trial.py decision-study/field-trial/operator operator-results || { tail -80 "$RUNNER_TEMP/operator-server.log"; exit 1; }
           cat operator-results/scored.json
       - uses: actions/upload-artifact@v4
         if: always()
