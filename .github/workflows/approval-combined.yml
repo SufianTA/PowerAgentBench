@@ -1,0 +1,87 @@
+name: Check combined benchmark proposals and PowerWF consumer suites
+on:
+  push:
+    branches: [review/approval-dec24]
+    paths: ['.github/workflows/approval-combined.yml']
+permissions: {contents: read}
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1118954a3816b73cda9c861f3f7f179af090c4fc
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply every file from each pinned draft
+        env:
+          BASE: 1118954a3816b73cda9c861f3f7f179af090c4fc
+        run: |
+          set -eo pipefail
+          for head in 58ee87abe2cd09086d2049211d80f5bddcb5e55a 05dd5ca42f612281c42d3e882085c192db0440cf 35d5b300e3c419852241b9cb282ffb6d8dd70644 899017f33a1c33be8188fde337d9762f0b89a46a 09d30963c6b8384020df5753fe79b703f70d69aa; do
+            git fetch --no-tags --depth=1 origin "$head"
+            git diff --binary "$BASE" "$head" | git apply --index --3way
+          done
+          test -z "$(git ls-files -u)"
+          git diff --cached --check
+          echo "COMBINED_TREE=$(git write-tree)"
+          python tools/validate_benchmarks.py
+      - name: Test merged suite and both public comparison entry points
+        working-directory: benchmarks/steady/n2_contingency_search
+        run: |
+          python -m pip install -e '.[dev]'
+          python -m pytest -q
+          for source in case39-control case39-lpf; do
+            python scripts/run_steady_n2_baselines.py --case-source "$source" --connectivity-report --cases 1 --seed-start 1000 --budget 8 --report-k 4 --random-trials 0 --output-dir "$RUNNER_TEMP/merged-results"
+          done
+          python - <<'PY'
+          import csv, os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'],'merged-results')
+          outputs=sorted(root.rglob('connectivity_per_case.csv'))
+          assert {f.parent.name for f in outputs}=={'case39-control','case39-lpf'}, outputs
+          for f in outputs:
+              rows=list(csv.DictReader(f.open()))
+              assert len(rows)>=6 and all(int(r['connected_candidates'])==562 for r in rows)
+              print('MERGED_CLI',f.parent.name,len(rows),rows[0]['connected_candidates'])
+          PY
+      - name: Run the other two changed benchmarks from the combined tree
+        run: |
+          set -euo pipefail
+          for task in n1_mitigation contingency_overload_decision; do
+            python -m venv "$RUNNER_TEMP/$task"
+            (
+              source "$RUNNER_TEMP/$task/bin/activate"
+              cd "benchmarks/steady/$task"
+              python - <<'PY'
+          import json, subprocess
+          conf=json.load(open("benchmark.json"))["tests"]
+          subprocess.run(["bash","-ec",conf["install"]],check=True)
+          subprocess.run(["bash","-ec",conf["command"]],check=True)
+          PY
+            )
+          done
+  workflow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {repository: SufianTA/PowerWF, ref: 2f25b32ddb4b2af34f66d96d5787a62ec60b9529, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: python -m pip install pytest pandapower langchain-core langgraph langchain-openai pydantic numpy pandas ruff
+      - name: Run upstream cross-engine lint and regression tests
+        run: |
+          ruff check cross_engine_validation tests/test_cross_engine_validation.py
+          python -m pytest -q tests
+          python -m pytest -q 'Grid Impact Evaluation/tests/test_contingency_analysis.py'
+      - name: Run upstream transient workflow and graph tests
+        working-directory: Grid Impact Evaluation
+        env: {PYTHONPATH: src}
+        run: python -m pytest -q tests/test_transient_validation.py tests/test_transient_validation_tool.py tests/test_transient_graph.py
