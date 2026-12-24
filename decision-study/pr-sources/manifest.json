@@ -1,0 +1,44 @@
+{
+  "pandapower-01": {
+    "repository": "e2nIEE/pandapower",
+    "base": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+    "tree": "180be08b6da5ed409cf34a9e4ca6d4d8632682d8",
+    "source_commit": "af5e547e9412338d454c5e5dd4689a2e2bbb36e7",
+    "topic": "fix/from-ppc-online-regulator"
+  },
+  "pandapower-02": {
+    "repository": "e2nIEE/pandapower",
+    "base": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+    "tree": "9ebfde00fcce9a0ad28f751ac85b0151d263fe4f",
+    "source_commit": "58caee0a1897c3ede1c0cbdeb698b632141797d3",
+    "topic": "fix/from-ppc-measured-generation"
+  },
+  "pandapower-03": {
+    "repository": "e2nIEE/pandapower",
+    "base": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+    "tree": "fb5323f6b2e1e2e838a54085ef18c168aae2fc7a",
+    "source_commit": "71bf280947f7900852f7d3673f1391a93f56c648",
+    "topic": "fix/from-ppc-validation-units"
+  },
+  "pandapower-04": {
+    "repository": "e2nIEE/pandapower",
+    "base": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+    "tree": "9654758e3b1255201d2a92436c7beea9b6f7bb14",
+    "source_commit": "f746ab05f3dca569ef1ce2174c84c625b5e0a89c",
+    "topic": "fix/from-ppc-branch-service"
+  },
+  "powerskills": {
+    "repository": "Power-Agent/PowerSkills",
+    "base": "636102954ff9522e7b161cbb2e3863746afa78cc",
+    "tree": "84ed1d0b77bd5f342f97bf3038afcf9c6f188fba",
+    "source_commit": "6480aa20fa9773186333b1355bbef24580091c7a",
+    "topic": "feat/paired-outage-line-playbook"
+  },
+  "powerio": {
+    "repository": "eigenergy/powerio",
+    "base": "33533b1b697b36e6d905f1d9324c9fe2bb6a4b89",
+    "tree": "63fcc9ae9d7eb70c47d84d3d2d6dd867437624ac",
+    "source_commit": "386f2bfd7e0f95e75c61de109f4815ea56872a07",
+    "topic": "fix/transformer-shunt-terminal-ownership"
+  }
+}

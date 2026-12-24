@@ -1,0 +1,45 @@
+name: Restore six original-project PR sources
+on:
+  push:
+    branches: [study/contingency-decision-qualification]
+    paths:
+      - '.github/workflows/decision-restore-pr-sources.yml'
+      - 'decision-study/pr-sources/*.patch'
+      - 'decision-study/pr-sources/manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        candidate: [powerskills, powerio, pandapower-01, pandapower-02, pandapower-03, pandapower-04]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read source manifest
+        id: source
+        env:
+          CANDIDATE: ${{ matrix.candidate }}
+        run: |
+          set -euo pipefail
+          jq -er --arg k "$CANDIDATE" '.[$k] | "repo=\(.repository)\nbase=\(.base)\ntree=\(.tree)"' decision-study/pr-sources/manifest.json >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.source.outputs.repo }}
+          ref: ${{ steps.source.outputs.base }}
+          path: native
+          persist-credentials: false
+      - name: Restore one proposed commit and compare the full original-project tree
+        env:
+          CANDIDATE: ${{ matrix.candidate }}
+          EXPECTED_TREE: ${{ steps.source.outputs.tree }}
+        run: |
+          set -euo pipefail
+          git -C native -c user.name=Qualification -c user.email=qualification@example.invalid am "$GITHUB_WORKSPACE/decision-study/pr-sources/$CANDIDATE.patch"
+          test "$(git -C native rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          test -z "$(git -C native status --porcelain)"

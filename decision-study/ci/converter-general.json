@@ -1,0 +1,150 @@
+{
+  "counts": {
+    "stock": {
+      "passed": 2016,
+      "skipped": 142
+    },
+    "patched": {
+      "passed": 2035,
+      "skipped": 141
+    }
+  },
+  "common_tests": 2158,
+  "outcome_changes": [
+    {
+      "test": "test.loadflow.test_facts_b2b_vsc::test_vsc_stacked_shorted",
+      "stock": "skipped",
+      "patched": "passed"
+    }
+  ],
+  "removed_tests": [],
+  "new_tests": [
+    {
+      "test": "test.converter.test_from_ppc_measured_generation::test_validator_reads_solved_generation[p_mw]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_measured_generation::test_validator_reads_solved_generation[q_mvar]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_online_regulator::test_online_voltage_controller_survives_source_row_permutation[1-ext_grid]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_online_regulator::test_online_voltage_controller_survives_source_row_permutation[2-gen]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_service_state::test_disabled_branch_agrees_with_its_removal[False-impedance]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_service_state::test_disabled_branch_agrees_with_its_removal[False-line]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_service_state::test_disabled_branch_agrees_with_its_removal[False-trafo]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_service_state::test_disabled_branch_agrees_with_its_removal[True-impedance]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_service_state::test_disabled_branch_agrees_with_its_removal[True-line]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_service_state::test_disabled_branch_agrees_with_its_removal[True-trafo]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_validation_units::test_enabled_quantity_uses_only_its_columns[branch_p_mw-branch-0]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_validation_units::test_enabled_quantity_uses_only_its_columns[branch_p_mw-branch-2]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_validation_units::test_enabled_quantity_uses_only_its_columns[branch_q_mvar-branch-1]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_validation_units::test_enabled_quantity_uses_only_its_columns[branch_q_mvar-branch-3]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_validation_units::test_enabled_quantity_uses_only_its_columns[bus_va_degree-bus-1]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_validation_units::test_enabled_quantity_uses_only_its_columns[bus_vm_pu-bus-0]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_validation_units::test_enabled_quantity_uses_only_its_columns[gen_p_mw-gen_p-0]",
+      "outcome": "passed"
+    },
+    {
+      "test": "test.converter.test_from_ppc_validation_units::test_enabled_quantity_uses_only_its_columns[gen_q_mvar-gen_q_sum_per_bus-0]",
+      "outcome": "passed"
+    }
+  ],
+  "unchanged_failures": [],
+  "no_observed_regression": true,
+  "all_patched_tests_passed_or_skipped": true,
+  "junit_convention": "JUnit reports pytest expected failures as skipped and unexpected passes as passed. See pytest summaries below for the original categories.",
+  "pytest_summaries": [
+    {
+      "job": "test (stock, 2)",
+      "id": 159319676345,
+      "line": "1107 passed, 81 skipped, 948 deselected, 20 xfailed, 2 xpassed, 3297 warnings in 384.06s (0:06:24)"
+    },
+    {
+      "job": "test (stock, 1)",
+      "id": 159319676719,
+      "line": "907 passed, 34 skipped, 1210 deselected, 7 xfailed, 1409 warnings in 370.30s (0:06:10)"
+    },
+    {
+      "job": "test (patched, 1)",
+      "id": 159319676786,
+      "line": "920 passed, 34 skipped, 1215 deselected, 7 xfailed, 1435 warnings in 218.90s (0:03:38)"
+    },
+    {
+      "job": "test (patched, 2)",
+      "id": 159319676796,
+      "line": "1112 passed, 81 skipped, 961 deselected, 19 xfailed, 3 xpassed, 3291 warnings in 250.39s (0:04:10)"
+    }
+  ],
+  "workflow": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51550070941",
+  "git_sha": "cfc14f1edf9b4fd12a79296ac246c9bc63c63c7d",
+  "original_base": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+  "verified_zip_artifacts": [
+    {
+      "id": 17753886750,
+      "name": "native-unit-patched-1",
+      "digest": "sha256:aa8b736a8441a3d7c984b456f4a60be8b001f84759a2bde4d50bf9716e110509"
+    },
+    {
+      "id": 17753007973,
+      "name": "native-unit-patched-2",
+      "digest": "sha256:ad82fb72e2b9b66d86e39452b674cde8f2e7d1ceb471c6f27b5140a9f0e51e78"
+    },
+    {
+      "id": 17754186259,
+      "name": "native-unit-stock-2",
+      "digest": "sha256:bd2e0fdb5c2407255016fb0f5ae41322ae3c6073a9f18cc24bc35c8681ccdda3"
+    },
+    {
+      "id": 17753997169,
+      "name": "native-unit-stock-1",
+      "digest": "sha256:1cb7956755589f54fb96fba35cc966570a3e1c46009fa5eff6d5c3649833ccfe"
+    }
+  ],
+  "exclusions": [
+    "test/opf",
+    "test/network_schema"
+  ]
+}
