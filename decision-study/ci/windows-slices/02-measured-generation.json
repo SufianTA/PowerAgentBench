@@ -1,0 +1,259 @@
+{
+  "base": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+  "slice": "02-measured-generation",
+  "python": "3.12.10",
+  "os": "Windows",
+  "patch_sha256": {
+    "02-measured-generation": "824822035560c93352f2c28e60eddfa200e2da3d8fa5ee41c13d6d22fa4c7f0d"
+  },
+  "stock": [
+    {
+      "name": "test_validator_reads_solved_generation[p_mw]",
+      "module": "test.converter.test_from_ppc_measured_generation",
+      "status": "failure",
+      "detail": "AssertionError: assert not True"
+    },
+    {
+      "name": "test_validator_reads_solved_generation[q_mvar]",
+      "module": "test.converter.test_from_ppc_measured_generation",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "fixed": [
+    {
+      "name": "test_validator_reads_solved_generation[p_mw]",
+      "module": "test.converter.test_from_ppc_measured_generation",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_validator_reads_solved_generation[q_mvar]",
+      "module": "test.converter.test_from_ppc_measured_generation",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_from_ppc_simple_against_target",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_validate_from_ppc_simple_against_target",
+      "module": "test.converter.test_from_ppc",
+      "status": "skipped",
+      "detail": ""
+    },
+    {
+      "name": "test_ppc_testgrids[case2_1]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_ppc_testgrids[case2_2]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_ppc_testgrids[case2_3]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_ppc_testgrids[case2_4]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_ppc_testgrids[case3_1]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_ppc_testgrids[case3_2]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_ppc_testgrids[case6]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_ppc_testgrids[case14]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_ppc_testgrids[case57]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_pypower_cases[case4gs]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_pypower_cases[case6ww]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_pypower_cases[case24_ieee_rts]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_pypower_cases[case30]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_pypower_cases[case39]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_pypower_cases[case118]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_pypower_cases[case300]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_case9_not_in_matpower",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_from_ppc_trafo_tap_at_lv_bus[hv]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_from_ppc_trafo_tap_at_lv_bus[lv]",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_from_ppc_trafo_positive_susceptance",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_from_ppc_trafo_positive_susceptance_follows_tap",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_to_and_from_ppc",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_from_ppc_angle_limits",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_from_ppc_no_angle_columns_for_unconstrained_case",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_from_ppc_angle_limits_reversed_trafo",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_angle_limits_roundtrip",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_from_ppc_branch_without_angle_columns",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_gencost_pwl",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_gencost_pwl_q",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_gencost_poly_part",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_gencost_poly_q",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_gencost_poly_q_part",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_gencost_poly_pwl",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_gencost_poly_pwl_part_mix",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "name": "test_case24_from_pypower",
+      "module": "test.converter.test_from_ppc",
+      "status": "pass",
+      "detail": ""
+    }
+  ]
+}

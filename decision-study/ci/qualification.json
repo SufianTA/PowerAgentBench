@@ -138,66 +138,6 @@
       ]
     },
     {
-      "id": 51548591276,
-      "jobs": [
-        {
-          "name": "native",
-          "status": "success",
-          "job_id": 159314743834
-        }
-      ]
-    },
-    {
-      "id": 51546549809,
-      "jobs": [
-        {
-          "name": "pandapower / all",
-          "status": "success",
-          "job_id": 159308027133
-        },
-        {
-          "name": "PowerIO / full-tests",
-          "status": "success",
-          "job_id": 159308027478
-        },
-        {
-          "name": "PowerIO / c-api",
-          "status": "success",
-          "job_id": 159308027525
-        },
-        {
-          "name": "pandapower / 02-measured-generation",
-          "status": "success",
-          "job_id": 159308027574
-        },
-        {
-          "name": "PowerIO / fmt-clippy",
-          "status": "success",
-          "job_id": 159308027588
-        },
-        {
-          "name": "pandapower / 04-branch-service",
-          "status": "success",
-          "job_id": 159308027600
-        },
-        {
-          "name": "pandapower / 01-online-regulator",
-          "status": "success",
-          "job_id": 159308027656
-        },
-        {
-          "name": "PowerIO / native-ownership",
-          "status": "success",
-          "job_id": 159308027690
-        },
-        {
-          "name": "pandapower / 03-validation-units",
-          "status": "success",
-          "job_id": 159308027707
-        }
-      ]
-    },
-    {
       "id": 51546800774,
       "jobs": [
         {
@@ -276,6 +216,126 @@
           "job_id": 159304537411
         }
       ]
+    },
+    {
+      "id": 51549906050,
+      "jobs": [
+        {
+          "name": "native",
+          "status": "success",
+          "job_id": 159319127459
+        }
+      ]
+    },
+    {
+      "id": 51550342372,
+      "jobs": [
+        {
+          "name": "PowerIO / c-api",
+          "status": "success",
+          "job_id": 159320593529
+        },
+        {
+          "name": "PowerIO / full-tests",
+          "status": "success",
+          "job_id": 159320593759
+        },
+        {
+          "name": "PowerIO / native-ownership",
+          "status": "success",
+          "job_id": 159320593813
+        },
+        {
+          "name": "pandapower / 02-measured-generation",
+          "status": "success",
+          "job_id": 159320593864
+        },
+        {
+          "name": "pandapower / all",
+          "status": "success",
+          "job_id": 159320593885
+        },
+        {
+          "name": "pandapower / 03-validation-units",
+          "status": "success",
+          "job_id": 159320593987
+        },
+        {
+          "name": "pandapower / 04-branch-service",
+          "status": "success",
+          "job_id": 159320594036
+        },
+        {
+          "name": "pandapower / 01-online-regulator",
+          "status": "success",
+          "job_id": 159320594086
+        },
+        {
+          "name": "PowerIO / fmt-clippy",
+          "status": "success",
+          "job_id": 159320594189
+        }
+      ]
+    },
+    {
+      "id": 51550070941,
+      "jobs": [
+        {
+          "name": "test (stock, 2)",
+          "status": "success",
+          "job_id": 159319676345
+        },
+        {
+          "name": "test (stock, 1)",
+          "status": "success",
+          "job_id": 159319676719
+        },
+        {
+          "name": "test (patched, 1)",
+          "status": "success",
+          "job_id": 159319676786
+        },
+        {
+          "name": "test (patched, 2)",
+          "status": "success",
+          "job_id": 159319676796
+        }
+      ]
+    },
+    {
+      "id": 51551585496,
+      "jobs": [
+        {
+          "name": "restore (pandapower-03)",
+          "status": "success",
+          "job_id": 159324706977
+        },
+        {
+          "name": "restore (pandapower-02)",
+          "status": "success",
+          "job_id": 159324707305
+        },
+        {
+          "name": "restore (pandapower-01)",
+          "status": "success",
+          "job_id": 159324707435
+        },
+        {
+          "name": "restore (powerio)",
+          "status": "success",
+          "job_id": 159324707539
+        },
+        {
+          "name": "restore (pandapower-04)",
+          "status": "success",
+          "job_id": 159324707567
+        },
+        {
+          "name": "restore (powerskills)",
+          "status": "success",
+          "job_id": 159324707632
+        }
+      ]
     }
   ],
   "verified_zip_digests": [
@@ -283,15 +343,91 @@
       "id": 17753380389,
       "name": "installed-tool-cross-comparison",
       "digest": "sha256:77a01d2a99094dcc5b09042e70200f7976f21f4e17c9d18be7029258d5321f20",
-      "expired": false
+      "expired": false,
+      "run_id": 51548591302
     },
     {
       "id": 17753300458,
       "name": "public-native-decision-receipt",
       "digest": "sha256:8bddb0f42bc0a7e12189469906a89a0b724384acf01ef1bb4976e532fe3e9007",
-      "expired": false
+      "expired": false,
+      "run_id": 51548591276
     }
   ],
   "native_summary_sha256": "ae7de90a9e7e884cd9daae743a26402a4c8a5ac7c4948131d0b1d9cbc6b4a473",
-  "linux_installed_tool_sha256": "b68af89b56e95dbe2e7ee3ba06890476a21c284d374d6103223d3bd3da94751b"
+  "linux_installed_tool_sha256": "b68af89b56e95dbe2e7ee3ba06890476a21c284d374d6103223d3bd3da94751b",
+  "original_base_checks": [
+    {
+      "repo": "Power-Agent/PowerAgentBench",
+      "base": "1118954a3816b73cda9c861f3f7f179af090c4fc",
+      "ref": "main",
+      "status": "identical",
+      "ahead": 0
+    },
+    {
+      "repo": "Power-Agent/PowerMCP",
+      "base": "56279001264d8c589d9ee57e422ed19e64b4a8b5",
+      "ref": "main",
+      "status": "identical",
+      "ahead": 0
+    },
+    {
+      "repo": "Power-Agent/PowerWF",
+      "base": "a3c437146e7263a45db940edc5e4c66a4cd170cf",
+      "ref": "main",
+      "status": "identical",
+      "ahead": 0
+    },
+    {
+      "repo": "Power-Agent/PowerSkills",
+      "base": "636102954ff9522e7b161cbb2e3863746afa78cc",
+      "ref": "main",
+      "status": "identical",
+      "ahead": 0
+    },
+    {
+      "repo": "e2nIEE/pandapower",
+      "base": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+      "ref": "develop",
+      "status": "identical",
+      "ahead": 0
+    },
+    {
+      "repo": "eigenergy/powerio",
+      "base": "33533b1b697b36e6d905f1d9324c9fe2bb6a4b89",
+      "ref": "main",
+      "status": "identical",
+      "ahead": 0
+    }
+  ],
+  "qualification_revisions": {
+    "public_participant_and_crossover": "4ffbcf81b719c511b5c182c48bfbfc551f1d93eb",
+    "native_matpower_with_negative_controls": "0b800c780a1893f2094d2b704be20135ed8d0cbb",
+    "converter_general_suite": "cfc14f1edf9b4fd12a79296ac246c9bc63c63c7d",
+    "converter_isolated_and_lint": "e36e701132d3259b466e25f9a086707f7970074e",
+    "packaged_commit_restoration": "b1eb618a37b111c43f0779695dc04a2345a9f78e"
+  },
+  "general_suite_archives": [
+    {
+      "id": 17753886750,
+      "name": "native-unit-patched-1",
+      "digest": "sha256:aa8b736a8441a3d7c984b456f4a60be8b001f84759a2bde4d50bf9716e110509"
+    },
+    {
+      "id": 17753007973,
+      "name": "native-unit-patched-2",
+      "digest": "sha256:ad82fb72e2b9b66d86e39452b674cde8f2e7d1ceb471c6f27b5140a9f0e51e78"
+    },
+    {
+      "id": 17754186259,
+      "name": "native-unit-stock-2",
+      "digest": "sha256:bd2e0fdb5c2407255016fb0f5ae41322ae3c6073a9f18cc24bc35c8681ccdda3"
+    },
+    {
+      "id": 17753997169,
+      "name": "native-unit-stock-1",
+      "digest": "sha256:1cb7956755589f54fb96fba35cc966570a3e1c46009fa5eff6d5c3649833ccfe"
+    }
+  ],
+  "passing_jobs": 45
 }
