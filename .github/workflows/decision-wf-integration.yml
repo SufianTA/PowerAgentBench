@@ -1,0 +1,54 @@
+name: Qualify two-session decision workflow
+on:
+  push:
+    branches: [study/contingency-decision-qualification]
+    paths: ['.github/workflows/decision-wf-integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerWF
+          ref: 23deb084ea3ecf946871056e50cc1939ad4edc7b
+          path: wf
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerMCP
+          ref: a5b863def281881e7d56cb22f41650ade10e06c5
+          path: mcp-candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Power-Agent/PowerMCP
+          ref: 56279001264d8c589d9ee57e422ed19e64b4a8b5
+          path: mcp-original
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e mcp-candidate pytest pytest-asyncio
+      - name: Run workflow tests with two real MCP sessions
+        working-directory: wf
+        run: |
+          set -euo pipefail
+          export POWERWF_LINE_MCP_SERVER="$GITHUB_WORKSPACE/mcp-candidate/pandapower/panda_mcp.py"
+          python -m pytest -q -ra tests
+          python -m steady_line_comparison.example_case "$RUNNER_TEMP/parallel.json"
+          python -m steady_line_comparison --case "$RUNNER_TEMP/parallel.json" --outages 10 20 --monitor 30 --limit-mva 10 --before-server "$POWERWF_LINE_MCP_SERVER" --after-server "$POWERWF_LINE_MCP_SERVER" --before-label replay-1 --after-label replay-2 --output agreement.json
+          rc=0
+          python -m steady_line_comparison --case "$RUNNER_TEMP/parallel.json" --outages 10 20 --monitor 30 --limit-mva 10 --before-server "$GITHUB_WORKSPACE/mcp-original/pandapower/panda_mcp.py" --after-server "$POWERWF_LINE_MCP_SERVER" --before-label upstream-main --after-label fork-candidate --output missing-tool.json || rc=$?
+          test "$rc" = 2
+          python -c "import json; assert json.load(open('agreement.json'))['comparison']['classification']=='agreement'; assert json.load(open('missing-tool.json'))['comparison']['classification']=='unassessed'"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: two-session-replay
+          path: |
+            wf/agreement.json
+            wf/missing-tool.json
