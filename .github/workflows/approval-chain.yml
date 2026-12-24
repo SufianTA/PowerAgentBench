@@ -1,4 +1,4 @@
-name: Exercise three approval candidates as a single installed pipeline
+name: Exercise three approval candidates across supported package environments
 on:
   push:
     branches: [review/approval-dec24]
@@ -20,17 +20,27 @@ jobs:
         with: {repository: SufianTA/PowerAgentBench, ref: 09d30963c6b8384020df5753fe79b703f70d69aa, path: bench, persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - name: Install the three exact candidates in one environment
+      - name: Install each exact candidate with its declared package versions
         run: |
           set -euo pipefail
           git -C native fetch "$GITHUB_WORKSPACE/evidence/decision-study/approval/pandapower/ppc-quantity-tolerances.bundle" refs/heads/review/ppc-quantity-tolerances
           git -C native switch --detach FETCH_HEAD
           test "$(git -C native rev-parse HEAD)" = 45578bdcfc57c5e540a60338f99ca3f69c45c179
-          python -m pip install ./native ./mcp -r bench/benchmarks/steady/contingency_overload_decision/requirements.txt pytest
-          python -m pip check
-          python -m pytest -q native/test/converter/test_from_ppc_{terminal_tolerance,validation_units}.py --import-mode=importlib
-      - name: Prepare benchmark, run real stdio tools, and score results against benchmark oracle
-        run: python evidence/decision-study/approval/three_candidate_check.py
+          python -m venv .bench
+          python -m venv .validator
+          python -m venv .tool
+          .bench/bin/pip install -r bench/benchmarks/steady/contingency_overload_decision/requirements.txt
+          .validator/bin/pip install ./native
+          .tool/bin/pip install ./mcp
+          for env in .bench .validator .tool; do "$env/bin/pip" check; done
+      - name: Pass model data through the converter, native MCP server and benchmark CLI
+        run: |
+          set -euo pipefail
+          script=evidence/decision-study/approval/three_candidate_check.py
+          .bench/bin/python "$script" prepare
+          .validator/bin/python "$script" validate
+          .tool/bin/python "$script" tool
+          .bench/bin/python "$script" score
       - uses: actions/upload-artifact@v4
         if: success()
         with: {name: three-candidate-check, path: '*.json'}
