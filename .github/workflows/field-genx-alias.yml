@@ -1,0 +1,26 @@
+name: Reconcile zone-preserving aliases on the released GenX power series
+on:
+  push:
+    branches: [study/field-validation-dec24]
+    paths: ['.github/workflows/field-genx-alias.yml','decision-study/field-trial/genx_zones.py']
+permissions: {contents: read}
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/checkout@v4
+        with: {repository: Power-Agent/PowerMCP, ref: 56279001264d8c589d9ee57e422ed19e64b4a8b5, path: stock, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: SufianTA/PowerMCP, ref: 82bdc7945337ecd6368bdce0a794e651ec22f1dd, path: candidate, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: patrickbryant/GenX-Experiments, ref: 45bb92a332f13bec1b619baf4883ae24e6b9e92a, sparse-checkout: three_zones/results, path: source, persist-credentials: false}
+      - run: |
+          set -euo pipefail
+          python -m pip install pandas numpy matplotlib
+          for arm in stock candidate; do
+            PYTHONPATH="$PWD/$arm" python decision-study/field-trial/genx_zones.py source/three_zones/results "$arm"
+          done
