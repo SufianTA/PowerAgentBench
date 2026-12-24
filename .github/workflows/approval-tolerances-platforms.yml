@@ -1,0 +1,39 @@
+name: Exercise the portable tolerance commit on supported Python versions and Windows
+on:
+  push:
+    branches: [review/approval-dec24]
+    paths: ['.github/workflows/approval-tolerances-platforms.yml']
+permissions: {contents: read}
+jobs:
+  native-converter:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, py: '3.11'}
+          - {os: ubuntu-24.04, py: '3.13'}
+          - {os: ubuntu-24.04, py: '3.14'}
+          - {os: windows-2025, py: '3.12'}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env: {MPLBACKEND: Agg, OPENBLAS_NUM_THREADS: '1'}
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: evidence, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: e2nIEE/pandapower, ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183, path: native, persist-credentials: false}
+      - uses: astral-sh/setup-uv@v7
+        with: {python-version: '${{ matrix.py }}', enable-cache: false}
+      - name: Install exact portable commit and run the affected converter suite
+        working-directory: native
+        run: |
+          set -euo pipefail
+          git fetch ../evidence/decision-study/approval/pandapower/ppc-quantity-tolerances.bundle refs/heads/review/ppc-quantity-tolerances
+          git switch --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = 619eed789374c18dedd223a9894720b8ae8ad962
+          uv sync --group test
+          uv run --no-sync python -m pytest -q test/converter/test_from_ppc{,_terminal_tolerance,_validation_units}.py --junitxml=affected.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'affected-${{ matrix.os }}-${{ matrix.py }}', path: 'native/affected.xml'}
