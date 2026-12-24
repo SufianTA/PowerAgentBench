@@ -1,0 +1,54 @@
+name: Native MATPOWER decision qualification
+on:
+  push:
+    branches: [study/contingency-decision-qualification]
+    paths:
+      - '.github/workflows/native-decision-qualification.yml'
+      - 'decision-study/native/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MATPOWER_DIR: ${{ github.workspace }}/mp
+      CASE_INPUTS: ${{ runner.temp }}/decision-inputs.json
+      NATIVE_OUTPUT: ${{ runner.temp }}/native.json
+      PYTHONPATH: ${{ github.workspace }}/feature/benchmarks/steady/contingency_overload_decision
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a24050c487dd8aa592b7567f2d4fa08396fe355
+          path: feature
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: MATPOWER/matpower
+          ref: 1a828c7af590714499284e36ee9c81273388c594
+          path: mp
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -m pip install -r "$PYTHONPATH/requirements.txt"
+          python decision-study/native/matpower_cases.py export "$CASE_INPUTS"
+          if ! command -v octave-cli >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -yq --no-install-recommends octave >/tmp/decision-octave.log
+          fi
+          octave-cli --quiet decision-study/native/check_native.m
+          python decision-study/native/matpower_cases.py compare "$CASE_INPUTS" --native "$NATIVE_OUTPUT" --output native-summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-native-decision-receipt
+          path: native-summary.json
