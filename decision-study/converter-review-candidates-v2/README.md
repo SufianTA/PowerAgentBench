@@ -12,7 +12,7 @@ The review files in this directory are cumulative patches to apply individually 
 
 The Windows combined comparison covers 16 added checks and six previously written equipment-status controls. Of 22 cases, 11 failed on stock and all 22 passed on the candidate. The isolated importer suites above share existing tests. Their totals should be reported per candidate.
 
-[Windows test-by-test comparison](windows-receipt.json) · [Windows isolated cases](windows-isolated.json) · [Linux stock/candidate witnesses](https://github.com/SufianTA/PowerAgentBench/actions/runs/51555720739) · [Linux isolated-patch builds](https://github.com/SufianTA/PowerAgentBench/actions/runs/51555920972)
+[Windows test-by-test comparison](windows-receipt.json) · [Windows isolated cases](windows-isolated.json) · [Linux stock/candidate witnesses](https://github.com/SufianTA/PowerAgentBench/actions/runs/51555720739) · [Linux isolated-patch builds](https://github.com/SufianTA/PowerAgentBench/actions/runs/51556134962)
 
 ## Reproduction
 
