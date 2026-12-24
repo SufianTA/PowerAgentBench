@@ -1,0 +1,71 @@
+name: Replay public participant and installed tool
+on:
+  push:
+    branches: [study/contingency-decision-qualification]
+    paths:
+      - '.github/workflows/decision-public-replay.yml'
+      - 'decision-study/participant/**'
+      - 'decision-study/crossover/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  participant:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a2ed6b162eaad4bdac1edd1f6849d731e13eb07
+          path: feature
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r feature/benchmarks/steady/contingency_overload_decision/requirements.txt
+      - run: python decision-study/participant/verify_participant.py decision-study/participant
+        env:
+          PYTHONPATH: ${{ github.workspace }}/feature/benchmarks/steady/contingency_overload_decision
+  crossover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a2ed6b162eaad4bdac1edd1f6849d731e13eb07
+          path: feature
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerMCP
+          ref: a5b863def281881e7d56cb22f41650ade10e06c5
+          path: mcp
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Export the frozen panel and run it through a wheel-installed stdio server
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/bench"
+          python -m venv "$RUNNER_TEMP/tool"
+          suite="$GITHUB_WORKSPACE/feature/benchmarks/steady/contingency_overload_decision"
+          "$RUNNER_TEMP/bench/bin/python" -m pip install -r "$suite/requirements.txt"
+          "$RUNNER_TEMP/tool/bin/python" -m pip install ./mcp
+          PYTHONPATH="$suite" "$RUNNER_TEMP/bench/bin/python" decision-study/native/matpower_cases.py export "$RUNNER_TEMP/inputs.json"
+          "$RUNNER_TEMP/tool/bin/python" decision-study/crossover/replay.py "$RUNNER_TEMP/inputs.json" --output bridge.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: installed-tool-cross-comparison
+          path: bridge.json
