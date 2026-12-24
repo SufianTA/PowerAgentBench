@@ -1,7 +1,6 @@
 """Replay one public benchmark family through the three contributor candidates together."""
 import asyncio
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -21,8 +20,9 @@ async def mcp_decisions(panel):
     from mcp.client.stdio import stdio_client
     from pandapower.converter.pypower import from_ppc
     decisions, measurements = {}, {}
-    params = StdioServerParameters(command=sys.executable, args=["-m", "powermcp", "run", "pandapower"], env=dict(os.environ))
     with tempfile.TemporaryDirectory() as tmp:
+        params = StdioServerParameters(command=sys.executable, args=["-m", "powermcp", "run", "pandapower"],
+                                       cwd=tmp, env={"POWERIO_MCP_ALLOWED_ROOTS": tmp})
         async with stdio_client(params) as (src, dst), ClientSession(src, dst) as session:
             await session.initialize()
             assert "assess_line_mva_after_outages" in {t.name for t in (await session.list_tools()).tools}
@@ -46,7 +46,8 @@ async def mcp_decisions(panel):
                             monitor_line_id=line_id(case["monitor_row"]), limit_mva=case["limit_mva"])
                 path = Path(tmp) / (row["id"] + ".json")
                 pp.to_json(net, str(path))
-                assert (await call("load_network", {"file_path": str(path)}))["status"] == "success"
+                loaded = await call("load_network", {"file_path": str(path)})
+                assert loaded["status"] == "success", loaded
                 measured = await call("assess_line_mva_after_outages", args)
                 assert measured["status"] == "success" and type(measured["overload"]) is bool, measured
                 decisions[row["id"]] = "overload" if measured["overload"] else "clear"
