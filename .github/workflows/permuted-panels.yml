@@ -1,0 +1,44 @@
+name: Repeat blind scoring after a deterministic permutation of case identities
+on:
+  push:
+    branches: [study/field-validation-dec24]
+    paths: ['.github/workflows/permuted-panels.yml','decision-study/field-trial/permuted_panels.py']
+permissions: {contents: read, actions: read}
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      PYTHONPATH: ${{ github.workspace }}/feature/benchmarks/steady/contingency_overload_decision
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: f5352a38dd26ddd84655dfcb17e57228f721fb00, path: feature, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: dc20e7f1415c226c42875648e582b5f5935d2c79, path: entrant, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Construct entrants before any evaluation inputs are present
+        run: |
+          set -euo pipefail
+          mkdir image
+          cp decision-study/participant/policy.py image/participant-a.py
+          cp entrant/decision-study/frozen-participant/submission.py image/participant-b.py
+          echo '02f13ab362b9fb12d01fd02c36128339f64147f0b33f91f563966ae9346f2f8b  image/participant-b.py' | sha256sum -c -
+          cat > image/Dockerfile <<'DOCKER'
+          FROM python:3.12-slim
+          RUN python -m pip install --no-cache-dir numpy==2.2.6
+          COPY participant-a.py participant-b.py /code/
+          USER 10001:10001
+          DOCKER
+          docker build -t frozen-operators image
+          python -m pip install -r "$PYTHONPATH/requirements.txt"
+      - uses: actions/download-artifact@v4
+        with: {artifact-ids: 17757240790, run-id: 51558811279, github-token: '${{ github.token }}', path: curator-public}
+      - uses: actions/download-artifact@v4
+        with: {artifact-ids: 17756582197, run-id: 51558811279, github-token: '${{ github.token }}', path: curator-answers}
+      - run: python decision-study/field-trial/permuted_panels.py
+      - uses: actions/upload-artifact@v4
+        with: {name: permuted-panel-scores, path: issued-panel-scores.json}
