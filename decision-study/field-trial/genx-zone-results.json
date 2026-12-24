@@ -1,0 +1,186 @@
+{
+  "stock": {
+    "original": {
+      "1": {
+        "hour": 2,
+        "reference_mw": 1529.7623116187629,
+        "reported_gas_mw": 1529.7623116187642,
+        "other_mw": 0,
+        "max_abs_error_mw": 1.3642420526593924e-12
+      },
+      "2": {
+        "hour": 19,
+        "reference_mw": 642.976648556705,
+        "reported_gas_mw": 642.9766485567055,
+        "other_mw": 0,
+        "max_abs_error_mw": 5.684341886080801e-13
+      },
+      "3": {
+        "hour": 2,
+        "reference_mw": 145.5463218918757,
+        "reported_gas_mw": 145.54632189187578,
+        "other_mw": 0,
+        "max_abs_error_mw": 8.526512829121202e-14
+      },
+      "all": {
+        "hour": 17,
+        "reference_mw": 2297.435625454075,
+        "reported_gas_mw": 2297.435625454077,
+        "other_mw": 0,
+        "max_abs_error_mw": 2.2737367544323206e-12
+      }
+    },
+    "unique_cc": {
+      "1": {
+        "hour": 2,
+        "reference_mw": 1529.7623116187629,
+        "reported_gas_mw": 1529.7623116187642,
+        "other_mw": 0,
+        "max_abs_error_mw": 1.3642420526593924e-12
+      },
+      "2": {
+        "hour": 19,
+        "reference_mw": 642.976648556705,
+        "reported_gas_mw": 642.9766485567055,
+        "other_mw": 0,
+        "max_abs_error_mw": 5.684341886080801e-13
+      },
+      "3": {
+        "hour": 2,
+        "reference_mw": 145.5463218918757,
+        "reported_gas_mw": 145.54632189187578,
+        "other_mw": 0,
+        "max_abs_error_mw": 8.526512829121202e-14
+      },
+      "all": {
+        "hour": 17,
+        "reference_mw": 2297.435625454075,
+        "reported_gas_mw": 2297.435625454077,
+        "other_mw": 0,
+        "max_abs_error_mw": 2.2737367544323206e-12
+      }
+    },
+    "duplicate_cc": {
+      "1": {
+        "hour": 2,
+        "reference_mw": 1529.7623116187629,
+        "reported_gas_mw": 1529.7623116187642,
+        "other_mw": 0,
+        "max_abs_error_mw": 1.3642420526593924e-12
+      },
+      "2": {
+        "hour": 21,
+        "reference_mw": 651.7872194818844,
+        "reported_gas_mw": 0,
+        "other_mw": 651.7872194818849,
+        "max_abs_error_mw": 651.7872194818844
+      },
+      "3": {
+        "hour": 4,
+        "reference_mw": 149.83433458232298,
+        "reported_gas_mw": 0,
+        "other_mw": 149.83433458232307,
+        "max_abs_error_mw": 149.83433458232298
+      },
+      "all": {
+        "hour": 18,
+        "reference_mw": 2603.412368314449,
+        "reported_gas_mw": 1803.6253466397877,
+        "other_mw": 799.7870216746626,
+        "max_abs_error_mw": 799.7870216746612
+      }
+    }
+  },
+  "candidate": {
+    "original": {
+      "1": {
+        "hour": 2,
+        "reference_mw": 1529.7623116187629,
+        "reported_gas_mw": 1529.7623116187642,
+        "other_mw": 0,
+        "max_abs_error_mw": 1.3642420526593924e-12
+      },
+      "2": {
+        "hour": 19,
+        "reference_mw": 642.976648556705,
+        "reported_gas_mw": 642.9766485567055,
+        "other_mw": 0,
+        "max_abs_error_mw": 5.684341886080801e-13
+      },
+      "3": {
+        "hour": 2,
+        "reference_mw": 145.5463218918757,
+        "reported_gas_mw": 145.54632189187578,
+        "other_mw": 0,
+        "max_abs_error_mw": 8.526512829121202e-14
+      },
+      "all": {
+        "hour": 17,
+        "reference_mw": 2297.435625454075,
+        "reported_gas_mw": 2297.435625454077,
+        "other_mw": 0,
+        "max_abs_error_mw": 2.2737367544323206e-12
+      }
+    },
+    "unique_cc": {
+      "1": {
+        "hour": 2,
+        "reference_mw": 1529.7623116187629,
+        "reported_gas_mw": 1529.7623116187642,
+        "other_mw": 0,
+        "max_abs_error_mw": 1.3642420526593924e-12
+      },
+      "2": {
+        "hour": 19,
+        "reference_mw": 642.976648556705,
+        "reported_gas_mw": 642.9766485567055,
+        "other_mw": 0,
+        "max_abs_error_mw": 5.684341886080801e-13
+      },
+      "3": {
+        "hour": 2,
+        "reference_mw": 145.5463218918757,
+        "reported_gas_mw": 145.54632189187578,
+        "other_mw": 0,
+        "max_abs_error_mw": 8.526512829121202e-14
+      },
+      "all": {
+        "hour": 17,
+        "reference_mw": 2297.435625454075,
+        "reported_gas_mw": 2297.435625454077,
+        "other_mw": 0,
+        "max_abs_error_mw": 2.2737367544323206e-12
+      }
+    },
+    "duplicate_cc": {
+      "1": {
+        "hour": 2,
+        "reference_mw": 1529.7623116187629,
+        "reported_gas_mw": 1529.7623116187642,
+        "other_mw": 0,
+        "max_abs_error_mw": 1.3642420526593924e-12
+      },
+      "2": {
+        "hour": 19,
+        "reference_mw": 642.976648556705,
+        "reported_gas_mw": 642.9766485567055,
+        "other_mw": 0,
+        "max_abs_error_mw": 5.684341886080801e-13
+      },
+      "3": {
+        "hour": 2,
+        "reference_mw": 145.5463218918757,
+        "reported_gas_mw": 145.54632189187578,
+        "other_mw": 0,
+        "max_abs_error_mw": 8.526512829121202e-14
+      },
+      "all": {
+        "hour": 17,
+        "reference_mw": 2297.435625454075,
+        "reported_gas_mw": 2297.435625454077,
+        "other_mw": 0,
+        "max_abs_error_mw": 2.2737367544323206e-12
+      }
+    }
+  }
+}

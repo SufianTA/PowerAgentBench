@@ -1,0 +1,104 @@
+{
+  "original_base_checks": [
+    {
+      "repo": "Power-Agent/PowerAgentBench",
+      "branch": "main",
+      "expected": "1118954a3816b73cda9c861f3f7f179af090c4fc",
+      "actual": "1118954a3816b73cda9c861f3f7f179af090c4fc",
+      "match": true
+    },
+    {
+      "repo": "Power-Agent/PowerMCP",
+      "branch": "main",
+      "expected": "56279001264d8c589d9ee57e422ed19e64b4a8b5",
+      "actual": "56279001264d8c589d9ee57e422ed19e64b4a8b5",
+      "match": true
+    },
+    {
+      "repo": "Power-Agent/PowerWF",
+      "branch": "main",
+      "expected": "a3c437146e7263a45db940edc5e4c66a4cd170cf",
+      "actual": "a3c437146e7263a45db940edc5e4c66a4cd170cf",
+      "match": true
+    },
+    {
+      "repo": "Power-Agent/PowerSkills",
+      "branch": "main",
+      "expected": "636102954ff9522e7b161cbb2e3863746afa78cc",
+      "actual": "636102954ff9522e7b161cbb2e3863746afa78cc",
+      "match": true
+    },
+    {
+      "repo": "e2nIEE/pandapower",
+      "branch": "develop",
+      "expected": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+      "actual": "9860f086ccfa9b3a578b5a7c5c6a536e832fa183",
+      "match": true
+    },
+    {
+      "repo": "eigenergy/powerio",
+      "branch": "main",
+      "expected": "33533b1b697b36e6d905f1d9324c9fe2bb6a4b89",
+      "actual": "33533b1b697b36e6d905f1d9324c9fe2bb6a4b89",
+      "match": true
+    }
+  ],
+  "earlier_drafts": [
+    {
+      "repo": "Power-Agent/PowerAgentBench",
+      "num": 20,
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "sha": "58ee87abe2cd09086d2049211d80f5bddcb5e55a"
+    },
+    {
+      "repo": "Power-Agent/PowerAgentBench",
+      "num": 21,
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "sha": "f8b859fe1daae4acab79c5c6bd38a7e2935e0c0b"
+    },
+    {
+      "repo": "Power-Agent/PowerAgentBench",
+      "num": 22,
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "sha": "895396f53b2a41b250a86e50e5835d658917cf82"
+    },
+    {
+      "repo": "Power-Agent/PowerAgentBench",
+      "num": 24,
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "sha": "35d5b300e3c419852241b9cb282ffb6d8dd70644"
+    },
+    {
+      "repo": "Power-Agent/PowerMCP",
+      "num": 171,
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "sha": "82bdc7945337ecd6368bdce0a794e651ec22f1dd"
+    },
+    {
+      "repo": "Power-Agent/PowerMCP",
+      "num": 172,
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "sha": "ec919454fde3a015eaef6353477e249e6518138b"
+    },
+    {
+      "repo": "Power-Agent/PowerWF",
+      "num": 8,
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "sha": "2f25b32ddb4b2af34f66d96d5787a62ec60b9529"
+    }
+  ]
+}
