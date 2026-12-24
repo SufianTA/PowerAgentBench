@@ -44,7 +44,7 @@ jobs:
         with: {repository: patrickbryant/GenX-Experiments, ref: 45bb92a332f13bec1b619baf4883ae24e6b9e92a, sparse-checkout: three_zones/results, path: source, persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: python -m pip install 'pandas>=2,<3' numpy matplotlib pytest
+      - run: python -m pip install './after[genx]' pytest
       - name: Require ordinary input to pass and both blank-prefix variants to fail on the old PR
         working-directory: before
         run: |
@@ -62,6 +62,7 @@ jobs:
         run: |
           (cd after && python -m pytest -q tests/test_genx_resource_groups.py tests/test_genx_diurnal_weights.py)
           PYTHONPATH="$PWD/after" python decision-study/field-trial/genx_zones.py source/three_zones/results candidate
+          python decision-study/field-trial/genx_approval_wire.py
   combined:
     name: Integrated checkout with upstream, GenX, watched OpenDSS inputs and measured MVA
     runs-on: ubuntu-24.04
