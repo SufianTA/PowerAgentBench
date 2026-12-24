@@ -24,7 +24,8 @@ def public_case(source):
 
 
 def transfer_study():
-    from pypower.api import case30, case24_ieee_rts
+    from pypower.case30 import case30
+    from pypower.case24_ieee_rts import case24_ieee_rts
     from n2_contingency_search.contingency_coverage import ConnectivityReport, screen_by_imbalance
     results = {}
     for source in (case30, case24_ieee_rts):
