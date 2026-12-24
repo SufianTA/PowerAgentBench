@@ -1,0 +1,41 @@
+name: Replay the teaching case with the installed MCP tool
+on:
+  push:
+    branches: [study/contingency-decision-qualification]
+    paths: ['.github/workflows/decision-playbook.yml', 'decision-study/powerskills-upstream/*.patch', 'decision-study/powerskills-upstream/*.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  playbook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: SufianTA/PowerMCP
+          ref: a5b863def281881e7d56cb22f41650ade10e06c5
+          path: mcp-code
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Power-Agent/PowerSkills
+          ref: 636102954ff9522e7b161cbb2e3863746afa78cc
+          path: skills-code
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          git -C skills-code apply --check "$PWD/decision-study/powerskills-upstream/thermal-paired-outage.patch"
+          git -C skills-code apply "$PWD/decision-study/powerskills-upstream/thermal-paired-outage.patch"
+          python -m pip install ./mcp-code
+          python decision-study/powerskills-upstream/replay.py skills-code playbook-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: case39-playbook
+          path: playbook-receipt.json

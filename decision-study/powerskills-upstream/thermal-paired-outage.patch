@@ -1,0 +1,34 @@
+diff --git a/powerskills-engineering/skills/thermal-overload-mitigation/SKILL.md b/powerskills-engineering/skills/thermal-overload-mitigation/SKILL.md
+index 2001eda..1291c1d 100644
+--- a/powerskills-engineering/skills/thermal-overload-mitigation/SKILL.md
++++ b/powerskills-engineering/skills/thermal-overload-mitigation/SKILL.md
+@@ -21,6 +21,29 @@ G3-to-G5 transfer on Line A-B is -0.18 MW/MW, so shifting 40 MW off G3 onto G5 u
+ A-B by about 7 MW, bringing it to 94%. Re-solving the full monitored contingency set
+ confirms the redispatch creates no new violations elsewhere.
+ 
++### Replay one monitored line after a double outage
++
++Use the pandapower MCP server's `tools/list` discovery. This example requires a version
++that advertises `assess_line_mva_after_outages`. If the tool is absent, report this check
++as unavailable. From a PowerSkills checkout, load the bundled [case39.json](../../../powerskills-tool/skills/pandapower/case39.json)
++with `load_network`, solve the intact case with `run_power_flow`, and inspect
++`get_network_info`. Use native integer line IDs from `info.line_data`. In this fixture
++line 4 connects native buses 2 and 3. Preserve that orientation when reporting P and Q.
++
++Call `assess_line_mva_after_outages` with these arguments:
++
++```json
++{"outage_line_ids": [0, 2], "monitor_line_id": 4, "limit_mva": 50.0}
++```
++
++The 50 MVA rating is an exercise assumption. The basic balanced AC solve opens the two
++lines simultaneously. It gives about 45.78 MVA at the from end and 59.40 MVA at the to
++end. Report the larger end: the signed margin is about −9.40 MVA, so line 4 exceeds
++this rating. At a 65 MVA exercise rating the same flows leave about +5.60 MVA.
++Record the rating source, both ends, solver profile and margin. An unavailable result
++or missing measurement leaves the verdict open. A successful result covers this line
++and outage pair. Additional equipment, voltage and operational limits require separate checks.
++
+ ## Working rules
+ - Separate normal-rating issues from emergency-rating issues.
+ - Fix the smallest set of elements that relieve the monitored overload cluster.
