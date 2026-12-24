@@ -6,7 +6,7 @@ result = {};
 opt = mpoption('verbose', 0, 'out.all', 0, 'pf.alg', 'NR', 'pf.tol', 1e-10, 'pf.nr.max_it', 50, 'pf.enforce_q_lims', 0);
 for i = 1:numel(rows)
     entry = rows(i);
-    c = entry.case;
+    c = entry.network_input;
     mpc = struct('version', '2', 'baseMVA', c.baseMVA, 'bus', c.bus, 'branch', c.branch, 'gen', c.gen);
     mpc.bus(:, VA) = 0;
     mpc.bus(mpc.bus(:, BUS_TYPE) == PQ, VM) = 1;

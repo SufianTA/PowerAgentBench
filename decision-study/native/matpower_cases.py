@@ -19,7 +19,7 @@ def export_cases(path):
             checked = solve(case)
             records.append({
                 "id": f"{group['network']}-{number}-{role}",
-                "case": case,
+                "network_input": case,
                 "expected": {name: float(checked[name]) for name in FIELDS},
                 "overload": bool(checked["overload"]),
             })
@@ -43,7 +43,7 @@ def compare(source, native, output):
             if len(values) != 4 or not all(math.isfinite(x) for x in values):
                 raise ValueError("Invalid native terminal vector")
             loading = max(math.hypot(*values[:2]), math.hypot(*values[2:]))
-            limit = ref["case"]["limit_mva"]
+            limit = ref["network_input"]["limit_mva"]
             gap = max(abs(v-ref["expected"][k]) for v, k in zip(values, FIELDS, strict=True))
             row.update(native_terminals=values, worst_terminal_gap=gap,
                        native_margin_mva=loading-limit,
