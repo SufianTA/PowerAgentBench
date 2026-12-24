@@ -19,6 +19,16 @@ The reference-bus fixtures use the generator keys in the [source-bound PowerIO m
 
 For q30 the [registered protocol](https://github.com/SufianTA/PowerAgentBench/blob/922ad05712764fd38b91693e32a56ffc3158501a/gridwork-acpf/research/continued/powerio/PROTOCOL.md) tests bus 2 against 1.0316407745153529 pu and compares oriented powers and each machine's reactive output. A supplies 5 MVAr and B supplies 40 MVAr in the offline MATPOWER reference. A hosted comparison must read both machine rows even if the sum is 45 MVAr.
 
+The distinct scheduled active powers, 15 MW on A and 25 MW on B, provide a second check on the generator identifiers. A mismatch there leaves the individual Q verdict unresolved while retaining the raw table and aggregate comparison.
+
+## Compare a redispatched RTS-73 receipt
+
+```sh
+python rts73.py my-study.json ../../../continued/redispatch_control/evidence.json.gz
+```
+
+This optional command requires the exact original-order redispatched case and the pinned numerical evidence file. It compares 73 voltages and relative angles, bus-level P/Q and oriented branch power with independently checked native states. For recorded Q at bus 123 it recomputes the admissible range at the **hosted bus total**. An ambiguous generator label leaves the individual row-33 reading unresolved. Running it on a ledger without the RTS-73 case returns an explicit missing result.
+
 ## Software qualification
 
 The synthetic tests apply deliberate changes to known input tables. An 80 MW oriented-terminal error is detected after swapping endpoint P values, a 35 MVAr unit error is detected at an unchanged total, and a localized 0.25° phase change remains visible after removing a common 30° phase shift. A 360° wrap vanishes. Tests also cover the exact REF row permutation, common erroneous source exports, absent and unverified solvers, unknown identities, mismatched source hashes, and a complete one-engine ZIP that contains private placeholder strings. The placeholder strings do not appear in the sanitized record. As a compatibility check the extractor's numerical CSV fields were compared locally with all four previously archived PV solver outputs. These tests use synthetic mutations or prior measurements.

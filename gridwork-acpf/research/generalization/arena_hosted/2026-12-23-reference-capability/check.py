@@ -20,7 +20,8 @@ HASHES = {
     "q30_ba": "fd406d9bc94f1e3aa7b91977170b849ef41e497cd26db031a628e8e05db80275",
     "rts73_redispatched": "40151bd64b6616cb99ac9b1279102f5bb7bbd47761c98af63bdc8e5f610cabdd",
 }
-BYTES = {"ref_offline_first": 577, "ref_online_first": 576, "q30_ab": 377, "q30_ba": 377}
+BYTES = {"ref_offline_first": 577, "ref_online_first": 576, "q30_ab": 377, "q30_ba": 377,
+         "rts73_redispatched": 49873}
 EXPECTED_Q30 = {"vm_pu": 1.0316407745153529, "va_deg": 5.562584150579374,
                 "terminal": [-40.0, -10.713075057054766, 40.0, 15.000000000000036]}
 
@@ -161,11 +162,13 @@ def outcomes(records):
                         "relative_angle_deg": angle_difference(bus["va_deg"] - item["bus"]["1"]["va_deg"], EXPECTED_Q30["va_deg"]),
                         "max_terminal_mw_or_mvar": max(abs(a-b) for a,b in zip(flow,EXPECTED_Q30["terminal"],strict=True)),
                         "q_total_mvar": abs(total - 45.0),
-                        "max_machine_q_mvar": max(abs(units["A"]["q_mvar"]-5),abs(units["B"]["q_mvar"]-40))}
+                        "max_machine_q_mvar": max(abs(units["A"]["q_mvar"]-5),abs(units["B"]["q_mvar"]-40)),
+                        "max_scheduled_machine_p_mw":max(abs(units["A"]["p_mw"]-15),abs(units["B"]["p_mw"]-25))}
                 q_limits[name+"."+eng] = {"units": units, "total_mvar": total, "reference_gaps": gaps,
                     "electrical_match": gaps["vm_pu"]<=1e-8 and gaps["relative_angle_deg"]<=1e-6
                         and gaps["max_terminal_mw_or_mvar"]<=1e-5 and gaps["q_total_mvar"]<=1e-5,
-                    "unit_q_match": gaps["max_machine_q_mvar"]<=1e-5}
+                    "unit_q_match": gaps["max_machine_q_mvar"]<=1e-5 if gaps["max_scheduled_machine_p_mw"]<=1e-5 else None,
+                    "unit_identity_consistent_with_scheduled_p":gaps["max_scheduled_machine_p_mw"]<=1e-5}
             elif name.startswith("ref_"):
                 if physical_units(name,item["gen"]) is None:
                     ref_physics[name+"."+eng] = {"unassessed":"Unrecognized source generator IDs"}

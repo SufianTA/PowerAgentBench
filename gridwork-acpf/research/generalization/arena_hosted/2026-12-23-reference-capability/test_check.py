@@ -106,6 +106,10 @@ class Checks(unittest.TestCase):
         self.assertTrue(out["electrical_match"])
         self.assertFalse(out["unit_q_match"])
         self.assertEqual(out["reference_gaps"]["max_machine_q_mvar"],35)
+        g["bus-2-2"]["p_mw"],g["bus-2-3"]["p_mw"]=g["bus-2-3"]["p_mw"],g["bus-2-2"]["p_mw"]
+        unbound=outcomes({"q30_ba":b})["reactive_limit_reference"]["q30_ba.pandapower"]
+        self.assertFalse(unbound["unit_identity_consistent_with_scheduled_p"])
+        self.assertIsNone(unbound["unit_q_match"])
 
     def test_missing_and_divergent_engines(self):
         for absent in ({"present":False},{"present":True,"termination":"not_converged"},
