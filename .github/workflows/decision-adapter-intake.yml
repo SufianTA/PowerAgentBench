@@ -1,0 +1,47 @@
+name: Recheck solver and PowerArena intake
+on:
+  push:
+    branches: [study/contingency-decision-qualification]
+    paths: ['.github/workflows/decision-adapter-intake.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e7344103a12ad32abeec9df67694892ed03b2a20
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and execute both solver profiles and intake fixture
+        run: |
+          set -euo pipefail
+          python -m pip install numpy==2.2.6 scipy==1.15.3 PYPOWER==5.1.19
+          cd gridwork-acpf
+          python -m unittest discover -v
+          python run.py two_bus.json > "$RUNNER_TEMP/basic.json"
+          python run.py two_bus.json --profile qlim > "$RUNNER_TEMP/qlim.json"
+          python research/lab_program/contribution/rts24.py
+          cd research/generalization/arena_hosted/2026-12-23-reference-capability
+          python check.py ledger.json
+          python -m unittest discover -v
+      - name: Exercise the release container as an offline consumer
+        working-directory: gridwork-acpf
+        run: |
+          set -euo pipefail
+          docker build -t contributed-acpf:trial .
+          docker run --rm -i --network none --read-only contributed-acpf:trial <two_bus.json > "$RUNNER_TEMP/container-basic.json"
+          docker run --rm -i --network none --read-only contributed-acpf:trial - --profile qlim <two_bus.json > "$RUNNER_TEMP/container-qlim.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: solver-entrypoint-receipts
+          path: |
+            ${{ runner.temp }}/basic.json
+            ${{ runner.temp }}/qlim.json
+            ${{ runner.temp }}/container-basic.json
+            ${{ runner.temp }}/container-qlim.json
