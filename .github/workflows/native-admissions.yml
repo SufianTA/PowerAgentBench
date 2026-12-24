@@ -1,0 +1,57 @@
+name: Independent native AC check of every admitted internal study observation
+on:
+  push:
+    branches: [study/field-validation-dec24]
+    paths: ['.github/workflows/native-admissions.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MATPOWER_DIR: ${{ github.workspace }}/mp
+      PYTHONPATH: ${{ github.workspace }}/feature/benchmarks/steady/contingency_overload_decision
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: f5352a38dd26ddd84655dfcb17e57228f721fb00, path: feature, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: MATPOWER/matpower, ref: 1a828c7af590714499284e36ee9c81273388c594, path: mp, persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 17757240790
+          run-id: 51558811279
+          github-token: ${{ github.token }}
+          path: curator
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          set -euo pipefail
+          python -m pip install -r "$PYTHONPATH/requirements.txt"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from evaluate import check_panel
+          from oracle import solve
+          rows=[]; counts={}
+          for group in ("natural_development","natural_holdout","stress_development","stress_holdout"):
+              input_file,=Path("curator").rglob(group+".json")
+              panel=json.loads(input_file.read_text())
+              check_panel(panel)
+              counts[group]=len(panel["cases"])
+              for r in panel["cases"]:
+                  rows.append({"id":r["id"],"network_input":r["input"],"reference":{"status":"ok",**solve(r["input"])}})
+          assert list(counts.values())==[111,285,21,75] and len(rows)==492
+          Path("native-inputs.json").write_text(json.dumps(rows,allow_nan=False))
+          print(counts)
+          PY
+          if ! command -v octave-cli >/dev/null; then sudo apt-get update -qq; sudo apt-get install -yq --no-install-recommends octave > /tmp/curator-octave.log; fi
+          export CASE_INPUTS="$PWD/native-inputs.json" NATIVE_OUTPUT="$PWD/native-results.json"
+          octave-cli --quiet decision-study/field-trial/native_trial.m
+          python decision-study/field-trial/verify_native.py native-inputs.json native-results.json native-summary.json
+          python -c 'import json; d=json.load(open("native-summary.json")); print("WORST_SIGNED_COMPONENT_GAP",max(r["max_component_gap"] for r in d["rows"]))'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: native-curator-comparison, path: native-summary.json}
