@@ -1,0 +1,64 @@
+name: Compare the upstream pandapower unit suite on stock and patched imports
+on:
+  push:
+    branches: [study/contingency-decision-qualification]
+    paths:
+      - '.github/workflows/decision-native-regression.yml'
+      - 'decision-study/converter-upstream/*.patch'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        build: [stock, patched]
+        group: [1, 2]
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+          path: native
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: '3.12'
+          enable-cache: false
+      - name: Apply candidate patches to one arm
+        if: matrix.build == 'patched'
+        working-directory: native
+        run: |
+          set -euo pipefail
+          for patch in "$GITHUB_WORKSPACE"/evidence/decision-study/converter-upstream/0*.patch; do
+            git apply --check "$patch"
+            git apply "$patch"
+          done
+      - name: Install the original project's test dependency group
+        working-directory: native
+        run: |
+          set -euo pipefail
+          uv sync --group test --extra pandamodels --extra pgm
+          uv pip uninstall juliacall
+      - name: Run the upstream general unit suite
+        working-directory: native
+        run: |
+          set -euo pipefail
+          .venv/bin/python -m pytest -q --tb=short --splits 2 --group "${{ matrix.group }}" --ignore=test/opf --ignore=test/network_schema --junitxml="$RUNNER_TEMP/tests.xml" test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-unit-${{ matrix.build }}-${{ matrix.group }}
+          path: ${{ runner.temp }}/tests.xml
+          if-no-files-found: warn
