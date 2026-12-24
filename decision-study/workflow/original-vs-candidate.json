@@ -1,0 +1,89 @@
+{
+  "source_sha256": "058090a53d3014ab0872967178bd12e0b1a5536600cdad92969768cb8cb1a1fe",
+  "source_bytes": 105215,
+  "native_line_rows": [
+    {
+      "id": 10,
+      "from_bus": 4,
+      "to_bus": 9
+    },
+    {
+      "id": 20,
+      "from_bus": 4,
+      "to_bus": 9
+    },
+    {
+      "id": 30,
+      "from_bus": 4,
+      "to_bus": 9
+    }
+  ],
+  "case_arguments": {
+    "outage_line_ids": [
+      10,
+      20
+    ],
+    "monitor_line_id": 30,
+    "limit_mva": 10.0
+  },
+  "power_tolerance": 1e-05,
+  "before": {
+    "revision": "56279001264d8c589d9ee57e422ed19e64b4a8b5",
+    "provenance": {
+      "server_entrypoint": "panda_mcp.py",
+      "server_module_sha256": {
+        "audit.py": "c481c36876bc900342f761d45932158ed3ca3bbde8830a09f7fd2f94ba447848",
+        "operating_point.py": "d522e2ae74f03e4cc945ab6e910c63b33328c7378622b831713588a1ae707f67",
+        "panda_mcp.py": "fffc1e1ddca0bae773b272e61fd89d07fd94ad862e7c8a3cf91bfa93c893a130",
+        "security_assessment.py": "65c0e1b34083af9ceaea5741628395d127ee4971935a57b1356781eb7a1c80e4"
+      },
+      "installed_versions": {
+        "pandapower": "3.5.6",
+        "mcp": "2.4.1",
+        "powerio": "0.12.8"
+      },
+      "mcp_server_name": "Pandapower Analysis Server",
+      "mcp_server_version": "",
+      "mcp_protocol": "2025-11-25"
+    },
+    "source_sha256": "058090a53d3014ab0872967178bd12e0b1a5536600cdad92969768cb8cb1a1fe",
+    "measurement": {
+      "status": "unavailable",
+      "message": "Unknown tool: assess_line_mva_after_outages"
+    }
+  },
+  "after": {
+    "revision": "candidate",
+    "provenance": {
+      "server_entrypoint": "panda_mcp.py",
+      "server_module_sha256": {
+        "audit.py": "c481c36876bc900342f761d45932158ed3ca3bbde8830a09f7fd2f94ba447848",
+        "operating_point.py": "d522e2ae74f03e4cc945ab6e910c63b33328c7378622b831713588a1ae707f67",
+        "panda_mcp.py": "03b0141f2b822aa6323c59be0487680e00537d2f004c3fd33c69b2fe54863aa7",
+        "security_assessment.py": "de81958bad4de6a6714b503258f2a58711e9ebb599940fe373007a2daffd73de"
+      },
+      "installed_versions": {
+        "pandapower": "3.5.6",
+        "mcp": "2.4.1",
+        "powerio": "0.12.8"
+      },
+      "mcp_server_name": "Pandapower Analysis Server",
+      "mcp_server_version": "",
+      "mcp_protocol": "2025-11-25"
+    },
+    "source_sha256": "058090a53d3014ab0872967178bd12e0b1a5536600cdad92969768cb8cb1a1fe",
+    "measurement": {
+      "status": "assessed",
+      "overload": true,
+      "margin_mva": -2.2240154832380146,
+      "max_terminal_mva": 12.224015483238015,
+      "p_from_mw": 10.006174606417773,
+      "q_from_mvar": 7.021611231072455,
+      "p_to_mw": -9.999999955403952,
+      "q_to_mvar": -6.999999952524086
+    }
+  },
+  "comparison": {
+    "classification": "unassessed"
+  }
+}

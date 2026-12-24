@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-24",
+  "run": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51545505927",
+  "originals": [
+    {
+      "repo": "Power-Agent/PowerAgentBench",
+      "pr": 20,
+      "head": "58ee87abe2cd09086d2049211d80f5bddcb5e55a"
+    },
+    {
+      "repo": "Power-Agent/PowerAgentBench",
+      "pr": 21,
+      "head": "f8b859fe1daae4acab79c5c6bd38a7e2935e0c0b"
+    },
+    {
+      "repo": "Power-Agent/PowerAgentBench",
+      "pr": 22,
+      "head": "895396f53b2a41b250a86e50e5835d658917cf82"
+    },
+    {
+      "repo": "Power-Agent/PowerAgentBench",
+      "pr": 24,
+      "head": "35d5b300e3c419852241b9cb282ffb6d8dd70644"
+    },
+    {
+      "repo": "Power-Agent/PowerMCP",
+      "pr": 171,
+      "head": "82bdc7945337ecd6368bdce0a794e651ec22f1dd"
+    },
+    {
+      "repo": "Power-Agent/PowerMCP",
+      "pr": 172,
+      "head": "ec919454fde3a015eaef6353477e249e6518138b"
+    },
+    {
+      "repo": "Power-Agent/PowerWF",
+      "pr": 8,
+      "head": "2f25b32ddb4b2af34f66d96d5787a62ec60b9529"
+    }
+  ],
+  "jobs": [
+    {
+      "name": "draft n2_contingency_search 22",
+      "state": "success",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51545505927/job/159304536981",
+      "counts": [
+        "18 passed, 5 subtests passed in 0.42s"
+      ]
+    },
+    {
+      "name": "draft mcp 172",
+      "state": "success",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51545505927/job/159304537276",
+      "counts": [
+        "96 passed, 69 deselected in 5.91s"
+      ]
+    },
+    {
+      "name": "draft n1_mitigation 21",
+      "state": "success",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51545505927/job/159304537286",
+      "counts": [
+        "48 passed, 1 warning in 6.81s"
+      ]
+    },
+    {
+      "name": "draft n2_contingency_search 20",
+      "state": "success",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51545505927/job/159304537288",
+      "counts": [
+        "22 passed, 28 warnings, 8 subtests passed in 4.97s"
+      ]
+    },
+    {
+      "name": "draft mcp 171",
+      "state": "success",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51545505927/job/159304537296",
+      "counts": [
+        "49 passed in 3.38s"
+      ]
+    },
+    {
+      "name": "draft n2_contingency_search 24",
+      "state": "success",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51545505927/job/159304537339",
+      "counts": [
+        "20 passed, 5 subtests passed in 0.77s"
+      ]
+    },
+    {
+      "name": "draft workflow 8",
+      "state": "success",
+      "url": "https://github.com/SufianTA/PowerAgentBench/actions/runs/51545505927/job/159304537411",
+      "counts": [
+        "27 passed in 0.04s"
+      ]
+    }
+  ]
+}
