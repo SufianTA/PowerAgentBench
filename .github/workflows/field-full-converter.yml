@@ -1,0 +1,101 @@
+name: Compare full pandapower test collection across stock and combined candidates
+on:
+  push:
+    branches: [study/field-validation-dec24]
+    paths: ['.github/workflows/field-full-converter.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [stock, candidate]
+        group: [1, 2, 3]
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+          path: native
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 12cab06c07188bbeee66ab984158ee8d93b245d7
+          path: evidence
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with: {python-version: '3.12', enable-cache: false}
+      - name: Apply four production candidate patches to one arm
+        working-directory: native
+        if: matrix.arm == 'candidate'
+        run: |
+          set -euo pipefail
+          paths="$GITHUB_WORKSPACE/evidence/decision-study"
+          for patch in "$paths"/converter-review-candidates-v2/0{5,6,7}-*.patch "$paths"/converter-upstream/04-branch-service.patch; do
+            git apply --check "$patch"
+            git apply "$patch"
+          done
+      - name: Install the same test environment in both arms
+        working-directory: native
+        run: |
+          set -euo pipefail
+          uv sync --group test --extra pandamodels --extra pgm
+          uv pip uninstall juliacall
+      - name: Run every collected directory including OPF and network schema
+        working-directory: native
+        run: |
+          set -uo pipefail
+          .venv/bin/python -m pytest -q --tb=line --splits 3 --group ${{ matrix.group }} --junitxml=collection.xml test
+          result=$?
+          echo "PYTEST_EXIT=$result"
+          test -s collection.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: collection-${{ matrix.arm }}-${{ matrix.group }}
+          path: native/collection.xml
+          if-no-files-found: error
+  compare:
+    needs: collection
+    runs-on: ubuntu-24.04
+    if: always()
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'collection-*', path: receipts}
+      - name: Compare unique test identities across all six receipts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          def read(arm):
+              files=list(Path("receipts").glob("collection-"+arm+"-*/collection.xml"))
+              if len(files)!=3: raise ValueError(f"{arm} has {len(files)} manifests")
+              checks={}
+              for path in files:
+                  for t in ET.parse(path).iter("testcase"):
+                      key=t.get("classname","")+"::"+t.get("name","")
+                      state=next((s for s in ("failure","error","skipped") if t.find(s) is not None),"pass")
+                      if key in checks: raise ValueError("duplicate "+key)
+                      checks[key]=state
+              return checks
+          a,b=read("stock"),read("candidate")
+          def counts(m):return {s:list(m.values()).count(s) for s in ("pass","failure","error","skipped")}
+          regressions={k:b.get(k,"missing") for k,v in a.items() if v=="pass" and b.get(k)!="pass"}
+          new={k:v for k,v in b.items() if k not in a}
+          report=dict(stock=counts(a),candidate=counts(b),common=len(a.keys() & b.keys()),missing=sorted(a.keys()-b.keys()),added=counts(new),regressions=regressions,failing_stock=[k for k,v in a.items() if v in ("error","failure")],failing_candidate=[k for k,v in b.items() if v in ("error","failure")])
+          Path("collection-summary.json").write_text(json.dumps(report,indent=2))
+          print("COLLECTION_SUMMARY "+json.dumps(report))
+          if regressions or report["missing"] or any(v!="pass" for v in new.values()) or len(a)<2000: raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: collection-summary, path: collection-summary.json}
