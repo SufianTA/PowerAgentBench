@@ -118,7 +118,7 @@ jobs:
           candidate=$(git rev-parse FETCH_HEAD)
           test "$candidate" = 45578bdcfc57c5e540a60338f99ca3f69c45c179
           uv sync --group test
-          git restore --source="$candidate" --worktree -- test/converter/test_from_ppc_{terminal_tolerance,validation_units}.py
+          git restore --source="$candidate" --staged --worktree -- test/converter/test_from_ppc_{terminal_tolerance,validation_units}.py
           set +e
           .venv/bin/python -m pytest -q test/converter/test_from_ppc_{terminal_tolerance,validation_units}.py --junitxml=red.xml
           rc=$?
