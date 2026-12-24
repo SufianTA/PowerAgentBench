@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           git -C native fetch "$GITHUB_WORKSPACE/evidence/decision-study/approval/pandapower/ppc-quantity-tolerances.bundle" refs/heads/review/ppc-quantity-tolerances
           git -C native switch --detach FETCH_HEAD
-          test "$(git -C native rev-parse HEAD)" = 45578bdcfc57c5e540a60338f99ca3f69c45c179
+          test "$(git -C native rev-parse HEAD)" = 619eed789374c18dedd223a9894720b8ae8ad962
           python -m venv .bench
           python -m venv .validator
           python -m venv .tool

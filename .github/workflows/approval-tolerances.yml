@@ -37,8 +37,8 @@ jobs:
           git bundle verify "$bundle"
           git fetch "$bundle" refs/heads/review/ppc-quantity-tolerances
           git switch --detach FETCH_HEAD
-          test "$(git rev-parse HEAD)" = 45578bdcfc57c5e540a60338f99ca3f69c45c179
-          test "$(git rev-parse HEAD^{tree})" = 69958663b87cb9215c3032377f446fe2a494fb65
+          test "$(git rev-parse HEAD)" = 619eed789374c18dedd223a9894720b8ae8ad962
+          test "$(git rev-parse HEAD^{tree})" = 987d41bf87f76f1d14d91fdcbb89b7f5ca65129a
       - uses: astral-sh/setup-uv@v7
         with: {python-version: '3.12', enable-cache: false}
       - name: Install the same test environment in both arms
@@ -116,7 +116,7 @@ jobs:
           git bundle verify "$bundle"
           git fetch "$bundle" refs/heads/review/ppc-quantity-tolerances
           candidate=$(git rev-parse FETCH_HEAD)
-          test "$candidate" = 45578bdcfc57c5e540a60338f99ca3f69c45c179
+          test "$candidate" = 619eed789374c18dedd223a9894720b8ae8ad962
           uv sync --group test
           git restore --source="$candidate" --staged --worktree -- test/converter/test_from_ppc_{terminal_tolerance,validation_units}.py
           set +e

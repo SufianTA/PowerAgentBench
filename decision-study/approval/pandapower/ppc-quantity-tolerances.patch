@@ -1,4 +1,4 @@
-From 45578bdcfc57c5e540a60338f99ca3f69c45c179 Mon Sep 17 00:00:00 2001
+From 619eed789374c18dedd223a9894720b8ae8ad962 Mon Sep 17 00:00:00 2001
 From: SufianTA <saldogom@mit.edu>
 Date: Thu, 24 Dec 2026 10:44:02 -0800
 Subject: [PATCH] Respect each physical quantity's tolerance in PPC result
@@ -6,10 +6,10 @@ Subject: [PATCH] Respect each physical quantity's tolerance in PPC result
 
 ---
  CHANGELOG.rst                                 |  1 +
- pandapower/converter/pypower/from_ppc.py      | 21 ++++++----
- .../test_from_ppc_terminal_tolerance.py       | 39 +++++++++++++++++++
- .../test_from_ppc_validation_units.py         | 38 ++++++++++++++++++
- 4 files changed, 91 insertions(+), 8 deletions(-)
+ pandapower/converter/pypower/from_ppc.py      | 21 +++++----
+ .../test_from_ppc_terminal_tolerance.py       | 45 +++++++++++++++++++
+ .../test_from_ppc_validation_units.py         | 38 ++++++++++++++++
+ 4 files changed, 97 insertions(+), 8 deletions(-)
  create mode 100644 test/converter/test_from_ppc_terminal_tolerance.py
  create mode 100644 test/converter/test_from_ppc_validation_units.py
 
@@ -59,10 +59,10 @@ index 644adf1..3880212 100644
  def _gen_q_per_bus_sum(q_array, ppc):
 diff --git a/test/converter/test_from_ppc_terminal_tolerance.py b/test/converter/test_from_ppc_terminal_tolerance.py
 new file mode 100644
-index 0000000..f041500
+index 0000000..2627a5c
 --- /dev/null
 +++ b/test/converter/test_from_ppc_terminal_tolerance.py
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,45 @@
 +# Copyright (c) 2016-2026 by University of Kassel and Fraunhofer Institute for Energy Economics
 +# and Energy System Technology (IEE), Kassel. All rights reserved.
 +
@@ -79,12 +79,18 @@ index 0000000..f041500
 +
 +def solved_case():
 +    path = Path(__file__).parent / "ppc_testgrids" / "case14.json"
-+    ppc = from_json(str(path), convert=False)
++    with pytest.warns(DeprecationWarning, match="^This net is saved in older format,"):
++        ppc = from_json(str(path), convert=False)
 +    net = from_ppc(ppc, f_hz=60)
 +    runpp(net, trafo_model="pi", numba=False, tolerance_mva=1e-10)
-+    limits = dict(
-+        bus_vm_pu=1e-6, bus_va_degree=1e-5, branch_p_mw=1e-3, branch_q_mvar=1e-3, gen_p_mw=1e-3, gen_q_mvar=1e-3
-+    )
++    limits = {
++        "bus_vm_pu": 1e-6,
++        "bus_va_degree": 1e-5,
++        "branch_p_mw": 1e-3,
++        "branch_q_mvar": 1e-3,
++        "gen_p_mw": 1e-3,
++        "gen_q_mvar": 1e-3,
++    }
 +    assert validate_from_ppc(ppc, net, limits)
 +    return ppc, net, limits
 +
