@@ -138,7 +138,7 @@ index 2f770aad31f2b0108f6338432586f3d9dd3a5095..3f3a81f4a803d02c7ee5c4abe6ea64af
          "std_type",
 @@ -1621,17 +1629,27 @@
              // bus shunt at each terminal instead (the from-side half sits
-             // behind the tap in MATPOWER's model, hence the tap� rebase).
+             // behind the tap in MATPOWER's model, hence the tap² rebase).
              let terminal = br.calc_terminal_charging();
 -            if terminal.g_fr != 0.0 || terminal.b_fr != 0.0 {
 -                charging.push((
@@ -172,8 +172,8 @@ index 2f770aad31f2b0108f6338432586f3d9dd3a5095..3f3a81f4a803d02c7ee5c4abe6ea64af
 +                terminal.b_fr / (tap * tap),
 +            );
 +            let to = add_terminal(br.to, terminal.g_to, terminal.b_to);
-             // A series capacitive branch states x < 0, which `vk_percent` � a
-             // magnitude in pandapower proper � cannot carry. The sign rides on
+             // A series capacitive branch states x < 0, which `vk_percent` — a
+             // magnitude in pandapower proper — cannot carry. The sign rides on
              // vk_percent, the same signed spelling the reader takes it back
 @@ -1644,7 +1662,8 @@
              }
