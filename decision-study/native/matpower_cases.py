@@ -1,5 +1,6 @@
 """Exchange public benchmark inputs and compare the native Octave MATPOWER receipt."""
 import argparse
+from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -9,6 +10,16 @@ from oracle import build_suite, solve
 
 FIELDS = ("p_from_mw", "q_from_mvar", "p_to_mw", "q_to_mvar")
 POWER_TOLERANCE = 1e-4  # Absolute MW or MVAr, registered before reading native results.
+PUBLIC_INPUT_SHA256 = "853f5e365f224753cce9363b1e1a4382f69525096361cf324878cdc5a9dd0126"
+
+
+def verify_public_inputs(records):
+    if len(records) != 48 or len({row["id"] for row in records}) != 48:
+        raise ValueError("Expected all 48 distinct public inputs")
+    payload = [(row["id"], row["network_input"]) for row in records]
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    if sha256(encoded).hexdigest() != PUBLIC_INPUT_SHA256:
+        raise ValueError("Public input order or source data differs from the frozen panel")
 
 
 def export_cases(path):
@@ -23,24 +34,26 @@ def export_cases(path):
                 "expected": {name: float(checked[name]) for name in FIELDS},
                 "overload": bool(checked["overload"]),
             })
-    if not records:
-        raise ValueError("The replay panel is empty")
+    verify_public_inputs(records)
     path.write_text(json.dumps(records, allow_nan=False), encoding="utf-8")
 
 
 def compare(source, native, output):
     expected = json.loads(source.read_text(encoding="utf-8"))
     measured = json.loads(native.read_text(encoding="utf-8"))
+    verify_public_inputs(expected)
     if len(expected) != len(measured):
         raise ValueError("Native output does not cover all exported rows")
     rows = []
     for ref, obs in zip(expected, measured, strict=True):
         if obs["id"] != ref["id"]:
             raise ValueError("Native result ID mismatch")
-        row = {"id": ref["id"], "success": bool(obs["success"])}
+        if type(obs["success"]) is not bool:
+            raise ValueError("Native success must be a JSON boolean")
+        row = {"id": ref["id"], "success": obs["success"]}
         if row["success"]:
             values = obs["terminals"]
-            if len(values) != 4 or not all(math.isfinite(x) for x in values):
+            if len(values) != 4 or not all(type(x) in (float, int) and math.isfinite(x) for x in values):
                 raise ValueError("Invalid native terminal vector")
             loading = max(math.hypot(*values[:2]), math.hypot(*values[2:]))
             limit = ref["network_input"]["limit_mva"]

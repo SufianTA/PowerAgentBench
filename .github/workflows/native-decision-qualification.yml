@@ -46,6 +46,7 @@ jobs:
           fi
           octave-cli --quiet decision-study/native/check_native.m
           python decision-study/native/matpower_cases.py compare "$CASE_INPUTS" --native "$NATIVE_OUTPUT" --output native-summary.json
+          python decision-study/native/verify_failures.py "$CASE_INPUTS" "$NATIVE_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
