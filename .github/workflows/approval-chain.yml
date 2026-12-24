@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with: {repository: e2nIEE/pandapower, ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183, path: native, persist-credentials: false}
       - uses: actions/checkout@v4
-        with: {repository: SufianTA/PowerMCP, ref: 184533621ae0b8597feb287c173dcd01a4141d2e, path: mcp, persist-credentials: false}
+        with: {repository: SufianTA/PowerMCP, ref: 482e586d426f8ce423a7a1896499aa2553221c74, path: mcp, persist-credentials: false}
       - uses: actions/checkout@v4
         with: {repository: SufianTA/PowerAgentBench, ref: 09d30963c6b8384020df5753fe79b703f70d69aa, path: bench, persist-credentials: false}
       - uses: actions/setup-python@v5
