@@ -1,0 +1,141 @@
+name: Verify standalone pandapower tolerance fix against the complete upstream test suite
+on:
+  push:
+    branches: [review/approval-dec24]
+    paths: ['.github/workflows/approval-tolerances.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [stock, candidate]
+        group: [1, 2, 3]
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: e2nIEE/pandapower
+          ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183
+          path: native
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with: {path: evidence, persist-credentials: false}
+      - name: Reconstitute exact standalone contributor commit
+        if: matrix.arm == 'candidate'
+        working-directory: native
+        run: |
+          set -euo pipefail
+          bundle="$GITHUB_WORKSPACE/evidence/decision-study/approval/pandapower/ppc-quantity-tolerances.bundle"
+          git bundle verify "$bundle"
+          git fetch "$bundle" refs/heads/review/ppc-quantity-tolerances
+          git switch --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = 45578bdcfc57c5e540a60338f99ca3f69c45c179
+          test "$(git rev-parse HEAD^{tree})" = 69958663b87cb9215c3032377f446fe2a494fb65
+      - uses: astral-sh/setup-uv@v7
+        with: {python-version: '3.12', enable-cache: false}
+      - name: Install the same test environment in both arms
+        working-directory: native
+        run: |
+          set -euo pipefail
+          uv sync --group test --extra pandamodels --extra pgm
+          uv pip uninstall juliacall
+      - name: Run every collected directory including OPF and network schema
+        working-directory: native
+        run: |
+          set -uo pipefail
+          .venv/bin/python -m pytest -q --tb=line --splits 3 --group ${{ matrix.group }} --junitxml=collection.xml test
+          result=$?
+          echo "PYTEST_EXIT=$result"
+          test -s collection.xml
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: collection-${{ matrix.arm }}-${{ matrix.group }}
+          path: native/collection.xml
+          if-no-files-found: error
+  compare:
+    needs: collection
+    runs-on: ubuntu-24.04
+    if: always()
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'collection-*', path: receipts}
+      - name: Compare unique test identities across all six receipts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+          def read(arm):
+              files=list(Path("receipts").glob("collection-"+arm+"-*/collection.xml"))
+              if len(files)!=3: raise ValueError(f"{arm} has {len(files)} manifests")
+              checks={}
+              for path in files:
+                  for t in ET.parse(path).iter("testcase"):
+                      key=t.get("classname","")+"::"+t.get("name","")
+                      state=next((s for s in ("failure","error","skipped") if t.find(s) is not None),"pass")
+                      if key in checks: raise ValueError("duplicate "+key)
+                      checks[key]=state
+              return checks
+          a,b=read("stock"),read("candidate")
+          def counts(m):return {s:list(m.values()).count(s) for s in ("pass","failure","error","skipped")}
+          regressions={k:b.get(k,"missing") for k,v in a.items() if v=="pass" and b.get(k)!="pass"}
+          new={k:v for k,v in b.items() if k not in a}
+          report=dict(stock=counts(a),candidate=counts(b),common=len(a.keys() & b.keys()),missing=sorted(a.keys()-b.keys()),added=counts(new),regressions=regressions,failing_stock=[k for k,v in a.items() if v in ("error","failure")],failing_candidate=[k for k,v in b.items() if v in ("error","failure")])
+          Path("collection-summary.json").write_text(json.dumps(report,indent=2))
+          print("COLLECTION_SUMMARY "+json.dumps(report))
+          if regressions or report["missing"] or any(v!="pass" for v in new.values()) or report["failing_stock"] or report["failing_candidate"] or len(new)!=10 or len(a)<31000: raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: collection-summary, path: collection-summary.json}
+
+  regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: evidence, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: e2nIEE/pandapower, ref: 9860f086ccfa9b3a578b5a7c5c6a536e832fa183, path: native, persist-credentials: false}
+      - uses: astral-sh/setup-uv@v7
+        with: {python-version: '3.12', enable-cache: false}
+      - name: Reproduce the old failure before applying the production change
+        working-directory: native
+        run: |
+          set -euo pipefail
+          bundle="$GITHUB_WORKSPACE/evidence/decision-study/approval/pandapower/ppc-quantity-tolerances.bundle"
+          git bundle verify "$bundle"
+          git fetch "$bundle" refs/heads/review/ppc-quantity-tolerances
+          candidate=$(git rev-parse FETCH_HEAD)
+          test "$candidate" = 45578bdcfc57c5e540a60338f99ca3f69c45c179
+          uv sync --group test
+          git restore --source="$candidate" --worktree -- test/converter/test_from_ppc_{terminal_tolerance,validation_units}.py
+          set +e
+          .venv/bin/python -m pytest -q test/converter/test_from_ppc_{terminal_tolerance,validation_units}.py --junitxml=red.xml
+          rc=$?
+          set -e
+          test "$rc" = 1
+          .venv/bin/python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases = list(ET.parse('red.xml').iter('testcase'))
+          failed = [c.get('name') for c in cases if c.find('failure') is not None]
+          assert len(cases) == 10 and all(c.find('error') is None for c in cases)
+          assert sum(n.startswith('test_receiving_terminal_public_validation') for n in failed) == 2
+          print('Stock failed assertions:', failed)
+          PY
+          git switch --detach --discard-changes "$candidate"
+          .venv/bin/python -m pytest -q test/converter/test_from_ppc{,_terminal_tolerance,_validation_units}.py --junitxml=green.xml
+          .venv/bin/ruff check pandapower/converter/pypower/from_ppc.py test/converter/test_from_ppc_{terminal_tolerance,validation_units}.py
+          .venv/bin/ruff format --check pandapower/converter/pypower/from_ppc.py test/converter/test_from_ppc_{terminal_tolerance,validation_units}.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: red-green, path: 'native/*.xml'}

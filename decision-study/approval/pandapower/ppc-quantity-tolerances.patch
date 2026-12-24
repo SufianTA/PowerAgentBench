@@ -1,0 +1,148 @@
+From 45578bdcfc57c5e540a60338f99ca3f69c45c179 Mon Sep 17 00:00:00 2001
+From: SufianTA <saldogom@mit.edu>
+Date: Thu, 24 Dec 2026 10:44:02 -0800
+Subject: [PATCH] Respect each physical quantity's tolerance in PPC result
+ validation
+
+---
+ CHANGELOG.rst                                 |  1 +
+ pandapower/converter/pypower/from_ppc.py      | 21 ++++++----
+ .../test_from_ppc_terminal_tolerance.py       | 39 +++++++++++++++++++
+ .../test_from_ppc_validation_units.py         | 38 ++++++++++++++++++
+ 4 files changed, 91 insertions(+), 8 deletions(-)
+ create mode 100644 test/converter/test_from_ppc_terminal_tolerance.py
+ create mode 100644 test/converter/test_from_ppc_validation_units.py
+
+diff --git a/CHANGELOG.rst b/CHANGELOG.rst
+index 0bc7279..5309fcf 100644
+--- a/CHANGELOG.rst
++++ b/CHANGELOG.rst
+@@ -3,6 +3,7 @@ Change Log
+ 
+ [upcoming 4.0.0] - 2026-..-..
+ -------------------------------
++- [FIXED] ``validate_from_ppc`` now checks each configured bus and branch tolerance in its own units, including both branch terminals.
+ - [FIXED] ``run_contingency`` records the outage that produced the maximum loading and uses ``None`` and ``-1`` when no N-1 loading was observed (#3388)
+ - [FIXED] typos in the documentation
+ - [FIXED] typos in comments and docstrings
+diff --git a/pandapower/converter/pypower/from_ppc.py b/pandapower/converter/pypower/from_ppc.py
+index 644adf1..3880212 100644
+--- a/pandapower/converter/pypower/from_ppc.py
++++ b/pandapower/converter/pypower/from_ppc.py
+@@ -651,14 +651,19 @@ def _from_ppc_gencost(net: pandapowerNet, ppc, gen_lookup, check=True):
+ 
+ 
+ def _validate_diff_res(diff_res, max_diff_values):
+-    val = True
+-    for et_val in ["gen_q_mvar", "branch_p_mw", "branch_q_mvar", "gen_p_mw", "bus_va_degree", "bus_vm_pu"]:
+-        if max_diff_values[et_val] is not None:
+-            et = et_val.split("_")[0]
+-            log_key = et if et != "gen" else "gen_p" if "p" in et_val else "gen_q_sum_per_bus"
+-            i_col = _log_dict(log_key)[0]
+-            val &= bool(np.max(abs(diff_res[log_key][:, i_col])) < max_diff_values[et_val])
+-    return val
++    quantities = (
++        ("bus_vm_pu", "bus", 0),
++        ("bus_va_degree", "bus", 1),
++        ("branch_p_mw", "branch", (0, 2)),
++        ("branch_q_mvar", "branch", (1, 3)),
++        ("gen_p_mw", "gen_p", 0),
++        ("gen_q_mvar", "gen_q_sum_per_bus", 0),
++    )
++    return all(
++        bool(np.max(abs(diff_res[result][:, columns])) < max_diff_values[quantity])
++        for quantity, result, columns in quantities
++        if max_diff_values[quantity] is not None
++    )
+ 
+ 
+ def _gen_q_per_bus_sum(q_array, ppc):
+diff --git a/test/converter/test_from_ppc_terminal_tolerance.py b/test/converter/test_from_ppc_terminal_tolerance.py
+new file mode 100644
+index 0000000..f041500
+--- /dev/null
++++ b/test/converter/test_from_ppc_terminal_tolerance.py
+@@ -0,0 +1,39 @@
++# Copyright (c) 2016-2026 by University of Kassel and Fraunhofer Institute for Energy Economics
++# and Energy System Technology (IEE), Kassel. All rights reserved.
++
++"""Check receiving-end units through the public conversion validator."""
++
++from pathlib import Path
++
++import pytest
++
++from pandapower.converter.pypower import from_ppc, validate_from_ppc
++from pandapower.file_io import from_json
++from pandapower.run import runpp
++
++
++def solved_case():
++    path = Path(__file__).parent / "ppc_testgrids" / "case14.json"
++    ppc = from_json(str(path), convert=False)
++    net = from_ppc(ppc, f_hz=60)
++    runpp(net, trafo_model="pi", numba=False, tolerance_mva=1e-10)
++    limits = dict(
++        bus_vm_pu=1e-6, bus_va_degree=1e-5, branch_p_mw=1e-3, branch_q_mvar=1e-3, gen_p_mw=1e-3, gen_q_mvar=1e-3
++    )
++    assert validate_from_ppc(ppc, net, limits)
++    return ppc, net, limits
++
++
++@pytest.mark.parametrize("quantity,field", [("branch_p_mw", "p_to_mw"), ("branch_q_mvar", "q_to_mvar")])
++def test_receiving_terminal_public_validation(quantity, field):
++    ppc, net, limits = solved_case()
++    row = net.line.index[0]
++    original = net.res_line.at[row, field]
++    limits[quantity] = 1.0
++    # A near-limit error in this field must survive tighter tolerances for other units.
++    net.res_line.at[row, field] = original + 0.5
++    assert validate_from_ppc(ppc, net, limits)
++    net.res_line.at[row, field] = original + 2.0
++    assert not validate_from_ppc(ppc, net, limits)
++    limits[quantity] = None
++    assert validate_from_ppc(ppc, net, limits)
+diff --git a/test/converter/test_from_ppc_validation_units.py b/test/converter/test_from_ppc_validation_units.py
+new file mode 100644
+index 0000000..c8d0a57
+--- /dev/null
++++ b/test/converter/test_from_ppc_validation_units.py
+@@ -0,0 +1,38 @@
++# Copyright (c) 2016-2026 by University of Kassel and Fraunhofer Institute for Energy Economics
++# and Energy System Technology (IEE), Kassel. All rights reserved.
++
++"""A tolerance applies to the physical quantity named by its public key."""
++
++import numpy as np
++import pytest
++
++from pandapower.converter.pypower.from_ppc import _validate_diff_res
++
++QUANTITIES = [
++    ("bus_vm_pu", "bus", 0),
++    ("bus_va_degree", "bus", 1),
++    ("branch_p_mw", "branch", 0),
++    ("branch_q_mvar", "branch", 1),
++    ("branch_p_mw", "branch", 2),
++    ("branch_q_mvar", "branch", 3),
++    ("gen_p_mw", "gen_p", 0),
++    ("gen_q_mvar", "gen_q_sum_per_bus", 0),
++]
++
++
++@pytest.mark.parametrize("quantity, table, column", QUANTITIES)
++def test_enabled_quantity_uses_only_its_columns(quantity, table, column):
++    actual = {
++        "bus": np.zeros((2, 2)),
++        "branch": np.zeros((2, 4)),
++        "gen_p": np.zeros((2, 1)),
++        "gen_q_sum_per_bus": np.zeros((2, 1)),
++    }
++    limits = {name: 1e-6 for name, _, _ in QUANTITIES}
++    limits[quantity] = 1e-3
++    actual[table][0, column] = -5e-4
++    assert _validate_diff_res(actual, limits)
++    actual[table][0, column] = 2e-3
++    assert not _validate_diff_res(actual, limits)
++    limits[quantity] = None
++    assert _validate_diff_res(actual, limits)
