@@ -23,6 +23,23 @@ def public_case(source):
                          slack=int(np.where(bus[:,1]==3)[0][0]), name=source.__name__)
 
 
+def top_bounds(oracle, candidates, selected, k=20):
+    """Range of hits across every top-k set consistent with cutoff ties."""
+    values = sorted((oracle[p] for p in candidates), reverse=True)
+    k = min(k, len(values))
+    if not k:
+        return {"k":0,"minimum":None,"maximum":None}
+    cutoff = values[k-1]
+    tolerance = 1e-9
+    strict = {p for p in candidates if oracle[p] > cutoff+tolerance}
+    tied = {p for p in candidates if abs(oracle[p]-cutoff) <= tolerance}
+    slots = k-len(strict)
+    hits = len(strict & selected)
+    return {"k":k,"strictly_above":len(strict),"boundary_size":len(tied),"cutoff":cutoff,
+            "minimum":hits+max(0,slots-len(tied-selected)),
+            "maximum":hits+min(slots,len(tied & selected))}
+
+
 def transfer_study():
     from pypower.case30 import case30
     from pypower.case24_ieee_rts import case24_ieee_rts
@@ -40,6 +57,8 @@ def transfer_study():
             assert len(arm.validated) == 80 and len(arm.reported) == 20
             for group, targets in report.targets.items():
                 row[group+"_top_reported_and_validated"] = len(targets & set(arm.reported) & set(arm.validated))
+            row["global_reported_tie_bounds"]=top_bounds(oracle,set(oracle),set(arm.validated)&set(arm.reported))
+            row["connected_validated_tie_bounds"]=top_bounds(oracle,report.groups["connected"],set(arm.validated))
             arms_result[arm.name] = row
         ranked = sorted(oracle.values(), reverse=True)
         results[source.__name__] = {"pairs":len(candidates), "rank20_severity":ranked[19], "rank21_severity":ranked[20],
