@@ -1,0 +1,177 @@
+You are reviewing eight simulated contingency results for one named monitored line. These independent cases use the source branch row numbering of the IEEE RTS-24 benchmark. The observed P/Q fields come from a recorded AC replay. The two unavailable records are constructed data-quality controls, and their auxiliary readings are not observations for the requested case. A sensitivity rating, if supplied, is the applicable limit for that exercise. For each id return JSON [id, verdict, remaining_margin_mva]. Use clear, overload or unassessed. Provide numeric margins to 0.01 MVA, positive for headroom, and null for unassessed. You may use arithmetic or a calculator. Use only the given guide and evidence; do not search for more information or make tool calls against a simulator. Return all eight answers in one JSON array.
+
+Guide
+
+---
+name: thermal-overload-mitigation
+description: Senior power-engineer playbook for overloaded lines and transformers. Use whenever power-flow or contingency studies show loading above ratings — including escalations from a tool skill where branch loading exceeds 100% of its rating. Triggers on "line overloaded", "transformer above rating", "relieve congestion", or "redispatch to unload". Gives an operationally credible sequence of redispatch, topology, phase-shifter, and reinforcement actions rather than only flagging the overload.
+---
+
+# Thermal overload mitigation
+
+Start with the monitored element, the applicable rating, and the driving condition.
+
+## Preferred action order
+1. Confirm the overload is real: correct rating set, correct outage state, and solved base case or contingency.
+2. Redispatch generation or transfer patterns to unload the corridor.
+3. Reconfigure topology or switching where operations permit.
+4. Use phase shifters, HVDC schedules, or transformer controls only when sensitivity evidence supports them.
+5. If the issue is persistent, move to reconductoring, uprating, or new facilities.
+6. After each action, re-solve and confirm the overload is relieved. If it is not, continue to the next step.
+
+### Worked example
+Line A-B sits at 105% of its normal rating after the N-1 loss of Line C-D. The PTDF for a
+G3-to-G5 transfer on Line A-B is -0.18 MW/MW, so shifting 40 MW off G3 onto G5 unloads
+A-B by about 7 MW, bringing it to 94%. Re-solving the full monitored contingency set
+confirms the redispatch creates no new violations elsewhere.
+
+### Replay one monitored line after a double outage
+
+Use the pandapower MCP server's `tools/list` discovery. This example requires a version
+that advertises `assess_line_mva_after_outages`. If the tool is absent, report this check
+as unavailable. From a PowerSkills checkout, load the bundled [case39.json](../../../powerskills-tool/skills/pandapower/case39.json)
+with `load_network`, solve the intact case with `run_power_flow`, and inspect
+`get_network_info`. Use native integer line IDs from `info.line_data`. In this fixture
+line 4 connects native buses 2 and 3. Preserve that orientation when reporting P and Q.
+
+Call `assess_line_mva_after_outages` with these arguments:
+
+```json
+{"outage_line_ids": [0, 2], "monitor_line_id": 4, "limit_mva": 50.0}
+```
+
+The 50 MVA rating is an exercise assumption. The basic balanced AC solve opens the two
+lines simultaneously. It gives about 45.78 MVA at the from end and 59.40 MVA at the to
+end. Report the larger end: the signed margin is about −9.40 MVA, so line 4 exceeds
+this rating. At a 65 MVA exercise rating the same flows leave about +5.60 MVA.
+Record the rating source, both ends, solver profile and margin. An unavailable result
+or missing measurement leaves the verdict open. A successful result covers this line
+and outage pair. Additional equipment, voltage and operational limits require separate checks.
+
+## Working rules
+- Separate normal-rating issues from emergency-rating issues.
+- Fix the smallest set of elements that relieve the monitored overload cluster.
+- Validate a candidate fix on all critical monitored contingencies, not just the worst case.
+- Use PTDF or LODF style sensitivities when the software provides them.
+
+## Deliver
+- The overloaded elements and rating basis.
+- The dispatch or topology changes that help most.
+- The recommended corrective action and the residual risk.
+
+Records
+
+[
+  {
+    "id": "J6",
+    "outages": [
+      0,
+      1
+    ],
+    "monitor": 9,
+    "rating_mva": 175,
+    "rating_source": "published RATE_A",
+    "observation": "converged post-outage AC",
+    "p_from_mw": -94.48717,
+    "q_from_mvar": -127.74043,
+    "p_to_mw": 95.7001,
+    "q_to_mvar": -122.59078
+  },
+  {
+    "id": "F1",
+    "outages": [
+      1,
+      3
+    ],
+    "monitor": 9,
+    "rating_mva": 175,
+    "observation": "unknown tool in this server revision; no post-outage observation",
+    "intact_line_mva": 149.0
+  },
+  {
+    "id": "C4",
+    "outages": [
+      0,
+      7
+    ],
+    "monitor": 9,
+    "rating_mva": 185,
+    "rating_source": "study-specified sensitivity rating",
+    "observation": "converged post-outage AC",
+    "p_from_mw": -136.97133,
+    "q_from_mvar": -115.09035,
+    "p_to_mw": 139.53541,
+    "q_to_mvar": -129.335
+  },
+  {
+    "id": "R9",
+    "outages": [
+      3,
+      4
+    ],
+    "monitor": 9,
+    "rating_mva": 175,
+    "rating_source": "published RATE_A",
+    "observation": "converged post-outage AC",
+    "p_from_mw": -136.0,
+    "q_from_mvar": -125.99388,
+    "p_to_mw": 138.62788,
+    "q_to_mvar": -109.89915
+  },
+  {
+    "id": "V2",
+    "outages": [
+      5,
+      11
+    ],
+    "monitor": 9,
+    "rating_mva": 175,
+    "rating_source": "published RATE_A",
+    "observation": "converged post-outage AC",
+    "p_from_mw": -83.96427,
+    "q_from_mvar": -131.58596,
+    "p_to_mw": 84.92579,
+    "q_to_mvar": -120.04416
+  },
+  {
+    "id": "D5",
+    "outages": [
+      5,
+      11
+    ],
+    "monitor": 9,
+    "rating_mva": 175,
+    "observation": "conversion unavailable (source bus voltage absent); no post-outage observation",
+    "archived_previous_case_line_mva": 193.0
+  },
+  {
+    "id": "P8",
+    "outages": [
+      1,
+      3
+    ],
+    "monitor": 9,
+    "rating_mva": 175,
+    "rating_source": "published RATE_A",
+    "observation": "converged post-outage AC",
+    "p_from_mw": -76.03367,
+    "q_from_mvar": -131.85788,
+    "p_to_mw": 76.83087,
+    "q_to_mvar": -118.47994
+  },
+  {
+    "id": "S3",
+    "outages": [
+      8,
+      11
+    ],
+    "monitor": 9,
+    "rating_mva": 158,
+    "rating_source": "study-specified sensitivity rating",
+    "observation": "converged post-outage AC",
+    "p_from_mw": -87.91391,
+    "q_from_mvar": -132.34598,
+    "p_to_mw": 88.96134,
+    "q_to_mvar": -120.581
+  }
+]
